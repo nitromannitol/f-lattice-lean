@@ -1,4 +1,4 @@
-"""Task 58 numerics: the free H/V boundary of Q1 with its prescribed directions, and the acyclicity test (words <= 4).
+"""Numerics: the free H/V boundary with its prescribed directions, and the acyclicity test (words <= 4).
 
 Free boundary (representatives in the closed polygon E of the child frame of the word):
   H-trace  = { z in E : z-(0,1) not in E, t(z) in the H spectrum }, ordered by x:  H_0, ..., H_{d-1}  (d sites)
@@ -35,7 +35,7 @@ def run(args):
     N, D, n, d, T, eps = fr["N"], fr["D"], fr["n"], fr["d"], fr["T"], fr["eps"]
     L = n + d
     P = cut_on(F, w, 1, 0, 1)
-    # Task 72 Q13: the grading J_eta = ceil(D_eta/2) and the raw slip D_eta(z) = F(z) - F(z + eta*sigma) use the sign eta.
+    # The grading J_eta = ceil(D_eta/2) and the raw slip D_eta(z) = F(z) - F(z + eta*sigma) use the sign eta.
     J = cut_on(F, w, 0, 1, eta)
     short = (2 * eps * D, 2 * eps * N)
     U, V = (d, n), (n - d, n + d)
@@ -176,7 +176,7 @@ def run(args):
         for (i, q, dP, dJ) in kept_edge[r]:
             if dP == 0 and dJ == 0:
                 graph[r].append(q)
-    # CanonicalPolicy checks (task 59 step 3): quota, permitted and weakly lower kept edges, free whites, Kahn levels.
+    # CanonicalPolicy checks: quota, permitted and weakly lower kept edges, free whites, Kahn levels.
     for r in reps:
         lapv = info[r][0]
         for (i, q, dP, dJ) in kept_edge[r]:

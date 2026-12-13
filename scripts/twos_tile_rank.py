@@ -1,10 +1,10 @@
 """Closed deck-periodic rank candidate for the twos signed policy (K = 1..4).
 Closed tile: S = { p native : not (p = v + U or p = v + V for a native H/V site v, and p is not an H/V site ) }, with
 U = (a+1, a-1), V = (-2, 2a) (checked equal to the computed tile below).
-The archive native set, minus the duplicated free copies (native free-class sites that are not H/V sites), is a tile S with
+The native set, minus the duplicated free copies (native free-class sites that are not H/V sites), is a tile S with
 one site per key class (checked). rho(c) = deckrank(S-site of key(c)) is periodic by construction, and R = (2d+3) Phi + rho
 is strict on every selected edge (checked over all classes, both signs). The window rule (the nine alias translates alone)
-is not total: some sites have no native copy in their window, so the archive deckrank is a fundamental-domain formula."""
+is not total: some sites have no native copy in their window, so deckrank is a fundamental-domain formula."""
 import os
 import sys
 

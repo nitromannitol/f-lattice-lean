@@ -1,9 +1,9 @@
-"""The archive's pure-2 closed rank (.work/fields/canonical/pure2_initialization/uniform_bulk.py: native, candidate;
-rawall.py: free; globalrank.py: HV, freer, bulkr, addresses, deckrank) ported to Python, in the archive's coordinates
+"""A closed rank for the pure-2 words (the native domain, the candidate rule, the free sites, and the rank functions HV, freer,
+bulkr, addresses, deckrank), in the coordinates
 (a = 2K+2, native fundamental domain in (x, Y = y+1)). Checks for K = 1..4:
   (a) the native domain has T points (T = 2a^2+4a-2);
-  (b) the archive's candidate rule (forced whites) agrees with the forced inputs of twos_signed_e.py on native whites;
-  (c) deckrank is Lambda-periodic on samples, and strict on every Phi-flat selected edge (globalrank.py flat_rank, eta = +-1);
+  (b) the candidate rule (forced whites) agrees with the forced inputs of twos_signed_e.py on native whites;
+  (c) deckrank is Lambda-periodic on samples, and strict on every Phi-flat selected edge (eta = +-1);
   (d) the largest variation |deckrank(i) - deckrank(c)| over selected edges, against the Phi weight M needed for
       R = M*Phi + deckrank to be strict on every selected edge.
 """

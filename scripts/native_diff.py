@@ -1,4 +1,4 @@
-"""Task 34: where the literal and the constructor readings differ on the claims of lemma:alternate_tile_properties.
+"""Where the literal and the constructor readings differ on the claims of lemma:alternate_tile_properties.
 
 Usage: python3 native_diff.py LOG [LOG ...]   (the logs are the output of checks/NativeTiles.lean and checks/NativeTilesRoots.lean)
 For every claim, the failing child tiles of each reading are compared as sets of (word, name):

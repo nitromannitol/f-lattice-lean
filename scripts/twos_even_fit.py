@@ -1,4 +1,4 @@
-"""Task 28: the even standard field of 2^k (child (2k+1)/(2k+3) = rotate<1, 2k+2>) against the near-one even doubled
+"""The even standard field of 2^k (child (2k+1)/(2k+3) = rotate<1, 2k+2>) against the near-one even doubled
 staircase of basecase_2k_even_std (NearOneBaseCases.paperNearLadderValue, d = 2k+2, tile (A u B u C) \\ D).
 Exact integer test: F(M x + t) - V(x) affine on the tile points, for the dihedral maps M and translations t in a box."""
 import sys

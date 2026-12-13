@@ -1,8 +1,8 @@
-"""Task 72 (FIXED_FREE §3-§4): the (t, s) grade windows of the short-passage middles and roots, measured on the actual routes.
+"""The (t, s) grade windows of the short-passage middles and roots, measured on the actual routes.
 
-For each odd coprime child n/d with n + 2 <= d (d <= DMAX) and each consecutive pair of the H curve or V curve (routes.py),
+For each odd coprime child n/d with n + 2 <= d (d <= DMAX) and each consecutive pair of the H curve or V curve,
 records the route type, the parity of the start, and the (t, s) grades of the root and of each interior middle.
-Prints min/max per (kind, route type, role) to compare with the windows claimed in FIXED_FREE_GAME_AUDIT §3 and §4.
+Prints min/max per (kind, route type, role) to compare with the windows used in the Lean short-passage lemmas.
 """
 import math, sys
 sys.path.insert(0, __file__.rsplit('/', 1)[0])

@@ -1,4 +1,4 @@
-"""Task 53 step 2 numerics: the piece pairs of a child that are joined (by a bridging cell or by adjacency) for every
+"""Numerics: the piece pairs of a child that are joined (by a bridging cell or by adjacency) for every
 non-base word. Such pairs give a uniform junction structure for the induction.
 Usage: python3 junction_core.py L"""
 import sys

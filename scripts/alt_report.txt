@@ -1,4 +1,4 @@
-Task 33 numerics: alternate tiles of def:alternate_tiles (PROVISIONAL TeX reading), words up to length 4
+Numerics: alternate tiles of def:alternate_tiles (a literal reading), words up to length 4
 base alternate tiles of prop:base_cases normalised to lowest cell = origin (NORMALISE_BASE=True)
 
 standard tiles (sanity, port of StandardTiles.lean): normalised and ChildRot failures: 0 of 121 words

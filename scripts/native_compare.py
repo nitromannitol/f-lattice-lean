@@ -1,4 +1,4 @@
-"""Task 34: the constructor's output tiles (checks/NativeTiles.lean, printed by #eval) against the literal readings.
+"""The constructor's output tiles (checks/NativeTiles.lean, printed by #eval) against the literal readings.
 
 Usage: python3 native_compare.py LOGFILE
 The log holds lines `T <word> <tile> <x,y;...>` and `E <word> <error>`.

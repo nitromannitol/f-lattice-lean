@@ -1,4 +1,4 @@
-"""Check of the sheet exchange under the centre reflection (task 25, the eps = -1 branch of (I2)).
+"""Check of the sheet exchange under the centre reflection (the eps = -1 branch of (I2)).
 
 With c = ChildFrame.centre = kernel + transverse + (1, -1) (kernel = mu (d, n), transverse = (n - d, n + d),
 mu = 1 if n + d is even else 2) and t(z) = n z1 - d z2, on the 116 proper words of length <= 4 and a window around E:

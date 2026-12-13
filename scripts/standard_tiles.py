@@ -1,4 +1,4 @@
-"""Python port of the standard tiles (StandardTiles.lean) for numerical checks of task 53.
+"""Python port of the standard tiles (StandardTiles.lean) for numerical checks.
 
 Sites are integer pairs. Fractions are pairs (num, den). A word is a tuple of digits 1, 2, 3.
 Usage:  python3 standard_tiles.py MAXLEN     # checkerboard and connectivity tests of the cell tiles

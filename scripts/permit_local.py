@@ -1,7 +1,7 @@
 """Numerical check of PermitLocal for the two (I3) permit relations on the quarter-turned parent Fp.
 
-Model (from ~/rwc-wc/fl/proto/proto2.py, extended with the Lean definitions):
-  standard(w): the field of a word (B1 base, periodized tile, sheets), as in proto2.
+Model (the recursion of the plane standard field, with the Lean definitions):
+  standard(w): the field of a word (B1 base, periodized tile, sheets).
   Fp(x) = G(-x2, x1 - 1) + h0(x), with G = standard(conjWord w), conjWord w = swap(oddBirthPrefix w).
   Xi(x) = earlierChainPrice G P old new (-x2, x1 - 1), with P = odd parent of conjWord w (earlierChainPrice in
           Farey/EarlierChain.lean: earlier(s) - earlier(s + earlierChainShift P old new) + old * P.transverseGrade(s)).

@@ -1,4 +1,4 @@
-"""Task 33: standard and alternate tiles of the Farey recursion, as finite sets of cells (lower-left corners).
+"""Standard and alternate tiles of the Farey recursion, as finite sets of cells (lower-left corners).
 
 Port of FLatticePaper/Tiles/StandardTiles.lean (standard tiles, registers, base words) and of
 farey_recursion.tex def:alternate_tiles (eq:alt_decomp, eq:alt_doubled, eq:alt_offsets_w1_odd/even, the omitted pieces
@@ -290,7 +290,7 @@ def alt_near_ladder(d):
 def alt_pieces(word, s):
     """The alternate tiles (odd child, even child) of `word`, from the state s = (par, tO, tE, aO, aE).
 
-    PROVISIONAL reading of def:alternate_tiles, eq:alt_decomp, eq:alt_doubled, eq:alt_offsets_w1_odd/even and the
+    A literal reading of def:alternate_tiles, eq:alt_decomp, eq:alt_doubled, eq:alt_offsets_w1_odd/even and the
     placements of the alternate pieces (types 1, 2, 3 = last letter of `word`; a piece is omitted where the TeX writes -).
     The origin of each alternate tile is the origin of its listed offsets (the TeX's c(T-hat))."""
     par, tO, tE, aO, aE = s
@@ -345,7 +345,7 @@ def alt_pieces(word, s):
 
 def alt_base(word):
     """The alternate tiles of the children of a base word (prop:base_cases, the alternate rows).
-    PROVISIONAL normalisation: each base alternate tile is translated so that c = 0."""
+    Normalisation: each base alternate tile is translated so that c = 0."""
     if word == '':
         a1, a2 = shift(alt_near_stair(3), (0, -1)), alt_stair(3)
     elif is_all(word, '3'):

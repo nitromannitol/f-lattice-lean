@@ -1,4 +1,4 @@
-"""Task 29: the chain potential of the twos words 2^m (m = 1..5) equals G(s) - G(s + (1,1)) - s_2 with s = (-x_2, x_1 - 1)
+"""The chain potential of the twos words 2^m (m = 1..5) equals G(s) - G(s + (1,1)) - s_2 with s = (-x_2, x_1 - 1)
 and G the standard field of the conjugate 3^(m-1) (the reciprocal field). Checked on a 13 x 13 window of x.
 Also prints which sheet attains the minimum on the closed polygon, for m = 2 (A < C, C < A, A = C, outside E)."""
 import permit_local as pl

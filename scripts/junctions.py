@@ -1,4 +1,4 @@
-"""Task 53 step 2 numerics: how the copies of the register tiles in the odd and even children are joined.
+"""Numerics: how the copies of the register tiles in the odd and even children are joined.
 
 For each non-base word w (up to length L) and each child (odd/even), the child is the union of six translated
 copies (pieces) of the registers tO / tE (as in oddChildB / evenChildB). Let U be the cell tile of the union,

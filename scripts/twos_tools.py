@@ -1,4 +1,4 @@
-"""Shared helpers for the twos-family fit scripts (task 28)."""
+"""Shared helpers for the twos-family fit scripts."""
 
 DIHEDRAL = [((1, 0), (0, 1)), ((-1, 0), (0, 1)), ((1, 0), (0, -1)), ((-1, 0), (0, -1)),
             ((0, 1), (1, 0)), ((0, -1), (1, 0)), ((0, 1), (-1, 0)), ((0, -1), (-1, 0))]

@@ -1,4 +1,4 @@
-"""Task 72 (FIXED_FREE §3-§4): the root hypotheses of the short-passage nonfree lemmas, checked on the actual routes.
+"""The root hypotheses of the short-passage nonfree lemmas, checked on the actual routes.
 
   H E-N   (even root z, middle z+(1,0)):   z in E, c+2 <= t(z), s(z) < T+2-2d.
   H N-E-S (odd root z, middles z+(0,1), z+(1,1)):   n+2 <= t(z) <= d-2,  2n-2 < s(z) < T+2-3d+n.

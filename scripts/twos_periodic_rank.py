@@ -1,4 +1,4 @@
-"""A deck-periodic version of the archive's pure-2 rank (twos_archive_rank.py). Each key class of the twos period lattice
+"""A deck-periodic version of the pure-2 rank of twos_archive_rank.py. Each key class of the twos period lattice
 gets the value of deckrank at its lexicographically smallest native copy, so the rank is periodic by construction.
 Checks for K = 1..4 and both signs, over all selected edges of one native copy per class (the policy and both prices
 are periodic, so this covers all edges):

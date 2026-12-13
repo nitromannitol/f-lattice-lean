@@ -1,4 +1,4 @@
-"""Task 49 numerics: the named seeds of the W1 strips, on their exact lines (not the whole strips).
+"""Numerics: the named seeds of the W1 strips, on their exact lines (not the whole strips).
 
 For every proper word of length <= MAXLEN (not all-2) with standard field F and native h0 (permit_local):
   even seed:   F = 0 at even sites with t = 2 - L        (t = n x - d y, L = d + n)     [named hypothesis of even_zero_lower]

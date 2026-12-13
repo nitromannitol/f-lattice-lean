@@ -1,4 +1,4 @@
-"""Search for the reflection behind the eps = -1 branch of (I2) (archive: 'handled by reflection').
+"""Search for the reflection behind the eps = -1 branch of (I2).
 
 For each proper word w (116 words, length <= 4) and each candidate affine map R(z) = M z + t of Z^2, test whether the
 sheet differences Psi = C - A (Lean sheetC - sheetA) and the sheets themselves satisfy one of the identities

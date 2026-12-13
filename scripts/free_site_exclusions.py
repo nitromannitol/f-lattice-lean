@@ -1,17 +1,17 @@
-"""Task 72 (Q1 paragraph 6, the ordered free-site removals): numeric survey of the '+' row.
+"""The ordered free-site removals: numeric survey of the '+' row.
 
-Q1.md l.21-28: with L = d + n and r = D + N, the '+' row lists the free sites in the order
+With L = d + n and r = D + N, the '+' row lists the free sites in the order
   V_{-r-1}, ..., V_{-1},  H_0, V_0, V_1, ..., V_{L-r-2},  H_{d-1}-U, ..., H_1-U,
-with V_{j+L} = V_j + V.  Here H_j = H[j] and V_j = V[j] are the free H and V sites of the child (curves of `routes.py`,
-FIXED_FREE_GAME_AUDIT section 2), U = (d, n) (kernel), V = (n - d, n + d) (transverse).
+with V_{j+L} = V_j + V.  Here H_j = H[j] and V_j = V[j] are the free H and V sites of the child (the curves below),
+U = (d, n) (kernel), V = (n - d, n + d) (transverse).
 
 Checks, for every odd coprime child n/d (d <= DMAX) and every r in [0, L-1]:
  (1) the free sites H[j], V[j] are the free sites of the Lean definitions (ChildFrame.freeH / freeV, S3FreeBoundary), in E;
  (2) the row has L + d entries in pairwise distinct deck classes (exact class key below), so it lists every free class once;
  (3) every consecutive pair inside the V block (ascending) and inside the H block (descending, reversed) is a short passage of the
-     route classes of FIXED_FREE_GAME_AUDIT sections 3-4 (E, E-N, N-E-S on H; N, N-W, W-N-E on V), and its interior sites are
+     route classes (E, E-N, N-E-S on H; N, N-W, W-N-E on V), and its interior sites are
      nonfree (no deck translate on the free H/V set);
- (4) the transitions (V_{-1}, H_0), (H_0, V_0), (V_{L-r-2}, H_{d-1}-U), (H_1-U, V_{-r-1}) are counted as TIP routes (TIP_THEOREM).
+ (4) the transitions (V_{-1}, H_0), (H_0, V_0), (V_{L-r-2}, H_{d-1}-U), (H_1-U, V_{-r-1}) are counted as tip routes.
 """
 import math, sys
 

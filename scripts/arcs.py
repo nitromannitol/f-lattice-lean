@@ -1,4 +1,4 @@
-"""Task 53 row invariant, numerics (walk form): the boundary loop of a standard tile as four monotone arcs.
+"""The row invariant, numerics (walk form): the boundary loop of a standard tile as four monotone arcs.
 The boundary of a cell tile is traced counterclockwise (cell on the left). The tile is a rectilinear loop; we test
 whether some start vertex splits it into four consecutive arcs of the shape
    arc1 in {E,N}*, arc2 in {N,W}*, arc3 in {W,S}*, arc4 in {S,E}*

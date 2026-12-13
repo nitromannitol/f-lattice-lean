@@ -1,4 +1,4 @@
-"""Task 74 (2): exact polynomial certificates for the two odd-seed identities, per eps = +-1 (W = 1 or 0).
+"""Exact polynomial certificates for the two odd-seed identities, per eps = +-1 (W = 1 or 0).
 Variables D N e r H J0 (H = (B+R)/2, J0 = (e^2+2er-r^2-e-r)/2 are the exact halves: 2H = B+R, 2 J0 = e^2+2er-r^2-e-r).
 Numerators: 4 h0(x) = x1^2 + 2 x1 x2 - x2^2 - 2 x2 - parity(x).
 """

@@ -1,10 +1,10 @@
-"""Task 33 numerics: finite checks of the standard and alternate tiles for all words up to a given length.
+"""Numerics: finite checks of the standard and alternate tiles for all words up to a given length.
 
 Run: python3 alt_checks.py MAXLEN
 Checks (standard, as a sanity test of the port of StandardTiles.lean):
   S1 normalised (origin is a cell, lexicographically least);
   S2 ChildRot: rot(T(p0)) = shift(T(q0 of swapW w), tF(current odd)), rot(T(q0)) = shift(T(p0 of swapW w), tF(current even)).
-Alternate (def:alternate_tiles, PROVISIONAL reading, see alt_tiles.py):
+Alternate (a literal reading of def:alternate_tiles, see alt_tiles.py):
   A1 normalised (origin least, in the tile);
   A2 row convexity (each row is an interval of cells);
   A3 edge-connected (4-connected) and hole-free (complement connected in a box);

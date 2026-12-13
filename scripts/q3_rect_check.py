@@ -1,4 +1,4 @@
-"""Task 59 step 2, the exit lemma's named hypotheses (PROVISIONAL, from W1_CONSTRUCTOR sec. 1), words <= 4:
+"""The exit lemma's named hypotheses (Q3Exit.lean), words <= 4:
   hRect:     for w in E with w in the open parity rectangle, both inputs of w lie in E.
   hBoundary: for w in E outside the open rectangle, w is on a boundary spectrum mod T:
              t in H-spectrum +- kT or s in V-spectrum +- kT (k = 0, +-1).

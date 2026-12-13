@@ -1,5 +1,4 @@
-"""Signed canonical policies e(-1,eta) of the twos words 2^K (K = 1..4), ported from the archive pure2_initialization
-(physical_unit_probe.run(K) forced inputs, check_flat_rank_formula.py / discover_flat_rank.py H/V classes) onto
+"""Signed canonical policies e(-1,eta) of the twos words 2^K (K = 1..4), (the forced inputs of the unit propagation and the H/V classes) on
 pl.standard(2^K) and the Lean conventions of Potentials.lean at frameAt (replicate K two), eps = -1:
   price z = F z - F (z - parentShift) + parentSlope z, parentShift = (1, -n), parentSlope z = K z1 - (K+1) z2,
   slip eta z = F z - F (z + eta shortShift), shortShift = (-2(K+1), -2K),
@@ -7,8 +6,8 @@ pl.standard(2^K) and the Lean conventions of Potentials.lean at frameAt (replica
 Word exponent K = k+1 of frameAt (replicate (k+1) two); n = 2K+1, d = 2K+3, a = 2K+2, U = (d,n), V = (-2,2a),
 T = 2a^2 + 4a - 2 = d^2 + 2dn - n^2, key z = (n z0 - d z1) mod T (Lambda-invariant, gcd(n,T) = 1).
 
-Selection (the archive policy): black (laplacian -1) keeps both inputs; white (laplacian 0) keeps one input c + dirs_eta(key c),
-where dirs_eta = forced (unit propagation of the square clauses, physical_unit_probe.run) overridden on the free classes:
+Selection: black (laplacian -1) keeps both inputs; white (laplacian 0) keeps one input c + dirs_eta(key c),
+where dirs_eta = forced (unit propagation of the square clauses) overridden on the free classes:
   H = (1,0), (i, i-2) for 2 <= i <= a, (a+1, a-2): H_0 = (1,0) keeps (0,-eta); other H keep east if the sum is even, north if odd;
   V = (0,i) for 0 <= i < a, (-1,i) for a <= i < 2a: V_0 = (0,0) keeps east; other V keep (eta,0) if the sum is even, (0,-eta) if odd.
 
@@ -99,7 +98,7 @@ class Twos:
             self._ninv = s0 % self.T
         return self._ninv
 
-    # the archive's forced inputs: square clauses keyed by residues, unit propagation
+    # the forced inputs: square clauses keyed by residues, unit propagation
     def clauses(self):
         out = []
         for r in range(self.T):
