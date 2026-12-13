@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ReflectedEdges
 import FLatticePaper.Plane.Induction.QRankDeck
 
 /-!
-# Strictness of the reflected rank at the non-native targets: the five families (task 118, W1 base; bridge iv, part four)
+# Strictness of the reflected rank at the non-native targets: the five families
 
 For a native centre `y` with a policy edge `y → y + e` (`η = +1`, white centre) whose target is not native, the edge is one of
 five cases (the classification `white_cases` is not yet proved). Each case has an explicit native decomposition of the reflected

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.RankWithValues
 import FLatticePaper.Plane.Induction.EPolicyCover
 
 /-!
-# The value inequalities at every `k` and the pure threes inputs (task 118, W1 base; the final assembly)
+# The value inequalities at every `k` and the pure threes inputs
 
 The native covering of the signed policy holds for `k = 0, 1` (`cover_small0`, `cover_small1`) and for `k >= 2` (`cover_ge2`).
 From a covering of the native centres, the three value fields `slip`, `price` and `chain` of `ReciprocalValues k` follow at every

@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.PairW0P
 import FLatticePaper.Tiles.PairW0Q
 import FLatticePaper.Tiles.PairCoverW1
 
-/-! Task 53, item 2 (covering reduction), section 12: the flag-false odd child (W0, `δ = dr − ne = +1`) covers its cell.
+/-! The flag-false odd child (W0, `δ = dr − ne = +1`) covers its cell.
 
 The cell of `X = P + Q` is split (`α = d/D`, `β = e/D`, `α + β = 1`) into four boxes in the cell coordinates `(u, v)`, with the
 sources of `oddChildS false`:

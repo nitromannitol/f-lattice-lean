@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.PairQAbox
 
-/-! Task 53, item 2 (covering reduction), section 11: the `Q` box of the flag-false odd child (W0, `δ = dr − ne = +1`).
+/-! The `Q` box of the flag-false odd child (W0, `δ = dr − ne = +1`).
 
 The box `[0, β]²` of the cell (`β = e/D`, `D = d + e`) is covered by the two copies `Q@0` (the point `z`) and `Q@Q` (the point
 `z − (e, r)`). The owner is decided by the integer test `s_Q(z) ≤ T_Q + 2r − l` (the upper `s` facet of `Q@0`): if it holds,

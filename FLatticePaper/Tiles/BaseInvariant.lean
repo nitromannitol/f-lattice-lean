@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.BaseFamilies
 import FLatticePaper.Tiles.HorizontalInduction
 
-/-! Task 53, marksIn (base words): the invariant `Inv` of the base words `[]`, `3^n` and `2^n` (`n ≥ 1`), so that the horizontal
+/-! The invariant `Inv` of the base words `[]`, `3^n` and `2^n` (`n ≥ 1`), so that the horizontal
 induction `HorizontalInduction.inv_all` applies to every word.
 
 The quads of the base words are explicit for every `n ≥ 0` (`quad3`, `quad2`); the tiles and registers of the base words are the

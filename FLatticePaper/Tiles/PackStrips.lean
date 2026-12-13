@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.NeighbourDisjoint
 import FLatticePaper.Tiles.SuccessorProof
 
-/-! Task 50, part 2 (Q10): the row inequalities of the packing of `lemma:almost_square_tiling`.
+/-! The row inequalities of the packing of `lemma:almost_square_tiling`.
 
 The rows of the tile are the intervals `[Srow t, Nrow t)` (`mem_iff_nr`). This file proves the two slope bounds of the rows,
 `Nrow (t + B + 1) ≤ Nrow t + A` and `Nrow t ≤ Nrow (t + D) + C` (with `B = cntI w1`, `D = cntI w2`, `A = (sum w1).1`,

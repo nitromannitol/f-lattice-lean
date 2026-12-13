@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.ArcPsi
 import FLatticePaper.Plane.Induction.PsiCalibration
 
-/-! Task 72 / Q29, item 3 of the raw-cut audit: the zero point of the H arc, per phase.
+/-! The zero point of the H arc, per phase.
 
 In phase W0 the zero of `Ψ` on the H arc is `H_0 = (1, 0)` (`PsiCalibration.sheetPsi_H0_W0`). In phase W1 the zero is `refl(H_0)`
 with `refl = reflH`, and `reflH (1, 0) = H_last = (den, num − 1)` (`PsiCalibration.sheetPsi_hLast_W1`). These are the two `hΨ0`

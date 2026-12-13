@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.W1NonfreeHsq
 import FLatticePaper.Plane.Induction.PriceH
 import FLatticePaper.Plane.Induction.PriceDeck
 
-/-! # The arc monotonicity of `Ψ` and the bottom bound (task 116, steps (b) and the bottom side)
+/-! # The arc monotonicity of `Ψ` and the bottom bound
 
 * `arc_ge_one`: a sequence with `Ψ = 1` at index `1` and nondecreasing along the arc from index `1` on is `≥ 1` from index `1` on.
 * `psi_arc_W0`, `psi_arc_W1`: the arc sequences `H j` (W0) and `refl (H j)` (W1, `refl z = (d+1−z₁, n−1−z₂)`, so `refl(H₀) = H_last`). The

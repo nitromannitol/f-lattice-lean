@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.StrongEstimates
 import FLatticePaper.Plane.Induction.ZoneI1
 import FLatticePaper.Plane.Induction.Packet
 
-/-! # Task 75 (offers): the first offer at the odd seed, for `ε = +1`
+/-! # The first offer at the odd seed, for `ε = +1`
 
 With `Y = Z z + U` (`oddSeedY`), `W = 1` and `F = frameAt w`, the sheet `A(Y) = F_p(Y)` where `F_p = quarterTurnField (standardField (conjWord w))`.
 `Z Y = Zv + V' − U'` for `v = q + k = (e − 1, r − 2)`, `Zv = (2 − r, e − 2)`, `V' = (n' − d', n' + d')`, `U' = (d', n')` (the conjugate child
@@ -27,7 +27,7 @@ theorem exists_half_BR (D N : ℤ) : ∃ H : ℤ, 2 * H = D ^ 2 + 2 * D * N - N 
   obtain ⟨b, hb⟩ := Int.even_mul_succ_self N
   exact ⟨D * N + a - b + N, by linear_combination (-1 : ℤ) * ha + hb⟩
 
-/-- **The first offer for `ε = +1`** (task 75): `A(Y) = −h₀(z)`. -/
+/-- **The first offer for `ε = +1`**: `A(Y) = −h₀(z)`. -/
 theorem offer_one_sheetA_pos {w : Word} (h : ∃ x ∈ w, x ≠ Digit.three)
     (hS : StrongEstimates (conjWord w)) (hε : (frameAt w).eps = 1) :
     (frameAt w).sheetA (quarterTurnField (standardField (conjWord w)))
@@ -159,7 +159,7 @@ theorem offer_one_sheetA_pos {w : Word} (h : ∃ x ∈ w, x ≠ Digit.three)
     (frameAt w).parents.even.den (frameAt w).parents.even.num H hrel hH
   linarith
 
-/-- **The offer bracket** (task 75): for the conjugate frame `C` with child `(D − N, D + N)`, the conjugate values at the two lattice
+/-- **The offer bracket**: for the conjugate frame `C` with child `(D − N, D + N)`, the conjugate values at the two lattice
 points `Zv = (2 − r, e − 2)` and `Q = (2 − r − 3N − D, D + N + e − 2)` satisfy `h₀(Zv) + t'(Zv) + c'_V − h₀(Q) = N(e−1) − D(r−2) − H`.
 It is independent of the sign of `ε`. -/
 theorem offer_bracket (C : ChildFrame) (D N e r H : ℤ)
@@ -192,7 +192,7 @@ theorem exists_half_J (e r : ℤ) : ∃ J : ℤ, 2 * J = e ^ 2 + 2 * e * r - r ^
   obtain ⟨b, hb⟩ := Int.even_mul_succ_self r
   exact ⟨a + e * r - b, by linear_combination (-1 : ℤ) * ha + hb⟩
 
-/-- **The first offer for `ε = −1`** (task 75): the `C`-sheet at `Y` is `−h₀(z)`, `z = (D + N − 1 + e + r, D − N + 1 + e − r)`. -/
+/-- **The first offer for `ε = −1`**: the `C`-sheet at `Y` is `−h₀(z)`, `z = (D + N − 1 + e + r, D − N + 1 + e − r)`. -/
 theorem offer_one_sheetC_neg {w : Word} (h : ∃ x ∈ w, x ≠ Digit.three)
     (hS : StrongEstimates (conjWord w)) (hε : (frameAt w).eps = -1) :
     (frameAt w).sheetC (quarterTurnField (standardField (conjWord w)))

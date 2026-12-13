@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.RawB
 
-/-! Task 69 (a)/(b): the A-case for `−σ` (the negative sign of the slip).
+/-! The A-case for `−σ` (the negative sign of the slip).
 
 For a rising pair `(c, i)` for `−σ` with both `Ψ ≥ 1`, the reflection `R` gives a rising pair for `σ` at `(Rc, Ri)`, so the
 exit cases are the lower-exit lemmas of the `σ`-cover at the reflected pair, and the common chart is the `σ`-common chart
@@ -268,7 +268,7 @@ theorem sheetPolicyA_of_black {word : Word} (h : ∃ x ∈ word, x ≠ Digit.thr
     exact hret.2
 
 /-- Retention at a centre whose star has `Ψ ≥ 0` (ties allowed): `F = sheetA` on the star, so the colour argument of
-`sheetPolicyA_of_black` applies (task 69 (b): the tied centre). -/
+`sheetPolicyA_of_black` applies. -/
 theorem sheetPolicyA_of_nonneg {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hpk : (frameAt word).Packet (standardField word))
     {seed : Site → Site → Prop} (P : OldPolicyData (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps)
@@ -554,7 +554,7 @@ theorem neg_adjacent_nonneg {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three
   exact nonfree_drop_excluded (x := c - (frameAt word).sheetShift) (x' := i - (frameAt word).sheetShift)
     h hSE P hret j1 j0 (Or.inl (blackRoot_of_nonneg h hSE hpk hcE hr.2.1 hΨc hstar))
 
-/-- **The A-case for `−σ` (task 69 (a)).** A rising `−σ` pair with centre in `E` and both `Ψ ≥ 1` is impossible, given the
+/-- **The A-case for `−σ`.** A rising `−σ` pair with centre in `E` and both `Ψ ≥ 1` is impossible, given the
 slip-range leaf `hslip`. -/
 theorem neg_sign_excluded {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hpk : (frameAt word).Packet (standardField word))
@@ -603,7 +603,7 @@ theorem neg_sign_excluded {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
   · exact (frameAt word).not_rising_of_centre_exit hpk hn3 hnd ⟨hcE', hiE', hr'.1, not_le.mp hnc⟩ hr'
 
 /-- `NoBlackPairRise` from the A-case for `σ` (proved), the A-case for `−σ` (this file, given the slip-range leaf `hslip`) and the
-tie leaf `hTie` (task 69 (b)). -/
+tie leaf `hTie`. -/
 theorem noBlackPairRise_of_leaves {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hpk : (frameAt word).Packet (standardField word))
     {seed : Site → Site → Prop} (P : OldPolicyData (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps)

@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.TilingGreen
 import FLatticePaper.Tiles.TilingLattice
 
-/-! Task 32, part 3: counting the cells and boundary edges of a tile by the cosets of a lattice `N`.
+/-! Counting the cells and boundary edges of a tile by the cosets of a lattice `N`.
 
 For a cell tile `T` and a subgroup `N` of the Gaussian integers, `cellCount N T Q` is the number of cells of `T` in the coset
 `Q`, and `edgeCount N T Q D` is the number of directed boundary edges of `T` whose tail lies in the coset `Q` and whose

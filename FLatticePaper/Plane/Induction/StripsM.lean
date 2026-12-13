@@ -14,7 +14,7 @@ import FLatticePaper.Plane.Induction.SheetFacts
 import FLatticePaper.Plane.Induction.Step
 import FLatticePaper.Plane.Induction.Strips
 
-/-! # Task 101 (3), wired: the strips of the proper word restated for the sheet minimum `M = MW word` on the closed polygon
+/-! # The strips of the proper word restated for the sheet minimum `M = MW word` on the closed polygon
 
 Every input is derived from the conjugate's strong estimates, except the named ones below:
 

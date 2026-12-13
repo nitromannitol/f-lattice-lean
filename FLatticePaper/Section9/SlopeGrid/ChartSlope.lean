@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.ChartSlopeBase
 
-/-! # Slope bounds of the rectangle rule (fl-a 638–667)
+/-! # Slope bounds of the rectangle rule (the proof of Lemma 9.4)
 
 Each piece reads a grid of its own profile (`R_{g,f}`, `R_{a,b}`, `R_{c,d}`, `J_*`) plus an
 affine addition, so its differences lie between the allowed floor and ceiling of its own slopes.
@@ -497,7 +497,7 @@ theorem Valid.boundsStrip (hD : D.Valid) (hT : D.StripTwoCol) {P : Piece}
 end RectData
 
 open RectData in
-/-- **Slope bounds** (fl-a 638–667): every piece of the rectangle rule (the lower standards,
+/-- **Slope bounds** (the proof of Lemma 9.4): every piece of the rectangle rule (the lower standards,
 their opposites and the strip parts) has the difference bounds of the child's profile `L` along
 every unit step inside its region. -/
 theorem slopeStatement : SlopeStatement := by

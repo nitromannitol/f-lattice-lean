@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.NegChart
 
-/-! Task 69 (b): ties in option 2 (`c − εU_q, i − εU_q ∈ E`) for a rising `σ` pair.
+/-! Ties in option 2 (`c − εU_q, i − εU_q ∈ E`) for a rising `σ` pair.
 
 * A centre star with `Ψ ≤ 0` (the centre and its inputs) reflects to a rising `−σ` pair whose star has `Ψ ≥ 0`, which
   `neg_adjacent_nonneg` excludes (`plus_adjacent_nonpos_excluded`).

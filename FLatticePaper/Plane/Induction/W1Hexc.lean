@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.Packet
 import FLatticePaper.Plane.Induction.ChildNumerator
 import FLatticePaper.Plane.Induction.W1Hc
 
-/-! Task 54 (1): the base value of the W0 exception. The reciprocal field `reciprocalField k` (the standard field of `3^k`,
+/-! The base value of the W0 exception. The reciprocal field `reciprocalField k` (the standard field of `3^k`,
 child `1/(2k+3)`) takes the value `−1` at the canonical point `(1, −2)` (PAIR_INDUCTION, W0 exception: `G_(1/D)(2D+1) = −1`).
 Proof: the deck reduction `(1, −2) = (2−m, m−1) + combine 0 (−1)` with `m = 2k+3` (`reciprocalField_reduction`), the literal
 staircase value `stairEvenValue m (2−m, m−1) = −(k+1)(2k+1) + 1 − m` (no corner, the minimum is `1 − m`), and
@@ -151,13 +151,13 @@ theorem hExc_exception {w : Word} (hw : ∃ x ∈ w, x ≠ Digit.three)
   rw [hper, reciprocal_canonical]
   ring
 
-/-- **hC with no named input (task 54).** The sign at the seed point for a proper word from the conjugate's packet alone. -/
+/-- **hC with no named input.** The sign at the seed point for a proper word from the conjugate's packet alone. -/
 theorem hC_full {w : Word} (hproper : ∃ x ∈ w, x ≠ Digit.three)
     (hpk : (frameAt (conjWord w)).Packet (standardField (conjWord w))) :
     0 ≤ (frameAt w).sheetC (quarterTurnField (standardField (conjWord w))) (seedPoint (frameAt w)) :=
   W1Hc.hC_of_packet hproper hpk (fun hE hX => hExc_exception hproper hE hX)
 
-/-- **The even seed from the packet, with every named input discharged except the inherited seed of the conjugate (task 54).** -/
+/-- **The even seed from the packet, with every named input discharged except the inherited seed of the conjugate.** -/
 theorem even_zero_full {w : Word} (hproper : ∃ x ∈ w, x ≠ Digit.three)
     (hpar : SeedFields (conjWord w))
     (hconj : (frameAt (conjWord w)).Packet (standardField (conjWord w)))
@@ -166,7 +166,7 @@ theorem even_zero_full {w : Word} (hproper : ∃ x ∈ w, x ≠ Digit.three)
       (frameAt w).tGrade z = 2 - ((frameAt w).child.den + (frameAt w).child.num) → standardField w z = 0 :=
   W1Hc.even_zero_of_packet_hc hproper hpar hconj hO (fun hE hX => hExc_exception hproper hE hX)
 
-/-- **The odd-field sheet identity by transport (task 54, item 3).** The odd field of an even word `w` is
+/-- **The odd-field sheet identity by transport.** The odd field of an even word `w` is
 `quarterTurnField (standardField w) = G_w∘Z + h0`; transporting `standardField_eq_sheetMin` of `w` through
 `quarterTurn_eq` gives its sheet identity on `Z⁻¹E_w`, with the offers of `w` (the odd parent field `Fp_w`, not the
 even parent field of the PAIR odd-child step). -/

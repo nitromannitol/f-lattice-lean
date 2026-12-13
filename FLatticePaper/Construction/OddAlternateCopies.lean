@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.AlternateIdentification
 
-/-! # The copies of the ordinary odd alternate (task 46)
+/-! # The copies of the ordinary odd alternate
 
 The odd alternate schedule of `w` places the same six jets as the standard odd schedule in three slots, with the same donors:
 

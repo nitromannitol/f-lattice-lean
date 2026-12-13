@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteBase
 
-/-! Task 53, item 2 (scope): the parent pairs of the non-base words are proper and oriented by the phase.
+/-! The parent pairs of the non-base words are proper and oriented by the phase.
 
 The source (Part III §3(B), the ordinary propagation note) states the six-source inclusions and the cover conclusion for proper
 parity-compatible determinant-one parents `P, Q` (`0 < num < den` for both). The induction only uses them at the parents of

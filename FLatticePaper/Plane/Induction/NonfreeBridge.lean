@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.W1Constructor
 import FLatticePaper.Plane.Induction.S3FreeBoundary
 import FLatticePaper.Plane.Induction.S3Canonical
 
-/-! Task 72 (nonfree bridge): a nonfree site has a deck translate in the strict interior.
+/-! A nonfree site has a deck translate in the strict interior.
 
 * `Nonfree frame z`: no deck translate of `z` lies in the free H or V set (`ChildFrame.freeH`, `ChildFrame.freeV`).
 * `outside_SI_free`: a point of the closed polygon outside `StrictInterior` is free, or its translate by `−V` or `−K` is free:

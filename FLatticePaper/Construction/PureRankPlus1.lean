@@ -3,7 +3,7 @@ import FLatticePaper.Construction.PureRankWhite
 -- PureRankPlus1: part 1 of 7; declarations from valPlus to gateP_Vlast_im1_j0.
 
 /-!
-# The Q_plus rank (task 118, W1 base, the mirror rule)
+# The Q_plus rank
 
 The plus rank of prove_rank_plus.py: the value `valPlus` at a representative, with the alias offset `−i·2d − j·2(d+1)`.
 The representatives are the same as for Q_minus (they depend only on the geometry), so the uniqueness argument of

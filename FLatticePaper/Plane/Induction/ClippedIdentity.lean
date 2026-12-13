@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.NativeShift
 import FLatticePaper.Plane.Induction.SheetOffsets
 import FLatticePaper.Plane.Induction.SheetPieces
 
-/-! Task 72 / Q31 step 2: the clipped identity `D_−(z) = −min(g, 2)`, with `g = Fp(z + ε U_q) − Fp(z)`, `Fp = FqW word`.
+/-! The clipped identity `D_−(z) = −min(g, 2)`, with `g = Fp(z + ε U_q) − Fp(z)`, `Fp = FqW word`.
 
 `D_−(z) = F(z) − F(z − σ)` (`slip F (−1) z`) with `σ = ε U_p`. The shift gives `F(z + X)` (`X = U_p` in phase 0, `X = U_q` in
 phase 1). `z + X` lies in the closed polygon (`NativeShift`), so `F(z + X) = min(sheetA, sheetC)` there. The two offers reduce to

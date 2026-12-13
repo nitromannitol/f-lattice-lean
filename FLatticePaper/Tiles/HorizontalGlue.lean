@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.SiteJunction
 import FLatticePaper.Tiles.StandardTiles
 import FLatticePaper.Construction.OffsetTables
 
-/-! Task 53, marksIn (horizontal gluing): the forward string of a child word lies in the child tile.
+/-! The forward string of a child word lies in the child tile.
 
 A child word is a concatenation of two or three blocks (`childWords`), each starting with `q` and ending with `p` (`jn` is the
 junction offset of a block). The pieces of `oddChildB` and `evenChildB` are the registers `T1`, `T2` translated by the same

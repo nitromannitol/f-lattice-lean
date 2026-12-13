@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.CutTipEscape
 import FLatticePaper.Plane.Induction.TipVertex
 
-/-! Task 72 (TIP_THEOREM, the W1 cut-tip escape with its grade wired): the grade `J = ceil(slip / 2)` and the boundary profiles.
+/-! The grade `J = ceil(slip / 2)` and the boundary profiles.
 
 The escape game grade is `J_η(z) = ceil(D_η(z) / 2)`, `D_η = ChildFrame.slip F η`. The two boundary profiles of TIP_THEOREM are
 the values of the slip on the V cut (source: `.work/fields/canonical/cut_origin/ANCESTRAL_PSI_V_CUT_PROOF.md` §§1–3, with the

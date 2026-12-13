@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.WeightChange
 import FLatticePaper.Plane.Induction.StrongEstimates
 
-/-! Task 42, step 2: the policy field reduces to one strict rank and two monotone deck-affine functions.
+/-! The policy field reduces to one strict rank and two monotone deck-affine functions.
 
 The policy field of `StrongEstimates` asks for `RankWithIncrements policy kernel transverse (−a) (c η)` for every pair of positive
 weights `a, c`. Here it is enough to have the case `a = c = 1` (one strict rank) and two deck-affine functions `P` (increments

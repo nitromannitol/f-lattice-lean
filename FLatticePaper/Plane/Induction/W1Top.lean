@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.W1Constructor
 import FLatticePaper.Plane.Induction.ChildNumerator
 import FLatticePaper.Plane.Induction.Q3Paragraph8
 
-/-! Task 49, W1 §2 (top collar): the bounds of the parent query `x = y − εU − (1 − W)(d_q, n_q)` in the parent strips.
+/-! The bounds of the parent query `x = y − εU − (1 − W)(d_q, n_q)` in the parent strips.
 
 `parentTGrade_query` gives `t_p(x) = t_p(y) − W`. The `y`-ranges are the top-collar ranges of W1_CONSTRUCTOR.md §2 ("Top"),
 named here as hypotheses: even `y`: `L − 2 < t(y) ≤ 2L − 2`, `2n < s(y) < T`; odd `y`: `d < t(y) ≤ n + 2d − 2`,

@@ -2,19 +2,19 @@ import FLatticePaper.Section9.Swap
 import FLatticePaper.Section9.SlopeGrid.Periods
 import FLatticePaper.Section9.SlopeGrid.ChartInduction
 
-/-! # Identification with the tile odometers: the notions (fl-a 733–1069)
+/-! # Identification with the tile odometers: the notions (Sections 9.6 and 9.7)
 
 The physical inverse fields `invField (physGrid w t)` are compared with the tile odometers of a
 joint family through the following notions.
 
-* `Ambient U`: a grid as in Lemma "Inversion": the grid rules of some profile and `C ≥ 3`.
+* `Ambient U`: a grid as in Lemma 9.2: the grid rules of some profile and `C ≥ 3`.
 * `Determines R V S g`: every ambient grid equal to `V` on the cells `R` has the inverse `g` on
-  the sites `S` (fl-a 735–741, "a grid part determines a reading").
+  the sites `S` (Lemma 9.5, "a grid part determines a reading").
 * `physPart w t`: the closed part of the tile type `t` at the physical word `w`, in the native
-  index coordinates of chart one (the table of fl-a 428–436, reflected for `e = -1`).
+  index coordinates of chart one (the table of Section 9.4, reflected for `e = -1`).
 * `bump`, `baseCorners`, `PartVariant`: the unit increase at the lower left or upper right corner
-  of a base part (fl-a 788, 515–518).
-* `baseOmit`: the omitted sites of Lemma "Base readings" and their half-turns (fl-a 790–797).
+  of a base part (Lemma 9.7, Section 9.5).
+* `baseOmit`: the omitted sites of Lemma 9.7 and their half-turns (Lemma 9.7).
 * `Placement`: translation or reversal of a grid with an added affine function (Lemma
   "Changes of coordinates", `shiftGrid`, `reverseGrid`), with its action on cells and sites.
 * `Leaf`, `leaves f w t`: the pieces of the tile decomposition of the family at `w`
@@ -34,7 +34,7 @@ open FLatticePaper.Tiles.SurgicalAlt (altTypeOf altQ1Coeff altP1Coeff)
 
 /-! ### Ambient grids and determination -/
 
-/-- An ambient grid as in Lemma "Inversion": it obeys the grid rules of some profile in the
+/-- An ambient grid as in Lemma 9.2: it obeys the grid rules of some profile in the
 physical chart and every mixed difference is at least three. -/
 def Ambient (U : ℤ → ℤ → ℤ) : Prop :=
   (∃ L : Profile, GridRules 1 2 L U) ∧ ∀ i j, 3 ≤ mixed U i j
@@ -46,7 +46,7 @@ def Determines (R : Set (ℤ × ℤ)) (V : ℤ → ℤ → ℤ) (S : Set Site) (
 
 /-! ### Parts of the physical tiles -/
 
-/-- The part of a tile type in normalized chart coordinates (the table of fl-a 428–436). -/
+/-- The part of a tile type in normalized chart coordinates (the table of Section 9.4). -/
 def normPart (T : TileNums) : TileType → Set (ℤ × ℤ)
   | .P => partRegionP 1 T
   | .Q => partRegionQ 1 T
@@ -62,8 +62,8 @@ def lZero (T : TileNums) : TileType → ℤ
 
 /-- The closed part of the tile type `t` at the physical word `w` in the native index
 coordinates `(j, i)` of chart one: the normalized part with `x = j` for `e = 1` and
-`x = L₀ - j` for `e = -1` (fl-a 420–436). At the base words `3^k` it is the set of cells of the
-rows (bases) (fl-a 562–570). -/
+`x = L₀ - j` for `e = -1` (Section 9.4). At the base words `3^k` it is the set of cells of the
+rows (bases) (the proof of Lemma 9.4). -/
 def physPart (w : Word) (t : TileType) : Set (ℤ × ℤ) :=
   {p | (if (tileNums 1 w).e = 1 then p else (lZero (tileNums 1 w) t - p.1, p.2)) ∈
     normPart (tileNums 1 w) t}
@@ -75,7 +75,7 @@ def bump (c : ℤ × ℤ) (V : ℤ → ℤ → ℤ) : ℤ → ℤ → ℤ :=
   fun j i => V j i + if (j, i) = c then 1 else 0
 
 /-- The lower left and upper right cells of the base part of a standard or of `H`, where
-Lemma "Base readings" allows a unit increase (fl-a 788): `(0,0), (2,1)` for `P`, `(0,0), (1,1)`
+Lemma 9.7 allows a unit increase (Lemma 9.7): `(0,0), (2,1)` for `P`, `(0,0), (1,1)`
 for `Q`, `(-1,0), (1,1)` for `H`, none for `J`. -/
 def baseCorners : TileType → List (ℤ × ℤ)
   | .P => [(0, 0), (2, 1)]
@@ -85,12 +85,12 @@ def baseCorners : TileType → List (ℤ × ℤ)
 
 /-- The grids that may stand on the part of the tile `(u, t)` inside a later grid: the physical
 grid itself, or at a base word the physical grid with a unit increase at a corner of the part
-(the adjustments for `q = 0` of Lemma "Rectangle rule", fl-a 515–518, read physically,
-fl-a 1001–1009). -/
+(the adjustments for `q = 0` of Lemma 9.4, Section 9.5, read physically,
+the proof of Proposition 9.2). -/
 def PartVariant (u : Word) (t : TileType) (V : ℤ → ℤ → ℤ) : Prop :=
   V = physGrid u t ∨ (Standard.IsBase u ∧ ∃ c ∈ baseCorners t, V = bump c (physGrid u t))
 
-/-- The listed omissions of Lemma "Base readings" (fl-a 790–797), before the half-turns:
+/-- The listed omissions of Lemma 9.7 (Lemma 9.7), before the half-turns:
 `(3, d), (3, d + 1)` for `H` at a base word (`d` the denominator of the even child) and
 `(3,0), (3,1), (4,0), (4,1), (4,2)` for `J` at the empty word. -/
 def baseOmitListed (u : Word) : TileType → Set Site
@@ -99,13 +99,13 @@ def baseOmitListed (u : Word) : TileType → Set Site
   | .P => ∅
   | .Q => ∅
 
-/-- The omitted sites of Lemma "Base readings" together with their half-turns about the centre
+/-- The omitted sites of Lemma 9.7 together with their half-turns about the centre
 `physCentre u t` of the tile. Empty except for `H` at the base words and `J` at the empty
 word. -/
 def baseOmit (u : Word) (t : TileType) : Set Site :=
   baseOmitListed u t ∪ {z | physCentre u t - z ∈ baseOmitListed u t}
 
-/-! ### Placements of grids (Lemma "Changes of coordinates") -/
+/-! ### Placements of grids (Lemma 9.3) -/
 
 /-- A placement of a grid: the translation `shiftGrid U n b α β K`, or the reversal
 `reverseGrid U n b α β K` when `rev` is set. -/

@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.S3FreeBoundary
 import FLatticePaper.Plane.Induction.ShortPassages
 import FLatticePaper.Plane.Induction.FreeEnum
 
-/-! # The rows of the closed polygon and the free V cut (task 118, step (a))
+/-! # The rows of the closed polygon and the free V cut
 
 Along a row `y = r`, `t(x, r) = n x − d r` grows by `n` and `s(x, r) = L x + (d − n) r` grows by `L = d + n` per step.
 

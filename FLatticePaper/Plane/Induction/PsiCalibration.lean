@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.I3Permits
 import FLatticePaper.Plane.Induction.Q3VStar
 import FLatticePaper.Plane.Induction.W1MSheet
 
-/-! # The calibration of `Ψ` on the child H arc (task 114, step (b)): `Ψ(H₀) = 0` and `Ψ(H₁) = 1` in phase W0
+/-! # The calibration of `Ψ` on the child H arc: `Ψ(H₀) = 0` and `Ψ(H₁) = 1` in phase W0
 
 The H-source note (`H_SOURCE_ANCESTRAL_CLOSURE.md` §3) calibrates `Ψ = C − A` directly. In Lean, `sheetPsi word = sheetC (FqW word) − sheetA (FqW word)`
 with `FqW word = quarterTurnField G`, `G = standardField (conjWord word)`, and the sheet pieces of the child frame are the note's `lv`, `e`, `c_e`

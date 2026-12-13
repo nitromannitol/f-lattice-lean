@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.BaseRecurrent
 import FLatticePaper.Plane.Induction.LocalPremises
 import FLatticePaper.Plane.Induction.ChildNumerator
 
-/-! S1 and S2 for the standard field of a proper word (task 37, item 4).
+/-! S1 and S2 for the standard field of a proper word.
 
 The chain is: the sheet facts and the open inputs of the word come from the conjugate packet and the local premises
 (`sheetFacts_of_conjPacket`, `openInputs_of_localPremises`); the sheet minimum `M` has its zero strip, binarity and

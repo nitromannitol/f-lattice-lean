@@ -116,7 +116,7 @@ theorem seed_even_line_neg {w : Word} (hε : (frameAt w).eps = -1) :
           ((frameAt w).parents.even.den - (frameAt w).parents.even.num)) * h2D + h2N + h2D - 2 * hrel
     exact mul_left_cancel₀ two_ne_zero key
 
-/-- **`SeedFields.odd_zero` at a proper word** (task 75): the quarter turn of `standardField w` vanishes on the even line
+/-- **`SeedFields.odd_zero` at a proper word**: the quarter turn of `standardField w` vanishes on the even line
 `parentN x₁ − parentD x₂ = 1 − d`, from the conjugate's even seed `hseed` (the induction hypothesis). -/
 theorem odd_zero_at_word {w : Word} (h : ∃ x ∈ w, x ≠ Digit.three) (hS : StrongEstimates (conjWord w))
     (hseed : ∀ z : Site, EvenSite z →

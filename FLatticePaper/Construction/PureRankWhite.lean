@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.PureRank
 
 /-!
-# The white predicate of the Q_minus edge rule, and the Q_minus gate (task 118, W1 base, step (iii))
+# The white predicate of the Q_minus edge rule, and the Q_minus gate
 
 The edge predicate of prove_rank.py, transcribed: `starV`, `lapV`, `corrV` (the corner correction), `cgAt` (the corner
 white), `freeHit`/`cgHit`/`hasWhite`, and `Retained` (parity-axis, and no white or a matching hit). The exclusion lemmas show

@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.AlternateAgreement
 
-/-! Axioms of the reduction of the ordinary alternate output to nominal agreement and contacts (task 46). -/
+/-! Axioms of the reduction of the ordinary alternate output to nominal agreement and contacts. -/
 
 #print axioms FLatticePaper.Tiles.AlternateAgreement.ordinaryAlternate_copies_mem
 #print axioms FLatticePaper.Tiles.AlternateAgreement.ordinaryAlternate_output_agrees

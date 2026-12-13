@@ -6,13 +6,13 @@ import FLatticePaper.Section9.IdentPlaceStdTwo
 /-!
 # The odometer theorem
 
-Proposition "Identification" at every physical word, the per-word target at every word of a
-paper joint family, and `theorem:odometers` (fl-a 1073–1088).
+Proposition 9.2 at every physical word, the per-word target at every word of a
+paper joint family, and `theorem:odometers` (the proof of Proposition 9.2).
 -/
 
 namespace FLatticePaper.Section9.Ident
 
-/-- **Proposition "Identification"**. -/
+/-- **Proposition 9.2**. -/
 theorem identificationStatement : IdentificationStatement :=
   identificationStatement_of_rest placementPart_one_std_in placementPart_one_alt_in
     placementPart_two_std_in

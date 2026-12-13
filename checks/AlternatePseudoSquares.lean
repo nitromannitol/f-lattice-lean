@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.AlternatePseudoSquares
 
 open FLatticePaper.Tiles
 
-/-! Checks for the alternate tiles and the one-sided pseudo-square reading of `prop:base_cases` (e) (task 22). -/
+/-! Checks for the alternate tiles and the one-sided pseudo-square reading of `prop:base_cases` (e). -/
 
 #print axioms FLatticePaper.Tiles.altStairPred_iff
 #print axioms FLatticePaper.Tiles.altLadderPred_iff

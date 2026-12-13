@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.OpenLocal
 import FLatticePaper.Plane.Induction.TwosPacket
 
-/-! # The packet induction with the powers of two as base cases (task 39)
+/-! # The packet induction with the powers of two as base cases
 
 The induction `packet_standardField_of_inputs` takes the step from the conjugate word at every proper word. The words
 `2^(k+1)` are treated here as base cases: their packets are supplied (from the near-one constants, `TwosPacket`), so the

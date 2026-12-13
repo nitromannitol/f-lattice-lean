@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.QuarterTurnCorrection
 
-/-! The harmonic function `h_0` of the standard-case proof of `lemma:global_odometers` (the rotation step):
+/-! The harmonic function `h_0` of `eq:harmonic_h0` in the paper, used in the rotation step of the standard extension:
 `h_0(x) = (1/4)(-x_1^2 - 2 x_1 x_2 + x_2^2 + 2 x_2 + 1{(x_1+x_2) odd})`, integer-valued with `Δh_0 = 0` on Z^2.
 This is the negative of the centered quarter-turn correction `K` already in Lean
 (`Construction.centeredQuarterTurnCorrection`, with `Harmonic K` by `harmonic_centeredQuarterTurnCorrection`). -/

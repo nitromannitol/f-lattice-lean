@@ -2,12 +2,12 @@ import FLatticePaper.Plane.Induction.W1OddZero
 import FLatticePaper.Plane.Induction.SheetPieces
 import FLatticePaper.Plane.Induction.TieReduce
 
-/-! # Task 74 (odd_zero): the seed value from the two sheet offers at `Y = Z z + U`
+/-! # The seed value from the two sheet offers at `Y = Z z + U`
 
 For the fixer's seed `z` (on the odd line of `odd_zero`), the point `Y = Z z + U` (`U` the kernel of the child) lies in the closed polygon
 `E` (checked numerically; the membership is the next step). On `E` the field is the sheet minimum (`standardField_eq_sheetMin_of_strong`), and
 the kernel period makes `F(Z z) = F(Y)`. So if both sheets take the value `−h₀(z)` at `Y`, the quarter turn vanishes at `z`:
-`quarterTurnField F z = F(Z z) − h₀(Z z) = −h₀(z) − (−h₀(z)) = 0`. The two sheet values are the transported offers (task 74, step 2). -/
+`quarterTurnField F z = F(Z z) − h₀(Z z) = −h₀(z) − (−h₀(z)) = 0`. The two sheet values are the transported offers. -/
 
 namespace FLatticePaper.W1OddSeedZero
 

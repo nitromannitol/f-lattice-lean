@@ -26,7 +26,7 @@ of the tile is a corner of one of its cells (`oddTile_hcc`), so the statements h
 `P + v` lies on the bottom side of `P`, and so on (`odd_bottom_of_overlap` and the other instances). With the covering of the
 bottom side by the forward horizontal string and of the translated top side by the reversed string (`bottom_covered_odd`,
 `top_covered_odd`), this gives the horizontal covering hypotheses `H2X_h`, `H2Y_h` of the standard extension of
-`lemma:global_odometers` (`horizontal_H2X_odd`, `horizontal_H2Y_odd`, and the even ones). -/
+the tile odometers to the plane (`horizontal_H2X_odd`, `horizontal_H2Y_odd`, and the even ones). -/
 
 namespace FLatticePaper.Tiles.OverlapSides
 

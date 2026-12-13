@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.IdentMeetCorrEven
 
-/-! # The alternate heads at the base registers `3^m` (fl-a 1015–1042)
+/-! # The alternate heads at the base registers `3^m` (the proof of Proposition 9.2)
 
 When the register of the prefix of an L-correction is a base word `3^m`, its alternate tiles are
 the base shapes of `PaperAltBase`: `T̂_{1/d}` with `d = 2m + 3` for the even alternate and the

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.Q3Para10
 import FLatticePaper.Plane.Induction.Packet
 import FLatticePaper.Plane.Induction.Binary
 
-/-! Task 60, paragraph 10: the white boundary vertex and the black centres.
+/-! The white boundary vertex and the black centres.
 
 * `laplacian_eq_zero_of_freeV`: under the packet strips, a vertex of the V cut `freeV` is white (its Laplacian is `0`):
   its star lies in the ordinary h0 strip `1 − 2d ≤ s ≤ 2L − 1`, where `F = h0 = harmonicGrid`, and the Laplacian of

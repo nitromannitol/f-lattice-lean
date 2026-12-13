@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.SiteFwdLink
 import FLatticePaper.Tiles.SiteBand
 
-/-! Task 53, item 4 (the horizontal cover): the letter type of a forward index is read off from its cursor error.
+/-! The letter type of a forward index is read off from its cursor error.
 
 For a forward word `ℓ` with cursor bounds `CursorB ℓ n d` (the ceiling bounds of slope `2n / (d + n)` up to its length), the
 error `ε_k = (d+n) · qPrefix ℓ k − 2n·k` lies in `[0, d+n)`, and the error of the origin of index `k` is `e_k = ε_{k+1}`. Then

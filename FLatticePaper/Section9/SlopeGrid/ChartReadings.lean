@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.ChartRect
 
-/-! # The explicit readings of the rectangle rule (fl-a 541–620)
+/-! # The explicit readings of the rectangle rule (Section 9.5)
 
 For the numbers `RectData` of a nonbase chart word, with `Valid`:
 
@@ -543,7 +543,7 @@ theorem Valid.star_col_g (hD : D.Valid) (hq : 0 < D.q) {i : ℤ} (h0 : min D.g D
 theorem Valid.stripRows (hD : D.Valid) : D.StripRows := fun hq =>
   ⟨fun _ h0 h1 => ⟨hD.star_row_g h0 h1, hD.star_row_a h0 h1⟩, fun _ h0 h1 => hD.star_col_g hq h0 h1⟩
 
-/-! ### The two columns for `q = 0` (fl-a 630–650) -/
+/-! ### The two columns for `q = 0` (the proof of Lemma 9.4) -/
 
 /-- The reading of a piece on the columns `x = 0, 2`. -/
 def TwoColOn (P : Piece) : Prop :=
@@ -732,7 +732,7 @@ theorem Valid.stripTwoCol (hD : D.Valid) : D.StripTwoCol := by
 
 end RectData
 
-/-- **The readings of the rectangle rule** (fl-a 541–620): at valid numbers, the profiles are
+/-- **The readings of the rectangle rule** (Section 9.5): at valid numbers, the profiles are
 admissible, the lower standards equal their profiles on their frames, `R_{a,b}` has the period
 `2a`, the strip rows and the `q = 0` columns are as stated, and `J_*` and the child's grid obey
 the opposite relation. -/

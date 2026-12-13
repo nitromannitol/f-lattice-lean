@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.StrongPriceValues
 import FLatticePaper.Plane.Induction.W1Phase
 import FLatticePaper.Plane.Induction.I3Application
 
-/-! # Task 85 (sheet level): the A arrow of every M-white tie is M-forced
+/-! # The A arrow of every M-white tie is M-forced
 
 For a word `word` with strong estimates `hSE` of its conjugate, and the policy `P` of the conjugate (an `OldPolicyRanked`), with the sheets
 `A = sheetA Fq`, `C = sheetC Fq`, `Fq = quarterTurnField (standardField (conjWord word))`, the minimum `M = min(A, C)`, the tie set
@@ -51,7 +51,7 @@ the policy whose retained relation is `Q` (by `rfl`). -/
 def sheetQ (Q : Site → Site → Prop) (lv : Site) : Site → Site → Prop :=
   fun c i => Q (zTurn (c - lv)) (zTurn (i - lv))
 
-/-- **The A arrow of every M-white tie is M-forced** (task 85). -/
+/-- **The A arrow of every M-white tie is M-forced**. -/
 theorem a_arrow_forced (word : Word) (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word))
     (Q : Site → Site → Prop) (hq : RetainQuota (standardField (conjWord word)) Q)

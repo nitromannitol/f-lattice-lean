@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.BaseInputsProof
 
 open FLatticePaper
 
-/-! Checks for the base inputs (task 35 and task 36): the recurrent comparison, the strip-based bottom zero and top two,
+/-! Checks for the base inputs: the recurrent comparison, the strip-based bottom zero and top two,
 the V drift of D, and the base from the strips. -/
 
 #print axioms FLatticePaper.recurrent_comparison

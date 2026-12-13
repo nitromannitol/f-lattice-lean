@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.BaseFields
 import FLatticePaper.Plane.Induction.ReciprocalInputs
 import FLatticePaper.Construction.StaircaseStrips
 
-/-! Task 41, step (1): the zero strip of the reciprocal standard field at `3^k`.
+/-! The zero strip of the reciprocal standard field at `3^k`.
 
 The zero strip of `Fp = quarterTurnField F` at `F = reciprocalField k` is the longitudinal strip of `F` under `Z`, where
 `F = centeredQuarterTurnCorrection` (`stairEven_eq_harmonic_of_longitudinal`), and the correction cancels the harmonic grid at the

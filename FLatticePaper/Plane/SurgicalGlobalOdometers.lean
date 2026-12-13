@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.OdometerTheorem
 import FLatticePaper.Plane.PeriodCocycle
 
-/-! The algebra of the surgical global odometers (`lemma:global_odometers`, the standard case, eq:periodicity_growth).
+/-! The algebra of the surgical global odometers (the standard case of `eq:global_growth`).
 
 For `g` on `Z^2` with the two translation rules of `HasGeneratorPeriods` (kernel `v_{n/d,1}` with constant `k_1`,
 transverse `v_{n/d,2}` with the affine term `a_{n/d,2}·x` and constant `k_2`), the corrected function
@@ -141,7 +141,7 @@ theorem surgical_quad_shift (fraction : Fraction) (hT : (fraction.periodDenomina
   rw [div_sub_div_same, div_eq_iff hTpoly]
   ring
 
-/-- Corrected periodicity (eq:periodicity_growth, standard case): for some real `b`, the function
+/-- Corrected periodicity (`eq:global_growth`, standard case): for some real `b`, the function
 `g - (1/2) x^T M x - b·x` is invariant under the whole lattice of the modified period deck, given the two
 generator periods of `g`. The corrector `b` solves `b·v_{n/d,1} = c_1` and `b·v_{n/d,2} = c_2 + T/2`. -/
 theorem surgical_corrected_periodicity {fraction : Fraction} (hint : fraction.InUnitInterval) {field : Field}

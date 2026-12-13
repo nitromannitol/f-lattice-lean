@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteBand
 
-/-! Task 53, item 4 (the vertical band by rotation): the lower vertical band of `H_X` is the horizontal band of the rotated
+/-! The lower vertical band of `H_X` is the horizontal band of the rotated
 fraction `X' = (d − n, d + n)` at the rotated site `ψ(x, y) = (−y + n + d, x − n − 1 + d)`.
 
 Under `ψ`: `t'(ψ z) = L − s(z)`, `s'(ψ z) = 2 t(z) + 2T − 2n`, `T' = 2T`, and the parity flips. The window of `H_X` maps into the window

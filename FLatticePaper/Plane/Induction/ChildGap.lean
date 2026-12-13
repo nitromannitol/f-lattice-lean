@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosInduction
 import FLatticePaper.Plane.Induction.StandardField
 
-/-! Task 72 / Q20 scope: the child gap `d − n` of a word is `2` exactly at the two-power words `2^k`, and at least `4` at every
+/-! The child gap `d − n` of a word is `2` exactly at the two-power words `2^k`, and at least `4` at every
 other proper word (the census agrees to length seven).
 
 With `δ_o = D_o − N_o` and `δ_e = D_e − N_e` for the parent pair, the digits act as

@@ -3,7 +3,7 @@ import FLatticePaper.Plane.QuadraticGrowth
 
 /-! # The slope grid: three columns (no forbidden set)
 
-Proposition "Three columns": the field `f = F - C(y+1,2)` read back from a grid function whose
+Proposition 9.1: the field `f = F - C(y+1,2)` read back from a grid function whose
 mixed differences are at least three has no forbidden set, when `λ ≥ 3`.
 
 Suppose `H` is forbidden and let `G = F - 1_H` be the lowered field, with column minima `n_s` and
@@ -460,7 +460,7 @@ end Center
 
 /-! ### The proposition -/
 
-/-- Proposition "Three columns", in the form proved: if `U` obeys the grid rules in the physical
+/-- Proposition 9.1, in the form proved: if `U` obeys the grid rules in the physical
 chart, every mixed difference of `D` is at least three and `λ ≥ 3`, then the field
 `f = F - C(y+1,2)` read back from `U` has no forbidden set. -/
 theorem noForbidden_invField_of_gridRules {L : Profile} (hlam : 3 ≤ L.lam)
@@ -490,7 +490,7 @@ theorem noForbidden_invField_of_gridRules {L : Profile} (hlam : 3 ≤ L.lam)
   exact three_columns hU hC hlam hX hH
     ⟨⌊L.vslope j0 / 2⌋, by simp only [aFloor, Nat.cast_ofNat]⟩
 
-/-- Proposition "Three columns": under the hypotheses of the inverse lemma, quadratic growth
+/-- Proposition 9.1: under the hypotheses of the inverse lemma, quadratic growth
 implies that the field `f` read back from the grid function has no forbidden set. -/
 theorem noForbidden_invField {L : Profile} (_hL : Admissible 1 2 L) (hlam : 3 ≤ L.lam)
     {U : ℤ → ℤ → ℤ} (hU : IsGridFun 1 2 L U) (hC : ∀ i j, 3 ≤ mixed U i j)

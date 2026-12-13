@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteInduction
 
-/-! Task 53, item 1: the base words of the standard tiles (`baseEq`, `baseCov` of `SiteInduction.SourceHyps`).
+/-! The base words of the standard tiles (`baseEq`, `baseCov` of `SiteInduction.SourceHyps`).
 
 The base words are `[]`, `3^k` and `2^k`. Their parents and current fractions have closed forms (`parentsAt_rep_three`,
 `parentsAt_rep_two`), and their literal tiles are the four pure masks of `childTiles`: `stairF (2k+3)` and `ladderF (2k+2)` for

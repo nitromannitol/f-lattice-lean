@@ -13,7 +13,7 @@ import FLatticePaper.Plane.Induction.NegTieHCutFinal
 import FLatticePaper.Plane.Induction.TwosPieces
 import FLatticePaper.Plane.Induction.TwosWitness
 
-/-! Task 71: the odometers headline with the canonical signed games at every proper word.
+/-! The odometers headline with the canonical signed games at every proper word.
 
 One input `hgames` supplies, at each proper non-two-power word `w`, the canonical signed games of `w` together with a strict deck rank for
 each sign (`GamesWithRank w`). From it the policy inputs of `hpol` at `w` (`policy_of_gamesWithRank`) and the canonical games of the conjugate
@@ -69,7 +69,7 @@ theorem exists_ne_three_of_not_replicate_three (w : Word) (h : ¬ ∃ k : ℕ, w
   by_contra hne
   exact hc ⟨b, hb, hne⟩
 
-/-- **The odometers theorem from the canonical signed games (task 71).** The per-word inputs are `hgames` (the games with a deck rank at
+/-- **The odometers theorem from the canonical signed games.** The per-word inputs are `hgames` (the games with a deck rank at
 each proper non-two-power word, which give the policy `hpol` and the canonical games of the conjugate `hcan`) and `hbd` (the boundary
 bound, Q22). The tied rising pair `hResP` and the tied negative rising pair `hResN` are derived from the conjugate H-cut case of the negative tie (`H_cut_hQ21`, the target allowed to tie: `0 ≤ Ψ i`), whose corner bound `sheetDiffW_corner_ge_one` (Q27, the sheet difference at `V_p + I` is at least `1` for `ε = +1`) and the conjugate `W1Forced` input `hW1` (at the conjugates that are not pure threes words).
 
@@ -181,7 +181,7 @@ theorem odometersTheorem_of_canonical
       (frameAt word).eps_unit⟩⟩)
     hResP hResN hbulk
 
-/-- **The odometers theorem with the pure threes inputs discharged (task 71).** The pure threes inputs `BaseSlip` and `StrongResidual`
+/-- **The odometers theorem with the pure threes inputs discharged.** The pure threes inputs `BaseSlip` and `StrongResidual`
 come from `pure_threes_final`. The named inputs are `htwoGames` (the twos games with a deck rank; the twos base slip and the twos residual
 follow from it), `hgames` (the proper non-two-power words), `hbd` (Q22), `hW1` (the conjugate `W1Forced`), The S3 no-fort inputs are derived from the sign-one games. -/
 theorem odometersTheorem_of_canonical_pure

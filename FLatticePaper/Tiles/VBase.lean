@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.VStep
 import FLatticePaper.Tiles.BaseFamilies
 import FLatticePaper.Tiles.BaseInvariant
 
-/-! Task 53, marksIn (vertical base words): the vertical invariant of `[]`, `3^n` and `2^n` (`n ≥ 1`).
+/-! The vertical invariant of `[]`, `3^n` and `2^n` (`n ≥ 1`).
 
 The vertical blocks of the base words are the column words `q p^m` (`vert (q :: rep m p) = rep m q ++ [p]`) and `q^k p`
 (`vert (rep k q ++ [p]) = q :: rep k p`). Their vertical strings are bounded by induction over the snoc recursion (`vsnoc_mem`,

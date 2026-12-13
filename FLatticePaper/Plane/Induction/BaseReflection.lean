@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.BaseInputsProof
 
-/-! The lower bound `D ≥ 0` on `E` from the upper bound `D ≤ 2` on `E` (task 36, item 3).
+/-! The lower bound `D ≥ 0` on `E` from the upper bound `D ≤ 2` on `E`.
 
 Let `σ` be the short shift, `K` the kernel and `V` the transverse deck of the child. The sewn field `F` has the global
 reflection `F (c − z) = F z − t z + k` with `c` the centre, so `D (c − σ − x) = 2 − D x` for every `x`. The kernel

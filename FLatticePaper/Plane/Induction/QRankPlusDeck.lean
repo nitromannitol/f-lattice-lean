@@ -2,7 +2,7 @@ import FLatticePaper.Construction.PureRankPlusWhite
 import FLatticePaper.Plane.Induction.QRankDeck
 
 /-!
-# Deck consistency of `qRankP` on native pairs (task 118, W1 base; bridge (1) for eta = -1)
+# Deck consistency of `qRankP` on native pairs
 
 The plus analogue of `QRankDeck`: `qRankP_fam` classifies a native point into nine families with the explicit value of
 `qRankP` (by `valPlus` branch lemmas `vP_H`, `vP_V`, `vP_L1`, `vP_L2`, `vP_R`), and the four unit-shift identities

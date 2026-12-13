@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.CanonicalSigned
 import FLatticePaper.Plane.Induction.FreeTraceBox
 
 /-!
-# The prescribed directions of the signed policy on the reciprocal frame (task 118, W1 base)
+# The prescribed directions of the signed policy on the reciprocal frame
 
 `PrescribedAt (reciprocalFrame k) (reciprocalField k) η (ePolicy …)`: at a free H or V white centre the policy keeps the
 prescribed input. The H trace is `freeH_box` (the row `y = 0`, `1 ≤ x ≤ d`); the V trace is `freeV_reciprocal`.

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.SignedPolicy
 
-/-! Task 38, (b): unit increments of the chain potential `Φ = F − H` (the I3 fix, the all-input estimate).
+/-! Unit increments of the chain potential `Φ = F − H` (the I3 fix, the all-input estimate).
 
 Write `S` for the translate `F(· + η σ)` of the earlier field `F`, with `σ` the (even) short shift. The fix's data are the two
 summands `D = F − S` (the raw slip) and `Q = S − H` (the shifted primitive price), each with unit increments on every edge, and

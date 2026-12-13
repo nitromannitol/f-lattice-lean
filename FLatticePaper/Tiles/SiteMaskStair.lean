@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteBase
 
-/-! Task 53, item 1: the even staircase `M1`, `stairF d = H_{⟨1, d⟩}` for odd `d ≥ 3`.
+/-! The even staircase `M1`, `stairF d = H_{⟨1, d⟩}` for odd `d ≥ 3`.
 
 For `X = ⟨1, d⟩` the type is even (`d + 1` even), so `μ = 1`, `T = d² + 2d − 1`, `a = 2` on even sites and `1` on odd sites
 (`min (2, d − 1) = 2`), `l = 0` on even sites and `3 − d` on odd sites (`min (d − 1, 3 − d) = 3 − d`). The two parity classes give

@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.OrdinaryStandardCover
 
-/-! The three comparisons of an insertion of one ordinary standard copy (task 41, supplement Part II).
+/-! The three comparisons of an insertion of one ordinary standard copy.
 
 For an incoming copy `c` inserted into the occupied union `occupied`, with target field `target` and offset `o`:
 * comparison 1, fresh-site equality: `c − o = target` on the sites of `c` outside `occupied`;

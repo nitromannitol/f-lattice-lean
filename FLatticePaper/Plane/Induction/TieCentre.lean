@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.NegChart
 import FLatticePaper.Plane.Induction.SheetCharts
 
-/-! Task 72 (queue Q16 / hResP, the tied black centre): the sheet A is white and the A-policy retains the other input.
+/-! The sheet A is white and the A-policy retains the other input.
 
 Let `A = sheetA Fp`, `C = sheetC Fp`, `M = standardField word = min(A, C)` on `E`, `Ψ = C − A`. For a black centre `c` of `M`
 with `Ψ c = 0` and an input `j` with `Ψ j = −1`:

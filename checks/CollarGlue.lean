@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CollarGlue
 
-/-! Checks for task 72 (hcollar glue): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.CollarGlue.centre_mem_collarSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

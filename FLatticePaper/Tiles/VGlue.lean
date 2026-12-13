@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.VJunction
 import FLatticePaper.Tiles.HorizontalGlue
 
-/-! Task 53, marksIn (vertical gluing): the vertical strings of a child word lie in the child tile.
+/-! The vertical strings of a child word lie in the child tile.
 
 The vertical blocks of a child word are `vert` of the blocks of the swapped child word; their junction offsets are `texV2` of the
 rotated slopes (`VJunction.vert_jv_odd`, `vert_jv_even`). The pieces of `oddChildB` and `evenChildB` at the offsets `texV2 p` and

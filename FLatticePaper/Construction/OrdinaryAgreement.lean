@@ -2,7 +2,7 @@ import FLatticePaper.Construction.OrdinaryComparisons
 import FLatticePaper.Construction.OrdinaryStandardCover
 
 /-! The output of an ordinary standard agrees with its target, from the nominal agreement of its six copies and the
-chronological contacts (task 41, the reduction in supplement Part II section II).
+chronological contacts.
 
 Each copy `c` in the schedule agrees with the target up to one constant (the nominal price statement). Then comparisons
 1 and 2 hold for every insertion with that constant, comparison 3 is the contact of the insertion, and the ordered

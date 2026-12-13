@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.W1TieInputs
 import FLatticePaper.Plane.Induction.W1Inherited
 import FLatticePaper.Plane.Induction.W1FreeDescent
 
-/-! # Task 96: the rank bound on the sheet parent set, and the free table with the bound from the drift (the lead's (1))
+/-! # The rank bound on the sheet parent set, and the free table with the bound from the drift (the lead's (1))
 
 The rank bound. The chain potential `Φ` drifts by `−1` along the kernel and `2η` along the transverse vector (`chainPotential_drift`), and
 the rank `R` of the policy with increments `(−1, 2η)` (`rankIncr_two_of_ranked`) drifts by `−λ`, `2ηλ`. The quantity `R − λ(Φ − K)` is
@@ -25,7 +25,7 @@ open FLatticePaper.W1Phase FLatticePaper.W1MSheet FLatticePaper.W1SheetSquare FL
 open FLatticePaper.W1NonfreeHsqNonneg FLatticePaper.W1FreeHfree FLatticePaper.W1TieBand FLatticePaper.W1TieInputs
 open FLatticePaper.W1ZeroPitch FLatticePaper.W1FreeDescent FLatticePaper.W1Step
 
-/-- **The rank bound on a half-plane of the chain potential** (task 96, the band argument of `rank_bound_on_band` with `≤`). -/
+/-- **The rank bound on a half-plane of the chain potential**. -/
 theorem rank_bound_le {U V : Site} (hD : U.1 * V.2 - U.2 * V.1 ≠ 0) {Φ R : Site → ℤ} {η lam K : ℤ} (hlam : 0 < lam)
     (hΦU : ∀ x, Φ (x + U) = Φ x - 1) (hΦV : ∀ x, Φ (x + V) = Φ x + 2 * η)
     (hRU : ∀ x, R (x + U) = R x - lam) (hRV : ∀ x, R (x + V) = R x + 2 * η * lam) :
@@ -76,7 +76,7 @@ theorem rank_bound_le {U V : Site} (hD : U.1 * V.2 - U.2 * V.1 ≠ 0) {Φ R : Si
   have hneg : lam * (Φ x - K) ≤ 0 := by nlinarith
   linarith
 
-/-- **The rank of the policy bounded on the sheet parent set** (task 96): a rank `R`, strictly decreasing along the retained edges, bounded
+/-- **The rank of the policy bounded on the sheet parent set**: a rank `R`, strictly decreasing along the retained edges, bounded
 above on `sheetParentSet word`. -/
 theorem sheetParent_rank_bound {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     {seed : Site → Site → Prop} (P : OldPolicyRanked (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps) :
@@ -275,7 +275,7 @@ theorem parentSquareOut_of_table_rk {η : ℤ} {frame : ChildFrame} {G : Field} 
   subst hs
   exact parentSquareOut_of_forced P.quota P.forcedRetained P.forcedWhiteUnique hF
 
-/-- **The lead's `hfree` on the sheet, with the rank bound from the drift** (task 96): the table is the only named input. -/
+/-- **The lead's `hfree` on the sheet, with the rank bound from the drift**: the table is the only named input. -/
 theorem hfree_sheet_rk {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     {seed : Site → Site → Prop} (P : OldPolicyRanked (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps)
     (hs : seed = fun _ _ => False)
@@ -291,7 +291,7 @@ theorem hfree_sheet_rk {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (h
   exact parentSquareOut_of_table_rk P hs hSE.packet hW1 (sheetPsiSet word) B R hdec hB hTab ⟨c, h0, rfl⟩ hnf
     (FLatticePaper.W1NonfreeHsqC.lapG_zero_of_nonneg hw hSE h0 hM)
 
-/-- **W1Forced of the sheet minimum from the table and the collar input** (task 96): the rank bound is now derived, not named. -/
+/-- **W1Forced of the sheet minimum from the table and the collar input**: the rank bound is now derived, not named. -/
 theorem W1Forced_of_tables_rk {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     {seed : Site → Site → Prop} (P : OldPolicyRanked (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps)
     (hs : seed = fun _ _ => False)

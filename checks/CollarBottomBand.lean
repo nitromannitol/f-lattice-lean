@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CollarBottomBand
 
-/-! Checks for task 72 (hcollar, band (a), H-point bounds): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.CollarBottomBand.even_H_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

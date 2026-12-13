@@ -3,7 +3,7 @@ import FLatticePaper.Construction.StaircaseCoverage
 import FLatticePaper.Construction.LadderCoverage
 import FLatticePaper.Tiles.SiteMaskLadder
 
-/-! Task 53, item 1: the covers of the base masks, transferred from the repository's deck covers to `QuotientCover`.
+/-! The covers of the base masks, transferred from the repository's deck covers to `QuotientCover`.
 
 The repository's `PeriodDeck.Covers` on `(Fraction.mk 1 d).modifiedDeck` is the same statement as `QuotientCover` with the periods
 `perU`, `perV`: the kernel of `Fraction.modifiedDeck` is `perU` (the multiplicity `periodMultiplicity` equals `muOf`), and its

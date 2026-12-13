@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.AndOrRank
 import FLatticePaper.Plane.RestrictedNoFortCriterion
 
-/-! Task 72 (Q1 paragraphs 7 and 8): the uniform escape horizon.
+/-! The uniform escape horizon.
 
 Q1.md l.32: for each site the removal depth is finite (the restricted no-fort condition, `restrictedNoFort_iff_escape`, gives a finite
 escape depth from the site's own grade level); deck covariance (`restrictedEscapesWithin_add`) makes the depth periodic, so over a

@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.PairMargins
 
-/-! Task 53, item 2 (covering reduction), section 1: the nominal parents.
+/-! The nominal parents.
 
 For proper parents `P = (dP, nP)` (odd) and `Q = (dQ, nQ)` (even), with `X = mP + Q` (`m = 1` odd child, `m = 2` even child),
 `D = m dP + dQ` and `δ = dP nQ − nP dQ` (the determinant `dr − ne` of the note), the nominal parents `P̄ = (dP/D) X` and

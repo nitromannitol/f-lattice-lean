@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.ChartDefs
 
-/-! # The rectangle rule: data, pieces and the clauses of its proof (fl-a 450–731)
+/-! # The rectangle rule: data, pieces and the clauses of its proof (Section 9.5)
 
 At a nonbase chart word `v δ 3^N` (`δ = 1, 2`) and `ε = 0, 1` (`P`, `H`), the child's normalized
 grid is the grid of `L = Λ x y + y / h`, `Λ = ℓ / h`, on `0 ≤ y ≤ h`. It is assembled from
@@ -125,7 +125,7 @@ namespace RectData
 
 variable (D : RectData)
 
-/-! ### The pieces (fl-a 483–503 and the adjustments of Lemma "Rectangle rule") -/
+/-! ### The pieces (Section 9.5 and the adjustments of Lemma 9.4) -/
 
 /-- `q = 0` and `δ = 1`: the top right corner `(g, g)` of `F_*` is raised. -/
 def adjF (j i : ℤ) : ℤ := if D.q = 0 ∧ D.one = true then bump (D.ix D.g, D.g) j i else 0
@@ -199,7 +199,7 @@ def perI : ℤ := D.h
 
 /-! ### The statement -/
 
-/-- **Rectangle rule** (fl-a 512–521): the child's grid equals every piece on its region. -/
+/-- **Rectangle rule** (Section 9.5): the child's grid equals every piece on its region. -/
 def RectRule : Prop := ∀ P ∈ D.pieces, ∀ p ∈ P.region, D.childGrid p.1 p.2 = P.val p.1 p.2
 
 /-! ### Clauses of the proof -/
@@ -214,7 +214,7 @@ def HasIncrements (V : ℤ → ℤ → ℤ) : Prop :=
 def Candidate (V : ℤ → ℤ → ℤ) : Prop :=
   (∀ P ∈ D.pieces, ∀ p ∈ P.region, V p.1 p.2 = P.val p.1 p.2) ∧ D.HasIncrements V
 
-/-- **Agreement** (fl-a 541–620): pieces agree where they meet, modulo the periods with the
+/-- **Agreement** (Section 9.5): pieces agree where they meet, modulo the periods with the
 increments of `L`. -/
 def PieceAgree : Prop :=
   ∀ P ∈ D.pieces, ∀ Q ∈ D.pieces, ∀ p ∈ P.region, ∀ k l : ℤ,
@@ -223,7 +223,7 @@ def PieceAgree : Prop :=
         D.childProfile.eval (p.1 + k * D.perJ) (p.2 + l * D.perI) -
           D.childProfile.eval p.1 p.2
 
-/-- **Coverage** (fl-a 717–720): modulo the periods every elementary square lies in a piece. -/
+/-- **Coverage** (the proof of Lemma 9.4): modulo the periods every elementary square lies in a piece. -/
 def Coverage : Prop :=
   ∀ j i, ∃ k l : ℤ, ∃ P ∈ D.pieces, square (j + k * D.perJ) (i + l * D.perI) ⊆ P.region
 
@@ -237,13 +237,13 @@ def PieceBounds (P : Piece) : Prop :=
       aFloor D.s (D.childProfile.vslope j) ≤ P.val j (i + 1) - P.val j i ∧
         P.val j (i + 1) - P.val j i ≤ aCeil D.s (D.childProfile.vslope j)
 
-/-- **Slope bounds** (fl-a 638–667) for every piece. -/
+/-- **Slope bounds** (the proof of Lemma 9.4) for every piece. -/
 def PieceSlope : Prop := ∀ P ∈ D.pieces, D.PieceBounds P
 
-/-- **Support** (fl-a 669–694): every candidate has support everywhere. -/
+/-- **Support** (the proof of Lemma 9.4): every candidate has support everywhere. -/
 def CandSupport : Prop := ∀ V, D.Candidate V → Support D.r D.s V
 
-/-- **Axes** (fl-a 671–675): every candidate equals `L` on the axes of `L`. -/
+/-- **Axes** (the proof of Lemma 9.4): every candidate equals `L` on the axes of `L`. -/
 def CandAxis : Prop :=
   ∀ V, D.Candidate V → ∀ j i, OnAxis D.r D.s D.childProfile j i → (V j i : ℚ) =
     D.childProfile.eval j i
@@ -274,13 +274,13 @@ def overlapRect : Set (ℤ × ℤ) :=
 /-- The lower standard meeting `J_0`: `F_*` for `δ = 1`, `P_0` for `δ = 2`. -/
 def lowerStd : Piece := if D.one then D.pieceF else D.pieceP 0
 
-/-- On the overlap the lower standard and `J_*` differ by an affine function (fl-a 562–586;
+/-- On the overlap the lower standard and `J_*` differ by an affine function (the proof of Lemma 9.4;
 this is where the rectangle rule at `v` is used). -/
 def OverlapAffine : Prop :=
   0 < D.z → 0 < D.q → ∃ α β κ : ℤ, ∀ p ∈ D.overlapRect,
     D.lowerStd.val p.1 p.2 - D.starGrid p.1 p.2 = α * ((D.r : ℤ) * p.1) + β * p.2 + κ
 
-/-- The readings of the two columns `x = 0, 2` when `q = 0` (fl-a 607–620): rows
+/-- The readings of the two columns `x = 0, 2` when `q = 0` (the proof of Lemma 9.4): rows
 `(0, 0)`, `(0, 2 b y - 1)` for `1 ≤ y < h`, `(1, 2 b h - 1)`. -/
 def twoCol (j i : ℤ) : ℤ :=
   if j = 0 then (if i = D.h then 1 else 0) else (if i = 0 then 0 else 2 * D.b * i - 1)
@@ -289,12 +289,12 @@ def twoCol (j i : ℤ) : ℤ :=
 def StripTwoCol : Prop :=
   D.q = 0 → ∀ P ∈ D.pieces, ∀ p ∈ P.region, 0 ≤ p.1 → p.1 ≤ 1 → P.val p.1 p.2 = D.twoCol p.1 p.2
 
-/-- `J_*` obeys the opposite relation (fl-a 474–477, 588). -/
+/-- `J_*` obeys the opposite relation (Section 9.5, the proof of Lemma 9.4). -/
 def StarOpp : Prop :=
   ∀ j i, D.starGrid (D.ix (2 * D.a) - j) (D.h - i) =
     D.starGrid j i - D.ell * ((D.r : ℤ) * j) - 2 * D.b * i + 2 * D.a * D.ell + 1
 
-/-- The child's grid obeys the opposite relation (fl-a 474–477). -/
+/-- The child's grid obeys the opposite relation (Section 9.5). -/
 def ChildOpp : Prop :=
   ∀ j i, D.childGrid (D.ix (2 * D.a) - j) (D.h - i) =
     D.childGrid j i - D.ell * ((D.r : ℤ) * j) - 2 * D.b * i + 2 * D.a * D.ell + 1
@@ -324,7 +324,7 @@ def StdPeriodic : Prop :=
 /-! ### `C ≥ 3` -/
 
 /-- Every elementary square inside a piece has mixed difference at least three in the
-orientation `sign b` of the child (fl-a 712–731; from the induction hypothesis). -/
+orientation `sign b` of the child (the proof of Lemma 9.4; from the induction hypothesis). -/
 def PieceMixed : Prop :=
   ∀ P ∈ D.pieces, ∀ j i, square j i ⊆ P.region → 3 ≤ Int.sign D.b * sqMixed P.val j i
 
@@ -335,12 +335,12 @@ end RectData
 
 /-! ### The statements of the cards (each a `Prop`, to be proved) -/
 
-/-- Final assembly by `isGridFun_unique` (fl-a 694–695, "Apply Lemma grid"). -/
+/-- Final assembly by `isGridFun_unique` (the proof of Lemma 9.4, "Apply Lemma grid"). -/
 def AssemblyStatement : Prop :=
   ∀ D : RectData, D.Valid → D.ProfilesAdmissible → D.PieceAgree → D.Coverage → D.PieceSlope →
     D.CandSupport → D.CandAxis → D.RectRule
 
-/-- Agreement from its sub-clauses (fl-a 541–620). -/
+/-- Agreement from its sub-clauses (Section 9.5). -/
 def AgreementStatement : Prop :=
   ∀ D : RectData, D.Valid → D.ProfilesAdmissible → D.Frames → D.StdPeriodic → D.StripRows →
     D.OverlapAffine → D.StripTwoCol → D.StarOpp → D.PieceAgree
@@ -355,15 +355,15 @@ def ReadingsStatement : Prop :=
 /-- Coverage is geometry of the pieces. -/
 def CoverageStatement : Prop := ∀ D : RectData, D.Valid → D.Coverage
 
-/-- Slope bounds (fl-a 638–667). -/
+/-- Slope bounds (the proof of Lemma 9.4). -/
 def SlopeStatement : Prop := ∀ D : RectData, D.Valid → D.StripTwoCol → D.PieceSlope
 
-/-- Support and axes (fl-a 669–694). -/
+/-- Support and axes (the proof of Lemma 9.4). -/
 def SupportStatement : Prop :=
   ∀ D : RectData, D.Valid → D.ProfilesAdmissible → D.Frames → D.StripRows → D.StripTwoCol →
     D.PieceAgree → D.Coverage → D.CandSupport ∧ D.CandAxis
 
-/-- `C ≥ 3` for the child from the pieces (fl-a 712–731). -/
+/-- `C ≥ 3` for the child from the pieces (the proof of Lemma 9.4). -/
 def MixedStatement : Prop :=
   ∀ D : RectData, D.Valid → D.RectRule → D.Coverage → D.PieceMixed → D.ChildMixed
 

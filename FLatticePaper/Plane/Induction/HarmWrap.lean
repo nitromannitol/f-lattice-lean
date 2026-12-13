@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.HarmI2
 import FLatticePaper.Plane.Induction.ZoneI1
 import FLatticePaper.Plane.Induction.ParentStepDischarge
 
-/-! # The frame-level harmonic region of I2 (task 49, the wrapper of the harmonic step)
+/-! # The frame-level harmonic region of I2
 
 The other sheet is at least `h₀` on the harmonic band `E ∩ {s ≤ 2L − 1}` of the word, for both signs of `ε`, from the strong
 estimates of the earlier conjugate. The parent step `f(u) ≤ f(u − U_q)` is a named input in the form of `ParentStepSign`.

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.EPolicyFields
 import FLatticePaper.Plane.Induction.W1CollarFrame
 
 /-!
-# The free V sites of the reciprocal frame (task 118, W1 base)
+# The free V sites of the reciprocal frame
 
 For `d = 2k+3` the free V sites of `reciprocalFrame k` (the left arc of the closed rectangle, `freeVn 1 d`) are the origin,
 the V line `x + y = 1` with `1 ≤ y < d`, and the corner `(2-d, d)`. With `t = x - d y`, `s = (d+1) x + (d-1) y`, `T = d² + 2d - 1`

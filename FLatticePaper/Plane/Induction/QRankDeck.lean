@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.PureRank
 
 /-!
-# Deck consistency of `qRank` on native pairs (task 118, W1 base; bridge (1), item (ii))
+# Deck consistency of `qRank` on native pairs
 
 For native points `n = (x,y)` and `n' = n + aU + bV` with `(a,b)` a unit vector (`U = (d,1)`, `V = (1-d,1+d)`), the rank
 `qRank` changes by `2da - 2(d+1)b`: `qRank_shift_U`, `qRank_shift_negU`, `qRank_shift_V`, `qRank_shift_negV`.

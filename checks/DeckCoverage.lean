@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.DeckCoverage
 
-/-! Axioms of the deck coverage of the standard tiles (task 41). -/
+/-! Axioms of the deck coverage of the standard tiles. -/
 
 #print axioms FLatticePaper.Tiles.DeckCoverage.covering_unconditional
 #print axioms FLatticePaper.Tiles.DeckCoverage.latticeOf_kernel_transverse

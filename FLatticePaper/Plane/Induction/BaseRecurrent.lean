@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.BaseInputsProof
 import FLatticePaper.Plane.Induction.SheetMinFromConj
 
-/-! The fort form of the recurrence of a binary field (task 37, item 1).
+/-! The fort form of the recurrence of a binary field.
 
 `Recurrent.allowed` gives, for every nonempty finite `S`, a site `x ∈ S` with `incomingDegree S x ≤ laplacian + 1`. For a
 binary field, a site of an incoming fort has `incomingDegree ≥ 1` at charge `−1` and `= 2` at charge `0`, which is

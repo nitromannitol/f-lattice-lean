@@ -7,7 +7,7 @@ import Mathlib.LinearAlgebra.Basis.Basic
 import Mathlib.Algebra.Group.Subgroup.Lattice
 import Mathlib.Tactic.LinearCombination
 
-/-! Task 32, part 3: the lattice `latticeOf v₁ v₂` as an additive subgroup of the Gaussian integers, and its index. When
+/-! The lattice `latticeOf v₁ v₂` as an additive subgroup of the Gaussian integers, and its index. When
 `det(v₁, v₂) ≠ 0` the index of `Z v₁ + Z v₂` in `Z²` is `|det(v₁, v₂)|`, from Mathlib's determinant formula for the index
 of a full-rank submodule. This is the count of the cosets of the lattice, used to read off the covering multiplicity. -/
 

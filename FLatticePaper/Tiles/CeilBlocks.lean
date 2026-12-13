@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.CeilWords
 import FLatticePaper.Construction.OffsetTables
 
-/-! Task 53, marksIn (blocks): the shape of a ceiling block, and its junction offset.
+/-! The shape of a ceiling block, and its junction offset.
 
 A ceiling word `x` of slope `k/l` (`CeilWord x k l`) has length `l` and `k` letters `q`. When `1 ≤ k < l` it starts with `q` and
 ends with `p`, so it can be followed by a block of the same kind (`SiteJunction.stringSites_block`). Its junction offset

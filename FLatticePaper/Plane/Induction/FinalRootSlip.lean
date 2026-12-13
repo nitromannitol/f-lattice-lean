@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.NativeCongruence
 import FLatticePaper.Plane.Induction.Reflection
 import FLatticePaper.Plane.Induction.S3FreeBoundary
 
-/-! Task 72 / Q29, item 7 of the raw-cut audit: the minus slip at the last V site.
+/-! The minus slip at the last V site.
 
 The last V site is `vLast = I + V` with `I = (1, −1)` and `V` the transverse deck vector (`vLast` = `(n − d + 1, n + d − 1)`).
 The grade of `I` is `L = n + d`, and the grades of `I` and `I + η σ` (`t(η σ) = −2η`) lie in the zero strip `[1 − d, n + 2d − 1]`

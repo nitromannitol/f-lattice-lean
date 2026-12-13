@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.ZeroOneGeometry
 import Mathlib.Tactic.LinearCombination
 
-/-! The respect and common-extension conditions of the zero-one family, for every word (task 16). -/
+/-! The respect and common-extension conditions of the zero-one family, for every word. -/
 
 namespace FLatticePaper.Tiles
 open Finset

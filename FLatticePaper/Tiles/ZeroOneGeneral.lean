@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.ZeroOneOdometers
 
-/-! Zero-one odometers for every word (task 16). The family of a letter sequence `ℓ` is given by recursion on the
+/-! Zero-one odometers for every word. The family of a letter sequence `ℓ` is given by recursion on the
 index: positions `posF`, slope parameters `aF` (integer increments `deltaOf`, fixed by the slope relation) and
 constants `bF` (increments `betaOf`, read off from the first overlap or adjacency). -/
 

@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.OddShear
 
-/-! Axioms of the shear identity of the odd alternate copies (task 46). -/
+/-! Axioms of the shear identity of the odd alternate copies. -/
 
 #print axioms FLatticePaper.Construction.count_one_map_swap
 #print axioms FLatticePaper.Construction.phase_map_swap

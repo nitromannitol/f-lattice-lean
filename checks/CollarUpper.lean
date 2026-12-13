@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CollarUpper
 
-/-! Checks for task 72 (hcollar, band (a), H-arc upper bounds): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.CollarUpper.L_mul_sGrade' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

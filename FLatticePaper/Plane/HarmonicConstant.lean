@@ -5,7 +5,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import FLatticePaper.Graph
 
-/-! The maximum principle on the incoming graph of the plane (global_recurrence.tex, the periodic harmonic difference).
+/-! The maximum principle on the incoming graph of the plane (used for the periodic harmonic difference of two odometers).
 
 A real function `E` with `E(in₋ x) + E(in₊ x) = 2 E x` (harmonic) and invariant under `N·ℤ²` is constant. The incoming
 neighbours of a site are its two horizontal (even site) or vertical (odd site) neighbours, so they have the other parity,

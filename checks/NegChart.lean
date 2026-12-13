@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.NegChart
 
-/-! Checks for task 69 (a)/(b): the A-case for `−σ`. Standard axioms only. The leaves that remain are the endpoint range
+/-! The A-case for `−σ`. Standard axioms only. The leaves that remain are the endpoint range
 `hA01` (the price range of `a` on `E`) and the tie leaf `hTie`; the monotonicity of the raw slip and the unit increments are
 derived (`hbmono_of_raw`, `a_unit_bound`). -/
 #print axioms FLatticePaper.Induction.sheetB_eq

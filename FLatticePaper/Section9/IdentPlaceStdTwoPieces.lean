@@ -1,9 +1,9 @@
 import FLatticePaper.Section9.IdentPlaceStdPieces
 import FLatticePaper.Section9.IdentLeafRead
 
-/-! # Placements in chart two with standard sources: the pieces (fl-a 389–404, 852–949)
+/-! # Placements in chart two with standard sources: the pieces (the proof of Lemma 9.3, Section 9.7)
 
-The pieces of Lemma "Placements" for the tiles `Q`, `J` (read in chart two) and the standard
+The pieces of Lemma 9.8 for the tiles `Q`, `J` (read in chart two) and the standard
 sources `P`, `Q`. A nonbase physical word is `w = v δ̃ 2^N` (`δ̃ = 1, 3`, `Place.pw`), whose turn
 is the chart-two word `swapW w = (swapW v) δ 3^N` (`Place.swapW_pw`). The rectangle rule of chart
 two at `swapW w` (`rectangleInduction`) gives the child's normalized grid on the pieces `F_*`,

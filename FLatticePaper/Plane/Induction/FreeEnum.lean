@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.FreeRows
 import FLatticePaper.Plane.Induction.NonfreeBridge
 
-/-! # The enumeration of the free V cut by ordinate (task 112, step (3), partial)
+/-! # The enumeration of the free V cut by ordinate
 
 The free V cut `freeV` (the left boundary with the V spectrum, `S3FreeBoundary`) has one point on each ordinate `r` with `0 ≤ r < L`
 (`L = d + n`): this is `CutOnePerOrdinate`, checked numerically on the 24 reduced child frames with `d ≤ 15` (not yet proved in Lean; the

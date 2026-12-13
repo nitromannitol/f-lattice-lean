@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.BothFreeRise
 
-/-! Checks for task 72 / Q20 (the both-free exclusion and the conditional chain reduction): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.BothFreeRise.both_free_rise_false' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

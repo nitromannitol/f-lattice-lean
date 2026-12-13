@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.AlternateOrdinary
 import FLatticePaper.Construction.OrdinaryAgreement
 
-/-! # The ordinary alternate output and its plane target: the reduction to nominal agreement and contacts (task 46)
+/-! # The ordinary alternate output and its plane target: the reduction to nominal agreement and contacts
 
 An ordinary alternate schedule has seven copies: the first copy is the placed standard donor in slot `0`; the rest are the
 restored alternate piece (`oldAlternate`, placed at `seventhAlternateJet`) and the five further placed standard donors of

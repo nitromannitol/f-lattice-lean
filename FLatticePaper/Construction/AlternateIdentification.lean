@@ -3,7 +3,7 @@ import FLatticePaper.Construction.NominalAgreement
 import FLatticePaper.Tiles.AlternateAgreement
 import FLatticePaper.Plane.AlternateMidpoint
 
-/-! # The plane target of the ordinary even alternate and its branches (task 46, Lean)
+/-! # The plane target of the ordinary even alternate and its branches
 
 The plane alternate field of a word is the rounded midpoint of the standard even field `F` of the word and its translate
 `G(s) = F(s + σ)`, with `σ = 2 ε (D, N)` for the even child `N/D` of the word and `ε` the frame sign (`-1` for even phase).

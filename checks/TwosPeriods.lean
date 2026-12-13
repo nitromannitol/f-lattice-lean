@@ -1,6 +1,6 @@
 import FLatticePaper.MainTheorems
 
-/-! Axioms of the periods of the twos sheet minimum and of the standard field of `2^(k+1)` (task 39). -/
+/-! Axioms of the periods of the twos sheet minimum and of the standard field of `2^(k+1)`. -/
 
 #print axioms FLatticePaper.Induction.periods_combine
 #print axioms FLatticePaper.Induction.nearOne_tile_identity

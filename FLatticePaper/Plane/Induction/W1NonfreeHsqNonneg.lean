@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.W1CollarFrame
 import FLatticePaper.Plane.Induction.W1Exit
 import FLatticePaper.Plane.Induction.StrongPriceValues
 
-/-! # Task 93: the `hsq` clause at strict centres with `Ψ c ≥ 0` (nonfree and tie parents), off the collar
+/-! # The `hsq` clause at strict centres with `Ψ c ≥ 0` (nonfree and tie parents), off the collar
 
 For a strict centre `c` with `M`-white and `Ψ c ≥ 0`, the parent square at `zTurn (c − lv)` (`ParentSquareOut`, from the forced derivation at a
 nonfree root, or a named free-root input) transports to the sheet square (`sheet_squareOut_of_parent`). Its corners have `Ψ ≥ 0`. At a tie
@@ -22,7 +22,7 @@ open FLatticePaper.W1 FLatticePaper.W1Phase FLatticePaper.W1MSheet FLatticePaper
 open FLatticePaper.W1NonfreeOut FLatticePaper.W1NonfreeSheet FLatticePaper.W1NonfreeHsq FLatticePaper.W1Step
 open FLatticePaper.W1Pointers FLatticePaper.W1NonfreeSquare FLatticePaper.W1CollarFrame
 
-/-- The parent square with its output at a nonfree white root (task 93, the copy of `parentSquare_nonfree`). -/
+/-- The parent square with its output at a nonfree white root. -/
 theorem parentSquareOut_nonfree {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop}
     (P : OldPolicyData frame G seed η) (hs : seed = fun _ _ => False) (hP : frame.Packet G)
     (hW1 : FLatticePaper.W1.W1Forced frame.child.num frame.child.den G) {z : Site}
@@ -171,7 +171,7 @@ def HsqAt (word : Word) {seed : Site → Site → Prop}
           (sheetPolicyA P.toOldPolicyWitness.toOldPolicyData (frameAt word).sheetShift)
           (sheetPolicyC P.toOldPolicyWitness.toOldPolicyData (frameAt word).sheetShift (frameAt word).centre) c) c' c)
 
-/-- **The off-collar `hsq` at a strict centre with `Ψ c ≥ 0`** (task 93). The parent square is `ParentSquareOut` at a nonfree root, or the
+/-- **The off-collar `hsq` at a strict centre with `Ψ c ≥ 0`**. The parent square is `ParentSquareOut` at a nonfree root, or the
 named free-root input `hfree`. -/
 theorem hsq_offcollar {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     {seed : Site → Site → Prop} (P : OldPolicyRanked (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps)
@@ -235,7 +235,7 @@ theorem hsq_offcollar {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hS
     · rw [e, phasePolicy_of_nonneg hc0]
       exact ⟨phaseOK_of hc0 hpos.2.2 (fun h0 => (hz h0).2.2), t2⟩
 
-/-- **The `hsq` at strict centres with `Ψ c ≥ 0`, with the collar case as a named input** (task 93). -/
+/-- **The `hsq` at strict centres with `Ψ c ≥ 0`, with the collar case as a named input**. -/
 theorem hsq_nonneg_of_inputs {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     {seed : Site → Site → Prop} (P : OldPolicyRanked (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps)
     (hs : seed = fun _ _ => False)

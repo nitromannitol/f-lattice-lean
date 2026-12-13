@@ -1,10 +1,10 @@
 import FLatticePaper.Section9.IdentStatements
 import FLatticePaper.Section9.SlopeGrid.PhysicalMixed
 
-/-! # Proposition "Identification" by induction on the word (fl-a 966–1069)
+/-! # Proposition 9.2 by induction on the word (the proof of Lemma 9.8)
 
 Strong induction on the length of a physical word. At a base word `3^k` the identification is
-Lemma "Base readings". At a nonbase word every leaf of the tile decomposition is determined by
+Lemma 9.7. At a nonbase word every leaf of the tile decomposition is determined by
 the part of the tile up to a constant (the leaves with a source by the identification at shorter
 words, the initial letters directly); since the tile odometer respects its leaves, the reading of
 each leaf is the tile odometer plus a constant of the leaf; on the physical grid itself two leaves
@@ -80,7 +80,7 @@ private theorem detAt_step (hL : LeafStatement) (hLet : LetterStatement) (hC : C
     obtain ⟨l, hl, hxl⟩ := hC f hf w hw hb t x hx
     rw [hC' l hl U hU hag x hxl, hmeet l l₀ (hM f hf w hw hb t l hl l₀ hl₀)]
 
-/-- **Proposition "Identification"** (fl-a 966–1069) from Lemma "Base readings", the leaves of
+/-- **Proposition 9.2** (the proof of Lemma 9.8) from Lemma 9.7, the leaves of
 the tile decompositions, the readings of the leaves and of the initial letters, and the cover and
 the meeting of the leaves: by strong induction on the length of the physical word. -/
 theorem identificationStatement_of (hB : BaseReadingsStatement) (hL : LeafStatement)

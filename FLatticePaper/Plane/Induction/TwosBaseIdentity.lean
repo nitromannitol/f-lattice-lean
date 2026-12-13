@@ -2,7 +2,7 @@ import FLatticePaper.Plane.PeriodCocycle
 import FLatticePaper.Construction.StaircaseExtension
 import FLatticePaper.Construction.AlternateLadderExtension
 
-/-! Task 36 (hbaseTwoId), step 1: the midpoint of the twos base field, in lattice coordinates, has the generator periods of
+/-! The midpoint of the twos base field, in lattice coordinates, has the generator periods of
 the explicit ladder alternate.
 
 For `d` even, with `S0` a field with generator periods `(0, cV0)` for `1/d`, the function

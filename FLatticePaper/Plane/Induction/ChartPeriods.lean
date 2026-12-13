@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.Reflection
 import FLatticePaper.Plane.Induction.SheetDifference
 import FLatticePaper.Plane.Induction.OddStep
 
-/-! Task 66 (2): the sheets translate by the parent's odd kernel.
+/-! The sheets translate by the parent's odd kernel.
 
 * `Upar word = (2D, 2N)`, the odd parent's kernel `U_p` (so `shortShift = ε U_p`).
 * `quarterTurnField_Upar_period`: the parent field `f = quarterTurnField G` (`G` the conjugate's standard field) is `U_p`-periodic

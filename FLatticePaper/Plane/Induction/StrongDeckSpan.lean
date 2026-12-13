@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.StrongPriceInputs
 import FLatticePaper.Plane.Induction.StrongUnitPrice
 import FLatticePaper.Plane.Induction.StrongVStar
 
-/-! Task 70 (b): the deck-layer window of a star, the unit fields from star windows, and the deck representative of a site with the price
+/-! The deck-layer window of a star, the unit fields from star windows, and the deck representative of a site with the price
 changing by the drift (P(x + lV + kU) = P x - k). -/
 
 namespace FLatticePaper.StrongDeckSpan

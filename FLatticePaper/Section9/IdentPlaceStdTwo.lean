@@ -1,9 +1,9 @@
 import FLatticePaper.Section9.IdentPlaceStdTwoBump
 import FLatticePaper.Section9.IdentPlaceIn
 
-/-! # Placements in chart two with standard sources (fl-a 852–949)
+/-! # Placements in chart two with standard sources (Section 9.7)
 
-Lemma "Placements" for the tiles `Q` and `J`, read in chart two at `swapW w`, and the standard
+Lemma 9.8 for the tiles `Q` and `J`, read in chart two at `swapW w`, and the standard
 sources `P`, `Q`. A nonbase physical word is `w = v δ̃ 2^N` (`Place.pw`). The leaves of `Q` and
 `J` at `w` are, in order, `S_*` (the odd register of `w`), the copies after a `2` (the stems
 `P_{N-1-j}` and the bridge `F_*` of the odd L-corrections, or `F_*` itself when `N = 0`), the
@@ -449,7 +449,7 @@ private theorem eq_pw {w : Word} (h : ¬ Standard.IsBase w) : ∃ v one N, w = P
     rw [AltRotStep.swapW_swapW] at h2
     rw [← AltRotStep.swapW_swapW w, hv, ← h2, AltRotStep.swapW_swapW]
 
-/-- **Lemma "Placements"** for the tiles `Q`, `J` read in chart two and the standard sources
+/-- **Lemma 9.8** for the tiles `Q`, `J` read in chart two and the standard sources
 `P`, `Q`: every such leaf is a placed grid part inside the part of its tile (with a raised
 corner of the base source at `q = 0`). -/
 theorem placementPart_two_std_in : PlacementPart (fun t => ¬ ChartOneType t) StdType := by

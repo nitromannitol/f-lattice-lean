@@ -2,7 +2,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
-/-! Task 53, item 2 (covering reduction), section 13: polynomial facet inequalities of the even child (`X = 2P + Q`, `μ_X = 1`).
+/-! Polynomial facet inequalities of the even child (`X = 2P + Q`, `μ_X = 1`).
 
 Each lemma is a fact about the admissible pairs `P = (d, n)` (odd, `d + n` odd) and `Q = (e, r)` (even, `e + r` even) with
 `d r − n e = ±1`. Hypothesis `3 ≤ d` excludes the single family `P = (2,1)` (the exceptional family of HAND_THEOREM §2), for which the

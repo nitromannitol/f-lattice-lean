@@ -2,7 +2,7 @@ import FLatticePaper.Section9.IdentMeet
 import FLatticePaper.Section9.IdentMeetBase
 import FLatticePaper.Section9.IdentMeetCorr
 
-/-! # The leaves meet at every physical nonbase word (fl-a 1015–1042)
+/-! # The leaves meet at every physical nonbase word (the proof of Proposition 9.2)
 
 The cases by tile type and last letter: the standard tiles without correction
 (`Meet.meet_P_plain`, `Meet.meet_Q_plain`), the alternate tiles without correction after a nonbase

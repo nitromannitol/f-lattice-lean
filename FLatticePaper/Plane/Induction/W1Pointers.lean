@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.SheetMinRank
 import FLatticePaper.Plane.Induction.Potentials
 import FLatticePaper.Plane.Induction.W1Exit
 
-/-! Task 62 (1): the §5 pointers from the sheet policies, and the tie consequences (W1_CONSTRUCTOR §5).
+/-! The §5 pointers from the sheet policies, and the tie consequences (W1_CONSTRUCTOR §5).
 
 * Translation by an even vector and reflection about an even centre commute with the input pairs (`incomingNeg`, `incomingPos`),
   so the laplacian and the quota transfer (`laplacian_translate`, `laplacian_reflect`, `reflect_quota`, `translate_quota`).

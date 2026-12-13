@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ChartPeriods
 import FLatticePaper.Plane.Induction.Q3VStar
 import FLatticePaper.Plane.Induction.W1MSheet
 
-/-! Task 72 / Q31 step 2, P3: the two sheet offers at the shifted point `z + X`.
+/-! The two sheet offers at the shifted point `z + X`.
 
 `X = U_p = Upar word` in phase 0 (ε = −1) and `X = U_q` in phase 1 (ε = 1). With `Fp = FqW word` (the quarter-turned conjugate field):
 * phase 0: `A(z + U_p) = Fp(z − U_q)` and `C(z + U_p) = Fp(z − V_q) + a_q·z + 2 + sheetConstant`;

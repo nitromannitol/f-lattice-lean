@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.ComparisonEmpty
 import FLatticePaper.Plane.ThresholdMinimum
 import FLatticePaper.Rank
 
-/-! # Task 80: a global burning rank of the sheet minimum M, from the two constrained ranks (lead, task 79 option (i))
+/-! # A global burning rank of the sheet minimum M, from the two constrained ranks
 
 `sheetMin_burningRank_of_chain` is the proof of `sheetMin_binary_recurrent_of_chain` with its final step replaced: the burning rank of
 `M = thresholdMin A C 0` is `leftThresholdRank` (gap, then the winning sheet's rank), from `isBurningRank_leftThreshold`. A global
@@ -42,7 +42,7 @@ theorem squareClauses_of_burning {F : Field} {β : Type*} [LinearOrder β] {R : 
     have h2 := hmin _ hk
     exact absurd h2 (not_le.mpr h1)
 
-/-- **A global strict AND-OR rank gives the satisfying selection** (task 80): from `IsBurningRank`, choose at each white an input of
+/-- **A global strict AND-OR rank gives the satisfying selection**: from `IsBurningRank`, choose at each white an input of
 smaller rank; the square clauses hold by `squareClauses_of_burning`. -/
 theorem hasSat_of_burning {F : Field} {β : Type*} [LinearOrder β] (R : Site → β) (h : IsBurningRank F R) :
     HasSatSelection F := by
@@ -68,7 +68,7 @@ theorem hasSat_of_burning {F : Field} {β : Type*} [LinearOrder β] (R : Site �
   exact ⟨sel, fun c hc => (hsel c hc).1, fun a b =>
     squareClauses_of_burning hbin hblack (fun c hc => hsel c hc) a b⟩
 
-/-- **The global burning rank of the sheet minimum** (task 80): the chain proof of `sheetMin_binary_recurrent_of_chain`, ending with the
+/-- **The global burning rank of the sheet minimum**: the chain proof of `sheetMin_binary_recurrent_of_chain`, ending with the
 combined rank `leftThresholdRank` of `M = thresholdMin A C 0`. -/
 theorem sheetMin_burningRank_of_chain {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hG : (frameAt (conjWord word)).Packet (standardField (conjWord word)))
@@ -144,7 +144,7 @@ theorem sheetMin_burningRank_of_chain {word : Word} (h : ∃ x ∈ word, x ≠ D
   rw [← (frameAt word).sheetMin_eq_thresholdMin] at hburn
   exact ⟨_, hburn⟩
 
-/-- **The satisfying selection of the sheet minimum from the conjugate's strong estimates** (task 80): the constrained ranks of `A` and `C`
+/-- **The satisfying selection of the sheet minimum from the conjugate's strong estimates**: the constrained ranks of `A` and `C`
 (`constrainedRank_of_variant`, as in `sheetMin_recurrent_of_strong`) give a global burning rank of `M`, hence `HasSatSelection M`. -/
 theorem sheetMin_hasSat_of_strong {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) :

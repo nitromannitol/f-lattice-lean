@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.Sheets
 
-/-! Task 25: the written steps behind (I1) and (I2).
+/-! The written steps behind (I1) and (I2).
 
 * (I1) root values, H_SOURCE_ANCESTRAL_CLOSURE §2-3. For eps = -1 (archive W0; `W = (1 + eps)/2 = 0`), the calibration
   at H_0 = (1, 0) and H_1 = (2, y), y in {0, 1, 2}, gives `C = h0` and `A = 0`, so `Psi = h0` there:

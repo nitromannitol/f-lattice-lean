@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.BinaryWords
 import FLatticePaper.Farey.Rotation
 
-/-! Task 51 (clause (b) from the fix of Q9): the letter counts of the zero-one words of a standard tile.
+/-! The letter counts of the zero-one words of a standard tile.
 
 For a word `u` with parent registers `P = parentsAt u` and quad `Q = quadAt [] u`, the increment sums of the four strings of the
 fix are fixed by the fractions `P.current .odd`, `P.current .even` (the child fractions) and the parents `P.odd`, `P.even`:

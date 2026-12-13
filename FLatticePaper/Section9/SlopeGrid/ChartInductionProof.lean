@@ -7,7 +7,7 @@ import FLatticePaper.Section9.SlopeGrid.ChartReadings
 import FLatticePaper.Section9.SlopeGrid.ChartSlope
 import FLatticePaper.Section9.SlopeGrid.ChartWordNums
 
-/-! # The rectangle induction (fl-a 523–537, 712–731)
+/-! # The rectangle induction (Section 9.5, the proof of Lemma 9.4)
 
 Strong induction on the length of a physical word `w`, in both charts at once. Base words `3^k`
 (and their turns `2^k`) are the base case. At a nonbase word `v δ 3^N` the overlap clause comes

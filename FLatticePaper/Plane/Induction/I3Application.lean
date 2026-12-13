@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.ChainReflection
 import FLatticePaper.Plane.Induction.SheetMinFromConj
 import FLatticePaper.Plane.Induction.WordInduction
 
-/-! Task 38: the I3 application at the earlier word, and the bridge to the sheet potential `Ξ`.
+/-! The I3 application at the earlier word, and the bridge to the sheet potential `Ξ`.
 
 * `i3_chainPotential_unit_of_frame`: for a child frame, a packet `G` and a phase `η ∈ {1, −1}`, the chain potential
   `Φ_η = G − chainSheet_η` has unit increments on every edge, from the unit slip and price of `G`, the no-cross price stars,

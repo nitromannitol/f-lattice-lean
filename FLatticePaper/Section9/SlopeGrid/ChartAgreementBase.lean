@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.ChartRect
 
-/-! # Agreement of the pieces of the rectangle rule: the tools (fl-a 541–620)
+/-! # Agreement of the pieces of the rectangle rule: the tools (Section 9.5)
 
 Readings of the pieces on their sides (all sides are axes of the standards), the strip on its
 axis columns and rows, the overlap rectangle, the merged pieces (the bottom row `P_0 … P_N` as one

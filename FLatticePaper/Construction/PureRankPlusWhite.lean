@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.PureRankPlus
 
 /-!
-# The plus retained edges, the plus rank family and the Q_plus gate (task 118, W1 base)
+# The plus retained edges, the plus rank family and the Q_plus gate
 
 `RetainedP` is the retained-edge predicate of the plus rule: the parity-axis condition, and either no white, or a free
 alias translate whose plus prescription `prescribedPlus` is the direction, or a corner hit. It differs from `Retained`

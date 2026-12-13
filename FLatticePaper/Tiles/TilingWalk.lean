@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.AlmostTiling
 
-/-! Task 32, part 1: the directed edges of a walk in `F_2`, and how they behave under concatenation, translation, reversal
+/-! The directed edges of a walk in `F_2`, and how they behave under concatenation, translation, reversal
 and the inverse `hat`. For the boundary word `w₁ * w₂ * ŵ₁ * ŵ₂` of `prop:tiling_criteria` the edge list splits into four
 pieces, two of them translates of the walks of `w₁`, `w₂` and two of them reversed translates. This is the algebraic core of
 the tiling argument (the cancellation of the boundary edges of the translates in pairs). -/

@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.PairNominal
 
-/-! Task 53, item 2 (covering reduction), section 2: the window functionals of a parent on the child's periods.
+/-! The window functionals of a parent on the child's periods.
 
 A fraction `(n, d)` (num, den) has the window functionals `t(v) = n v₁ − d v₂` and `s(v) = (d + n) v₁ + (d − n) v₂` (the
 `tCo`, `sCo` of the window). For a parent `P = (d_P, n_P)` and `Q = (d_Q, n_Q)` the child vector is `X = mP + Q`, and the

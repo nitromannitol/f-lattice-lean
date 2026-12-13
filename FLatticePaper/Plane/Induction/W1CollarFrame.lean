@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.W1Exit
 import FLatticePaper.Plane.Induction.VArcLongitudinal
 import FLatticePaper.Plane.Induction.Potentials
 
-/-! # Task 90 (hsq): the off-collar lemma in the frame's own sets
+/-! # The off-collar lemma in the frame's own sets
 
 The frame's free sets `freeH`, `freeV` (`S3FreeBoundary`) are the bottom and left arcs of the closed polygon. The collar of a site is the set
 of strict sites within Chebyshev distance one of a vertex of `freeH`, `freeV`, `freeH + V` (top) or `freeV + U` (right), with the deck
@@ -78,7 +78,7 @@ theorem collarFrame_iff (frame : ChildFrame) (z : Site) :
     · rw [eU v]
       exact Or.inr (Or.inr (Or.inr ((freeV_iff frame _).2 h3)))
 
-/-- **The off-collar lemma for a child frame** (task 90): a strict site of the frame outside its collar has every corner of a unit square
+/-- **The off-collar lemma for a child frame**: a strict site of the frame outside its collar has every corner of a unit square
 through it strict, for a child with `3 ≤ num`. -/
 theorem strict_corners_of_not_collar (frame : ChildFrame) (hn3 : 3 ≤ frame.child.num) (z : Site)
     (hs : frame.openRect z) (hc : ¬ CollarFrame frame z) (w : Site)

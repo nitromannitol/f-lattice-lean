@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosLaplacianTile
 import FLatticePaper.Construction.LadderCoverage
 
-/-! Every site of the twos plane has a native lattice copy (task 72). The raw cover of the odd ladder
+/-! Every site of the twos plane has a native lattice copy. The raw cover of the odd ladder
 (`ladderOdd_raw_cover`) covers the quarter turn of the site by a raw site, and the quarter turn carries the twos period lattice
 `⟨U, V⟩` onto the ladder deck (`L U = (1-a, a+1)` is the transverse, `L V = -(2a, 2)` minus the kernel). The native box is exactly
 the set of points whose quarter turn is raw (`nativeT_rot_raw`, and its converse below). -/

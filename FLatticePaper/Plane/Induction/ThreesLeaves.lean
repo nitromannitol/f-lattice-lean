@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.ThreesMidpoint
 import FLatticePaper.Plane.Induction.EvenStep
 
-/-! Task 53 (hbaseThree), step 2: the nine neighbour cases of the reciprocal second difference, the dispatcher
+/-! The nine neighbour cases of the reciprocal second difference, the dispatcher
 `threes_step`, and the base identity `threes_alternate` (the midpoint of the reciprocal field of `3^k` is the explicit base
 alternate). Each case is a separate lemma so that every declaration stays within the default heartbeat budget. -/
 

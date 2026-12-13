@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.MissingSites
 
-/-! Axioms of the missing-site bookkeeping (task 44, step 1). -/
+/-! Axioms of the missing-site bookkeeping. -/
 
 #print axioms FLatticePaper.Construction.MissingSites.missing_iff
 #print axioms FLatticePaper.Construction.MissingSites.missing_iff_of_sdiff

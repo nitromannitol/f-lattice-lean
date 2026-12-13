@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.ChartWordNums
 
-/-! # Normalization of the four tiles, the child and the strip (fl-a 406–425, 466–482, 504–511)
+/-! # Normalization of the four tiles, the child and the strip (the proof of Lemma 9.3, Section 9.5)
 
 In either chart the normalized profiles of `P, Q, H, J` are the native ones for `e = 1` and the
 native ones reflected through `L₀` minus the allowed multiple `M y` for `e = -1`; the grid
@@ -444,7 +444,7 @@ theorem normLinkJ_of {T : TileNums} (ha : T.a ≠ 0) (he : T.e = 1 ∨ T.e = -1)
 
 variable (w : Word)
 
-/-- **Normalization of `P`** (fl-a 406–425): for `e = -1` the native grid reflected through
+/-- **Normalization of `P`** (the proof of Lemma 9.3): for `e = -1` the native grid reflected through
 `2a` minus `2 w y`. -/
 theorem normLinkP : NormLinkP r w :=
   normLinkP_of hr (tileNums_a_pos r w).ne' (tileNums_e_cases r w) (tileNums_r_dvd_two_a w hr)
@@ -463,7 +463,7 @@ theorem normLinkH : NormLinkH r w :=
     (tileNums_s_dvd_reflQ w hr) (admissible_normH hr w)
 
 /-- **Normalization of `J`**: for `e = -1` the native grid reflected through `2a - q` minus
-`(2 w - f) y` (fl-a 406–410), using `w_a q - a w_q = e`. -/
+`(2 w - f) y` (the proof of Lemma 9.3), using `w_a q - a w_q = e`. -/
 theorem normLinkJ : NormLinkJ r w :=
   normLinkJ_of hr (tileNums_a_pos r w).ne' (tileNums_e_cases r w) (tileNums_det_a r w)
     (tileNums_r_dvd_two_a_sub w hr) (tileNums_s_dvd_reflJ w hr) (admissible_normJ hr w)
@@ -594,14 +594,14 @@ theorem rectData_ell_c_zero {r : ℕ} :
   push_cast
   linear_combination hdet
 
-/-- **The child of `P`** (fl-a 466–478): the child's grid is the normalized `P` of the chart
+/-- **The child of `P`** (Section 9.5): the child's grid is the normalized `P` of the chart
 word read at `(x + c, y)` minus `d y`, by `b c - a d = 1`. -/
 theorem childLinkP {r : ℕ} (hr : r = 1 ∨ r = 2) : ChildLinkP r v one N :=
   childLinkP_of hr rfl (rectData_h_zero r v one N) (rectData_ell_zero r v one N)
     (rectData_ell_c_zero v one N) (rectData_r_dvd_c v one N hr 0)
     (rectData_s_dvd_d v one N hr 0) (tileNums_a_pos r _).ne'
 
-/-- **The child of `H`** (fl-a 466–478): the child's grid is the normalized `H` of the chart
+/-- **The child of `H`** (Section 9.5): the child's grid is the normalized `H` of the chart
 word. -/
 theorem childLinkH (r : ℕ) : ChildLinkH r v one N := by
   dsimp only [ChildLinkH]
@@ -620,7 +620,7 @@ theorem rectData_b_origin (r : ℕ) (eps : ℕ) :
     tileNums, chartPair_snd]
   ring
 
-/-- **The strip** (fl-a 504–511): `J_*` is the normalized `J` of `v` (with the sign of `v`) at
+/-- **The strip** (Section 9.5): `J_*` is the normalized `J` of `v` (with the sign of `v`) at
 `(2a - x, y - a)` plus `b x + 2b (y - a) - 1` for `δ = 1`, at `(x, y - q)` plus `f x` for
 `δ = 2`. -/
 theorem argsLink {r : ℕ} (hr : r = 1 ∨ r = 2) (eps : ℕ) : ArgsLink r v one N eps :=
@@ -632,7 +632,7 @@ end Child
 
 /-! ### Reflection of a standard -/
 
-/-- **Reflection of a standard** (fl-a 479–482): reflecting `R_{u,w}` on the width `μ u`
+/-- **Reflection of a standard** (Section 9.5): reflecting `R_{u,w}` on the width `μ u`
 negates the slope and adds `μ w y`, when `r ∣ μ u` and the multiple `μ w` is allowed. -/
 theorem stdReflect {r : ℕ} (hr : r = 1 ∨ r = 2) {u w μ : ℤ} (hu : u ≠ 0)
     (hμu : (r : ℤ) ∣ μ * u) (hμw : (vUnit r : ℤ) ∣ μ * w) : StdReflect r u w μ := by

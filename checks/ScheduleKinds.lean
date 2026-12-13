@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.ScheduleKinds
 
-/-! Axioms of the schedule-kind check (task 36): the evaluator's step is the table of lemma:global_odometers for every
+/-! Axioms of the schedule-kind check: the evaluator's step is the table `tableKind` for every
 state and every last digit, and the shapes of the schedules for every word. -/
 
 #print axioms FLatticePaper.Construction.nextRegisters_eq_tableRegisters

@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.SiteMaskStair
 import FLatticePaper.Tiles.SiteCoversNear
 
-/-! Task 53, item 1: the near-one even doubled ladder `M4`, `nladderN (2k + 2) = H_{⟨2k + 1, 2k + 3⟩}` for `k ≥ 1`.
+/-! The near-one even doubled ladder `M4`, `nladderN (2k + 2) = H_{⟨2k + 1, 2k + 3⟩}` for `k ≥ 1`.
 
 Window: with `d = 2k + 2` and the shift `(0, −1)` of `nladderN`, the sites are `Apart ∨ Bpart ∨ Cpart ∨ Dpart`, minus the exclusions
 `Excl`. For `X = ⟨2k + 1, 2k + 3⟩` the type is even: `μ = 1`, `T = 8k² + 24k + 14`, `t = (2k+1) x − (2k+3) y`, `s = (4k+4) x + 2 y`;

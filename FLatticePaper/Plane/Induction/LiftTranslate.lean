@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.PriceReflect
 
-/-! Task 72 / Q31 psi (i): the jump is additive along the parent deck vector.
+/-! The jump is additive along the parent deck vector.
 
 `psi_tip_shift` gives `ψ(x + V_p) = ψ(x) + 1` for `ψ(x) = Fp(x + uq) − Fp(x)` and `V_p = tipVertex`. By integer induction,
 `ψ(x + k V_p) = ψ(x) + k` for every `k ∈ ℤ`. This is the translation step of the lift `ψ(z) = ⌈j/r⌉`: a site of the same

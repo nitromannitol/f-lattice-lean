@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.TilingCount
 
-/-! Task 32, part 4: the cell counts of a tile are constant on the cosets of the lattice, given the boundary edge balance.
+/-! The cell counts of a tile are constant on the cosets of the lattice, given the boundary edge balance.
 
 The balance `edgeCount N T Q D = edgeCount N T (Q + [D]) (-D)` is a hypothesis here (it is proved from the boundary word in
 `TilingCriteria`). For the two unit steps `1` and `i`, a cell `t` of coset `Q` either has its right (or upper) neighbour in `T`

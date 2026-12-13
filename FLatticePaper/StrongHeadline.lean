@@ -7,7 +7,7 @@ import FLatticePaper.Plane.Induction.StrongBridge
 import FLatticePaper.Plane.Induction.TieReduce
 import FLatticePaper.Plane.Induction.StrongCoreDef
 
-/-! Task 39, step 1: the odometers theorem from the strong estimates of the conjugate words.
+/-! The odometers theorem from the strong estimates of the conjugate words.
 
 The sheet inputs `SheetLocalInputs w` at a proper word `w` (not a power of two) follow from `StrongEstimates (conjWord w)` by
 `i3_sheetLocalInputs_of_strong`, so the headline needs the strong estimates of the earlier word in place of the sheet inputs. -/
@@ -31,7 +31,7 @@ theorem odometersTheorem_of_strong
   odometersTheorem_of_nearOne_unconditional hstar
     (fun word hw hn => Induction.i3_sheetLocalInputs_of_strong hw (hstrong word hw hn)) harc hodd hbulk
 
-/-- **The odometers theorem from the producer** (task 39): at every proper word that is not a power of two, the strong estimates
+/-- **The odometers theorem from the producer**: at every proper word that is not a power of two, the strong estimates
 of the conjugate word are the packet of its standard field together with the open part `StrongProducer`. -/
 theorem odometersTheorem_of_producer
     (hpk : ∀ word : Word, (∃ x ∈ word, x ≠ .three) → ¬ Induction.IsTwoPow word →
@@ -49,7 +49,7 @@ theorem odometersTheorem_of_producer
   odometersTheorem_of_strong
     (fun word hw hn => Induction.StrongEstimates.of_producer (hpk word hw hn) (hprod word hw hn)) hstar harc hodd hbulk
 
-/-- **The odometers theorem from the residual** (task 40): the strong estimates of every word follow from the pure words, the
+/-- **The odometers theorem from the residual**: the strong estimates of every word follow from the pure words, the
 two-powers and the residual at every proper non-two-power word, by the word induction. -/
 theorem odometersTheorem_of_residual
     (hpure : ∀ k : ℕ, Induction.StrongEstimates (List.replicate k Digit.three))
@@ -67,7 +67,7 @@ theorem odometersTheorem_of_residual
     (fun word _ _ => Induction.strongEstimates_of_all hpure htwo hres hstar harc (Induction.conjWord word))
     hstar harc hodd hbulk
 
-/-- **The odometers theorem from the named base inputs** (task 41): the base words `3^k` and `2^(k+1)` need only their slip
+/-- **The odometers theorem from the named base inputs**: the base words `3^k` and `2^(k+1)` need only their slip
 fields and their residual; their packets are proved. -/
 theorem odometersTheorem_of_base
     (hpureSlip : ∀ k : ℕ, Induction.BaseSlip (List.replicate k Digit.three))
@@ -100,7 +100,7 @@ theorem starEstimates_of_strong {word : Word} (hS : StrongCore word)
   exact ⟨hS.F1_unitSlip, hS.F1_noSlipSaddle, rank, hrank⟩
 
 
-/-- **The odometers theorem from the named base inputs and the residuals, with no star-zone or arc inputs** (task 50): the base
+/-- **The odometers theorem from the named base inputs and the residuals, with no star-zone or arc inputs**: the base
 words `3^k` and `2^(k+1)` need only their slip fields and residuals; the strong estimates of every word follow by the word
 induction (`strongEstimates_of_residual_all`), and the star estimates come from the strong estimates with the odd black
 no-rise and the S3 inputs. -/
@@ -122,7 +122,7 @@ theorem odometersTheorem_of_strongResidual
   exact odometersTheorem_of_packets_twos (fun word _ => (hE word).packet)
     (fun word hw hn => starEstimates_of_strong (hE word) (hodd word hw hn) (hbulk word hw hn))
 
-/-- **`theorem:hyperbola` from the strong headline** (task 50): the hyperbola boundary, with no star-zone or arc inputs. -/
+/-- **`theorem:hyperbola` from the strong headline**: the hyperbola boundary, with no star-zone or arc inputs. -/
 theorem hyperbola_of_strongResidual
     (hpureSlip : ∀ k : ℕ, Induction.BaseSlip (List.replicate k Digit.three))
     (hpureRes : ∀ k : ℕ, Induction.StrongResidual (List.replicate k Digit.three))
@@ -138,7 +138,7 @@ theorem hyperbola_of_strongResidual
   hyperbola_of_odometersTheorem
     (odometersTheorem_of_strongResidual hpureSlip hpureRes htwoSlip htwoRes hres hodd hbulk) t ht hu
 
-/-- **`theorem:circle_packing` from the strong headline** (task 50): the integer superharmonic matrices, with no star-zone or
+/-- **`theorem:circle_packing` from the strong headline**: the integer superharmonic matrices, with no star-zone or
 arc inputs. -/
 theorem circlePacking_of_strongResidual
     (hpureSlip : ∀ k : ℕ, Induction.BaseSlip (List.replicate k Digit.three))
@@ -155,7 +155,7 @@ theorem circlePacking_of_strongResidual
   circlePacking_of_odometersTheorem
     (odometersTheorem_of_strongResidual hpureSlip hpureRes htwoSlip htwoRes hres hodd hbulk) matrix
 
-/-- **The odometers theorem with the odd black no-rise discharged** (task 70): the odd black no-rise at each proper word is
+/-- **The odometers theorem with the odd black no-rise discharged**: the odd black no-rise at each proper word is
 `oddBlackNoRise_of_narrow`, from the conjugate's policy and the two narrowed tie leaves; the rest as in
 `odometersTheorem_of_strongResidual`. -/
 theorem odometersTheorem_of_policy
@@ -191,7 +191,7 @@ theorem odometersTheorem_of_policy
     exact Induction.oddBlackNoRise_of_narrow hw (hE (conjWord word)) P (hResP word hw hn) (hResN word hw hn)
   exact odometersTheorem_of_strongResidual hpureSlip hpureRes htwoSlip htwoRes hres hodd hbulk
 
-/-- **`theorem:hyperbola` from the policy headline** (task 70). -/
+/-- **`theorem:hyperbola` from the policy headline**. -/
 theorem hyperbola_of_policy
     (hpureSlip : ∀ k : ℕ, Induction.BaseSlip (List.replicate k Digit.three))
     (hpureRes : ∀ k : ℕ, Induction.StrongResidual (List.replicate k Digit.three))
@@ -218,7 +218,7 @@ theorem hyperbola_of_policy
   hyperbola_of_odometersTheorem
     (odometersTheorem_of_policy hpureSlip hpureRes htwoSlip htwoRes hres hpol hResP hResN hbulk) t ht hu
 
-/-- **`theorem:circle_packing` from the policy headline** (task 70). -/
+/-- **`theorem:circle_packing` from the policy headline**. -/
 theorem circlePacking_of_policy
     (hpureSlip : ∀ k : ℕ, Induction.BaseSlip (List.replicate k Digit.three))
     (hpureRes : ∀ k : ℕ, Induction.StrongResidual (List.replicate k Digit.three))

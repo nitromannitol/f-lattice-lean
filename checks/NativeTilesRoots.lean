@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.Native
 import Mathlib.Data.Finset.Sort
 
-/-! Task 34, part 2: the constructor's tiles for the words beginning with `2` or `3` (length at most 4).
+/-! The constructor's tiles for the words beginning with `2` or `3` (length at most 4).
 
 The evaluator starts a word from its leading run of twos (or threes) as a base run (`splitInitial`), so a word beginning with
 `2^k` or `3^k` is evaluated from the base state of that run, and its remaining letters are stepped from there. The roots are

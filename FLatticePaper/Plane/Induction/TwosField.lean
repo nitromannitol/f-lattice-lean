@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.BaseCases
 import FLatticePaper.Plane.Induction.StandardField
 
-/-! Task 28: the standard field of the twos family `2^(k+1)`.
+/-! The standard field of the twos family `2^(k+1)`.
 
 * The conjugate of `2^(k+1)` is the threes word `3^k`: `oddBirthPrefix (2^(k+1)) = 2^k` and the swap exchanges 2 and 3.
   So the standard field of `2^(k+1)` is the sewn sheet minimum of the quarter turn of the reciprocal field `reciprocalField k`

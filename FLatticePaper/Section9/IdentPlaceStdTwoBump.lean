@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.IdentPlaceStdTwoPieces
 
-/-! # Placements in chart two with standard sources: the raised corners (fl-a 515–518, 788)
+/-! # Placements in chart two with standard sources: the raised corners (Section 9.5, Lemma 9.7)
 
 At `q = 0` (the words `v ∈ 3^*`) the rectangle rule of chart two raises a corner of `F_*`
 (`δ = 1`) or of `P_0` (`δ = 2`). The source of that piece is then the base word `v`, and the

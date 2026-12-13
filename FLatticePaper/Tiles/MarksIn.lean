@@ -4,7 +4,7 @@ import FLatticePaper.Tiles.SiteLowLeft
 import FLatticePaper.Tiles.SiteSourcesAll
 import FLatticePaper.Tiles.StandardHalfTurn
 
-/-! Task 53, marksIn: the marked sites of every standard tile lie in the tile.
+/-! The marked sites of every standard tile lie in the tile.
 
 `markedSites T wh vw` is the forward horizontal string of `wh` at `c(T) = (0,0)`, the reversed vertical string of `vw` shifted by
 `(-1,-1)`, and the half-turn images of both. The horizontal sites lie in the tile by `BaseInvariant.horizontal_marks`, the vertical

@@ -1,8 +1,8 @@
 import FLatticePaper.Plane.Induction.EvenStep
 import FLatticePaper.Plane.Induction.OddStep
 
-/-! The plane facts of the even alternate `ĝ = roundedMidpoint g (g(· + σ))` of a standard field `g` (global_recurrence.tex,
-the alternate odometer). `odometersTheoremAt_of_standard` proves these internally; here they are exposed one by one: the
+/-! The plane facts of the even alternate `ĝ = roundedMidpoint g (g(· + σ))` of a standard field `g` (the
+alternate odometer). `odometersTheoremAt_of_standard` proves these internally; here they are exposed one by one: the
 periods (`eq:periodicity`), the quadratic growth, the binary Laplacian, superharmonicity and recurrence, and the
 non-integer-affine difference from the standard field. -/
 

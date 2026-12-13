@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.NeighbourDrop
 
-/-! Checks for task 72 (the neighbour zero and the regular H drop): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.Induction.evenSite_add_vec_iff' depends on axioms: [propext, Quot.sound]
 -/

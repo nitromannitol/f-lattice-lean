@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.RowInterval
 import FLatticePaper.Tiles.RowChain
 
-/-! Task 53, step 2 (row-chain route): a tile whose boundary word is `w1 * w2 * hat(rev w1) * hat(rev w2)` with
+/-! A tile whose boundary word is `w1 * w2 * hat(rev w1) * hat(rev w2)` with
 `w1` in `{1, i}` and `w2` in `{i, -1}` is a row chain as soon as the two end columns of its rows satisfy a finite set of
 inequalities. The rows of the tile are the intervals `[arcLeft b, arcRight b)` (`mem_iff_interval`); the row-chain
 properties then reduce to the inequalities: each row is nonempty, and consecutive rows overlap. Numerically (`scripts/arcs.py`)

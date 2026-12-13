@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.VArcOffers
 import FLatticePaper.Plane.Induction.ZoneI1
 import FLatticePaper.Plane.Induction.ClippedCore
 
-/-! Task 72 / Q31 step 2, P4 for the even roots: the parent strip identity `Fp = h0`.
+/-! The parent strip identity `Fp = h0`.
 
 `quarterTurnField_eq_harmonic_of_sp` gives `FqW word y = harmonicGrid y` on the parent `s_p` strip `[1 − 2D, 2r − 1]`. For an even native
 V site `z = (x, j)` with `0 ≤ s(z) ≤ 2n` (the even window) and `0 ≤ j ≤ L − 2`, `RootClassify.even_sp_range` puts `s_p(z)` in `[0, 2N]`, and

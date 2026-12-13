@@ -1,6 +1,6 @@
 import FLatticePaper.CanonicalHeadline
 
-/-! Checks for task 71: the producing direction from the canonical signed policy to `OldPolicyData`, and the headline restated with
+/-! The producing direction from the canonical signed policy to `OldPolicyData`, and the headline restated with
 `CanonicalSignedPolicy` at proper words. Each `#guard_msgs` fails unless the axioms are exactly the standard three. -/
 /--
 info: 'FLatticePaper.Induction.laplacian_eq_zero_of_unseeded_forced' depends on axioms: [propext, Quot.sound]

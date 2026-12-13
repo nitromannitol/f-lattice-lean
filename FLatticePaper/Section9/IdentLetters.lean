@@ -2,15 +2,15 @@ import FLatticePaper.Section9.IdentStatements
 import FLatticePaper.Section9.IdentTransport
 import FLatticePaper.Tiles.JointFamilyPaper
 
-/-! # The end letters (fl-a 1052–1066)
+/-! # The end letters (the proof of Proposition 9.2)
 
 At a nonbase physical word the leaves without a source are the letters `T_{0/1}` placed as the
 bridge of an odd L-correction after `3^j` (chart two at `2^j 3^m`: `W = (1,1)`, `F_*` are the end
 letters). The first head of the same L-correction is the physical even alternate `H` of the base
 word `3^(j-1)` with its upper right corner increased, placed by a translation (sign `-`) or a
 reversal (sign `+`) of the grid. Under this placement the six sites of the letter go to the
-extra rectangle `[d, d + 2] × [0, 2]` of Lemma "Base readings" (`BaseExtraH`), where the part of
-`H` determines `F = y`. Transported to the child (fl-a 735–741), this gives the readings of the
+extra rectangle `[d, d + 2] × [0, 2]` of Lemma 9.7 (`BaseExtraH`), where the part of
+`H` determines `F = y`. Transported to the child (Lemma 9.5), this gives the readings of the
 letter up to a constant.
 
 `LetterHeadBump` states the placement of the bumped `H` next to each letter; from it and the base
@@ -29,7 +29,7 @@ def BumpPlacedIn (w : Word) (t : TileType) (u : Word) (P : Placement) : Prop :=
     physGrid w t (P.cell c).1 (P.cell c).2 =
       P.grid (bump (1, 1) (physGrid u .H)) (P.cell c).1 (P.cell c).2
 
-/-- **The heads next to the end letters** (fl-a 1052–1066): every leaf without a source is a
+/-- **The heads next to the end letters** (the proof of Proposition 9.2): every leaf without a source is a
 copy of `T_{0/1}`, and next to it the even alternate `H` of a base word `3^k` with its upper
 right corner increased is placed inside the part of the child: by a translation with the
 letter at `(d + 1, 0)` and the same gradient, or by a reversal with the letter at
@@ -144,7 +144,7 @@ private theorem leafDetermined_of_bump (hB : BaseReadingsStatement)
       Prod.snd_neg]
     linear_combination hr + hv2
 
-/-- **The end letters** (fl-a 1052–1066), given the placement of the bumped heads: the part of
+/-- **The end letters** (the proof of Proposition 9.2), given the placement of the bumped heads: the part of
 the child determines the readings of every leaf without a source. -/
 theorem letterStatement_of_head (hB : BaseReadingsStatement) (hH : LetterHeadBump) :
     LetterStatement := by

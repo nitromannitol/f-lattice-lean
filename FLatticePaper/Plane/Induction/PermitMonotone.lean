@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.AlternateMidpoint
 
-/-! A rank for a smaller permit relation is a rank for a larger one (task 34, part (i)).
+/-! A rank for a smaller permit relation is a rank for a larger one.
 
 The archive's strict-rank policy keeps both inputs at a black site and one input at a white site, the chosen one being
 a lower input whose slip increment is nonpositive ("D is nonincreasing on every kept edge", STRONG_PRICE section 1/

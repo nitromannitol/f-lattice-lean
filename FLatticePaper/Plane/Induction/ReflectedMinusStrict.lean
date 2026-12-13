@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.ReflectWitness
 import FLatticePaper.Plane.Induction.ReflectedStrict
 
 /-!
-# Strictness of the reflected plus rank along the policy edges with native targets, eta = -1 (task 118, W1 base)
+# Strictness of the reflected plus rank along the policy edges with native targets, eta = -1
 
 The sign-`-1` analogue of `ReflectedStrict`. For a native centre `y` and a `-1`-policy edge `y → y + e` with native target,
 `R0minus` strictly decreases: `strict_native_minus` (the plus gate `qplus_gate` at the reflected source) with the retained

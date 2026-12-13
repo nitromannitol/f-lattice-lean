@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CollarBottomSquare
 
-/-! Checks for task 72 (hcollar, band (a), the bottom class): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.CollarBottomSquare.T_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

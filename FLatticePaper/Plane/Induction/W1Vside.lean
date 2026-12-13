@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.W1Hc
 import FLatticePaper.Plane.Induction.W1Constructor
 
-/-! Task 53, W1 section 2, the V side: the parent s-coordinate of the V-side query lies in the parent's h0 window.
+/-! The parent s-coordinate of the V-side query lies in the parent's h0 window.
 
 With `T t_p... ` the identities `T · s_p(r) = C s(r) + 2 ε t(r)` (`parent_transform_s`), the V-side collar ranges of
 W1_CONSTRUCTOR §2 (`even: L − T ≤ t ≤ 0, 2n < s ≤ 2L − 2`; `odd: d − T < t ≤ n − 2, L − 2 < s ≤ 3d + n − 2`) and the

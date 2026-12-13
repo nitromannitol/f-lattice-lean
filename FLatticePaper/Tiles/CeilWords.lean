@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteScope
 
-/-! Task 53, item 4 (the mechanical words of the standard tiles): the forward horizontal words are ceiling words.
+/-! The forward horizontal words are ceiling words.
 
 `CeilWord x k l` says: `x` has length `l`, and for every prefix of length `j ≤ l`, with `c` its number of `q`s, `l c − l < j k ≤ l c`,
 i.e. `c = ⌈j k / l⌉`. The Q9 cursor `b_j = ⌈N j / L⌉` is this property with `(k, l) = (N, L)`.

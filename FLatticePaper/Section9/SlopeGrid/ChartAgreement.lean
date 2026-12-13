@@ -2,7 +2,7 @@ import FLatticePaper.Section9.SlopeGrid.ChartAgreementPairsF
 import FLatticePaper.Section9.SlopeGrid.ChartAgreementPairsB
 import FLatticePaper.Section9.SlopeGrid.ChartAgreementPairsS
 
-/-! # Agreement of the pieces of the rectangle rule (fl-a 541–620)
+/-! # Agreement of the pieces of the rectangle rule (Section 9.5)
 
 The pieces of the rectangle rule agree modulo the periods: the readings of any two pieces at
 two points differing by periods differ by the increment of the child's profile. The pieces are
@@ -270,7 +270,7 @@ theorem agr_cover (hV : D.Valid) (hP : D.StdPeriodic) {P : Piece} (h : P ∈ D.p
 
 end RectData
 
-/-- **Agreement of the pieces** (fl-a 541–620): under the readings of the rectangle rule, the
+/-- **Agreement of the pieces** (Section 9.5): under the readings of the rectangle rule, the
 readings of any two pieces at two points that differ by periods differ by the increment of the
 child's profile. -/
 theorem agreementStatement : AgreementStatement := by

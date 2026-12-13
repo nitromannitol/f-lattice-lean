@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.TwosZeroStrip
 import FLatticePaper.Plane.Induction.TwosPriceE
 import FLatticePaper.Plane.Induction.W1ZeroStrip
 
-/-! Task 72 / twos base: the even zero line `zeroEvenLine` of `StrongResidual (2^(k+1))`, from `zeroEvenLine_field`.
+/-! The even zero line `zeroEvenLine` of `StrongResidual (2^(k+1))`, from `zeroEvenLine_field`.
 
 The odd seed `hseed` (`F w = harmonicGrid w` on the odd line `sGrade = 2 − 3·den + num`, i.e. `d x₁ + x₂ = −d−1` with `d = 2k+4`)
 reduces to one point, as in w2's `standardField_threes_harmonic_seed`:

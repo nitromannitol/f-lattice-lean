@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1SheetSquare
 
-/-! # Task 88: the three-step private square of a forcing square (the lead's nonfree hpar)
+/-! # The three-step private square of a forcing square (the lead's nonfree hpar)
 
 The top unit of an unseeded forced derivation of a white `c` is a unit square `Q ∋ c` whose other corners are black or white with an inside
 input in `Q` (`forced_top_unit`). Each corner of `Q` has exactly one input in `Q` (`square_corner_input`), so the inside inputs form the
@@ -87,7 +87,7 @@ theorem forced_top_unit {G : Field} {c o : Site} (h : ForcedEdge G (fun _ _ => F
   | @unit a b _ _ inside hc hw ho hout hin hforced => exact ⟨a, b, inside, hc, hw, ho, hout, hin, hforced⟩
 
 set_option maxHeartbeats 400000 in
-/-- **The three-step private square of a forcing square** (task 88). For an unseeded forced white `c` with the rejected input `o` (from
+/-- **The three-step private square of a forcing square**. For an unseeded forced white `c` with the rejected input `o` (from
 `ForcedEdge`), the quota, the forced edges retained, and the forced whites' uniqueness, the parent square data `ParentSquare` holds at `c`. -/
 theorem parentSquare_of_forced {G : Field} {R : Site → Site → Prop} {c o : Site}
     (hq : RetainQuota G R)

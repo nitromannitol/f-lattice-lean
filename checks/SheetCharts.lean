@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.SheetCharts
 
-/-! Checks for task 64 (Psi and the sheet chain; the first and adjacent charts; hT): standard axioms only. The named inputs
+/-! Standard axioms only. The named inputs
 of `noBlackPairRise_of_charts` (the cover, the exit leaf) are hypotheses, not axioms. -/
 #print axioms FLatticePaper.Induction.sheetDiff_eq_neg_chain
 #print axioms FLatticePaper.Induction.sheetDiff_unit

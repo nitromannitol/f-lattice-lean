@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosDrifts
 
-/-! Checks for task 72 (the twos base, drifts of the standard field of 2^(k+1)): the axioms are standard. -/
+/-! The axioms are standard. -/
 /--
 info: 'FLatticePaper.Induction.twos_slip_drift_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

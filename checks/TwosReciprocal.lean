@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosReciprocal
 
-/-! Checks for task 50, step 1: the explicit reduction formula of the reciprocal field. -/
+/-! The explicit reduction formula of the reciprocal field. -/
 
 #print axioms FLatticePaper.Induction.reciprocalField_spec
 #print axioms FLatticePaper.Induction.reciprocalField_reduction

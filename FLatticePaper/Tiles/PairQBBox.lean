@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.PairQAbox
 
-/-! Task 53, item 2 (covering reduction), section 8: the repeated `Q` cells of the group at `B = V_P` in the flag-true odd child.
+/-! The repeated `Q` cells of the group at `B = V_P` in the flag-true odd child.
 
 The nominal owner is the box `[0, β] × [α, 1]` of `Q` (flag-true, `δ = −1`). The two copies are `Q@V_P` (`z − V_P`) and
 `Q@V_P + Q` (`z − V_P − Q`). The split is the midpoint of the `u`-range, `u ≤ β/2` (first copy) and `u ≥ β/2` (second copy);

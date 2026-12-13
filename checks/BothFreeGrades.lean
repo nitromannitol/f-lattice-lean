@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.BothFreeGrades
 
-/-! Checks for task 72 / Q20 (BOTH_FREE §§1-3 grade lemmas): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.BothFreeGrades.tGrade_shiftσ' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

@@ -8,7 +8,7 @@ import FLatticePaper.Plane.Induction.Seams
 import FLatticePaper.Plane.QuarterTurn
 import FLatticePaper.Plane.OdometerTheorem
 
-/-! The variant of the local premises with restricted forts (task 27).
+/-! The variant of the local premises with restricted forts.
 
 `LocalPremises'` keeps every clause of `LocalPremises` except the two signed ranks of (I3). Each of those is replaced by
 the local permits `PermitLocal` and the absence of restricted forts `RestrictedNoFort`, for the same permit relation on

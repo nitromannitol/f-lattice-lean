@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.CeilWords
 import FLatticePaper.Tiles.SiteStrings
 
-/-! Task 53, item 4 (the vertical word): the reversed complement of a ceiling word is a ceiling word of the complementary slope.
+/-! The reversed complement of a ceiling word is a ceiling word of the complementary slope.
 
 For a word `x` of length `l` with `k` letters `q` (`CeilWord x k l`), the word `(x.map swapLetter).reverse` has length `l` and
 ceiling slope `(l − k)/l`: its prefix of length `j` has `j − k + qPrefix x (l − j)` letters `q`, and `l·Q − l < (l − j) k ≤ l·Q`

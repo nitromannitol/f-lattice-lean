@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.PassagePR
 import FLatticePaper.Plane.Induction.KMinBridge
 import FLatticePaper.Plane.Induction.TransferW1
 
-/-! # Task 103 (the passage): the white (forced) step of the minimum of `K₊`, `K₋`, with the acyclic price input
+/-! # The white (forced) step of the minimum of `K₊`, `K₋`, with the acyclic price input
 
 At a white point `z` of a fort `S` of `F = standardField word`, which is a minimum of `K_η` over `S`, the forced input `o` of an unseeded
 forced white (the unit proof of `ForcedEdge`) is an input of `z`, lies in `S` (both inputs of a white point of a fort are in the fort), and

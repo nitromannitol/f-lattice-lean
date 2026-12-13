@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W1Finite
 import FLatticePaper.Plane.Induction.W1MSheet
 import FLatticePaper.Plane.Induction.W1ForcedPhase
 
-/-! # Task 89 (3): the W1 step at a word (`W1Forced_step`)
+/-! # The W1 step at a word (`W1Forced_step`)
 
 The sheet minimum `M = MW word = min(A, C)` of the word's frame, with `Ψ = C − A` (so `Ψ = 0` exactly on the ties). The child arrows of §5:
 `A` on `Ψ ≥ 0` (where `M = A`), `C` on `Ψ < 0` (where `M = C`); at a tie `Ψ = 0` the arrow is the common arrow (`hagree_M_tie_of_inherited`
@@ -44,7 +44,7 @@ theorem sheetOut_input {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site 
   · exact FLatticePaper.W1ForcedPhase.pointerOf_input _ c
   · exact FLatticePaper.W1ForcedPhase.pointerOf_input _ c
 
-/-- **W1Forced_step** (task 89 (3)): from the strict-interior square data `hsq` of the sheet minimum, with the child arrows `sheetOut` and the
+/-- **W1Forced_step**: from the strict-interior square data `hsq` of the sheet minimum, with the child arrows `sheetOut` and the
 phase `Ψ`, the sheet minimum is forced on the strict interior of the word's child. -/
 theorem W1Forced_step {seed : Site → Site → Prop} (word : Word)
     (P : OldPolicyRanked (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps)

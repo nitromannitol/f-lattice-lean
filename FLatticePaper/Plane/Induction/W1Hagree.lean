@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.W1Pointers
 import FLatticePaper.Plane.Induction.W1ZeroPitch
 import FLatticePaper.Plane.Induction.ComparisonEmpty
 
-/-! # Task 79 (hagree): the zero-pitch rank of the conjugate policy, its transport to the sheets, and the C policy as a reflection
+/-! # The zero-pitch rank of the conjugate policy, its transport to the sheets, and the C policy as a reflection
 
 * `policy_zeroPitch_rank`: for a reduced strong residual, the conjugate's policy from `F2F3_policy` (increments `(−a, c η)`, taken with
   `a = 1`, `c = 2`) has a strict rank with increments `−λ` along `U` and `2ηλ` along `V`, hence EXACTLY periodic under
@@ -66,7 +66,7 @@ theorem sheetRankC_W_periodic (r : Site → ℤ) (W : Site) (hW : ∀ z, r (z + 
     exact h1.symm
   rw [e, hz, hW']
 
-/-- **The reflection of the matched policy** (task 79): with the exchange centre `I + 2 lv`, the C-sheet policy at `(c, i)` holds
+/-- **The reflection of the matched policy**: with the exchange centre `I + 2 lv`, the C-sheet policy at `(c, i)` holds
 whenever the A-sheet policy holds at `(c, i)` and the parent edge of `(c, i)` is black or forced (`OldPolicyData.reflection`). -/
 theorem sheetPolicyC_of_sheetPolicyA {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop}
     (P : OldPolicyData frame G seed η) (lv c i : Site)
@@ -84,7 +84,7 @@ theorem sheetPolicyC_of_sheetPolicyA {η : ℤ} {frame : ChildFrame} {G : Field}
   rw [e c, e i]
   exact key
 
-/-- **The common arrow at a reflected tie** (task 79, partial hagree): at a tie with binary laplacian, the pointer `pointerOf QA c` of the
+/-- **The common arrow at a reflected tie**: at a tie with binary laplacian, the pointer `pointerOf QA c` of the
 A policy is retained by the C policy, provided the parent edge of the pointer is black or forced. The white parent with a non-forced pointer
 is the residual of `hagree`. -/
 theorem hagree_at_reflected_tie {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop}
@@ -97,7 +97,7 @@ theorem hagree_at_reflected_tie {η : ℤ} {frame : ChildFrame} {G : Field} {see
     sheetPolicyC P lv (reflectionI + lv + lv) c (FLatticePaper.W1Pointers.pointerOf (sheetPolicyA P lv) c) :=
   sheetPolicyC_of_sheetPolicyA P lv c _ hroot (FLatticePaper.W1Pointers.pointerOf_retained F _ hq c hbin)
 
-/-- **Uniqueness of forced inputs** (task 79, step 2 of the forcing argument): under a satisfying white selection of `F`, a white site
+/-- **Uniqueness of forced inputs**: under a satisfying white selection of `F`, a white site
 has at most one forced input, so two forced arrows of `F` at a white coincide (`forced_sound`, the empty clause excluded). -/
 theorem forced_input_unique {F : Field} {sel : Site → Site}
     (hsel : ∀ c, laplacian F c = 0 → sel c = incomingNeg c ∨ sel c = incomingPos c)

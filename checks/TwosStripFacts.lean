@@ -1,6 +1,6 @@
 import FLatticePaper.MainTheorems
 
-/-! Axioms of the zero and harmonic strip facts of the twos standard fields, and of the unconditional headline (task 40). -/
+/-! Axioms of the zero and harmonic strip facts of the twos standard fields, and of the unconditional headline. -/
 
 #print axioms FLatticePaper.Induction.ediv4_of
 #print axioms FLatticePaper.Induction.harmonicGrid_col_one

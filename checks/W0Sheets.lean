@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W0Sheets
 
-/-! Checks for task 72 (TIP_THEOREM, the W0 middle through the sheets): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.Induction.W0Sheets.quarterTurnField_add_tipVertex' depends on axioms: [propext,
  Classical.choice,

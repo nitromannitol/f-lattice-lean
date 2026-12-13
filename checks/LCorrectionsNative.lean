@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.Native
 import Mathlib.Data.Finset.Sort
 
-/-! Task 35, part 1: the constructor's L-correction outputs, for the words of length at most three.
+/-! The constructor's L-correction outputs, for the words of length at most three.
 
 For each nonempty ancestor word `u` of length at most two, the program prints
 * `P <u> <tile> <cells>`: the retained tiles of the saved registers of `u` (`llCenter`, as the constructor uses them):

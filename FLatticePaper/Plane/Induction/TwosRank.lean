@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosChainMono
 import FLatticePaper.Plane.Induction.F2F3Pure
 
-/-! Task 73: the twos rank `R = (2d+3) Φ₊₁ + ρ` (sign `+1`), with `d = 2k+5`, `M = 2d+3 = 4k+13`.
+/-! The twos rank `R = (2d+3) Φ₊₁ + ρ` (sign `+1`), with `d = 2k+5`, `M = 2d+3 = 4k+13`.
 
 * `classKey_kernel`, `classKey_transverse`: the class key is invariant under the kernel `(2k+5, 2k+3)` and under the transverse
   `(−2, 4k+8)` (which shifts the key by `−T`), so `rhoTwos` is deck-periodic by definition.

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CollarOneOne
 
-/-! Checks for task 72 (hcollar, the black corner (1,1)): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.Induction.harmonicGrid_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

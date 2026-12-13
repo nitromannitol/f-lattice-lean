@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.BaseCaseGlobal
 
-/-! Checks for the global inputs of the base tiles, for every `k` (task 25). -/
+/-! Checks for the global inputs of the base tiles, for every `k`. -/
 
 open FLatticePaper.Tiles
 

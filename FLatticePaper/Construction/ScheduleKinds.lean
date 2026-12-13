@@ -1,10 +1,11 @@
 import FLatticePaper.Construction.Native
 
-/-! # The constructor's schedule choice against the digit table of `lemma:global_odometers` (task 36)
+/-! # The constructor's schedule choice against a table by the last digit
 
-`paper/global_recurrence.tex` (lines 56-75) gives, for the last digit `d` of a word and each of the four outputs (standard odd,
-standard even, alternate odd, alternate even), the schedule used: ordinary, a short `L`-correction, or a long (elongated)
-`L`-correction:
+The table below gives, for the last digit `d` of a word and each of the four outputs (standard odd, standard even, alternate
+odd, alternate even), the schedule used: ordinary, a short `L`-correction, or a long (elongated) `L`-correction. It is the
+case distinction of Definition 12 (`def:tile_odometer`) of the paper, with the standard even and alternate odd outputs read
+through the rotation `𝓡`, which exchanges the letters 2 and 3:
 
 | last digit | standard odd | standard even | alternate odd | alternate even |
 |---|---|---|---|---|
@@ -36,7 +37,7 @@ inductive OutputKind where
   | alternateEven
   deriving DecidableEq
 
-/-- The table of `lemma:global_odometers` (global_recurrence.tex 56-75), by the last digit and the output. -/
+/-- The table of the module note, by the last digit and the output. -/
 def tableKind : Digit → OutputKind → ScheduleKind
   | .one, _ => .ordinary
   | .two, .standardOdd => .ordinary
@@ -79,7 +80,7 @@ def correctedAlternateTile (parents : TileParents) (pair : CorrectionPair) (befo
     (parity : Parity) : Except String NonemptyTile :=
   (correctedAlternateSchedule parents pair beforePush digit parity).eval .tile "corrected alternate"
 
-/-- The evaluator's step, with each output chosen by `tableKind` (the table of `lemma:global_odometers`).
+/-- The evaluator's step, with each output chosen by `tableKind` (the table of the module note).
 For the digit `1` no correction is built, as in the evaluator; all outputs are ordinary by the table. -/
 def tableRegisters (state : NativeState) : Digit → Except String TileRegisters
   | .one => do

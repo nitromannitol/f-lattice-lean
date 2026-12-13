@@ -1,7 +1,7 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Task 72 / Q31 psi (i): two parent grades of the same residue mod `r` coincide, except the pair `{0, r}`.
+/-! Two parent grades of the same residue mod `r` coincide, except the pair `{0, r}`.
 
 With the odd parent `N/D` (`r = D + N`, `c_p = D − N`): an even grade lies in `[0, E]` (`E ≤ 2N`), an odd grade in `[lo, r]` with
 `lo ≥ −c_p`. If `r` divides the difference of two such grades, they are equal, or they are `{0, r}`. The cross-parity collision

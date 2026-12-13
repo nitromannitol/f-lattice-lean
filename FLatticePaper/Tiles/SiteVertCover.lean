@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.SiteVertLink
 import FLatticePaper.Tiles.SiteRot
 import FLatticePaper.Tiles.SiteFwdCover
 
-/-! Task 53, item 4 (the vertical cover): the lower vertical band is covered by the vertical string.
+/-! The lower vertical band is covered by the vertical string.
 
 For a vertical word `ℓ = q :: ℓ''` with `CursorV ℓ n d` (the ceiling bounds of slope `n/d`, length `d`), the cursor error
 `E_k = d·qPrefix ℓ k − n·k` lies in `[0, d)`, the letter `k` is `q` exactly when `E_k < n`, and the cursor value is determined by `E_k`.

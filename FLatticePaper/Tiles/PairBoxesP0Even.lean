@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.PairBoxesP0
 
-/-! Task 53, item 2 (covering reduction), section 5b: the box of the odd parent `P` at zero offset, at EVEN sites.
+/-! The box of the odd parent `P` at zero offset, at EVEN sites.
 
 Same box `0 ≤ u, v ≤ α` with `α = d/(d + e)`, and the same parent functionals as `PairBoxesP0`:
 `t = (d + n)/2 + 2u − (T + K) v`, `s = n + 2(T + K) u − 2v`, `T = d² + 2dn − n²`, `K = (d + n) e + (d − n) r`.

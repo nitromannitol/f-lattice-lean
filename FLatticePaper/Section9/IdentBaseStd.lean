@@ -1,9 +1,9 @@
 import FLatticePaper.Section9.IdentStatements
 import FLatticePaper.Section9.SlopeGrid.Square
 
-/-! # Base readings of the standard tiles (fl-a 799–823)
+/-! # Base readings of the standard tiles (Lemma 9.7)
 
-Lemma "Base readings" and the base case of the identification for the standard tile types `P`
+Lemma 9.7 and the base case of the identification for the standard tile types `P`
 and `Q` at the base words `3^k`. -/
 
 namespace FLatticePaper.Section9.Ident
@@ -55,7 +55,7 @@ private theorem extrema_of_ambient {U : ℤ → ℤ → ℤ} (hU : Ambient U) : 
 
 /-! ### The first square -/
 
-/-- Lemma "One square" with `α = 0`, read on the range with `n = m`: `F = min(T - 1, y)` at the
+/-- Lemma 9.6 with `α = 0`, read on the range with `n = m`: `F = min(T - 1, y)` at the
 odd sites and at the even sites with `T ≤ m`, and `F(0,0) = 0`. -/
 private theorem firstSquare {U : ℤ → ℤ → ℤ} (hU : Ambient U) {m A B : ℤ} (hm : 3 ≤ m)
     (hA : A = 0 ∨ A = 1) (hB : B = 0 ∨ B = 1) (h00 : U 0 0 = A) (h10 : U 1 0 = 0)
@@ -127,14 +127,14 @@ private theorem halfP {U : ℤ → ℤ → ℤ} (hU : Ambient U) {m A B : ℤ} (
   obtain ⟨o, s⟩ := firstSquare hU hm hA (Or.inl rfl) h00 h10 h01 (by rw [h11]; ring)
   exact ⟨o, fun x y h1 h2 h3 h4 h5 h6 => s x y h1 h2 h3 h4 h5 (by omega) (Or.inl h6)⟩
 
-/-- The value of `F` on the tile of `P` given by Lemma "Base readings" (`m` odd). -/
+/-- The value of `F` on the tile of `P` given by Lemma 9.7 (`m` odd). -/
 private def pF (m x y : ℤ) : ℤ :=
   if x + y ≤ m then (if x = 0 ∧ y = 0 then 0 else min (x + y - 1) y)
   else if x + y = m + 1 then y + (if 1 < x ∧ x < m then 1 else 0)
   else (if x = m + 1 ∧ y = m + 1 then 0 else min (2 * m + 2 - x - y - 1) (m + 1 - y)) -
     (m + 1 - x) - 3 * (m + 1 - y) + (2 * m + 2)
 
-/-- The sites where Lemma "Base readings" reads `P`: the origin, the first half, the middle
+/-- The sites where Lemma 9.7 reads `P`: the origin, the first half, the middle
 diagonal `T = m + 1`, and the half-turns of the first two. -/
 private def pDom (m x y : ℤ) : Prop :=
   (x = 0 ∧ y = 0) ∨ (3 - m ≤ x ∧ x ≤ m - 1 ∧ 0 ≤ y ∧ y ≤ m ∧ 1 ≤ x + y ∧ x + y ≤ m) ∨
@@ -142,7 +142,7 @@ private def pDom (m x y : ℤ) : Prop :=
     (3 - m ≤ m + 1 - x ∧ m + 1 - x ≤ m - 1 ∧ 0 ≤ m + 1 - y ∧ m + 1 - y ≤ m ∧
       1 ≤ (m + 1 - x) + (m + 1 - y) ∧ (m + 1 - x) + (m + 1 - y) ≤ m)
 
-/-- Lemma "Base readings" for `P`: on every ambient grid with the rows of `P` (corner increases
+/-- Lemma 9.7 for `P`: on every ambient grid with the rows of `P` (corner increases
 allowed), `F = pF` on `pDom`. -/
 private theorem coreP {U : ℤ → ℤ → ℤ} (hU : Ambient U) {m A B : ℤ} (hm : 3 ≤ m)
     (hodd : m % 2 = 1) (hA : A = 0 ∨ A = 1) (hB : B = 0 ∨ B = 1) (h : PRows U m A B)
@@ -219,17 +219,17 @@ private theorem reflQ {U : ℤ → ℤ → ℤ} (hU : Ambient U) {m A B : ℤ} (
     norm_num
     ring
 
-/-- The value of `F` on the tile of `Q` given by Lemma "Base readings" (`m` even). -/
+/-- The value of `F` on the tile of `Q` given by Lemma 9.7 (`m` even). -/
 private def qF (m x y : ℤ) : ℤ :=
   if x = 2 ∧ y = m then m + 1 else if x = 0 ∧ y = 0 then 0 else min (x + y - 1) y
 
-/-- The sites where Lemma "Base readings" reads `Q`: the origin, its half-turn `(2, m)`, and the
-range of Lemma "One square". -/
+/-- The sites where Lemma 9.7 reads `Q`: the origin, its half-turn `(2, m)`, and the
+range of Lemma 9.6. -/
 private def qDom (m x y : ℤ) : Prop :=
   (x = 0 ∧ y = 0) ∨ (x = 2 ∧ y = m) ∨
     (3 - m ≤ x ∧ x ≤ m - 1 ∧ 0 ≤ y ∧ y ≤ m ∧ 1 ≤ x + y ∧ x + y ≤ m + 1)
 
-/-- Lemma "Base readings" for `Q`: on every ambient grid with the rows of `Q` (corner increases
+/-- Lemma 9.7 for `Q`: on every ambient grid with the rows of `Q` (corner increases
 allowed), `F = qF` on `qDom`. -/
 private theorem coreQ {U : ℤ → ℤ → ℤ} (hU : Ambient U) {m A B : ℤ} (hm : 3 ≤ m)
     (hev : m % 2 = 0) (hA : A = 0 ∨ A = 1) (hB : B = 0 ∨ B = 1) (h : QRows U m A B)
@@ -495,7 +495,7 @@ private theorem nearStair_reading {x y : ℤ} (h : (x, y) ∈ Standard.nstairN 3
   interval_cases x <;> interval_cases y <;>
     simp_all [pDom, pF, Construction.paperNearStairValue]
 
-/-! ### Lemma "Base readings" and the identification for `P` and `Q` -/
+/-! ### Lemma 9.7 and the identification for `P` and `Q` -/
 
 private theorem not_mem_baseOmit_P (u : Word) (z : Site) : z ∉ baseOmit u .P := by
   simp [baseOmit, baseOmitListed]
@@ -547,7 +547,7 @@ private theorem evenStd_threes (f : Word → JSlice)
       exact ⟨hd, hv⟩
   exact ⟨(Standard.mem_stairF_iff_paper (by omega) z).1 (hc.1 ▸ hz'), hc.2 z hz'⟩
 
-/-- **Lemma "Base readings"** for the odd standard `P` at `3^k`, `k ≥ 1` (fl-a 799–823): the
+/-- **Lemma 9.7** for the odd standard `P` at `3^k`, `k ≥ 1` (Lemma 9.7): the
 base part, also with a unit increase at its lower left or upper right corner, determines the
 tile odometer on the whole tile. -/
 theorem baseDetAt_P_threes {f : Word → JSlice}
@@ -565,7 +565,7 @@ theorem baseDetAt_P_threes {f : Word → JSlice}
   rw [coreP hU (by omega) (by omega) hA hB hr x y hd, hv, he]
   ring
 
-/-- **Lemma "Base readings"** for the odd standard `P` at the empty word (fl-a 816–823, the
+/-- **Lemma 9.7** for the odd standard `P` at the empty word (the proof of Lemma 9.7, the
 table for parameter three). -/
 theorem baseDetAt_P_nil {f : Word → JSlice}
     (hf : IsJointFamily JointFamilyPaper.paperJointData f) : BaseDetAt f [] .P := by
@@ -579,7 +579,7 @@ theorem baseDetAt_P_nil {f : Word → JSlice}
   rw [coreP (m := 3) hU (by omega) (by omega) hA hB (by simpa using hr) x y hd, hv, he]
   ring
 
-/-- **Lemma "Base readings"** for the odd standard `P` at every base word `3^k`. -/
+/-- **Lemma 9.7** for the odd standard `P` at every base word `3^k`. -/
 theorem baseDetAt_P_base {f : Word → JSlice}
     (hf : IsJointFamily JointFamilyPaper.paperJointData f) (k : ℕ) :
     BaseDetAt f (List.replicate k Digit.three) .P := by
@@ -587,7 +587,7 @@ theorem baseDetAt_P_base {f : Word → JSlice}
   · exact baseDetAt_P_nil hf
   · exact baseDetAt_P_threes hf k hk
 
-/-- **Lemma "Base readings"** for the even standard `Q` at `3^k` (fl-a 808–810): the base part,
+/-- **Lemma 9.7** for the even standard `Q` at `3^k` (the proof of Lemma 9.7): the base part,
 also with a unit increase at its lower left or upper right corner, determines the tile odometer
 on the whole tile. -/
 theorem baseDetAt_Q_threes {f : Word → JSlice}

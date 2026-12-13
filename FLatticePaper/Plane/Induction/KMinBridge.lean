@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.ComparisonTransfer
 import FLatticePaper.Plane.Induction.ComparisonEmpty
 import FLatticePaper.Plane.Induction.PassagePR
 
-/-! # Task 102 (1): the K-minimum bridge (fixes/Q1.md, the potentials `P`, `J_η`, `K = P + J_η`)
+/-! # The K-minimum bridge (fixes/Q1.md, the potentials `P`, `J_η`, `K = P + J_η`)
 
 With `D₊ z = F z − F(z + σ)`, `D₋ z = F z − F(z − σ)`, `J_η = ⌈D_η/2⌉` (`(D + 1)/2` with the floor division) and `P = frame.price F`, the potentials
 are `K_η = P + J_η` for the standard field `F = standardField word`. The comparison fields of Q1 are `cmpLowW` (realising `P = c₀ − 1`),

@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.ZeroOneGeneral
 
-/-! Slopes of translated and affinely shifted partial odometers (task 16). -/
+/-! Slopes of translated and affinely shifted partial odometers. -/
 
 namespace FLatticePaper.Tiles
 open Finset

@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.PairOwnerP0
 import FLatticePaper.Tiles.PairQAbox
 
-/-! Task 53, item 2 (covering reduction), section 10: the flag-false odd child (`δ = dr − ne = +1`, W0), the `P` box.
+/-! The flag-false odd child (`δ = dr − ne = +1`, W0), the `P` box.
 
 The cell of `X = P + Q` is the same as at W0, with `U = (2(d+e), 2(n+r))`, `V = (n+r−(d+e), d+e+n+r)`. On the box `[0, α] × [β, 1]`
 (`α = d/D`, `β = e/D`, `D = d + e`) the source `P@V_Q` is `HSet P` at `z − V_Q`, `V_Q = (r−e, r+e)`. With `T = T_P`, `K = s_P(Q)`,

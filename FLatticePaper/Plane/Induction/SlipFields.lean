@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.S1S2Window
 import FLatticePaper.Plane.Induction.I3CSheet
 
-/-! Task 40, step 1: the slip fields of `StrongEstimates u` from its own inputs.
+/-! The slip fields of `StrongEstimates u` from its own inputs.
 
 `S1S2_standardField` takes `LocalPremises` only through its open inputs `I1, I2` (the `OpenInputs` triple), the unit increments
 `I3` and the two constrained ranks `I3`; its S1 and S2 clauses are not used. Here these are supplied directly: `OpenInputs u`

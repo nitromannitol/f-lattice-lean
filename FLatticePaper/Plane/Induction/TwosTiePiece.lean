@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosReciprocal
 import FLatticePaper.Construction.NearOneBaseCases
 
-/-! Task 50, step 2 (one piece): the upper tie line of the twos sheets.
+/-! The upper tie line of the twos sheets.
 
 For `k` with `d = 2k+4` and `1 <= m <= d-1`, at `z = (m, m+d-1)` (so that `z + (0,1) = (m, m+d)`):
   sheetA(z) = V(m, m+d) = sheetC(z),

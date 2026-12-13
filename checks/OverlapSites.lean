@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.OverlapSites
 
-/-! Axioms of the overlap-site results (task 37): a common site is a contact, a donor point translated by the offset is a
+/-! Axioms of the overlap-site results: a common site is a contact, a donor point translated by the offset is a
 site of the placed copy, and a schedule whose insertions all overlap evaluates to `ok`. -/
 
 #print axioms FLatticePaper.Construction.contact_of_common_site

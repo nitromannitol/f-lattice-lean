@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.I3CSheet
 import FLatticePaper.Plane.Induction.OpenLocal
 import FLatticePaper.Plane.Induction.W1Lower
 
-/-! Task 66: the price and slip facts of STRONG_PRICE_AND_ALTERNATE_STEP §§1–3 that are proved here.
+/-! The price and slip facts of STRONG_PRICE_AND_ALTERNATE_STEP §§1–3 that are proved here.
 
 §1, the V star: on a site whose two sources (the site and its parent shift `z − v`) carry the harmonic grid `h0` (the true zero/h0 strips),
 the primitive price is the constant `cutPrice` (`price_eq_cutPrice_of_harmonic`, from the polynomial identity `harmonicGrid_shift_price`).

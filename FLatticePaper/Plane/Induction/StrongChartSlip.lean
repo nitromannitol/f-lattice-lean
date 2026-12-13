@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ChartCommon
 
-/-! Task 70 (c): the slip chart dichotomy for an edge with both ends in `E`: the wiring of the slip chart to `ChartCommon.common_chart_option`. -/
+/-! The slip chart dichotomy for an edge with both ends in `E`: the wiring of the slip chart to `ChartCommon.common_chart_option`. -/
 
 namespace FLatticePaper.StrongChartSlip
 

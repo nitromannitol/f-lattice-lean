@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.ChildNumerator
 import FLatticePaper.Plane.Induction.PolygonGeometry
 import FLatticePaper.Plane.Induction.Binary
 
-/-! Task 65, item (3): the exit case of the shifted edge (`hexit`), from the window lemmas `Q3Window` and the packet.
+/-! The exit case of the shifted edge (`hexit`), from the window lemmas `Q3Window` and the packet.
 
 Let `V = (n − d, n + d)` be the child's transverse and `D w = F w − F (w + σ)` (`σ = shortShift`, `η = +1`).
 

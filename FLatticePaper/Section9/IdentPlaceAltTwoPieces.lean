@@ -1,7 +1,7 @@
 import FLatticePaper.Section9.IdentPlaceStdTwoBump
 import FLatticePaper.Section9.IdentPlaceIn
 
-/-! # Placements in chart two with alternate sources: the strip pieces (fl-a 869–874, 950–964)
+/-! # Placements in chart two with alternate sources: the strip pieces (Lemma 9.8)
 
 The heads of the odd L-corrections of `Q` and `J` and the alternate parent of `J` are copies of
 the even alternate `H` of `v` at the physical word `w = v δ̃ 2^N`, whose turn is the chart-two

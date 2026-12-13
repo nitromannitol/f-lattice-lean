@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteStrings
 
-/-! Task 52: the inductive proof of the four-string predicate (3005(b)) for the standard tiles, following the insertion of Q9
+/-! The inductive proof of the four-string predicate (3005(b)) for the standard tiles, following the insertion of Q9
 (`fixes/Q9.md` 3020-3032), with the cited covers as named hypotheses on the words.
 
 The literal tile of a non-base word is the six-source union `oddChildB`/`evenChildB` of the two registers (`stateAt`), and each

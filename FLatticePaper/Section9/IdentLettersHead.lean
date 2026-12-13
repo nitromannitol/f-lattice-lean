@@ -1,7 +1,7 @@
 import FLatticePaper.Section9.IdentLetters
 import FLatticePaper.Section9.IdentPlaceStdTwoBump
 
-/-! # The end letters: the bumped heads (fl-a 1052–1066)
+/-! # The end letters: the bumped heads (the proof of Proposition 9.2)
 
 A leaf without a source occurs only for the tiles `Q`, `J` at the words `3^(k+1) 2^(m+1)`: it is
 the bridge `T_{0/1}` of the odd L-corrections, whose odd register is empty after `3^(k+1)`. Read
@@ -672,7 +672,7 @@ private theorem eq_donor3 {w : Word} (h : ¬ Standard.IsBase w) :
   · exact absurd (Or.inr (Or.inl fun _ hd => List.eq_of_mem_replicate hd)) h
   · exact h'
 
-/-- **The heads next to the end letters** (fl-a 1052–1066): every leaf without a source is the
+/-- **The heads next to the end letters** (the proof of Proposition 9.2): every leaf without a source is the
 bridge `T_{0/1}` of an odd L-correction at `3^(k+1) 2^(m+1)`, next to the even alternate of `3^k`
 with its upper right corner increased, placed in the part of the child. -/
 theorem letterHeadBump : LetterHeadBump := by
@@ -691,7 +691,7 @@ theorem letterHeadBump : LetterHeadBump := by
     obtain ⟨v, one, N, rfl⟩ := eq_donor3 hb
     exact absurd hsrc (not_none_H hw hl)
 
-/-- **The end letters** (fl-a 1052–1066): at every nonbase physical word the part of the child
+/-- **The end letters** (the proof of Proposition 9.2): at every nonbase physical word the part of the child
 determines the readings of every leaf without a source, up to a constant. -/
 theorem letterStatement_of (hB : BaseReadingsStatement) : LetterStatement :=
   letterStatement_of_head hB letterHeadBump

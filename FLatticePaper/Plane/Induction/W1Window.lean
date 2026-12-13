@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W1Lower
 import FLatticePaper.Plane.Induction.ParentCoordinates
 import FLatticePaper.Plane.Induction.ZoneI1
 
-/-! Task 48, step 3: the parent query of the top collar, `x = y − εU − lv` with `lv = (1 − W)(d_q, n_q)`.
+/-! The parent query of the top collar, `x = y − εU − lv` with `lv = (1 − W)(d_q, n_q)`.
 
 The archive (section 2) states `t_p(x) = t_p(y) − W`. Here `t_p(z) = N z₁ − D z₂` is the odd parent's H grade (`parentTGrade`), `U` the
 kernel `(d, n)` and `(d_q, n_q)` the even parent, with `d = 2D + d_q`, `n = 2N + n_q` (`child_den_eq`, `child_num_eq`). -/

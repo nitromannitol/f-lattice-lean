@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteFwdLink
 
-/-! Task 53, item 4 (the vertical marks by index): membership in the vertical string of a word read after a `q`.
+/-! Membership in the vertical string of a word read after a `q`.
 
 The vertical string `stringSites true true ℓ` (reversed vertical reading) has, for the tile `k` (full index), origin
 `(1 − k + B_k, k + B_{k+1})`, where `B_j = qPrefix ℓ j` and `ℓ` starts with `q`; the step of a letter is `(−[prev = p], 1 or 2)`

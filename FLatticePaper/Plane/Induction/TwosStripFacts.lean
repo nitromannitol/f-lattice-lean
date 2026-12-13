@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosPeriods
 import FLatticePaper.Plane.Induction.TwosPieces
 
-/-! # The zero and harmonic strip facts of the twos standard fields (task 40)
+/-! # The zero and harmonic strip facts of the twos standard fields
 
 On the closed polygon of `2^(k+1)` the standard field is the TeX value `paperNearLadderValue d (z.1, z.2+1)`, `d = 2k+4`
 (`rotate_eq_on_E`). With `x = (z.1, z.2+1)`:

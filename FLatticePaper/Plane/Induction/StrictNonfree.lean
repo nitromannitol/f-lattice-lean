@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ShortPassages
 import FLatticePaper.Plane.Induction.W1Constructor
 import FLatticePaper.Plane.Induction.NonfreeBridge
 
-/-! Task 72 (case (b), link 1): a strict interior site of the closed polygon is nonfree.
+/-! A strict interior site of the closed polygon is nonfree.
 
 For `z` in `StrictInterior`, a deck translate `z + (iK + jV)` has `t = t(z) − jT` and `s = s(z) + iT`.
 

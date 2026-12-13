@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.SurgicalGlueOdd
 import FLatticePaper.Plane.SurgicalGlueEven
 
-/-! `lemma:global_odometers`, the standard case, assembled for both children of a fraction: the glued extension of the
+/-! The extension of the standard tile odometers to the plane, assembled for both children of a fraction: the glued extension of the
 tile odometer (`odd_glue`, `even_glue`) has the two generator periods of its modified deck, hence the periodicity
 `SatisfiesPeriodicity` and the quadratic growth `HasQuadraticGrowth` (through `satisfiesPeriodicity_of_generatorPeriods`
 and `generator_periods_growth`), and the corrected periodicity of `surgical_corrected_periodicity`. The covering hypotheses

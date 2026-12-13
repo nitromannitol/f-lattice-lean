@@ -1,9 +1,9 @@
 import FLatticePaper.Section9.IdentStatements
 import FLatticePaper.Section9.SlopeGrid.Square
 
-/-! # Base readings of the alternate tiles: the grid side (fl-a 824–850)
+/-! # Base readings of the alternate tiles: the grid side (the proof of Lemma 9.7)
 
-Lemma "Base readings" for the alternate tile types read on an arbitrary ambient grid with the
+Lemma 9.7 for the alternate tile types read on an arbitrary ambient grid with the
 rows (bases) of `H` or `J`: the right square of `H` (`α = 1`) with the site `(2, m)`, the first
 square of `J`, and the reversals through the centres of the bases. -/
 
@@ -107,7 +107,7 @@ private theorem reflH {U : ℤ → ℤ → ℤ} (hU : Ambient U) {m A B : ℤ} (
 def Base.hRange (m x y : ℤ) : Prop :=
   4 - m ≤ x ∧ x ≤ m - 1 ∧ 0 ≤ y ∧ y ≤ m ∧ 3 ≤ x + y ∧ (x + y ≤ m + 1 ∨ (x = 2 ∧ y = m))
 
-/-- The right square of `H` (Lemma "One square" with `α = 1`): `F = min(T - 2, y)` on
+/-- The right square of `H` (Lemma 9.6 with `α = 1`): `F = min(T - 2, y)` on
 `4 - m ≤ x ≤ m - 1`, `0 ≤ y ≤ m`, `3 ≤ T ≤ m + 1`, and at `(2, m)`, where both indices
 minimize at `X = 1` and an increase is impossible. -/
 private theorem halfH {U : ℤ → ℤ → ℤ} (hU : Ambient U) {m A B : ℤ} (hm : 4 ≤ m)
@@ -164,18 +164,18 @@ private theorem halfH {U : ℤ → ℤ → ℤ} (hU : Ambient U) {m A B : ℤ} (
   · rw [Ffun_of_not_even he, sW x y (by omega) (by omega) h3 (by omega) (by omega)
       (by omega), e2]
 
-/-- The value of `F` on the tile of `H` given by Lemma "Base readings" (`m` even). -/
+/-- The value of `F` on the tile of `H` given by Lemma 9.7 (`m` even). -/
 def Base.hF (m x y : ℤ) : ℤ :=
   if 3 ≤ x + y then min (x + y - 2) y
   else if x + y = 2 then (if x = 2 ∨ x = 3 - m then 0 else 1)
   else min (2 - (x + y)) (m - 1 - y) + (x + y) - 2
 
-/-- The sites where Lemma "Base readings" reads `H`: the range of the right square, the
+/-- The sites where Lemma 9.7 reads `H`: the range of the right square, the
 diagonal `T = 2`, and the half-turn of the range. -/
 def Base.hDom (m x y : ℤ) : Prop :=
   Base.hRange m x y ∨ (x + y = 2 ∧ 3 - m ≤ x ∧ x ≤ 2) ∨ Base.hRange m (5 - m - x) (m - 1 - y)
 
-/-- Lemma "Base readings" for `H`: on every ambient grid with the rows of `H` (corner increases
+/-- Lemma 9.7 for `H`: on every ambient grid with the rows of `H` (corner increases
 allowed), `F = Base.hF` on `Base.hDom`. -/
 theorem Base.coreH {U : ℤ → ℤ → ℤ} (hU : Ambient U) {m A B : ℤ} (hm : 4 ≤ m)
     (hev : m % 2 = 0) (hA : A = 0 ∨ A = 1) (hB : B = 0 ∨ B = 1) (h : Base.HRows U m A B)
@@ -248,7 +248,7 @@ private theorem reflJ {U : ℤ → ℤ → ℤ} (hU : Ambient U) {m : ℤ} (h : 
     norm_num
     ring
 
-/-- The first half of `J` (Lemma "One square" with `α = 0`): `F(0,0) = 0` and
+/-- The first half of `J` (Lemma 9.6 with `α = 0`): `F(0,0) = 0` and
 `F = min(T - 1, y)` on `3 - m ≤ x ≤ m - 1`, `0 ≤ y ≤ m`, `1 ≤ T ≤ m`. -/
 private theorem halfJ {U : ℤ → ℤ → ℤ} (hU : Ambient U) {m : ℤ} (hm : 3 ≤ m) (h : Base.JRows U m) :
     Ffun U (0, 0) = 0 ∧
@@ -276,13 +276,13 @@ def Base.jHalfF (x y : ℤ) : ℤ := if x = 0 ∧ y = 0 then 0 else min (x + y -
 def Base.jHalf (m x y : ℤ) : Prop :=
   (x = 0 ∧ y = 0) ∨ (3 - m ≤ x ∧ x ≤ m - 1 ∧ 0 ≤ y ∧ y ≤ m ∧ 1 ≤ x + y ∧ x + y ≤ m)
 
-/-- The value of `F` on the tile of `J` given by Lemma "Base readings" (`m` odd). -/
+/-- The value of `F` on the tile of `J` given by Lemma 9.7 (`m` odd). -/
 def Base.jF (m x y : ℤ) : ℤ :=
   if x + y ≤ m then Base.jHalfF x y
   else if x + y = m + 1 then y + (if 1 < x ∧ x < m - 1 then 1 else 0)
   else Base.jHalfF (m - x) (m + 2 - y) + x + 3 * y - 2 * m - 3
 
-/-- The sites where Lemma "Base readings" reads `J`: the first half, the middle diagonal
+/-- The sites where Lemma 9.7 reads `J`: the first half, the middle diagonal
 `T = m + 1`, and the half-turn of the first half. -/
 def Base.jDom (m x y : ℤ) : Prop :=
   Base.jHalf m x y ∨ (x + y = m + 1 ∧ 1 ≤ x ∧ x ≤ m - 1) ∨ Base.jHalf m (m - x) (m + 2 - y)
@@ -295,7 +295,7 @@ private theorem halfJ' {U : ℤ → ℤ → ℤ} (hU : Ambient U) {m : ℤ} (hm 
   · rw [if_pos ⟨rfl, rfl⟩, o]
   · rw [if_neg (by omega), s x y a1 a2 a3 a4 a5 a6]
 
-/-- Lemma "Base readings" for `J`: on every ambient grid with the rows of `J`, `F = Base.jF` on
+/-- Lemma 9.7 for `J`: on every ambient grid with the rows of `J`, `F = Base.jF` on
 `Base.jDom`. -/
 theorem Base.coreJ {U : ℤ → ℤ → ℤ} (hU : Ambient U) {m : ℤ} (hm : 3 ≤ m)
     (hodd : m % 2 = 1) (h : Base.JRows U m) (x y : ℤ) (hd : Base.jDom m x y) :

@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.I3NoA
 import FLatticePaper.Plane.Induction.SheetDifference
 
-/-! Task 38: the C sheet (the field `permitC` of `SheetLocalInputs`).
+/-! The C sheet (the field `permitC` of `SheetLocalInputs`).
 
 The sheet identity `sheetDifference_identifies` with `Ξ = G∘Z − h'∘Z` gives, for all `x`,
 `h'_η(Z x) = Fp(x − e) − h0(x) + siblingSlope(x) + const`, with `e = sheetOffset` and `η = eps(word)`. Hence the Laplacian of

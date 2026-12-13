@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.PlaneIdentification
 
-/-! The origin of the ordinary standard assembly (task 43).
+/-! The origin of the ordinary standard assembly.
 
 Insertion moves heights but never sites, so the raw assembly of an ordinary standard schedule has as sites the union of
 its six placed copies. Each copy is a centred donor (its lower-left site is the origin) translated by a standard jet

@@ -7,7 +7,7 @@ import FLatticePaper.Plane.Induction.InputExit
 import FLatticePaper.Plane.Induction.ChildNumerator
 import FLatticePaper.Plane.Induction.PolygonGeometry
 
-/-! Task 66 (2)(d): the chart witnesses `FirstChartEdge`, `AdjacentChartEdge` from the sheets, and the cover.
+/-! The chart witnesses `FirstChartEdge`, `AdjacentChartEdge` from the sheets, and the cover.
 
 * `F (c + σ) = F (c − ε U_q)` (the zero `U`-period of `F`; `c + σ = (c − εU_q) + εU`).
 * First chart: `c + σ ∈ E`, so `F (c + σ) = min(A(c+σ), C(c+σ)) = min(A c, C c − 2)`, i.e. `F(c+σ) − A c = min 0 (Ψ c − 2)`.

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ParentCoordinates
 
-/-! Task 59, step 2 (second Q3 piece): the input changes of the grades and the separation step of fix Q3.md, paragraph 4.
+/-! The input changes of the grades and the separation step of fix Q3.md, paragraph 4.
 
 * The unit inputs change the child grades `t`, `s` and the parent grades `t_p`, `s_p` by fixed amounts:
   east `(1,0)`: `t +n`, `s +L`, `t_p +N`, `s_p +(D+N)`; north `(0,1)`: `t −d`, `s +(d−n)`, `t_p −D`, `s_p +(D−N)`.

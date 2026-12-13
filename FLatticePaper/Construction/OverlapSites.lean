@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.PlacedSchedule
 import FLatticePaper.Construction.OrderedOverlap
 
-/-! # Nonempty overlaps at every insertion, through canonical common sites (task 37)
+/-! # Nonempty overlaps at every insertion, through canonical common sites
 
 The geometric core of the evaluator is that at every insertion the incoming copy meets the occupied set
 (`OrderedContacts`). A common site gives the contact: if a site lies in the occupied union and in the incoming copy, the

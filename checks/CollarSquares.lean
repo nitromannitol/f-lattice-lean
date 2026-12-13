@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CollarSquares
 
-/-! Checks for task 72 (hcollar, collar squares): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.Induction.bottom_root_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

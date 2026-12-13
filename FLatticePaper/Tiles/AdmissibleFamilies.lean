@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.AdmissibleBridge
 
-/-! Task 51, admissibility, part 4: the `IFollowedBy` facts of the augmented tokens and the admissibility of the
+/-! The `IFollowedBy` facts of the augmented tokens and the admissibility of the
 family shapes `E ++ [i] = muOf A B x` for the (b) and (c) cases of `almost_square_tiling`. -/
 
 namespace FLatticePaper.Tiles

@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.W1ArcBottom
 import FLatticePaper.Plane.Induction.ChildNumerator
 import FLatticePaper.Plane.Induction.TieReduce
 
-/-! # Discharging the inputs of the price identities (task 118, H_PRICE)
+/-! # Discharging the inputs of the price identities
 
 The price identities `price_W0`, `price_W1` (EHPrice) take four inputs. Here each is proved from the trace `z ∈ freeH`:
 

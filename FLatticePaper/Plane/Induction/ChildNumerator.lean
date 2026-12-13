@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.StandardField
 import FLatticePaper.Farey.Numerators
 
-/-! The numerator of the child of a proper word is at least three (task 38, item 1): the child is the current even
+/-! The numerator of the child of a proper word is at least three: the child is the current even
 register of `parentsAt word`, and `current_even_num_ge_three` gives its numerator `2O + E ≥ 3` for a word with a digit
 other than three. -/
 

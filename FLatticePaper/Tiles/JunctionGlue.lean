@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.RowChain
 
-/-! Task 53, step 2: junctions of the pieces of a standard child, as pure combinatorics (no geometry).
+/-! Junctions of the pieces of a standard child, as pure combinatorics (no geometry).
 
 The six copies of the registers in an odd or even child are edge-connected pieces. Numerically (`scripts/junctions.py`,
 `scripts/junction_core.py`), for every non-base word, the pieces are joined in a six-cycle, and each junction is

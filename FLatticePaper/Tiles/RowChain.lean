@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.CellConnectivity
 import FLatticePaper.Tiles.CheckerFree
 
-/-! Task 53, step 1: the row-chain property of a cell set gives edge-connectivity and the absence of checkerboard
+/-! The row-chain property of a cell set gives edge-connectivity and the absence of checkerboard
 vertices at once.
 
 A cell set `C` is a row chain when (1) each row `{x | (x, y) ∈ C}` is an interval, (2) two consecutive rows that are

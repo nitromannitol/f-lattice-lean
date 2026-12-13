@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.BaseUpper
 
 open FLatticePaper
 
-/-! Checks for task 36: the pure arc geometry of `E`, the reflection and the lower bound, the upper bound from the
+/-! The pure arc geometry of `E`, the reflection and the lower bound, the upper bound from the
 recurrent comparison, and the assembled base range. The hypotheses still open are visible in the statements:
 `RecurrentField M` (fort form of the recurrence of the sheet minimum) and `VArcInputs` (the V arcs). -/
 

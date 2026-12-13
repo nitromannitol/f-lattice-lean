@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.BaseFamily
 
-/-! Axioms of the pure-run family results (task 38, item 1): the family of the registers of the runs `2^(e+1)`, `3^(e+1)`
+/-! Axioms of the pure-run family results: the family of the registers of the runs `2^(e+1)`, `3^(e+1)`
 and the empty word, for every parameter. -/
 
 #print axioms FLatticePaper.Construction.stairOdd_family

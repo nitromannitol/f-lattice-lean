@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.IdentCoverOmitOdd
 
-/-! # The omitted sites of the even L-corrections are supplied (fl-a 1053–1060)
+/-! # The omitted sites of the even L-corrections are supplied (the proof of Proposition 9.2)
 
 The heads of the two even L-corrections of `v = 1 3^k` are copies of the alternate odd tile of
 the empty word, which omits ten sites. In the corrected child the heads form one column of step
@@ -283,7 +283,7 @@ private theorem evenBridgeSupply (σ : Bool) (x : Site)
 
 /-- **The even column.** Every omitted site of a leaf of the two even L-corrections of
 `v = 1 3^k`, placed in the corrected child, is a site of a leaf of one of them: of the
-neighbouring head in the column, or of the bridge at the two ends (fl-a 1053–1060). -/
+neighbouring head in the column, or of the bridge at the two ends (the proof of Proposition 9.2). -/
 theorem Cover.evenColumn (σ : Bool) (l : Leaf) (hl : l ∈ evenLLeaves f v σ long) (x : Site)
     (hx : x - CorrectedHeadColumn.evenOff v σ long - l.piece.off ∈ l.omit) :
     ∃ l', InT l' ∧ x ∈ l'.sites := by

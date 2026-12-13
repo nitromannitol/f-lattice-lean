@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.FreeRows
 
-/-! # The levels of the V cut (task 110, step (2)): Q13's `D_±` values and their rounded `J_± = ⌈D_±/2⌉`
+/-! # The levels of the V cut: Q13's `D_±` values and their rounded `J_± = ⌈D_±/2⌉`
 
 Q13's insertion gives, on the V cut `V_0, …, V_{L−1}` (`r = D+N`, `L = d+n`):
 * minus: `D_-(V_0) = 0`, `D_-(V_j) = −1` for `1 ≤ j ≤ r`, `D_-(V_j) = −2` for `r < j < L`;

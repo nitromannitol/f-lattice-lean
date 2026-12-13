@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.ChildNumerator
 import FLatticePaper.Plane.RestrictedBellmanRank
 import FLatticePaper.Plane.Induction.SlipPermits
 
-/-! The open inputs of the induction, as named structures (task 38, item 3).
+/-! The open inputs of the induction, as named structures.
 
 Everything else in the odometers theorem is proved inside: the conjugate packet is the induction hypothesis, the open
 inputs `OpenInputs` and the packet follow from the three structures below, the S1 and S2 window follows from the base

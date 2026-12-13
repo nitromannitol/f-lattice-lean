@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.PairBoxesP0Even
 import FLatticePaper.Tiles.SiteInduction
 
-/-! Task 53, item 2 (covering reduction), section 6: the integer assembly on the box of the odd parent `P` at zero offset.
+/-! The integer assembly on the box of the odd parent `P` at zero offset.
 
 Flag-true odd child (`δ = dr − ne = −1`, `P = (d, n)` odd, `Q = (e, r)` even), with `X = P + Q`. The cell point of an integer
 `z` is `z − B0 = u U + v V`, `U = (2(d+e), 2(n+r))`, `V = (n+r−(d+e), d+e+n+r)`. On the box `0 ≤ u, v ≤ α`, `α = d/(d+e)`,

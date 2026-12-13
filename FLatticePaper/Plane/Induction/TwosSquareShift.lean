@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosSquareCover
 import FLatticePaper.Plane.Induction.SquareClauses
 
-/-! The square clause of the twos signed policy on all unit squares (task 72). The policy is equivariant under the period
+/-! The square clause of the twos signed policy on all unit squares. The policy is equivariant under the period
 lattice (`AliasOf`): a translate of a square by a lattice vector satisfies the clause when the square does. Every square has a
 native lower-left translate (`native_copy_exists`), so the clause `sq_clause_native` on the native squares gives all squares,
 and `SquareClauseSat` (the clause of the canonical signed policy) follows, with the selection `twosSel` the retained input. -/

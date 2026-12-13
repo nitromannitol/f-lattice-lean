@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.OrdinaryAgreement
 import FLatticePaper.Plane.Induction.StandardField
 
-/-! The identification target of the ordinary standard output (task 42).
+/-! The identification target of the ordinary standard output.
 
 The native tile of an ordinary standard at a word `w` agrees, up to one constant and in the plane chart, with the plane
 standard field of the output: `standardField w` for the even output, and for the odd output the odd parent of

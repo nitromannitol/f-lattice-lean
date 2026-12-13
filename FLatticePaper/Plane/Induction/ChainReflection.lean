@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.StrongEstimates
 
-/-! # The chain data is the reflection of the signed policy (task 49)
+/-! # The chain data is the reflection of the signed policy
 
 For the standard field `F` of an earlier word and a phase `η = ±1`, the chain mate's graph is the reflection of the policy
 graph under `ξ ↦ K − ξ`, with `K = centre − (η σ − v)` (this is `ReflectedPolicy centre (η σ − v)`). The packet reflection

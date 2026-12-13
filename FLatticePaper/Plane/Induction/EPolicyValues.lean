@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.PureBasePrice
 import FLatticePaper.Construction.EPolicyIndep
 
 /-!
-# The value inequalities of the signed policy e(-1, eta) on the reciprocal field (task 118, W1 base)
+# The value inequalities of the signed policy e(-1, eta) on the reciprocal field
 
 The canonical signed policies `ePolicy d η (laplacian F)` of the reciprocal field `F = reciprocalField k` satisfy every field of
 `CanonicalSignedPolicy` except the value inequalities. This module assembles the canonical signed policies and the two signs

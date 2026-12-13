@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ChildGap
 
-/-! Checks for task 72 / Q20 (the child gap of a word, scope): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.ChildGap.child_gap_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

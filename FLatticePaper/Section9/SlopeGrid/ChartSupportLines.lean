@@ -1,7 +1,7 @@
 import FLatticePaper.Section9.SlopeGrid.ChartSupportBase
 
 /-! # Support of the rectangle rule: values of candidates and support inside pieces and along
-straight lines (fl-a 669–694) -/
+straight lines (the proof of Lemma 9.4) -/
 
 namespace FLatticePaper.Section9.SlopeGrid
 

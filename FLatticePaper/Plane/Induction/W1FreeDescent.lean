@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.DeckForced
 import FLatticePaper.Plane.Induction.W1Phase
 import FLatticePaper.Plane.Induction.W1HagreeNonfree
 
-/-! # Task 83: the descent for free roots (identification (c) and the rank induction)
+/-! # The descent for free roots (identification (c) and the rank induction)
 
 For a free white parent root `z` (not `Nonfree`, white for the earlier field `G`), the table row gives a unit square `Q ∋ z` with corners
 `z, p0, p1, p2`, where `p0` is an input of `z` (the rejected input) and the return chain `p0 → p1 → p2 → z` is retained, each step going
@@ -33,7 +33,7 @@ theorem other_input_outside {z p0 : Site} {a b : ℤ} (hz : z ∈ squareCorners 
   unfold incomingNeg incomingPos EvenSite at hin ⊢
   split_ifs at hin ⊢ <;> simp only [Prod.mk.injEq] at * <;> omega
 
-/-- **The descent for free roots** (task 83): every free white root `z` of `S` (on which the rank is bounded by `B`) has a forced input
+/-- **The descent for free roots**: every free white root `z` of `S` (on which the rank is bounded by `B`) has a forced input
 `o`, `ForcedEdge G z o`, where `o` is the input of `z` outside its table square. -/
 theorem free_forced_of_descent {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop}
     (P : FLatticePaper.W1Phase.OldPolicyRanked frame G seed η) (hP : frame.Packet G)
@@ -159,7 +159,7 @@ theorem free_forced_of_descent {η : ℤ} {frame : ChildFrame} {G : Field} {seed
   have hcast : ((B - P.rank z).toNat : ℤ) = B - P.rank z := Int.toNat_of_nonneg h0
   exact key ((B - P.rank z).toNat + 1) z hz hfree hw (by push_cast; omega)
 
-/-- **`hagree` at a free sheet root** (task 83, identification (c)): for a sheet point `c` whose parent root `z = Z (c − lv)` is free and
+/-- **`hagree` at a free sheet root**: for a sheet point `c` whose parent root `z = Z (c − lv)` is free and
 white and lies in `S`, the C policy retains the A pointer. The descent gives the forced input `o` of `z`; the A policy retains the pointer's
 parent image `w`, so `forcedWhiteUnique` gives `o = w`, and the reflection `sheetPolicyC_of_sheetPolicyA` (parent edge forced) applies. -/
 theorem hagree_at_free_root {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop}

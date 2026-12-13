@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.FreeEnum
 
-/-! Task 72 / Q29, item 5 of the raw-cut audit: the V labels of the free cut step by one ordinate.
+/-! The V labels of the free cut step by one ordinate.
 
 The labelling `vAt base j = base (j mod L) + (j div L) · V` (`FreeEnum.vAt`) has `(vAt base j).2 = j` (`FreeEnum.vAt_snd`), with `base r`
 the point of ordinate `r` on the period (`FreeEnum.exists_base`). Consecutive labels therefore sit on consecutive ordinates, and each

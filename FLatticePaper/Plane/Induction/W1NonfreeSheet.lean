@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1NonfreeOut
 
-/-! # Task 91 (2): the sheet square with its output pointer and corner data
+/-! # The sheet square with its output pointer and corner data
 
 `sheet_squareOut_of_parent` transports `ParentSquareOut` (W1NonfreeOut) at the parent point `zTurn (c − lv)` to the sheet square at `c` for the
 relation `sheetQ Q lv`, as `sheet_square_of_parent` does, and adds: the rejected output `o' = lv + zTurnInv o` of `c` is outside the sheet square,
@@ -20,7 +20,7 @@ theorem eq_sheet_of_zTurn (lv j q : Site) (e : zTurn (j - lv) = q) : j = lv + zT
   rw [← e, zTurnInv_zTurn]
   abel
 
-/-- **The sheet square with output and corner data** (task 91 (2)). -/
+/-- **The sheet square with output and corner data**. -/
 theorem sheet_squareOut_of_parent {G : Field} {Q : Site → Site → Prop} {lv : Site} (hlv : EvenSite lv) (c : Site)
     (h : ParentSquareOut G Q (zTurn (c - lv))) :
     ∃ p0 p1 p2 o' : Site, ∃ a b : ℤ,

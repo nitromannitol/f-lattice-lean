@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.ZoneCase
 import FLatticePaper.Plane.Induction.ZoneHarmonic
 
-/-! # The harmonic region of I2 (task 49, the fix's harmonic region, eq. (4))
+/-! # The harmonic region of I2
 
 With `U_q = (d_q, n_q)`, `V_p = (−(D − N), D + N)` and `ε = N d_q − n_q D`, the harmonic residue
 `R(u) = f(u − U_q) − h₀(u)` (with `f = quarterTurnField F`) changes by `−ε` under `u ↦ u + V_p`.

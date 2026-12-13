@@ -1,7 +1,7 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.ByContra
 
-/-! # The zero region of I1 (task 49, step 2)
+/-! # The zero region of I1
 
 The zero region of the fix Q4-strips: for an even child `n/d` with `0 < n < d` (the child of a proper word, with `n + d` even),
 the points `z` of the closed polygon with `t(z) ≥ 1 − d` have coordinates `0 ≤ x ≤ d` and `0 ≤ y ≤ n`. The lemma below states this

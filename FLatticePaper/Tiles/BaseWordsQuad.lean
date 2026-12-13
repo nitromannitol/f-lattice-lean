@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.BinaryWords
 
-/-! Task 53, item 4 (base words): the quad words of the base family `3^k`.
+/-! The quad words of the base family `3^k`.
 
 For `k` threes, the parent `p` is `[p]`, the child `q` is `q p^(k+1)`, and the forward child is `(q p^k)(q p^k) p`.
 These are the words of the base tiles `ladderF`/`stairF` of `SiteBase`; the step is the child operator of `childWords` at a

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.EPolicyFields
 import FLatticePaper.Construction.PureRankPlusWhite
 
 /-!
-# The Retained side of the reflection of the signed policy (task 118, W1 base; bridge (1), part one)
+# The Retained side of the reflection of the signed policy
 
 For the reflected point `Rc - p`, `Rc = (2, d+1)`, this file proves the classification of the white aliases
 (`hasWhite (Rc - p) ↔ WhiteN p` at native `p`, one direction for each case) and the witnesses of the retained edges:

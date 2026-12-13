@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.ChartRect
 
-/-! # Assembly of the rectangle rule (fl-a 694–695)
+/-! # Assembly of the rectangle rule (the proof of Lemma 9.4)
 
 From the clauses of the proof (agreement modulo the periods, coverage, slope bounds, support and
 axes) the candidate `V` is built: reduce a point modulo the periods into a covered square and take
@@ -141,7 +141,7 @@ theorem childProfile_vslope (hD : D.Valid) (j k : ℤ) : ∃ n : ℤ,
 end RectData
 
 open RectData in
-/-- **Assembly** (fl-a 694–695): from agreement modulo the periods, coverage, the slope bounds,
+/-- **Assembly** (the proof of Lemma 9.4): from agreement modulo the periods, coverage, the slope bounds,
 support and the axes, the child's grid equals every piece on its region. -/
 theorem assemblyStatement : AssemblyStatement := by
   intro D hD hadm hagree hcov hslope hsupp haxis

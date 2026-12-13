@@ -2,8 +2,7 @@ import FLatticePaper.Plane.Induction.Seams
 import FLatticePaper.Plane.Induction.Packet
 import FLatticePaper.Plane.Induction.StandardField
 
-/-! The star estimates S1 and S2 of the sewn standard field, reduced to the star of the fundamental polygon `E`
-(task 18). The difference `D = F − F(· + σ)` with `σ = shortShift` is periodic under the kernel and shifts by `2`
+/-! The star estimates S1 and S2 of the sewn standard field, reduced to the star of the fundamental polygon `E`. The difference `D = F − F(· + σ)` with `σ = shortShift` is periodic under the kernel and shifts by `2`
 under the transverse vector, so the unit-slip and no-saddle conditions are invariant under the deck. -/
 
 namespace FLatticePaper.Induction

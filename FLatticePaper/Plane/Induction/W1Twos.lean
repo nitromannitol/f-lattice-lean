@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W1Constructor
 import FLatticePaper.Plane.Induction.TwosPieces
 import FLatticePaper.Plane.Induction.TwosLaplacianTile
 
-/-! # The W1 forcing at the twos children (task 72, W1 base at `2^(k+1)`, lead's (2))
+/-! # The W1 forcing at the twos children
 
 The twos child of `2^(k+1)` is `(2k+3)/(2k+5)`, with `a = 2k+4` (`twos_child_num_den`). Its strict interior is the closed
 parallelogram below, in the atoms `u = a x + y` and `t = (a−1) x − (a+1) y`. -/

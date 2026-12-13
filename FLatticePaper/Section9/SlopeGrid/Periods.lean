@@ -9,7 +9,7 @@ import FLatticePaper.Tiles.SurgicalOdometers
 /-! # The four physical profiles: periods, growth and the plane half-turn
 
 In the physical chart (`r = 1`, `(ξ, η) = (j, i)`) the child `(d, n)` of a word has the profile
-`L = λ ξ η + σ η + τ ξ + κ` with `λ = (d + n)/n` and (fl-a 313–321)
+`L = λ ξ η + σ η + τ ξ + κ` with `λ = (d + n)/n` and (Section 9.4)
 
 * `σ = τ = κ = 0` on the standards `P, Q`;
 * `σ = 1/n` on the even alternate `H`;
@@ -18,12 +18,12 @@ In the physical chart (`r = 1`, `(ξ, η) = (j, i)`) the child `(d, n)` of a wor
 
 The axes are `η ≡ 0 mod n`, `ξ ≡ 0 mod μ n` on the standards; only the first family on `H`; only the
 second on `J`, shifted to `-q mod 2n` for `e = -1`; the profile is integral on every axis
-(fl-a 322–327). The profile gains an affine function with allowed coefficients and integral constant
+(Section 9.4). The profile gains an affine function with allowed coefficients and integral constant
 along `(μ n, 0)` and `(0, n)` in `(j, i)`, so the plane field read back from the grid function has
 the periods `c_X = -μ n τ`, `c_Y = -h₀(Y) - n σ` with gradients `0` and `a = H₀Y`, hence
 `eq:periodicity` and quadratic growth. It is reversed through `(l(D), k(V))` with `D = X, V = Y` on
 the standards and `V = 2B + S`, `D = A + (1 ∓ e) R` on `H, J`, so the plane field has the half-turn
-`f(Q - z) = f(z) - (H₀V)ᵗz + (H₀V)ᵗQ/2` about `Q = D + V + (1, -1)` (fl-a 335–372). -/
+`f(Q - z) = f(z) - (H₀V)ᵗz + (H₀V)ᵗQ/2` about `Q = D + V + (1, -1)` (the proof of Lemma 9.3). -/
 
 namespace FLatticePaper.Section9.SlopeGrid
 
@@ -324,7 +324,7 @@ theorem even_periodMultiplicity (F : Fraction) :
   · exact ⟨(F.den + F.num) / 2, by omega⟩
   · exact ⟨F.den + F.num, by ring⟩
 
-/-- The odd-child form of the parent identity `w q - u f = e` (fl-a 323–325):
+/-- The odd-child form of the parent identity `w q - u f = e` (Section 9.4):
 `(d + n) q + 1 = n f` for `e = -1`, with `q, f` the size and second entry of the even
 parent. -/
 theorem fracOdd_parent_identity :
@@ -359,7 +359,7 @@ def kapNum (w : Word) : TileType → ℤ
   | .H => 0
   | .J => if wordSign w = 1 then 0 else 2 * (fracOdd w).num - (parentsAt w).even.num
 
-/-- The physical profile of a tile type at a word (fl-a 313–321, `u = n` the numerator of the
+/-- The physical profile of a tile type at a word (Section 9.4, `u = n` the numerator of the
 child): `λ = (d + n)/n`, `σ = sigNum/n`, `τ = tauNum/(2n)`, `κ = kapNum/(2n)`. -/
 noncomputable def physProfile (w : Word) (t : TileType) : Profile :=
   numProfile (t.frac w).num (t.frac w).den (sigNum w t) (tauNum w t) (kapNum w t)
@@ -419,7 +419,7 @@ theorem kapNum_J_neg (h : wordSign w = -1) :
     kapNum w .J = 2 * (fracOdd w).num - (parentsAt w).even.num := by simp [kapNum, h]
 
 /-- Every physical profile is admissible in units `(1, 2)`: it has an axis and is integral on
-all axes (fl-a 322–327). -/
+all axes (Section 9.4). -/
 theorem admissible_physProfile_of (w : Word) (t : TileType) :
     Admissible 1 2 (physProfile w t) := by
   have hn := frac_num_pos w t
@@ -460,7 +460,7 @@ theorem three_le_lam (hw : Physical w) (t : TileType) : 3 ≤ (physProfile w t).
 
 end Profiles
 
-/-! ### The axis families (fl-a 322–325) -/
+/-! ### The axis families (Section 9.4) -/
 
 section Axes
 
@@ -560,7 +560,7 @@ private theorem mu_tauNum (w : Word) (t : TileType) :
 private theorem harmonicGrid_zero : Induction.harmonicGrid ((0 : ℤ) - 0, (0 : ℤ) + 0) = 0 := by
   norm_num [Induction.harmonicGrid]
 
-/-- The generator periods of the physical field (fl-a 361–365): `c_X = -μ n τ` along
+/-- The generator periods of the physical field (the proof of Lemma 9.3): `c_X = -μ n τ` along
 `X = μ (d, n)` and `c_Y = -h₀(Y) - n σ` along `Y = (n - d, n + d)` with gradient `a = (n, -d)`,
 where `-h₀` is `Induction.harmonicGrid`. -/
 theorem generatorPeriods_physField (t : TileType)
@@ -614,7 +614,7 @@ end Periods
 
 /-! ### The plane half-turn -/
 
-/-- The horizontal part `D` of the half-turn (fl-a 366–368): `X` on the standards,
+/-- The horizontal part `D` of the half-turn (the proof of Lemma 9.3): `X` on the standards,
 `A + (1 - e) R` on `H` and `A + (1 + e) R` on `J`, where `A, R` are the periods `X` of the odd
 and even parents. -/
 def physD (w : Word) : TileType → Site
@@ -678,7 +678,7 @@ private theorem physV_alt (w : Word) {t : TileType} (ht : t = .H ∨ t = .J) :
   · simp only [physV, Construction.texV2]
     ext <;> simp <;> ring
 
-/-- The plane half-turn of the physical field (fl-a 366–372): about `Q_t = D + V + (1, -1)` with
+/-- The plane half-turn of the physical field (the proof of Lemma 9.3): about `Q_t = D + V + (1, -1)` with
 gradient `-(H₀V)`, in the form `2 (f(Q_t - z) - f(z)) = (H₀V)ᵗQ_t - 2 (H₀V)ᵗz` of
 `Tiles.TileHalfTurnStd.RawHT`. -/
 theorem halfTurn_physField_raw (t : TileType) (hC : ∀ i j, 3 ≤ mixed (physGrid w t) i j)

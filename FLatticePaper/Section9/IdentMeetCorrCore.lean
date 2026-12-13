@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.IdentMeetAlt
 
-/-! # The leaves of a corrected tile decomposition meet: the framework (fl-a 1015–1042)
+/-! # The leaves of a corrected tile decomposition meet: the framework (the proof of Proposition 9.2)
 
 After a letter `3` the odd standard and the even alternate tiles, and after a letter `2` the even
 standard and the odd alternate tiles, have one or two L-corrected copies, which are replaced by the
@@ -8,7 +8,7 @@ pieces of the L-corrections: the stems, the bridge and the heads. Consecutive st
 standard corner, the last stem meets the bridge, the bridge (or the last stem) meets the first
 head, and consecutive heads meet because their displacement is a horizontal period of the
 alternate tile ("Successive `J_i`'s meet as their displacement `B` becomes a horizontal period
-after turning. The turned even alternate contains both `0, X`", fl-a 1024–1027).
+after turning. The turned even alternate contains both `0, X`", the proof of Proposition 9.2).
 
 This file gives the explicit leaves of an L-correction, the parents along the trailing letters,
 the points of the alternate tiles used as meeting points, and the chain lemma of a block of

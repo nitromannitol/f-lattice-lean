@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.W1Step
 import FLatticePaper.Plane.Induction.SheetCharts
 import FLatticePaper.Plane.Induction.I3Permits
 
-/-! # Task 92: the nonfree A-side corner data of the sheet square (the `M`-versus-`A` correspondence)
+/-! # The nonfree A-side corner data of the sheet square (the `M`-versus-`A` correspondence)
 
 At a strict `A` root (`Ψ c ≥ 1`) with its parent square `ParentSquareOut`, the unit bound of `Ψ` and monotonicity along the retained
 return give `Ψ ≥ 0` at the three corners. At a corner `p` with `Ψ p ≥ 1` every input of `p` has `Ψ ≥ 0` (unit bound), so `M = min(A, C)`
@@ -97,7 +97,7 @@ theorem corner_facts {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE
   · exact Or.inl e
   · exact Or.inr ⟨e, pointer_of_unique _ p nx hnx hQ u⟩
 
-/-- **The nonfree A-side corner data of the sheet square** (task 92). For a strict `A` root `c` (`Ψ c ≥ 1`) with its parent square: the
+/-- **The nonfree A-side corner data of the sheet square**. For a strict `A` root `c` (`Ψ c ≥ 1`) with its parent square: the
 three corners have `Ψ ≥ 0`; each strict corner has the `M`-laplacian of its parent with the `A`-pointer to its successor; the rejected
 input of `c` is its `A`-pointer. -/
 theorem square_facts {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))

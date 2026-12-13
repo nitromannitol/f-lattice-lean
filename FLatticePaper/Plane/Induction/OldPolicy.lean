@@ -1,15 +1,15 @@
 import FLatticePaper.Plane.Induction.StrongResidual
 import FLatticePaper.Plane.Induction.SquareClauses
 
-/-! Task 61, part 2: the one interface of the earlier canonical policy that the Q3 chain uses.
+/-! The one interface of the earlier canonical policy that the Q3 chain uses.
 
 `OldPolicyData frame G seed` is the policy on the conjugate field `G` of the frame, with the seed of the forced edges. Its
 fields are exactly the properties the Q3 argument uses (paragraphs 3, 6, 7 and the fix's external facts):
 
 * `retained`, `quota`: the retained edges; a black centre retains both inputs, a white one at least one (`RetainQuota`).
   This is the retention of the chosen parent edge at a black or tied minimum.
-* `priceNonincreasing`, `rawSlipNonincreasing`: the conjugate's price `P'` and raw slip `D'_η` do not increase (so `p = c₀ − P'(Z·)` does not
-  decrease, task 63) and the raw slip `b` does not decrease along the retained edges.
+* `priceNonincreasing`, `rawSlipNonincreasing`: the conjugate's price `P'` and raw slip `D'_η` do not increase
+ and the raw slip `b` does not decrease along the retained edges.
 * `chainNonincreasing`: the chain potential `Φ_η` does not increase along them (the chain gap monotonicity).
 * `reflection`: reflection about `I = (1, −1)` maps retained edges to retained edges (`f(I − x) = f(x)`).
 * `forcedRetained`: the forced-white edges (`ForcedEdge`) are retained.
@@ -35,11 +35,11 @@ structure OldPolicyData (frame : ChildFrame) (G : Field) (seed : Site → Site �
   quota : RetainQuota G retained
   /-- The conjugate's own primitive price `P' = frame.price G` (with the conjugate's `parentShift`) does not increase along
   the retained edges. By paragraph 5, `p(x) = c₀ − P'(Zx)` with `Z x = (−x₂, x₁ − 1)`, so this is `p` nondecreasing along
-  the transported policy (task 63; the current frame's `parentShift` plays no role). -/
+  the transported policy. -/
   priceNonincreasing : NonincreasingAlong (frame.price G) retained
   /-- The conjugate's raw slip `D'_η(y) = G y − G (y + η σ_c)` (`σ_c` the conjugate's short shift, `η = ±1`) does not
   increase along the retained edges. By paragraph 6 the raw slip `b` of the sheets is `(1 + ε) − D'_ε(Z ·)`, so `b` does not
-  decrease along the retained edges (task 69 (b)). -/
+  decrease along the retained edges. -/
   rawSlipNonincreasing : NonincreasingAlong (fun y => G y - G (y + η • frame.shortShift)) retained
   /-- The chain potential `Φ_η` does not increase along the retained edges, for `η = ±1`. -/
   chainNonincreasing : NonincreasingAlong (frame.chainPotential G η) retained

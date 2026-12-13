@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.AlternateOrdinary
 
-/-! # The restored alternate tiles `TA` (task 45, step 1)
+/-! # The restored alternate tiles `TA`
 
 The literal alternate recursion `altChildren`, `altStep`, `altRun`, `altState` (AlternateTiles.lean) with the head restoration
 built in: the alternate piece of the children of a non-base word `pre` is placed at its literal offset plus
@@ -12,7 +12,7 @@ the alternate retained tiles are the restored children of the birth words, unres
 The base words take the constructor's own base masks (`BaseRun.registers` of the pure run, normalised, alternate current
 tiles), not the PROVISIONAL TeX alternate base tiles `altBase`: the constructor's alternate base registers are explicit Lean
 objects (the masks `stairOddAlt`, `stairEvenAlt`, `ladderOddAlt`, `ladderEvenAlt` of BaseMasks.lean). Numerically they agree
-with the TeX alternate base tiles for the pure words of length at most 3 (the native logs, task 43).
+with the TeX alternate base tiles for the pure words of length at most 3.
 
 `restoredChildren_fst`, `restoredChildren_snd` unfold the definition on non-base words. The structural lemma of
 AlternateOrdinary.lean, applied to a state whose registers are the parents' registers, is then the statement that the

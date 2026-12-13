@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.W1FreeDescent
 import FLatticePaper.Plane.Induction.W1NonfreeOut
 import FLatticePaper.Plane.Induction.W1NonfreeHsqC
 
-/-! # Task 95: the free parent roots' `ParentSquareOut` from the free-root table (the lead's `hfree`)
+/-! # The free parent roots' `ParentSquareOut` from the free-root table (the lead's `hfree`)
 
 `RowSq R S z` is the row of the free table: a unit square `Q ∋ z` whose other corners `p0, p1, p2` form the retained chain
 `p0 → p1 → p2 → z` with `p0` the rejected input, all three in `S` (the hypotheses of `free_forced_of_descent`). The seven shapes of
@@ -161,7 +161,7 @@ theorem rowSq_of_tableShape {R : Site → Site → Prop} {S : Set Site} {z : Sit
   · exact rowSq_S6 S z1 z2 hz hS hR0 hR1 hR2
   · exact rowSq_S7 S z1 z2 hz hS hR0 hR1 hR2
 
-/-- **The free parent roots' `ParentSquareOut` from the table** (task 95): a free white root `z ∈ S` (with the rank bound `B` on `S`) has a
+/-- **The free parent roots' `ParentSquareOut` from the table**: a free white root `z ∈ S` (with the rank bound `B` on `S`) has a
 forced edge (`free_forced_of_descent`), so its parent square with output holds (`parentSquareOut_of_forced`). -/
 theorem parentSquareOut_of_table {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop}
     (P : FLatticePaper.W1Phase.OldPolicyRanked frame G seed η) (hs : seed = fun _ _ => False)
@@ -186,7 +186,7 @@ The descent needs the chain points in this set, and the rank bound on it (`sheet
 def sheetPsiSet (word : Word) : Set Site :=
   {z | ∃ c : Site, 0 ≤ sheetPsi word c ∧ z = zTurn (c - (frameAt word).sheetShift)}
 
-/-- **The lead's `hfree` from the table** (task 95): at the sheet's nonnegative `M`-white sites with nonfree-free parents, the parent square
+/-- **The lead's `hfree` from the table**: at the sheet's nonnegative `M`-white sites with nonfree-free parents, the parent square
 with output holds. -/
 theorem hfree_sheet {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     {seed : Site → Site → Prop} (P : FLatticePaper.W1Phase.OldPolicyRanked (frameAt (conjWord word))
@@ -204,7 +204,7 @@ theorem hfree_sheet {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE 
   exact parentSquareOut_of_table P hs hSE.packet hW1 (sheetPsiSet word) B hB hTab ⟨c, h0, rfl⟩ hnf
     (FLatticePaper.W1NonfreeHsqC.lapG_zero_of_nonneg hw hSE h0 hM)
 
-/-- **W1Forced of the sheet minimum from the table, the rank bound and the collar input** (task 95). -/
+/-- **W1Forced of the sheet minimum from the table, the rank bound and the collar input**. -/
 theorem W1Forced_of_tables {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     {seed : Site → Site → Prop} (P : FLatticePaper.W1Phase.OldPolicyRanked (frameAt (conjWord word))
       (standardField (conjWord word)) seed (frameAt word).eps)

@@ -7,7 +7,7 @@ import FLatticePaper.Plane.Induction.I3Permits
 import FLatticePaper.Plane.Induction.Reflection
 import FLatticePaper.Plane.Induction.TipVertex
 
-/-! Task 72 (TIP_THEOREM, the W0 middle through the sheets): the V_p jet of the parent field and the harmonic translation identities.
+/-! The V_p jet of the parent field and the harmonic translation identities.
 
 * `quarterTurnField_add_tipVertex`: the quarter-turn field `Fp = quarterTurnField G` of the conjugate satisfies
   `Fp (x + V_p) = Fp x + (harmonicGrid (x + V_p) − harmonicGrid x)`. The quarter turn sends `V_p` to minus the conjugate

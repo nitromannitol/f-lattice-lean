@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.ScheduleKinds
 
-/-! # The evaluator fails only at contacts, for every word (task 36)
+/-! # The evaluator fails only at contacts, for every word
 
 `evaluateNative w` (Native.lean) can fail in two ways: a *structural* error of the correction schedule (an empty saved
 ancestor, or a saved ancestor that is not the suffix of the current word), or a *contact* error of `PlacedSchedule.eval`

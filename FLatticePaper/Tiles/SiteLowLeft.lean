@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteStrings
 
-/-! Task 53, item 4 (the lower-left vertex of the literal tiles): a normalised tile has lower-left vertex `(0, 0)`.
+/-! A normalised tile has lower-left vertex `(0, 0)`.
 
 `IsNormalised T` says `0 ∈ T` and every `p ∈ T` satisfies `lexLE 0 p` (height first, then abscissa), which is the order used by
 `lowLeft`. The literal standard tiles are normalised for every word (`standard_tiles_normalised`), so the marks of

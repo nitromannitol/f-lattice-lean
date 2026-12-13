@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.I3Local
 import FLatticePaper.Plane.Induction.PermitMonotone
 import FLatticePaper.Plane.Induction.SignedPolicy
 
-/-! Task 38: the restricted no-fort condition from a constrained burning rank (the least-rank argument of `I3Local`, with the
+/-! The restricted no-fort condition from a constrained burning rank (the least-rank argument of `I3Local`, with the
 strict rank replaced by the constrained one).
 
 A constrained burning rank gives, at each centre, a permitted lower input for the quota: both for a black centre, one for a

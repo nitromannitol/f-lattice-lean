@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosPacket
 
-/-! Axioms of the twos packet results (task 39): the coherent constants of the frame of `2^(k+1)`, the packet from strip
+/-! Axioms of the twos packet results: the coherent constants of the frame of `2^(k+1)`, the packet from strip
 inputs, and the translate obstruction for a one-site identification. -/
 
 #print axioms FLatticePaper.Induction.ChildFrame.packet_of_stripInputs

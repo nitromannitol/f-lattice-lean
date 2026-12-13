@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.ChartRect
 
-/-! # Coverage of the period box by the pieces (fl-a 717–720)
+/-! # Coverage of the period box by the pieces (the proof of Lemma 9.4)
 
 Modulo the periods every elementary square lies in one piece. In `x`-units the lower pieces
 `F_* = [0,g]²`, `P_k = [u_k, u_k + 2a] × [0, a]`, `S_* = [2a, 2a+c] × [a, a+c]`, their opposites
@@ -285,7 +285,7 @@ theorem covered_box (hV : D.Valid) {j i : ℤ} (hx0 : -D.c ≤ (D.r : ℤ) * j)
   exfalso
   omega
 
-/-- **Coverage** (fl-a 717–720): modulo the periods every elementary square lies in a piece. -/
+/-- **Coverage** (the proof of Lemma 9.4): modulo the periods every elementary square lies in a piece. -/
 theorem coverage (hV : D.Valid) : D.Coverage := by
   intro j i
   have ha := hV.a_pos
@@ -359,7 +359,7 @@ theorem coverage (hV : D.Valid) : D.Coverage := by
 
 end RectData
 
-/-- **Coverage** (fl-a 717–720): for valid data, modulo the periods every elementary square lies
+/-- **Coverage** (the proof of Lemma 9.4): for valid data, modulo the periods every elementary square lies
 in one of the pieces. -/
 theorem coverageStatement : CoverageStatement := fun _ hV => RectData.coverage hV
 

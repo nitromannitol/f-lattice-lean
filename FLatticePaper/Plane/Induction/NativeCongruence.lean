@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.BaseInputsProof
 
-/-! Task 72 / Q28: the grade congruence of two native free representatives. For a child frame, `t(x) = n x₁ − d x₂` (`tGrade`) is linear,
+/-! The grade congruence of two native free representatives. For a child frame, `t(x) = n x₁ − d x₂` (`tGrade`) is linear,
 `t(η σ) = −2η` (`tGrade_add_shortShift`), and a deck vector `combine i j` of the modified deck has grade `−j T` (the kernel has grade zero,
 the transverse grade is `−T`). Hence for `w₁ = w₀ + η σ + λ₀ − λ₁` with `λᵢ` deck vectors, `t(w₁) − t(w₀) + 2η = T (j₁ − j₀)`. -/
 

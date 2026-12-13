@@ -2,7 +2,7 @@ import FLatticePaper.Section9.SlopeGrid.ChartReadings
 import FLatticePaper.Section9.SlopeGrid.ChartNormalize
 import FLatticePaper.Section9.SlopeGrid.ChartChange
 
-/-! # The overlap of the strip with the lower standard (fl-a 562–586)
+/-! # The overlap of the strip with the lower standard (the proof of Lemma 9.4)
 
 At a nonbase chart word `v δ 3^N` with `z, q > 0` the strip part `J_0` meets the longer lower
 standard (`F_*` for `δ = 1`, `P_0` for `δ = 2`) in the rectangle
@@ -681,7 +681,7 @@ end RectData
 
 /-! ### The overlap clause -/
 
-/-- **The overlap clause** (fl-a 562–586): at a nonbase chart word `v δ 3^N` with `z, q > 0`,
+/-- **The overlap clause** (the proof of Lemma 9.4): at a nonbase chart word `v δ 3^N` with `z, q > 0`,
 given the rectangle rule below the length of `v` plus one, the lower standard meeting `J_0`
 (`F_*` for `δ = 1`, `P_0` for `δ = 2`) and the strip `J_*` differ by an affine function on
 the overlap `[q, 2a - q] × [min(g, a), max(g, a)]` (in fact they agree there). -/

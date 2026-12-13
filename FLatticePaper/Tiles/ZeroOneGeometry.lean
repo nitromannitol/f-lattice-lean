@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.ZeroOneSlopes
 
-/-! Geometry of the zero-one families (task 16): steps move the tiles monotonically, and tiles at distance at least
+/-! Geometry of the zero-one families: steps move the tiles monotonically, and tiles at distance at least
 two are disjoint. -/
 
 namespace FLatticePaper.Tiles

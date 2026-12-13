@@ -3,7 +3,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 
-/-! Task 44, step 2: the comparison-field contacts (fixes/Q1.md paragraph 4, local part).
+/-! The comparison-field contacts (fixes/Q1.md paragraph 4, local part).
 
 Paragraph 4, verbatim: "Each comparison field m is binary, is bounded above by F on the closed polygon by the window estimates,
 and realizes the corresponding lower contact. If F=m at a black root, the sum of its two nonnegative input gaps is ΔF−Δm≤0, so

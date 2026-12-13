@@ -80,8 +80,7 @@ def StandardBoundaryEven (w : Word) : Prop :=
 /-- `StandardBoundaryWord w`: both tiles of `w` have the boundary-word form (the input `StandardBoundaryWord`). -/
 def StandardBoundaryWord (w : Word) : Prop := StandardBoundaryOdd w ∧ StandardBoundaryEven w
 
-/-- The admissibility of the odd standard tile's words: `w1 = oddBottom w` and `-i w2 = (bottomEdges (swap w)).2`
-(`bottomEdges_admissible`, task 51). -/
+/-- The admissibility of the odd standard tile's words: `w1 = oddBottom w` and `-i w2 = (bottomEdges (swap w)).2`. -/
 theorem admissible_oddStandard (w : Word) :
     Admissible (oddBottom w) ∧ Admissible ((oddRight w).map Unit4.mulNegI) := by
   refine ⟨(bottomEdges_admissible w).1, ?_⟩

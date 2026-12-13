@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.Q3Bound
 import FLatticePaper.Plane.Induction.Q3Strong
 import FLatticePaper.Construction.NominalAgreement
 
-/-! Task 66 (2)(b): the sheets at the shifted points and at the adjacent representative.
+/-! The sheets at the shifted points and at the adjacent representative.
 
 With `f = quarterTurnField G`, `G = standardField (conjWord word)`, `σ = shortShift = ε U_p`, `U_q = (d_q, n_q)`,
 `e = sheetOffset`, `lv = sheetShift`:

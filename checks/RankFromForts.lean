@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.RankFromForts
 open FLatticePaper
 
 /-! Checks for the rank S3 of the sewn standard: restricted forts, the local reconciliation, and the chain from a
-restricted no-fort hypothesis to an unconstrained burning rank (task 19). -/
+restricted no-fort hypothesis to an unconstrained burning rank. -/
 
 #print axioms FLatticePaper.isRestrictedFort_iff_incomingFort
 #print axioms FLatticePaper.isRestrictedFort_of_incomingFort

@@ -2,7 +2,7 @@ import FLatticePaper.Section9.IdentStatements
 import FLatticePaper.Section9.SlopeGrid.PhysicalMixed
 import FLatticePaper.Section9.SlopeGrid.Compare
 
-/-! # The per-word target from the identification (fl-a 1075–1088)
+/-! # The per-word target from the identification (Theorem 9.10)
 
 The proof of the theorem: at a physical word `w` and tile type `t` the field
 `invField (physGrid w t)` itself is a plane field of the tile odometer with binary heights and
@@ -27,13 +27,13 @@ private theorem recurrentPlaneField_of_identAt {f : Word → JSlice} {w : Word} 
   exact ⟨invField (physGrid w t), ⟨h, planeField_physField t hC⟩,
     binaryHeight_invField hU hC, noForbidden_invField_of_gridRules (three_le_lam hw t) hU hC⟩
 
-/-- **The per-word target at the physical nonbase words** from Proposition "Identification"
-(fl-a 1075–1088). -/
+/-- **The per-word target at the physical nonbase words** from Proposition 9.2
+(Theorem 9.10). -/
 theorem wordTargetPhysical_of (h : IdentificationStatement) : WordTargetPhysical := by
   intro f hf w hw _
   exact (wordTarget_iff f w).2 fun t => recurrentPlaneField_of_identAt hw t (h f hf w hw t).1
 
-/-- **`theorem:odometers`** from Proposition "Identification". -/
+/-- **`theorem:odometers`** from Proposition 9.2. -/
 theorem odometersTheorem_of_identification (h : IdentificationStatement) : OdometersTheorem :=
   odometersTheorem_of_physical (wordTargetPhysical_of h)
 

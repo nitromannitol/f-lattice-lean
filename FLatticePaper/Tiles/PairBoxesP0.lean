@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.PairMargins
 import FLatticePaper.Tiles.PairCellWindows
 
-/-! Task 53, item 2 (covering reduction), section 5: the box of the odd parent `P` at zero offset, for `δ = dr − ne = −1`
+/-! The box of the odd parent `P` at zero offset, for `δ = dr − ne = −1`
 (the flag-true odd child of `SitePairScope`, the note's W1).
 
 On the box `0 ≤ u, v ≤ α`, `α = d/(d + e)`, the cell point `B0 + uU + vV` has the parent-`P` functionals

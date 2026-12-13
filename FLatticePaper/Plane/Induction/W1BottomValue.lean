@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.TieReduce
 import FLatticePaper.Plane.Induction.W1Lower
 import FLatticePaper.Plane.Induction.BaseGeometry
 
-/-! # Task 72 (4): the bottom-arc value of the primitive price
+/-! # The bottom-arc value of the primitive price
 
 On the bottom H arc the price takes the value `c₀` at `H₀ = (1, 0)` and `c₀ − 1` at the other bottom sites (numerically, on the
 36 proper words of length at most 3).
@@ -28,7 +28,7 @@ theorem sGrade_sub (frame : ChildFrame) (a b : Site) :
   simp only [Prod.fst_sub, Prod.snd_sub]
   ring
 
-/-- **The H₀ value** (task 72 (4)): `P(1, 0) = c₀`. -/
+/-- **The H₀ value**: `P(1, 0) = c₀`. -/
 theorem price_hFirst {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hS : StrongEstimates (conjWord word)) :
     (frameAt word).price (standardField word) (1, 0) = (frameAt word).cutPrice := by

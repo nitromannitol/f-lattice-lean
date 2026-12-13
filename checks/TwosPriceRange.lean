@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosPriceRange
 
-/-! Checks for task 72 (the price range of the twos base): the axioms are standard. -/
+/-! The axioms are standard. -/
 /--
 info: 'FLatticePaper.Induction.twos_standardField_recurrentField' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

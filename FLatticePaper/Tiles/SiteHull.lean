@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.SiteFwdCover
 import FLatticePaper.Tiles.SiteVertCover
 import FLatticePaper.Tiles.SiteUnique
 
-/-! Task 53, item 4 (the hull assembly): the half-turn centre of a symmetric finite site set, and the symmetry of `H`.
+/-! The half-turn centre of a symmetric finite site set, and the symmetry of `H`.
 
 A finite nonempty site set `T` symmetric under `z ↦ c − z` has `minX T + maxX T = c.1` and `minY T + maxY T = c.2`, so its half-turn
 (`halfTurn` of `SiteStrings`) is the reflection `z ↦ c − z`. For the standard odd tile the symmetry centre is `R = U + V + (1, −1) =

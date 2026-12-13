@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.Packet
 import FLatticePaper.Plane.Induction.ZeroRegion
 import FLatticePaper.Plane.Induction.WordInduction
 
-/-! # The frame-level facts of the zone of I1 (task 49, the wrapper of step (d))
+/-! # The frame-level facts of the zone of I1
 
 For the earlier word `u` with child `(D − N, D + N)` (so `N = parentN u`, `D = parentD u`), the packet periods of the standard
 field give the kernel and transverse relations used by `ZoneHyp`, with the coherent constants `0` and `−(B + D)`.

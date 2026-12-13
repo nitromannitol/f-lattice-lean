@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.EdgeDrop
 
-/-! Checks for task 72 (the H drop along an edge with the sharp band): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.Induction.edge_step_parent' depends on axioms: [propext, Quot.sound]
 -/

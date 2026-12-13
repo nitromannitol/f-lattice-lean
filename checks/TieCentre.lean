@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TieCentre
 
-/-! Checks for task 72 (queue Q16, the tied centre): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.Induction.retained_of_quota' does not depend on any axioms
 -/

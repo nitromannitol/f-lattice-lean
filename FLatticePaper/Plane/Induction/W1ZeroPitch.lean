@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ChildFrame
 
-/-! # Task 77 (hagree, first step): the zero-pitch rank as a Lean object
+/-! # The zero-pitch rank as a Lean object
 
 The zero-pitch rank of `.work/fields/canonical/ZERO_PITCH_RANK_REPLACES_NOWRAP.md` is built from the drifts of the primitive price `P` and of
 a second function `J_η` on the child lattice `U` (kernel), `V` (transverse):
@@ -56,7 +56,7 @@ theorem zeroPitch_K_drift {frame : ChildFrame} {P J : Site → ℤ} {η : ℤ} (
     rw [hD.P_V, hD.J_V]
     ring
 
-/-- **The zero-pitch rank is periodic along `W = 2η U + V`** (task 77): for `R = H K + b` with `b` periodic under `U` and `V`,
+/-- **The zero-pitch rank is periodic along `W = 2η U + V`**: for `R = H K + b` with `b` periodic under `U` and `V`,
 `R(z + W) = R(z)`. -/
 theorem zeroPitch_rank_periodic {frame : ChildFrame} {P J b : Site → ℤ} {η : ℤ} (H : ℤ)
     (hD : ZeroPitchDrift frame P J η) (hbU : ∀ z, b (z + frame.child.modifiedDeck.kernel) = b z)

@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.Packet
 import FLatticePaper.Plane.Induction.W1OddZero
 import FLatticePaper.Plane.Induction.W1SeedFields
 
-/-! # Tasks 76 and 77: the base seeds of the threes words, from the explicit reciprocal formula
+/-! # The base seeds of the threes words, from the explicit reciprocal formula
 
 The base words of the induction are the words `u` whose conjugate `conjWord u` is not proper, i.e. `u = 2^k x 3^j` (`x ∈ {1, 2}`), whose
 conjugate is the threes word `3^k`. Their `SeedFields` come from `seedFields_of_conj` once `SeedFields (3^k)` is known.
@@ -22,7 +22,7 @@ namespace FLatticePaper.W1BaseSeeds
 
 open Farey FLatticePaper FLatticePaper.Induction Construction FLatticePaper.W1Seeds
 
-/-- **The reciprocal field at `(0, −3)`** (task 77): `reciprocalField k (0, −3) = −1` for every `k`, from the explicit reduction at the
+/-- **The reciprocal field at `(0, −3)`**: `reciprocalField k (0, −3) = −1` for every `k`, from the explicit reduction at the
 tile point `(1, m−1)` with `m = 2k+3` and deck coefficients `(−1, −1)`. -/
 theorem reciprocal_neg_three (k : ℕ) : reciprocalField k (0, -3) = -1 := by
   have hk : (0 : ℤ) ≤ (k : ℤ) := by positivity
@@ -58,7 +58,7 @@ theorem reciprocal_neg_three (k : ℕ) : reciprocalField k (0, -3) = -1 := by
     ring
   linarith
 
-/-- **The threes value** (task 77): the standard field of `3^k` takes the value `−1` at `(0, −3)`. -/
+/-- **The threes value**: the standard field of `3^k` takes the value `−1` at `(0, −3)`. -/
 theorem standardField_threes_neg_three (k : ℕ) :
     standardField (List.replicate k Digit.three) (0, -3) = -1 := by
   rw [standardField_threes]
@@ -95,7 +95,7 @@ theorem threes_odd_seed (k : ℕ) :
   rw [standardField_threes_neg_three, harmonicGrid_zero_neg_three]
   norm_num
 
-/-- **`SeedFields (3^k)`** (tasks 76, 77): both seeds, with no hypothesis beyond `k`. -/
+/-- **`SeedFields (3^k)`**: both seeds, with no hypothesis beyond `k`. -/
 theorem seedFields_threes (k : ℕ) : SeedFields (List.replicate k Digit.three) where
   even_zero := threes_even_zero k
   odd_zero := by
@@ -108,7 +108,7 @@ theorem seedFields_threes (k : ℕ) : SeedFields (List.replicate k Digit.three) 
     simp only
     omega
 
-/-- **`SeedFields` at a base word** (task 76): a proper word `w` whose conjugate is the threes word `3^k` has both seeds, from
+/-- **`SeedFields` at a base word**: a proper word `w` whose conjugate is the threes word `3^k` has both seeds, from
 `seedFields_of_conj` with the conjugate's strong estimates. -/
 theorem seedFields_base {w : Word} (h : ∃ x ∈ w, x ≠ Digit.three) (k : ℕ)
     (hconj : conjWord w = List.replicate k Digit.three) (hS : StrongEstimates (conjWord w)) : SeedFields w := by
@@ -117,7 +117,7 @@ theorem seedFields_base {w : Word} (h : ∃ x ∈ w, x ≠ Digit.three) (k : ℕ
     exact seedFields_threes k
   exact FLatticePaper.W1SeedFields.seedFields_of_conj h hS hpar
 
-/-- **`SeedFields` of the twos word `2^(k+1)`** (task 78): its conjugate is the threes word `3^k`, so `seedFields_of_conj` gives both
+/-- **`SeedFields` of the twos word `2^(k+1)`**: its conjugate is the threes word `3^k`, so `seedFields_of_conj` gives both
 seeds from `SeedFields (3^k)` (proved for every `k`), given the strong estimates of `3^k`. -/
 theorem seedFields_two_succ (k : ℕ) (hS : StrongEstimates (List.replicate k Digit.three)) :
     SeedFields (List.replicate (k + 1) Digit.two) := by
@@ -126,7 +126,7 @@ theorem seedFields_two_succ (k : ℕ) (hS : StrongEstimates (List.replicate k Di
     ⟨Digit.two, List.mem_replicate.mpr ⟨by omega, rfl⟩, by decide⟩
     (by rw [hc]; exact hS) (by rw [hc]; exact seedFields_threes k)
 
-/-- **`SeedFields` at a word whose conjugate is the twos word `2^(k+1)`** (task 78): the seeds of the conjugate are those of
+/-- **`SeedFields` at a word whose conjugate is the twos word `2^(k+1)`**: the seeds of the conjugate are those of
 `2^(k+1)`, from `seedFields_two_succ`, and `seedFields_of_conj` transfers them to `w`. -/
 theorem seedFields_twos_conj {w : Word} (h : ∃ x ∈ w, x ≠ Digit.three) (k : ℕ)
     (hconj : conjWord w = List.replicate (k + 1) Digit.two) (hS : StrongEstimates (conjWord w))

@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.ShortPassages
 import FLatticePaper.Plane.Induction.S3FreeBoundary
 
-/-! Task 72 (FIXED_FREE §5 and §6): the canonical first directions, and the nonfree middles of the two cut-tip routes.
+/-! The canonical first directions, and the nonfree middles of the two cut-tip routes.
 
 §5 (`FIXED_FREE_GAME_AUDIT` §5): the first edges of the canonical free table, read from `ChildFrame.prescribedH` and
 `ChildFrame.prescribedV` (`S3FreeBoundary`): internal H east if even, north if odd; internal V `η` east if even, `−η` north if odd;

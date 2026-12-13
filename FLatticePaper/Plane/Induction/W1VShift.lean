@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.Packet
 import FLatticePaper.Plane.Induction.Potentials
 import FLatticePaper.Plane.Induction.Q3Field
 
-/-! # Task 72 (2): the V-shift of the packet field
+/-! # The V-shift of the packet field
 
 For a packet `F` of a child frame, with `V = modifiedDeck.transverse = (n − d, n + d)` and `U = modifiedDeck.kernel`:
 * `F(z + V) = F z + t(z) + c_V` (the transverse period; `transverseGrade = −t`);
@@ -98,7 +98,7 @@ theorem packet_U_zsmul (frame : ChildFrame) {F : Field} (hP : frame.Packet F) (z
     rw [add_assoc, smul_add_self_site, show -(i : ℤ) - 1 + 1 = -(i : ℤ) by ring, ih] at h2
     exact h2.symm
 
-/-- **The representative formula** (task 72 (2)): if `y = x + lV + kU`, then the field at `x` is the field at `y` shifted by the
+/-- **The representative formula**: if `y = x + lV + kU`, then the field at `x` is the field at `y` shifted by the
 transverse closed form, `F x = F y + (−l) t(y) − T·((−l)(−l−1)/2) + (−l) c_V`. The kernel period contributes nothing. -/
 theorem field_rep_formula (frame : ChildFrame) {F : Field} (hP : frame.Packet F) (x y : Site) (l k : ℤ)
     (hy : y = x + l • (frame.child.num - frame.child.den, frame.child.num + frame.child.den) +

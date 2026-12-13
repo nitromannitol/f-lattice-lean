@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.W1Strips
 import FLatticePaper.Plane.Induction.W1Pick
 
-/-! Task 48, step 1: the lower odd h0 interval, from the price chain.
+/-! The lower odd h0 interval, from the price chain.
 
 For the odd parent `N/D` of the child, the parent shift `v = ε(N − D, N + D)` moves `s` by `2`, and the price
 `P(z) = F z − F(z − v) − ε(N z₁ − D z₂)` satisfies `h(z) − h(z − v) = P(z) − cutPrice` for `h = F − harmonicGrid`
@@ -146,7 +146,7 @@ theorem delta_eq_price (frame : ChildFrame) (F : Field) (z : Site) :
 /-- **The lower odd h0 interval.** For an odd site with `s ∈ [2 − 3d + n, 1 − 2d]`, `F = h0`, given the named seed on the bottom
 line `s = 2 − 3d + n` (`hseed`), the price range and drift, and the ordinary h0 strip.
 
-Source of `hseed` (task 49; paths under `.work/fields/`): `escape/newzeros/NO_ODD_SLIP_AUDIT.md` §2: the odd conjugate has its
+Source of `hseed`: `escape/newzeros/NO_ODD_SLIP_AUDIT.md` §2: the odd conjugate has its
 even-parity zero at `t_p = 1 − d`, and `J⁻¹(x, y) = (y+1, −x)` carries it to `h = 0` on odd sites with `s = 2 − 3d + n`; §4 gives
 the pure initialization. It lies below the ordinary strip of `StrongEstimates` (`zeroStripInterval`), so it is not contained in it.
 Its I-reflection partner `s = 3d + n − 2` is `seed_bottom_iff_top` (W1Top). Numerically on the exact line for the proper words of

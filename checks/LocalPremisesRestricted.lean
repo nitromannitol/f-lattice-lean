@@ -1,6 +1,6 @@
 import FLatticePaper.MainTheorems
 
-/-! Checks for the restricted-fort variant of the local premises (task 27): the variant implies the original premises,
+/-! Checks for the restricted-fort variant of the local premises: the variant implies the original premises,
 the packet induction and the odometers theorem run from the variant, and the deck invariance and constrained rank
 lemmas used along the way. -/
 

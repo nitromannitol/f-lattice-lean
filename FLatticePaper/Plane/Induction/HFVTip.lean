@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.TipVertex
 import FLatticePaper.Plane.Induction.ZoneI1
 import FLatticePaper.Plane.Induction.NativeCases
 
-/-! Task 72 / item hFV: the tip vertex maps the free H arc into the closed polygon.
+/-! The tip vertex maps the free H arc into the closed polygon.
 
 For `z ∈ freeH`, `z + tipVertex ∈ closedPolygon`. The proof uses the spectrum of `t(z)` (`hSpectrum`), the `s`-window of `freeH`
 (`freeH_sGrade_bounds`), the tip grades `t(tip) = −tipB`, `s(tip) = 2 ε`, and the inequality `0 ≤ tipB ≤ T` (`tipB_nonneg`,

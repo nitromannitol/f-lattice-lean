@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.FortAt
 import FLatticePaper.Plane.Induction.ComparisonContacts
 import FLatticePaper.Plane.Induction.QuadraticCap
 
-/-! # Task 98: the contact cone of a true fort (ALL_SLOPE_STEP, "every visited root is an m-contact in the actual fort")
+/-! # The contact cone of a true fort (ALL_SLOPE_STEP, "every visited root is an m-contact in the actual fort")
 
 A true fort `S` of a field `F` (`IsIncomingFort F S`: a black site of `S` has an input in `S`, a white site of `S` has both inputs in `S`).
 A comparison field `m` with `m ≤ F` at the inputs and binary laplacian. A contact is a site of `S` with `F = m`. At a contact the two input

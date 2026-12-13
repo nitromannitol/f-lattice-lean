@@ -1,7 +1,6 @@
 import FLatticePaper.Plane.Induction.StarFromSheets
 
-/-! The star estimates S1 and S2 of the sewn standard field, from the local inputs of the archive's range argument
-(task 32). With `D = F − F(· + σ)` (`σ = shortShift`):
+/-! The star estimates S1 and S2 of the sewn standard field, from the local inputs of the archive's range argument. With `D = F − F(· + σ)` (`σ = shortShift`):
 
 * `rangeE`: `D ∈ {0,1,2}` on the closed polygon `E` (STRONG_PRICE section 2: `D+(E) ⊂ {0,1,2}`);
 * `rangeIn`: `D ∈ {0,1,2}` at the inputs of the sites of `E` (the same range on the physical inputs, section 3:

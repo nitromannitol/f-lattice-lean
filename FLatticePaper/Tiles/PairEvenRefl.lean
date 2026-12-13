@@ -5,7 +5,7 @@ import FLatticePaper.Tiles.PairEvenW1Q
 import FLatticePaper.Tiles.PairCoverW0
 import FLatticePaper.Tiles.PairCoverW1
 
-/-! Task 53, item 2 (covering reduction), section 13 (continued): the six reflected boxes of the even child `X = 2P + Q`.
+/-! The six reflected boxes of the even child `X = 2P + Q`.
 
 The cell reflection `z ↦ R − z` with `R = (2n + r + 1, 2d + e + 4n + 2r − 1)` maps the cell of `X` to itself, `(u, v) ↦ (1 − u, 1 − v)`.
 Each reflected box is the image of a base box, and each source is carried to its partner by `refl_Q` (centre `(r+1, e+2r−1)`) or

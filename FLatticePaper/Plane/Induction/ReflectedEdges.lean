@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ReflectedStrict
 import FLatticePaper.Plane.Induction.EPolicyLap
 
 /-!
-# Strictness of the reflected rank on policy edges with native targets, for arbitrary centres (task 118, W1 base; bridge iv, part three)
+# Strictness of the reflected rank on policy edges with native targets, for arbitrary centres
 
 `R0plus_edge_plus`: for a policy edge `c → i` of `ePolicy` with `η = +1` whose representative target `nativeRep c + (i - c)`
 is native, `R0plus i < R0plus c`. The reduction shifts both sides by the same deck vector (`R0plus_add_combine`), and the

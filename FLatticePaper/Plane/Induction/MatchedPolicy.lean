@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.Q3Strong
 import FLatticePaper.Plane.Induction.SheetReflection
 import FLatticePaper.Plane.Induction.OldPolicy
 
-/-! Task 63: the matched policies as Lean objects, and the leaves of `noBlackPairRise_of_cases` wired to the proved lemmas.
+/-! The matched policies as Lean objects, and the leaves of `noBlackPairRise_of_cases` wired to the proved lemmas.
 
 * `zTurn x = (−x₂, x₁ − 1)` (the offset quarter turn `Z`); `zTurn ((1,−1) − w) = reflectionI − zTurn w`.
 * `parentPolicy P`: the conjugate's policy `P` (on the conjugate field) transported to the parent sheet by `Z`:

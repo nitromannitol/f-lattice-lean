@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TipWhiteness
 
-/-! Task 72 (TIP_THEOREM, the tip vertex): the vertex `v = V_p` of the cut tip, derived from the frame.
+/-! The vertex `v = V_p` of the cut tip, derived from the frame.
 
 `V_p` is the parent's V vertex `(n_p − d_p, n_p + d_p)` in child coordinates (the parent `odd` of the child). With
 `eps = n_p d − d_p n` (`ChildFrame.eps_eq`) and `B = L d_p + c n_p`:

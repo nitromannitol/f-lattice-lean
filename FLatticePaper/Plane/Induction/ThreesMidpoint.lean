@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.TwosReciprocal
 
 namespace FLatticePaper.Induction.ThreesMidpoint
 
-/-! Task 53 (hbaseThree), step 1: the explicit reciprocal reduction. For the reciprocal field `R` of `3^k` (child `1/d`,
+/-! The explicit reciprocal reduction. For the reciprocal field `R` of `3^k` (child `1/d`,
 `d = 2k+3`), `2 R(y + i U + j V) = 2 stairEvenValue(y) + 2j(y1 - d y2 + c) - T j (j-1)` for `y` in the stair tile.
 Here the second difference `D2(z) = R(z+e1) + R(z-e1) - 2 R z` takes the values -1, 0, 1, and `D2 = 1` exactly where the
 alternate marker `stairEvenAltMarker` fires at `z + e1` (the inner diagonal `x1 + x2 = 2`, `1 ≤ x2 ≤ d-1`). This file

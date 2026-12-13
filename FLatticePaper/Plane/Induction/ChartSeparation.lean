@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ChartShift
 
-/-! Task 66 (2)(c): the chart separation, in the `s`-grade. Both shifted ends of a non-exit input edge take the same
+/-! The chart separation, in the `s`-grade. Both shifted ends of a non-exit input edge take the same
 representative: either `x` itself (chart `k = 0`, the first chart) or `x − ε U` (chart `k = ε`, the adjacent chart), where
 `x = z + σ`, `σ = ε U_p`, `s(σ) = 2 ε C` with `C = D L + N (d − n)`, and `s(U) = T`.
 

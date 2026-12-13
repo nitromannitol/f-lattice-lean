@@ -1,6 +1,6 @@
 import Mathlib.Tactic.Linarith
 
-/-! Task 59, step 2 (paragraph 4): the window bounds of the shifted edge, as integer statements.
+/-! The window bounds of the shifted edge, as integer statements.
 
 PROVISIONAL readings (from the notation of Q2.md, paragraph 3; checked numerically before stating):
 * transverse grade = `t` (tGrade), longitudinal grade = `s`;

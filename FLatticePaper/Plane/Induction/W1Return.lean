@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.W1Pointers
 import FLatticePaper.Plane.Induction.W1Forcing
 
-/-! Task 62 (3), revised in task 63: the acyclicity of a relation that decreases a lexicographic measure, and the sign-directed arrows
+/-! The acyclicity of a relation that decreases a lexicographic measure, and the sign-directed arrows
 of the sheets. The phase ranks and the forcing with the square-level phase conditions are in `W1Phase`.
 
 The earlier `lex_of_phase` and `forcing_of_phase` took the phase properties for ALL pairs of sites. As stated they are inconsistent

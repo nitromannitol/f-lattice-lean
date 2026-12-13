@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteMaskStair
 
-/-! Task 53, item 1: the near-one odd staircase `M3`, `nstairN (2k + 3) = H_{⟨k + 1, k + 2⟩}` for `k ≥ 0`.
+/-! The near-one odd staircase `M3`, `nstairN (2k + 3) = H_{⟨k + 1, k + 2⟩}` for `k ≥ 0`.
 
 `nstairN d` is `nstairF d` shifted by `(0, −1)`: its sites are the window `0 ≤ x ≤ d + 1`, `0 ≤ y ≤ 2d − 2`, `x − 2 ≤ y ≤ x + d − 1`
 (the main part) together with the two corners `(0, d)` and `(d + 1, d − 2)`, which are on odd sites.

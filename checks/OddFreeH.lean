@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.OddFreeH
 
-/-! Checks for task 72 (V-block converse, odd points): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.Induction.origin_mem_freeV' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosStrips
 import FLatticePaper.Construction.NearOneBaseCases
 
-/-! Task 31, step 1: the zero/zero piece of min(A, C) = V for the twos words.
+/-! The zero/zero piece of min(A, C) = V for the twos words.
 
 On the zero/zero points of the closed polygon of `2^(k+1)` (where both reciprocal arguments lie in the transverse zone) the
 sheets are the harmonic expressions `hA = h0(z - (1,1))` and `hC = h0(z - (0,2)) + z_1 - z_2`, and `V` is the near-one value

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.FreeVWindow
 import FLatticePaper.Plane.Induction.NativeCases
 import FLatticePaper.Plane.Induction.S3FreeBoundary
 
-/-! Task 72 / Q31 psi, step (1): membership in the free H arc of a child frame.
+/-! Membership in the free H arc of a child frame.
 
 `freeH = closedPolygon ∩ {z | z − (0,1) ∉ closedPolygon} ∩ {z | hSpectrum (tGrade z)}`. The spectrum condition is a condition on the
 grade `t` alone, and the exit condition `z − (0,1) ∉ closedPolygon` follows from it: the shift by `(0,1)` moves `t` by `d` and flips the

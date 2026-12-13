@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.CeilWords
 
-/-! Task 53, marksIn (block facts): the Farey parents of a word have strictly interior fractions, except along the boundary words.
+/-! The Farey parents of a word have strictly interior fractions, except along the boundary words.
 
 For a word `u` with parents `(O, E)` (`parentsAt u`), the current fractions are `O + E` (odd) and `2O + E` (even). The blocks of
 the forward horizontal words of `u·d` are ceiling words of these slopes and of the parent slopes. A ceiling word of slope `k/l`

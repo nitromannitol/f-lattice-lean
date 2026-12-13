@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.ChartSupportAxes
 
-/-! # Support of the rectangle rule: the cases of the fundamental domain (fl-a 669–694)
+/-! # Support of the rectangle rule: the cases of the fundamental domain (the proof of Lemma 9.4)
 
 Each case is one patch: the interior of a piece, a straight line of allowed slope, the two
 columns for `q = 0`, the join point for `z = 0`, or the opposite of one of these. -/

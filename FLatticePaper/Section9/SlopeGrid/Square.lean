@@ -2,7 +2,7 @@ import FLatticePaper.Section9.SlopeGrid.Inverse
 
 /-! # The slope grid: reading one square
 
-Lemma "One square": let the square `j, i ∈ {0, 1}` of `U` have rows `(A, 0)` and
+Lemma 9.6: let the square `j, i ∈ {0, 1}` of `U` have rows `(A, 0)` and
 `(α, m + α + B)`, with `m ≥ 3` and `A, B, α ∈ {0, 1}`. Put `n = m + B`, `X = x - α` and
 `T' = x + y - α`. Then `W = min(T' - 1, y)` on the range `3 - n ≤ X ≤ n - 1`, `0 ≤ y ≤ n`,
 `1 ≤ T' ≤ n + 1`; the same holds for `F` at even sites with `2 ≤ T' ≤ n`; and `F(0,0) = 0`
@@ -83,7 +83,7 @@ theorem square_right {x : ℤ} (h1 : 1 ≤ x - α) (h2 : x - α ≤ m + B - 1) :
   · rw [yf]; exact (le_max_right _ _).trans' (by omega)
 
 omit hm in
-/-- Lemma "One square": `W(x,y) = min(T' - 1, y)` on the range `3 - n ≤ X ≤ n - 1`,
+/-- Lemma 9.6: `W(x,y) = min(T' - 1, y)` on the range `3 - n ≤ X ≤ n - 1`,
 `0 ≤ y ≤ n`, `1 ≤ T' ≤ n + 1`, where `n = m + B`, `X = x - α`, `T' = x + y - α`. -/
 theorem square_W (x y : ℤ) (h1 : 3 - (m + B) ≤ x - α) (h2 : x - α ≤ m + B - 1) (h3 : 0 ≤ y)
     (h4 : y ≤ m + B) (h5 : 1 ≤ x + y - α) (h6 : x + y - α ≤ m + B + 1) :
@@ -148,7 +148,7 @@ theorem square_W_outer_right (x y : ℤ) (hx : x - α = m + B) (h3 : 0 ≤ y)
       right; omega
   omega
 
-/-- Lemma "One square" for `F`: at even sites with `3 - n ≤ X ≤ n - 1`, `0 ≤ y ≤ n` and
+/-- Lemma 9.6 for `F`: at even sites with `3 - n ≤ X ≤ n - 1`, `0 ≤ y ≤ n` and
 `2 ≤ T' ≤ n`, also `F(x,y) = min(T' - 1, y)`. -/
 theorem square_F (x y : ℤ) (h1 : 3 - (m + B) ≤ x - α) (h2 : x - α ≤ m + B - 1) (h3 : 0 ≤ y)
     (h4 : y ≤ m + B) (heven : EvenSite (x, y)) (h7 : 2 ≤ x + y - α)
@@ -183,7 +183,7 @@ theorem square_F (x y : ℤ) (h1 : 3 - (m + B) ≤ x - α) (h2 : x - α ≤ m + 
       rw [min_eq_right (by omega)] at hR eL ⊢
       rw [eL]; omega
 
-/-- Lemma "One square" at the origin: if `α = 0`, then `F(0,0) = 0`. -/
+/-- Lemma 9.6 at the origin: if `α = 0`, then `F(0,0) = 0`. -/
 theorem square_origin (hα : α = 0) : Ffun U (0, 0) = 0 := by
   subst hα
   obtain ⟨d00, d01, d10, d11, -, -, -⟩ := square_lEnd hU hC h00 h10 h01 h11

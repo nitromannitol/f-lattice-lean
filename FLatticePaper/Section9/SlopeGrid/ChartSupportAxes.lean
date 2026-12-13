@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.ChartSupportLines
 
-/-! # Support of the rectangle rule: the axes of `L` (fl-a 669–675)
+/-! # Support of the rectangle rule: the axes of `L` (the proof of Lemma 9.4)
 
 The axes of the child's profile inside the region, and every piece equals `L` there; hence every
 candidate equals `L` on the axes. -/

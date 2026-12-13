@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1Hc
 
-/-! Task 55: the Farey relation of the odd child. For an even child `w` with parents `P` (odd, the odd parent) and `Q` (even,
+/-! The Farey relation of the odd child. For an even child `w` with parents `P` (odd, the odd parent) and `Q` (even,
 the even parent), the odd child `X = rotate(Q) + rotate(P)` (the sum of the rotated parents, as fractions) is the odd fraction
 `((d − n)/2, (d + n)/2)` with `(d, n)` the child of `w` (`num`, `den` of `2P + Q`): so `rotate(X) = child(w)` and the
 rotated parents are the parents of `X`, with `rotate(P)` the even parent of `X`. -/

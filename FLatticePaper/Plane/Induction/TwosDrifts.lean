@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosValues
 
-/-! Task 72 / twos base: the drifts of the price and of the short slip of the standard field of `2^(k+1)` (the fields `priceDrift`
+/-! The drifts of the price and of the short slip of the standard field of `2^(k+1)` (the fields `priceDrift`
 and `slipDrift` of `StrongResidual`), from the periods of `standardField` and the explicit frame.
 
 The child is `(2k+3)/(2k+5)`, the odd parent `(k+1)/(k+2)`, `eps = −1`, `shortShift = (−2(k+2), −2(k+1))`,

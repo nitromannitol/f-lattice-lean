@@ -4,7 +4,7 @@ import FLatticePaper.Tiles.StandardClauseA
 import FLatticePaper.Tiles.StandardBoundary
 import FLatticePaper.Tiles.RowsOfBoundary
 
-/-! Task 55 (R1/R3): the register-to-tile link S2, and its induction over words.
+/-! The register-to-tile link S2, and its induction over words.
 
 S2 w says: when the prefix `w` has read a letter `1` or `2`, the odd register of `w` (`(regsAfter w).1`, the first arc of the
 odd bottom recursion) is the first arc of the boundary of the odd register tile of `w`; and likewise for the even register with

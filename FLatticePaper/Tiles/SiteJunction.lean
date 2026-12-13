@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteConcat
 
-/-! Task 53, marksIn (horizontal junction): a forward horizontal string whose first block starts with `q` and whose last
+/-! A forward horizontal string whose first block starts with `q` and whose last
 letter is `p` splits at the block boundary. The second block sits at the offset `(2|X| - #q X, #q X)` of its first tile.
 
 This is letter arithmetic only. Once the blocks carry their ceiling slopes, this offset is `texV1Odd` or `texV1Even` of the

@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.CanonicalSigned
 import FLatticePaper.Plane.Induction.BothFreeGrades
 
-/-! Task 72 / Q20: the two-rank raw-Φ reduction, the local step (`TWO_RANK_RAW_PHI_AUDIT.md`, "Raw rise reduction").
+/-! The two-rank raw-Φ reduction, the local step (`TWO_RANK_RAW_PHI_AUDIT.md`, "Raw rise reduction").
 
 Fields: `F` the standard field, `g = F(· + ησ)`, `D = F − g` (the raw slip `D_η`, `ChildFrame.slip`), `Ps = P(· + ησ)`
 (the shifted price). The chain potential is `Φ = D + Ps` (`ChildFrame.chainPotential`).

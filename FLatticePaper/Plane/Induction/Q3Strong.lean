@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.Q3Bound
 import FLatticePaper.Plane.Induction.SheetFacts
 
-/-! Task 59, paragraph 5: the hypotheses of `price_floor_bound` discharged from the strong estimates of the conjugate word.
+/-! The hypotheses of `price_floor_bound` discharged from the strong estimates of the conjugate word.
 
 For a word that is not all threes, with `u = conjWord word`:
 * `hconj : (frameAt u).child = (frameAt word).parents.odd.rotate` (`frameAt_conj_child`);

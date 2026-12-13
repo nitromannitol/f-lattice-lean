@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.RankFromForts
 
-/-! Signed policies (task 38, the I3 policy notions), shared by the strong estimates of the earlier word.
+/-! Signed policies, shared by the strong estimates of the earlier word.
 
 A *retained relation* `retained c i` says that the policy keeps the input `i` of the centre `c` (`incomingNeg c` or
 `incomingPos c`, see `FLatticePaper.Edge`). The notions below are the ones the I3 fix uses:

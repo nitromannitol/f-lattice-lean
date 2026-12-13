@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.FreeVWindow
 import FLatticePaper.Plane.Induction.FreeEnum
 import FLatticePaper.Plane.Induction.BothFreeGrades
 
-/-! Task 72 / Q31 step 2, input 2 (ordinates): the native V points have ordinates in `[0, L − 1]`, and only `vLast` has ordinate `L − 1`.
+/-! The native V points have ordinates in `[0, L − 1]`, and only `vLast` has ordinate `L − 1`.
 
 * `vLast ∈ freeV` (the last point, grades `t = L − T`, `s = 2n`).
 * Even `z ∈ freeV`, `z ≠ vLast`: `0 ≤ z₂ ≤ L − 2`, from `T z₂ = n s − L t` with the window and the arc range.

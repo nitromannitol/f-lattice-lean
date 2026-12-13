@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.RepInputs
 
-/-! Checks for task 67 (1): the deck representative. The lattice and whiteness lemmas, the translation of rising pairs,
+/-! The deck representative. The lattice and whiteness lemmas, the translation of rising pairs,
 the exit-and-white argument for inputs of black centres in `E`, and the `E`-version of `NoBlackPairRise`.
 Standard axioms only. -/
 #print axioms FLatticePaper.Induction.ChildFrame.laplacian_add_shiftU

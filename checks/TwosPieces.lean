@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosPieces
 
-/-! Checks for task 50, the piece table: the generic sheet formulas and the lower tie piece. -/
+/-! The generic sheet formulas and the lower tie piece. -/
 
 #print axioms FLatticePaper.Induction.sq_div4_add_mod2
 #print axioms FLatticePaper.Induction.sheetA_via

@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.LCorrections
 
-/-! Axioms of the L-correction table agreements (task 35): every word, the constructor's `correctionJets` against the printed
+/-! Axioms of the L-correction table agreements: every word, the constructor's `correctionJets` against the printed
 `K`-tables, and the three entries that differ. -/
 
 #print axioms FLatticePaper.Tiles.LCorrections.two_nsmul_texV1Even

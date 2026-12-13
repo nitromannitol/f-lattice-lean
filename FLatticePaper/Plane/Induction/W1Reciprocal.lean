@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W1Constructor
 import FLatticePaper.Plane.Induction.EPolicyLap
 import FLatticePaper.Plane.Induction.W1OffCollar
 
-/-! # The W1 forcing at the pure-threes children (task 72, W1 base; lead's option (a))
+/-! # The W1 forcing at the pure-threes children
 
 For the child `1/d`, `d = 2k+3`, the reciprocal field `reciprocalField k` (the standard field of `3^k`). Its strict interior
 `StrictInterior 1 d` (the W1 grades with `n = 1`, `T = d² + 2d − 1`) is the hexagon

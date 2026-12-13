@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.NativeCases
 import FLatticePaper.Plane.Induction.NativeCongruence
 import FLatticePaper.Plane.Induction.CanonicalSigned
 
-/-! Task 72 / Q28: the both-free exclusion with one native free representative per root (`Q28.md`, reading (a)). The two roots are native
+/-! The both-free exclusion with one native free representative per root (`Q28.md`, reading (a)). The two roots are native
 points `w0` (for `z`) and `w1` (for `z + ησ`), each free (H or V) after its own deck translation. The sign-η policy `P` chooses `w0 + h` at
 `w0`; the sign-(−η) policy `Q` chooses `w1 − h` at `w1`; the primitive price rises by one along `w1 → w1 + h`; and the congruence of the two
 grades holds (`NativeCongruence.t_congruence`). Case 1 (`w1` on V): the price is constant on the star of `w1` (`price_const_of_window`), so the

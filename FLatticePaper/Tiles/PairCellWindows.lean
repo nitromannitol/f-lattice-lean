@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.PairCellForms
 
-/-! Task 53, item 2 (covering reduction), section 3: the window functionals of the parents on the child's cell.
+/-! The window functionals of the parents on the child's cell.
 
 A child cell point is `z = B0 + u U + v V` with `B0 = (1/2, −1/2)`, `U = μ X`, `V = V(X)`, `X = mP + Q`, `μ = 2` (odd child,
 `m = 1`) or `μ = 1` (even child, `m = 2`). The functionals of a parent are affine in `(u, v)`:

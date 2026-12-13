@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W1Phase
 import FLatticePaper.Plane.Induction.W1Constructor
 import FLatticePaper.Plane.Induction.W1Pointers
 
-/-! # Task 88: W1Forced from the return structure (the lead's (3))
+/-! # W1Forced from the return structure (the lead's (3))
 
 `W1Forced n d F`: every strict-interior white is forced by unit propagation from no seeds, inside the strict interior. The forcing lemma
 `forcing_of_phase_policy` gives this from three things: a finite strict interior, the pointer `out c` of each strict white (an input, by the
@@ -24,7 +24,7 @@ theorem pointerOf_input (Q : Site → Site → Prop) (c : Site) :
   classical
   split_ifs <;> simp
 
-/-- **W1Forced from the return structure** (task 88). -/
+/-- **W1Forced from the return structure**. -/
 theorem w1Forced_of_strict_squares (n d : ℤ) (F : Field) (R : Site → Site → Prop) (RR : Site → ℤ)
     (hR : ∀ c i, R c i → RR i < RR c)
     (hfin : {c : Site | StrictInterior n d c}.Finite)
@@ -53,7 +53,7 @@ theorem w1Forced_of_strict_squares (n d : ℤ) (F : Field) (R : Site → Site �
       rw [hph]
       exact h5 c' hc' hne hw''
 
-/-- **W1Forced for a ranked policy** (task 88): the policy `P` (its retained relation with its strictly decreasing rank) gives `W1Forced`,
+/-- **W1Forced for a ranked policy**: the policy `P` (its retained relation with its strictly decreasing rank) gives `W1Forced`,
 given the finiteness and the strict-interior square data of `P.retained`. -/
 theorem w1Forced_of_ranked {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop}
     (P : OldPolicyRanked frame G seed η)

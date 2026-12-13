@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.SiteBand
 import FLatticePaper.Tiles.SiteHullOdd
 
-/-! Task 53, item 4 (the inner boundary, index bound): for a site of `H` with `t > −n` (odd sites) or `t > 0` (even sites) the index
+/-! For a site of `H` with `t > −n` (odd sites) or `t > 0` (even sites) the index
 `m = x + y` lies in `[1, μL − 1]`, without the band condition `a ≤ t`.
 
 With `M = m − μL` and `k = x − dμ` one has `t = Lk − dM` (ring identity), and the window `L s ≤ L(μT + N − l)` becomes

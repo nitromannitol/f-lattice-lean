@@ -4,7 +4,7 @@ import FLatticePaper.Tiles.SiteBase
 import FLatticePaper.Tiles.AltRotStep
 import FLatticePaper.Tiles.CorrectedHeadColumn
 
-/-! # The omitted sites of the odd L-corrections are supplied (fl-a 1043–1052)
+/-! # The omitted sites of the odd L-corrections are supplied (the proof of Proposition 9.2)
 
 The heads of the two odd L-corrections `o^{L,±}` of a word `v` with prefix `3^a 1` or
 `3^(a+1)` (before the trailing twos) are copies of the alternate tile `T̂_{1/d}` of `3^a`,
@@ -504,7 +504,7 @@ private theorem oddStemSupply (hone : one = false) (σ : Bool) (x : Site)
 /-- **The odd column.** Every omitted site of a leaf of the two odd L-corrections of `v`
 (prefix `3^a 1` or `3^(a+1)`), placed in the corrected child, is a site of a leaf of one of
 them: of the neighbouring head in the column, or at the two ends of the bridge (prefix
-`3^a 1`) or of the last stem (prefix `3^(a+1)`) (fl-a 1043–1052). -/
+`3^a 1`) or of the last stem (prefix `3^(a+1)`) (the proof of Proposition 9.2). -/
 theorem Cover.oddColumn (σ : Bool) (l : Leaf) (hl : l ∈ oddLLeaves f v σ long) (x : Site)
     (hx : x - CorrectedHeadColumn.oddOff v σ long - l.piece.off ∈ l.omit) :
     ∃ l', InT l' ∧ x ∈ l'.sites := by

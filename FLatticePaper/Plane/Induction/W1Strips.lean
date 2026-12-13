@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.StrongEstimates
 import FLatticePaper.Plane.Induction.Q3Field
 import FLatticePaper.Plane.Induction.StrongCoreDef
 
-/-! Task 47, step 1: the lower extension of the even zero interval, `F = 0` on even `t ∈ [2 − L, 1 − d]`.
+/-! The lower extension of the even zero interval, `F = 0` on even `t ∈ [2 − L, 1 − d]`.
 
 Source: `.work/fields/escape/newzeros/PARITY_ZERO_INTERVAL_EXTENSION.md` ("Even role") and `escape/ALL_SLOPE_STEP.md` lines 25–34.
 Inputs (all named as hypotheses): the mutual seed (`hseed`: `F = 0` on the even sites with `t = 2 − L`), the slip inequality on the
@@ -89,7 +89,7 @@ theorem child_T_ge_L (frame : ChildFrame) : frame.child.den + frame.child.num �
 nonnegative-slip on the closed polygon (`hslip`), and let `F` vanish at the even sites of the mutual seed level `t = 2 − L`
 (`hseed`). Then `F = 0` at every even site with `2 − L ≤ t ≤ 1 − d`.
 
-Source of `hseed` (task 49; paths under `.work/fields/`): the even-role chain `escape/newzeros/PARITY_ZERO_INTERVAL_EXTENSION.md`
+Source of `hseed`: the even-role chain `escape/newzeros/PARITY_ZERO_INTERVAL_EXTENSION.md`
 (seed `G(2−L) = 0`); its propagation `escape/newzeros/PAIR_INDUCTION.md` (even child branches, using the parent's odd seed);
 the pure initialization `escape/newzeros/BASE_TWO_PIXEL_ZEROS.md` §1, §3 and `escape/newzeros/NO_ODD_SLIP_AUDIT.md` §4.
 Not in `StrongEstimates`: `t = 2 − L` lies below the ordinary zero strip `[1 − d, n + 2d − 1]`. Numerically on the exact line for

@@ -162,7 +162,8 @@ theorem liftColumns_closedChain {k : ℤ} (hk : 0 < k) (columns : Field) (column
       interpolate_zero hk, interpolate_top hk]
   · exact liftColumns_columnSite hk columns column row offset hlo (by omega)
 
-/-- The reduced operator of `eq:columnrow` in physical column coordinates. -/
+/-- The reduced column operator in physical column coordinates: the sum of the rounded-up weighted means of the two
+neighbouring columns, minus twice the column. -/
 def columnRow (k : ℤ) (columns : Field) (column row : ℤ) : ℤ :=
   ceilDiv ((k - 1) * columns (column + 1, row) + columns (column + 1, row + 1)) k +
   ceilDiv ((k - 1) * columns (column - 1, row) + columns (column - 1, row - 1)) k -

@@ -7,7 +7,7 @@ import FLatticePaper.Plane.Induction.W1Inherited
 import FLatticePaper.Plane.Induction.W1SheetSquare
 import FLatticePaper.Plane.Induction.W1NonfreeSquare
 
-/-! # Task 85 (final): hagree at M-white ties, from the A descent and the centre reflection
+/-! # Hagree at M-white ties, from the A descent and the centre reflection
 
 For an M-white sheet tie `c` (the sheets agree at `c`, and the sheet minimum is white there), with the centre `K₀ = frame.centre` of the sheet
 exchange and a quota policy `Q` of the conjugate (the retained relation):
@@ -62,7 +62,7 @@ theorem laplacian_reflect_of (M : Field) (K0 : Site) (hK0 : (K0.1 + K0.2) % 2 = 
 def sheetQC (Q : Site → Site → Prop) (lv centre : Site) : Site → Site → Prop :=
   fun c i => sheetQ Q lv (centre - c) (centre - i)
 
-/-- **The F2F3 policy and its rank** (task 85; the discharge of `hinc`). For the reduced strong residual of the conjugate and `η = ±1`, there is
+/-- **The F2F3 policy and its rank**. For the reduced strong residual of the conjugate and `η = ±1`, there is
 a quota policy `Q` whose chain potential does not increase along it and which has the rank increments `(−1, 2η)` on the child's generators
 (the zero-pitch combination `(a, c) = (1, 2)` of `F2F3_policy`). -/
 theorem exists_F2F3_increments {u : Word} (R : StrongResidualReduced u) {η : ℤ} (hη : η = 1 ∨ η = -1) :
@@ -72,7 +72,7 @@ theorem exists_F2F3_increments {u : Word} (R : StrongResidualReduced u) {η : �
   obtain ⟨Q, hq, hΦ, hrk⟩ := R.F2F3_policy η hη
   exact ⟨Q, hq, hΦ, hrk 1 2 (by norm_num) (by norm_num)⟩
 
-/-- **hagree at M-white ties** (task 85). For a quota policy `Q` of the conjugate with the chain potential nonincreasing and the rank increments
+/-- **hagree at M-white ties**. For a quota policy `Q` of the conjugate with the chain potential nonincreasing and the rank increments
 `(−1, 2·eps)`, and the square data `hsq` for `Q` at every M-white tie, the C policy retains the pointer of the A policy at every M-white tie.
 The sheet exchange is discharged from the packet, `hX := sheetExchange_of_packet`. -/
 theorem hagree_M_tie (word : Word) (h : ∃ x ∈ word, x ≠ Digit.three)
@@ -142,7 +142,7 @@ theorem hagree_M_tie (word : Word) (h : ∃ x ∈ word, x ≠ Digit.three)
   rw [hpt]
   exact hCo
 
-/-- **hagree at M-white ties from the inherited policy** (task 86). For the policy data `P : OldPolicyRanked` of the conjugate (quota,
+/-- **hagree at M-white ties from the inherited policy**. For the policy data `P : OldPolicyRanked` of the conjugate (quota,
 monotonicity, base rank, strict rank), the C policy retains the A pointer at every M-white tie, given the parent square data `hpar` at
 the M-white ties. The quota, the chain monotonicity and the `(−1, 2η)` increments are inherited (`P.quota`, `P.chainNonincreasing`,
 `rankIncr_two_of_ranked`); the exchange is the packet's (`sheetExchange_of_packet`); the square data is `sheet_square_of_parent`. -/
@@ -162,7 +162,7 @@ theorem hagree_M_tie_of_ranked (word : Word) (h : ∃ x ∈ word, x ≠ Digit.th
       (frameAt word).eps_unit)
     (fun c hT hM => FLatticePaper.W1SheetSquare.sheet_square_of_parent (frameAt word).evenSite_sheetShift c (hpar c hT hM))
 
-/-- **hagree at M-white ties, with the nonfree square data discharged** (task 88). For the inherited policy `P` of the conjugate with empty seed,
+/-- **hagree at M-white ties, with the nonfree square data discharged**. For the inherited policy `P` of the conjugate with empty seed,
 the parent square data at the M-white ties is needed only at free parent roots (`hfree`): at a nonfree parent root it is
 `parentSquare_nonfree` (the top unit of the forced derivation of the retained input, from `W1Forced`). -/
 theorem hagree_M_tie_of_inherited (word : Word) (h : ∃ x ∈ word, x ≠ Digit.three)

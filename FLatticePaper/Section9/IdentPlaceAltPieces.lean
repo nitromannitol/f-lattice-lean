@@ -1,7 +1,7 @@
 import FLatticePaper.Section9.IdentPlaceStdPieces
 import FLatticePaper.Section9.IdentPlaceIn
 
-/-! # Placements in chart one with alternate sources: the strip pieces (fl-a 869–874, 950–964)
+/-! # Placements in chart one with alternate sources: the strip pieces (Lemma 9.8)
 
 The heads `J_i` of the even L-corrections and the alternate parent of `H` are copies of the odd
 alternate `J` of `v` at the chart word `w = v δ 3^N`. On the strip part `J_k` of the rectangle

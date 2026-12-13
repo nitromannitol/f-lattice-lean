@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.PlaneIdentification
 import FLatticePaper.Plane.Induction.WordInduction
 
-/-! Task 37, step 1: the odd copy sites are covered by the conjugate lattice.
+/-! The odd copy sites are covered by the conjugate lattice.
 
 The odd output target is `planeTarget word .odd = quarterTurnField (standardField (conjWord (word ++ [one])))`, whose
 sheets live on the closed polygon `E_s` of the frame of the swapped word `conjWord (word ++ [one]) = word.map swap`. A

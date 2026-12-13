@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.PackUnit
 import FLatticePaper.Tiles.PseudoSquare
 
-/-! Task 50, part 2 (Q10): the quarter turn of the tile, for the V-direction of the packing.
+/-! The quarter turn of the tile, for the V-direction of the packing.
 
 The quarter turn `rotCells` of a tile whose walk is `boundaryWordOf w₁ w₂` has the walk `boundaryWordOf (w₂·(−i)) (w₁·i)` after a
 cyclic shift (`pseudoBoundaryWord_rotation`). Its first word `w₂·(−i)` is the admissible word of the packing, so the H-direction

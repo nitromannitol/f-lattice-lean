@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ReflectedRank
 import FLatticePaper.Plane.Induction.ReflectWitness
 
 /-!
-# Strictness of the reflected rank along the policy edges with native targets (task 118, W1 base; bridge iv, part two)
+# Strictness of the reflected rank along the policy edges with native targets
 
 For a native centre `y` and a policy edge `y → y + e` (`RetNat` with `η = +1`) whose target `y + e` is native, the reflected
 rank `R0plus` strictly decreases. The proof is the qminus gate (`qminus_gate`) applied at the reflected source `Rc - y`, with

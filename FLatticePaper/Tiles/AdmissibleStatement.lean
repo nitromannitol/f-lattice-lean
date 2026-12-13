@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.AdmissibleFinal
 
-/-! Task 51: the admissibility hypotheses of `almost_square_tiling` for the bottom-edge words. For the recursion word
+/-! The admissibility hypotheses of `almost_square_tiling` for the bottom-edge words. For the recursion word
 `word`, the boundary pair is `w₁ = (bottomEdges word).2` and `w₂ = (bottomEdges (word.map swapTwoThree)).1.map mulI`,
 so that `w₂.map mulNegI` is the odd edge of the swapped word. -/
 

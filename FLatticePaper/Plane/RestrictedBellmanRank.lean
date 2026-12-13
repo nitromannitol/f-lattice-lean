@@ -2,7 +2,7 @@ import FLatticePaper.Plane.BellmanRank
 import FLatticePaper.Plane.Induction.RankFromForts
 import FLatticePaper.Plane.Induction.StarFromSheets
 
-/-! The restricted Bellman rank (task 20): the construction of `BellmanRank` with the inputs restricted to the
+/-! The restricted Bellman rank: the construction of `BellmanRank` with the inputs restricted to the
 permitted ones. A restricted fort blocks a site through a non-permitted or blocked input (`IsRestrictedFort`). With
 the absence of restricted forts in every grade half-space, the restricted value iteration gives a constrained burning
 rank for the permits. The original theorems are untouched. -/

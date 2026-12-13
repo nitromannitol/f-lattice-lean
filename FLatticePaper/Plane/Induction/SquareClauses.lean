@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.AndOrRank
 
-/-! Task 44: the square clauses and unit propagation (fixes/Q1.md paragraphs 4 and 8; W1_CONSTRUCTOR).
+/-! The square clauses and unit propagation (fixes/Q1.md paragraphs 4 and 8; W1_CONSTRUCTOR).
 
 Archive wording, kept verbatim in the definitions below:
 * "Even sites take horizontal inputs, odd sites vertical. White means physical Δ=0, black means −1."

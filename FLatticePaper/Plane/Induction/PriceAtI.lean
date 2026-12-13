@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.PriceDeck
 import FLatticePaper.Plane.Induction.FinalRootSlip
 import FLatticePaper.Plane.Induction.FreeVOrdinate
 
-/-! Task 72 / Q31 psi (ii): the value at the reflected origin.
+/-! The value at the reflected origin.
 
 `vLast = I + transverse` for any child frame (`FinalRootSlip.vLast_eq_I_add_transverse`), and `vLast ∈ freeV`. The conjugate's price
 is constant on its free V cut (`PriceDeck.price_on_freeV`) and invariant along its transverse (`ChainDeck.price_transverse_mul`).

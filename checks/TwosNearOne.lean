@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosNearOne
 
-/-! Axioms of the near-one transport and the packet of `2^(k+1)` from its odd-ladder source (task 39). -/
+/-! Axioms of the near-one transport and the packet of `2^(k+1)` from its odd-ladder source. -/
 
 #print axioms FLatticePaper.Induction.quarterTurn_offset_apply
 #print axioms FLatticePaper.Induction.rotateLadderField_laplacian

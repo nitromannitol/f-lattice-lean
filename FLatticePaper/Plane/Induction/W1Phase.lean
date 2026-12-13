@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W1Forcing
 import FLatticePaper.Plane.Induction.W1Witness
 import FLatticePaper.Plane.Induction.MatchedPolicy
 
-/-! Task 63–64 (orientation corrected in task 65): the phase ranks of §5–§6 transported from the conjugate's rank, the square-level phase
+/-! The phase ranks of §5–§6 transported from the conjugate's rank, the square-level phase
 conditions, and the private squares transported by the sheet map.
 
 The earlier canonical policy carries an integer rank that strictly decreases along its retained edges (the archive's F2F3 rank). The A

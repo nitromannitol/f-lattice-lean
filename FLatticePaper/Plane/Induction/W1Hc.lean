@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.ParentStepDischarge
 import FLatticePaper.Plane.Induction.SheetRegions
 import FLatticePaper.Plane.Induction.VArcOffers
 
-/-! Task 53: the discharge of hC, the second-branch sign at the seed point (PAIR_INDUCTION, even child, `fC = 1`).
+/-! The discharge of hC, the second-branch sign at the seed point (PAIR_INDUCTION, even child, `fC = 1`).
 
 The reduced parent point is `y* = w0` (ε = 1) and `y* = w0 − U_p` (ε = −1), `U_p = 2(D, N)`. Its parent coordinate is
 `s_p(y*) = (D+N) y₁ + (D−N) y₂ = 2ε − 2N` (exact, from `N d − D n = ε`). The parent field `Fp = quarterTurnField G` equals
@@ -316,7 +316,7 @@ theorem hC_neg_exc {frame conj : ChildFrame} {G : Field} {M : ℤ}
   have hval := h0_add_eq_one (-(frame.parents.odd.den * frame.child.num) - 2 * frame.parents.odd.den + frame.parents.odd.num * frame.child.den + 2 * frame.parents.odd.num + frame.child.den - frame.child.num) (frame.parents.odd.den * frame.child.num + 2 * frame.parents.odd.den - frame.parents.odd.num * frame.child.den + 2 * frame.parents.odd.num - frame.child.den - frame.child.num) ((frame.child.num - 2 * frame.parents.odd.num) * (frame.child.den * (frame.parents.odd.den + frame.parents.odd.num) + frame.parents.odd.den * (2 - (frame.child.den + frame.child.num)) - (frame.child.den - 2 * frame.parents.odd.den)) - (frame.child.den - 2 * frame.parents.odd.den) * (frame.child.num * (frame.parents.odd.den + frame.parents.odd.num) + frame.parents.odd.num * (2 - (frame.child.den + frame.child.num)) - (frame.child.num - 2 * frame.parents.odd.num)) + M) hsum hP
   linarith
 
-/-- **hC from the packet of the conjugate (task 53).** For a proper word `w` the second-branch sign at the seed point
+/-- **hC from the packet of the conjugate.** For a proper word `w` the second-branch sign at the seed point
 holds: `C(z0) = 1` (ε = 1; ε = −1 with `D − N ≥ 2`) and `C(z0) = 0` (the W0 exception `D − N = 1`, base value `hExc`). -/
 theorem hC_of_packet {w : Word} (hproper : ∃ x ∈ w, x ≠ Digit.three)
     (hpk : (frameAt (conjWord w)).Packet (standardField (conjWord w)))
@@ -349,7 +349,7 @@ theorem hC_of_packet {w : Word} (hproper : ∃ x ∈ w, x ≠ Digit.three)
       rw [show (frameAt w).sheetC _ _ = 1 from hC_neg_one hconj hstr hper h hNE hM]
       norm_num
 
-/-- **The even seed from the packet, with hC discharged (task 53).** Only the W0 exception value `hExc` stays named. -/
+/-- **The even seed from the packet, with hC discharged.** Only the W0 exception value `hExc` stays named. -/
 theorem even_zero_of_packet_hc {w : Word} (hproper : ∃ x ∈ w, x ≠ Digit.three)
     (hpar : SeedFields (conjWord w))
     (hconj : (frameAt (conjWord w)).Packet (standardField (conjWord w)))

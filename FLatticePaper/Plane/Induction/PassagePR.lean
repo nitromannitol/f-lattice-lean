@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ComparisonEmpty
 
-/-! # Task 103 (the price input of the comparison passage, acyclic): the comparison transfer lemmas with the word's price range as the hypothesis
+/-! # The comparison transfer lemmas with the word's price range as the hypothesis
 
 `PriceRangeOn word` is the price range `c₀ − 1 ≤ P ≤ c₀` on the closed polygon. It is supplied by `priceRange_of_conjugate` (from the conjugate's
 strong estimates and the recurrence of `M`), not by the word's own strong estimates. The lemmas are the `ComparisonFields` / `ComparisonTransfer` /
@@ -63,7 +63,7 @@ theorem forced_contact_transfer_PR {word : Word} (h : ∃ x ∈ word, x ≠ Digi
   have hle := isCmp_le_on_E_PR h hSE hPR hm o hoE
   exact hW m hm (hT m hm c o hSIc hw hc hf hoE (lt_of_le_of_ne hle (fun e => hne e.symm)))
 
-/-- `P` does not increase along a forced white edge (task 70 (c)): a lower contact root forces a lower contact input (T, W);
+/-- `P` does not increase along a forced white edge: a lower contact root forces a lower contact input (T, W);
 a non-lower root has `P = c₀` on the whole range. -/
 theorem price_nonincrease_forced_PR {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hPR : PriceRangeOn word) {seed : Site → Site → Prop}
@@ -86,7 +86,7 @@ theorem price_nonincrease_forced_PR {word : Word} (h : ∃ x ∈ word, x ≠ Dig
     omega
   · omega
 
-/-- `J₊` does not increase along a forced white edge (task 70 (c)): `J₊ = ⌈D₊/2⌉` with `D₊ ∈ [0, 2]`; `J₊ = 0` exactly at the
+/-- `J₊` does not increase along a forced white edge: `J₊ = ⌈D₊/2⌉` with `D₊ ∈ [0, 2]`; `J₊ = 0` exactly at the
 contact of `cmpUp`, whose forced input is a contact (T, W). -/
 theorem jplus_nonincrease_forced_PR {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hPR : PriceRangeOn word) {seed : Site → Site → Prop}
@@ -112,7 +112,7 @@ theorem jplus_nonincrease_forced_PR {word : Word} (h : ∃ x ∈ word, x ≠ Dig
     omega
   · omega
 
-/-- `J₋` does not increase along a forced white edge (task 70 (c)): `J₋ = ⌈D₋/2⌉` with `D₋ ∈ [−2, 0]`; `J₋ = −1` exactly at the
+/-- `J₋` does not increase along a forced white edge: `J₋ = ⌈D₋/2⌉` with `D₋ ∈ [−2, 0]`; `J₋ = −1` exactly at the
 contact of `cmpDown`, whose forced input is a contact (T, W). -/
 theorem jminus_nonincrease_forced_PR {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hPR : PriceRangeOn word)
@@ -139,7 +139,7 @@ theorem jminus_nonincrease_forced_PR {word : Word} (h : ∃ x ∈ word, x ≠ Di
     omega
   · omega
 
-/-- `P` does not increase along a black edge (task 70 (c)). -/
+/-- `P` does not increase along a black edge. -/
 theorem price_nonincrease_black_PR {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hPR : PriceRangeOn word)
     (hpk : (frameAt word).Packet (standardField word)) {c i : Site}

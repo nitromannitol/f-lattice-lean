@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.BottomEdges
 import FLatticePaper.Tiles.BinaryWords
 
-/-! Task 51, admissibility, part 1: list lemmas over `F2Word`.
+/-! List lemmas over `F2Word`.
 
 The bottom edges are the images of binary words under the augmented token morphism `muOf A B`
 (`p ↦ A`, `q ↦ B`, the tokens being the augmented edges `w ++ [i]`). This file proves the

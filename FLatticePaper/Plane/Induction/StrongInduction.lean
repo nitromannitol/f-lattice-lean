@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.StrongResidual
 import FLatticePaper.Plane.Induction.WordInduction
 import FLatticePaper.Plane.Induction.TwosInduction
 
-/-! Task 40, step 3–4: the strong estimates of every word, by the word induction.
+/-! The strong estimates of every word, by the word induction.
 
 The step at a proper word `w` (not a two-power) takes the strong estimates of the conjugate word, the star-zone inputs and the arc
 inputs of `w`, and the residual of `w`: the packet of `w` comes from the conjugate packet and the open inputs of `w`

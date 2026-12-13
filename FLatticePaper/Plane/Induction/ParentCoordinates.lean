@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ChildFrame
 
-/-! Task 59, step 2 (part): the exact parent coordinates of a child frame (W1 constructor, section 1).
+/-! The exact parent coordinates of a child frame (W1 constructor, section 1).
 
 With `L = d + n`, `T = d² + 2dn − n²`, `C = D L + N (d − n)` and `ε = N d − D n`, the odd parent's grades of a physical
 site `z` are `t_p = (C t + ε s)/T` and `s_p = (C s + 2ε t)/T`. In the parent's own coordinates these are

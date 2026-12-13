@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosPieces
 import FLatticePaper.Plane.Induction.TwosValues
 
-/-! Task 72 / twos base: the native tile of the twos standard field, and the three-shift cover of the closed polygon.
+/-! The native tile of the twos standard field, and the three-shift cover of the closed polygon.
 
 * `standardField_twos_eq_tile`: the standard field of `2^(k+1)` is the near-one closed form at every site `w` whose point
   `(w₁, w₂+1)` lies in the native tile `paperNearLadderTile d` (`d = 2k+4`), not only on the closed polygon.

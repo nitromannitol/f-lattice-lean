@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.QRankDeck
 import FLatticePaper.Plane.Induction.EPolicyFields
 
 /-!
-# The deck-invariant rank `Qdeck` on `ℤ²` and the reflected rank `R0plus` (task 118, W1 base; bridge (iv), part one)
+# The deck-invariant rank `Qdeck` on `ℤ²` and the reflected rank `R0plus`
 
 `Qdeck w` is `qRank n + 2d i - 2(d+1) j` for any decomposition `w = n + iU + jV` with `n` native. Independence of the
 decomposition is `Qdeck_eq`, from the native-pair identities of `QRankDeck` (`qdeck_wd`, via `native_pair_cases`).

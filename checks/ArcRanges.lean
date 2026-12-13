@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ArcRanges
 
-/-! Checks for task 72 / Q20 (V-arc grade ranges): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.ArcRanges.even_core' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.FanTerminal
 import FLatticePaper.Plane.Induction.ContactCone
 import FLatticePaper.Plane.Induction.ConeRoot
 
-/-! # The full free rows of the schedule (task 108): the minus row and the plus row, and the per-entry trichotomy
+/-! # The full free rows of the schedule: the minus row and the plus row, and the per-entry trichotomy
 
 The free sites of one deck period are labelled by `V j` (the free V cut `V_j`) and `H j` (the free H trace `H_j`), with `V_{j+L} = V_j + V`
 and `H_{j+d} = H_j + U` (Q13's insertion). The two rows of Q1 l.21–30, with the H entries of Q13's insertion (`H_{j+d} = H_j + U`):

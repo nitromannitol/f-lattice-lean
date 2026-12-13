@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ZoneSheet
 
-/-! # The slip sign on the earlier word (task 49, step (c) of the fix: inequality (1) of Q4-strips)
+/-! # The slip sign on the earlier word
 
 For the earlier conjugate frame `u` with child `(b, r) = (D − N, D + N)`, kernel `κ = (r, b)`, transverse `τ = (−2N, 2D)`,
 odd parent `N_u/D_u` with `ε_u = N_u d_u − n_u D_u` and shortShift `σ = (2 ε_u D_u, 2 ε_u N_u)`, put

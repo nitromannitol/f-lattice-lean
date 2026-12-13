@@ -1,12 +1,12 @@
 import FLatticePaper.Plane.Induction.NegChart
 
-/-! Task 69 (b): ties, option 1.
+/-! Ties, option 1.
 
 For a rising pair `(c, i)` for `σ` with `c + σ ∈ E`, the centre slip is
 `D(c) = min (A c, C c) − min (A c, C c − 2)` (`F = sheetMin` on `E`, `A` is `σ`-periodic, `C (z + σ) = C z − 2`).
 This is odd only when `Ψ c = C c − A c = 1`: `Ψ ≥ 2` gives `0`, `Ψ = 1` gives `1`, and `Ψ ≤ 0` gives `2`. So a tie at the
 centre (and every `Ψ ≤ 0` centre) is excluded by parity, and a rising pair in option 1 has a strict root, which the first
-chart excludes. This is the paper's "the first chart formula holds at ties" (task 69 (b), item 2). -/
+chart excludes. This is the paper's "the first chart formula holds at ties". -/
 
 namespace FLatticePaper.Induction
 

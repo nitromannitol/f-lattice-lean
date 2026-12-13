@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.DeckForced
 
-/-! Task 72 (FIXED_FREE_GAME_AUDIT §3 and §4): the interior sites of the short H and V passages are nonfree, for all parameters.
+/-! The interior sites of the short H and V passages are nonfree, for all parameters.
 
 Grades: `t = n x − d y`, `s = L x + c y` (`L = d + n`, `c = d − n`), `T = d² + 2dn − n²`; the deck vectors `K = (d, n)` and
 `V = (n − d, L)` (kernel and transverse) act by `s ↦ s + T` and `t ↦ t − T` respectively.

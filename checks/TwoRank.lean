@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwoRank
 
-/-! Checks for task 72 / Q20 (the two-rank local step): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.TwoRank.local_two_rank' depends on axioms: [propext, Quot.sound]
 -/

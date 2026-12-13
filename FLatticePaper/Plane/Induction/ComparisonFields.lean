@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ComparisonContacts
 import FLatticePaper.Plane.Induction.TieReduce
 import FLatticePaper.Plane.Induction.StrongCoreDef
 
-/-! Task 70 part 2 (fixes/Q1.md paragraphs 3–4): the three comparison fields are below `F` on the closed polygon.
+/-! The three comparison fields are below `F` on the closed polygon.
 
 * `cmpLow`: `F(z − v) + ε a·z + c₀ − 1 ≤ F z` is the price bound `P ≥ c₀ − 1` (`ChildFrame.price`, the word's
   `StrongEstimates.priceRange`).
@@ -60,7 +60,7 @@ theorem cmpDown_le_of_slip {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
   unfold FLatticePaper.Contacts.cmpDown
   linarith [hR.1, hsr]
 
-/-- **Contact at a black root, for the comparison fields (task 70).** If `F` is black at the centre `c ∈ E`, the comparison
+/-- **Contact at a black root, for the comparison fields.** If `F` is black at the centre `c ∈ E`, the comparison
 field `m` is binary and below `F` on `E`, and `F c = m c`, then both inputs of `c` are contacts (`F = m` there). -/
 theorem contact_black_E {word : Word} (hpk : (frameAt word).Packet (standardField word))
     {m : Field} (hm : ∀ z, laplacian m z = -1 ∨ laplacian m z = 0)

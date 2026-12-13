@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.SiteMaskNear3
 import FLatticePaper.Construction.StaircaseCoverage
 import FLatticePaper.Tiles.SiteCovers
 
-/-! Task 53, item 1: the cover of the near-one odd staircase `CV3`.
+/-! The cover of the near-one odd staircase `CV3`.
 
 The repository's `stairOdd_cover` covers the trimmed tile of `stairOdd` by the rotated deck `(Fraction.mk 1 d).rotate`. Here the
 raw odd staircase is the quarter turn of the raw even staircase (`BaseMask.mem_stairOdd_raw_iff`), which is `nstairF d` in

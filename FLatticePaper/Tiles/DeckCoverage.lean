@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.StandardClauseA
 import FLatticePaper.Tiles.AlmostTilingCover
 import FLatticePaper.Tiles.StandardBoundary
 
-/-! # Deck coverage of the standard tiles (task 41)
+/-! # Deck coverage of the standard tiles
 
 The covering clause of the almost tiling `IsAlmostTiling T (latticeOf v1 v2)` (every lattice point is a vertex of a cell
 of some translate of the cell tile) is proved from the boundary word, the simplicity of the tile and the admissibility of
@@ -11,7 +11,7 @@ of some translate of the cell tile) is proved from the boundary word, the simpli
 (texV2 f)` of the odd tile is the span of the modified deck `f.modifiedDeck` (the kernel is doubled for odd `f`, as in
 `eq:modified_lattice`), so a tile whose cell tile covers in this sense meets every class of its modified deck.
 
-The packing fields `packOdd`, `packEven` of `StandardInputs` are not used. The admissibility of the standard words is `bottomEdges_admissible` (task 51),
+The packing fields `packOdd`, `packEven` of `StandardInputs` are not used. The admissibility of the standard words is `bottomEdges_admissible`,
 so the inputs left are the boundary words (`StandardBoundaryOdd`, `StandardBoundaryEven`) and the simplicity of the cell
 tiles, `simpleOdd`, `simpleEven`. -/
 

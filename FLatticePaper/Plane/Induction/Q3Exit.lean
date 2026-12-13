@@ -1,8 +1,8 @@
 import FLatticePaper.Plane.Induction.S3FreeBoundary
 
-/-! Task 59, step 2, paragraph 2: the exit lemma from the parity rectangle (PROVISIONAL; the two hypotheses are named).
+/-! The exit lemma from the parity rectangle (PROVISIONAL; the two hypotheses are named).
 
-The open parity rectangle `E°` (W1_CONSTRUCTOR section 1, task 45) is, with `L = d + n` and `T` the child period:
+The open parity rectangle `E°` is, with `L = d + n` and `T` the child period:
 * even sites: `L − 2 − T < t < 2` and `2n < s < T`;
 * odd sites:  `d − T < t < n` and `L − 2 < s < T + 2 − d + n`.
 
@@ -21,7 +21,7 @@ open Farey FLatticePaper
 namespace ChildFrame
 variable (frame : ChildFrame)
 
-/-- The open parity rectangle of W1 (PROVISIONAL reading of task 45). -/
+/-- The open parity rectangle of W1. -/
 def openRect (z : Site) : Prop :=
   if EvenSite z then
     frame.child.den + frame.child.num - 2 - frame.child.periodDenominator < frame.tGrade z ∧

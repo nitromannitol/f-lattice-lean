@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.VArcLongitudinal
 import FLatticePaper.Plane.Induction.BaseGeometry
 import FLatticePaper.Plane.Induction.Sheets
 
-/-! # Task 72 (1): the bottom arc has `A ≤ C`
+/-! # The bottom arc has `A ≤ C`
 
 On the pure bottom arc `PureBottom E z` of the frame of a proper word `w`, with `F_p = quarterTurnField (standardField (conjWord w))`:
 
@@ -155,7 +155,7 @@ theorem sheetA_bottom_eq_zero {word : Word} (h : ∃ x ∈ word, x ≠ Digit.thr
   unfold ChildFrame.sheetA
   exact hz0
 
-/-- **`A ≤ C` on the pure bottom arc** (task 72, piece (1)): `A = 0` (`sheetA_bottom_eq_zero`) and `C ≥ 0` (the zone of I1,
+/-- **`A ≤ C` on the pure bottom arc**: `A = 0` (`sheetA_bottom_eq_zero`) and `C ≥ 0` (the zone of I1,
 `ZoneI1.I1_of_strong`, which needs `t(z) ≥ 1 − d`). -/
 theorem bottom_sheetA_le_sheetC {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hS : StrongEstimates (conjWord word)) {z : Site}

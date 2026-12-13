@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosTileCover
 import FLatticePaper.Plane.Induction.TwosDrifts
 
-/-! Task 72 / twos base: the price range of `standardField (2^(k+1))` on its closed polygon, from the native tile.
+/-! The price range of `standardField (2^(k+1))` on its closed polygon, from the native tile.
 
 On the closed polygon `E`, with `d = 2k+4`, `m = k+2`, the price is `P(z) = F(z) − F(z − v) + ((k+1) z₁ − (k+2) z₂)` for the
 parent shift `v = (1, −(d−1))`. The three shifts of `twos_shift_cover` give `F(z − v)` as the near-one closed form at a shifted

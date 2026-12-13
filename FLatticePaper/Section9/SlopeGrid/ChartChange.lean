@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.ChartWordNums
 
-/-! # The change of chart (fl-a 335–437)
+/-! # The change of chart (the proof of Lemma 9.3)
 
 The turn `swapW` exchanges the two charts: the chart-one numbers `(z, q, wz, wq, e)` of a word and
 the chart-two numbers `(z', q', wz', wq', e')` of its turn satisfy `z' = q`, `q' = 2 z`,
@@ -10,8 +10,8 @@ the chart-two numbers `(z', q', wz', wq', e')` of its turn satisfy `z' = q`, `q'
 With these relations every native and normalized profile of one chart is the exchanged profile
 `Profile.swapChart` of a profile of the other chart, with allowed coefficients and an integral
 constant; `gridFun_swapChart` (G2) carries this to the grid functions. This proves the change of
-charts for the four tiles (`ChartTwoLinkP/Q/H/J`, fl-a 374–394) at every word and the passage to the
-other chart for the normalized grids (`OtherChartQ/J`, fl-a 427–437) at every chart word.
+charts for the four tiles (`ChartTwoLinkP/Q/H/J`, the proof of Lemma 9.3) at every word and the passage to the
+other chart for the normalized grids (`OtherChartQ/J`, Section 9.4) at every chart word.
 
 The admissibility of the normalized profiles needed on the way comes from the physical profiles
 (`admissible_physProfile_of`), the horizontal reflection (normalization for `e = -1`) and the
@@ -641,7 +641,7 @@ theorem swapGrid_eq_of {U : ℤ → ℤ → ℤ} {p q α β K p' q' α' β' K' :
     swapGrid U p q α β K = swapGrid U p' q' α' β' K' := by
   subst hp hq hα hβ hK; rfl
 
-/-! ### The change of charts for the four tiles (fl-a 374–394) -/
+/-! ### The change of charts for the four tiles (the proof of Lemma 9.3) -/
 
 /-- **Change of charts, `P`**: the chart-two odd standard of `swapW w` is the physical even
 standard of `w` transported by the chart-two table. -/
@@ -713,7 +713,7 @@ theorem chartTwoLinkJ (w : Word) : ChartTwoLinkJ w := by
         Prod.snd_zero])
     all_goals omega
 
-/-! ### The other chart for the normalized grids (fl-a 427–437) -/
+/-! ### The other chart for the normalized grids (Section 9.4) -/
 
 /-- **Passing from `Q` to `P` at the other chart**, at every word of chart one or two. -/
 theorem otherChartQ_of {r : ℕ} (hr : r = 1 ∨ r = 2) (w : Word) : OtherChartQ r w := by

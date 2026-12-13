@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.Q3Hlat
 
-/-! Task 59, paragraph 5: the field identity with no hypothesis `hlat`, and the bound `p(x − e) ≥ p(x) − 1`.
+/-! The field identity with no hypothesis `hlat`, and the bound `p(x − e) ≥ p(x) − 1`.
 
 Let `p(y) = c₀ − P(Z y)` (the paper's `p`, which is `f(y − ε U_q) − f(y)` by the field identity), and `e = V_q + ε U_q`
 (`ChildFrame.sheetStep`). Then:

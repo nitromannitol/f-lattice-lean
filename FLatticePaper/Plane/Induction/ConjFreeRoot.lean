@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.Q3Paragraph8
 import FLatticePaper.Plane.Induction.MatchedPolicy
 import FLatticePaper.Plane.Induction.ShortPassages
 
-/-! Task 72 (case (b), link 2): the conjugate coordinates at the old root `zTurn x`, and the H-web of a free conjugate V site.
+/-! The conjugate coordinates at the old root `zTurn x`, and the H-web of a free conjugate V site.
 
 * `conj_tGrade_zTurn`, `conj_sGrade_zTurn`: the conjugate grades at `zTurn x` are linear in the parent coordinates,
   `t_c(zTurn x) = L_p − s_p(x)` and `s_c(zTurn x) = 2 (t_p(x) − n_p)`, with `L_p = d_p + n_p`.

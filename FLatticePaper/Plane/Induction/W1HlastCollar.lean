@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1Phase
 
-/-! # Task 74 (1): the collar square of `H_last`
+/-! # The collar square of `H_last`
 
 The fixer's identification (Q15, "Endpoint squares in their actual charts"): in the parent's coordinates the root `H_last − U` is
 `(0, −1)`, and its core square is the reflected upper-right `H`-origin square, the lower-left corner `(−1, −2)` of
@@ -16,7 +16,7 @@ namespace FLatticePaper.W1HlastCollar
 open Farey FLatticePaper FLatticePaper.SquareClauses FLatticePaper.AndOrRank FLatticePaper.Induction FLatticePaper.W1
 open FLatticePaper.W1Forcing FLatticePaper.W1Witness FLatticePaper.W1Phase
 
-/-- **The collar square of `H_last`** (task 74 (1)): the core square `squareCorners (−1) (−2)` of the root `(0, −1)`, transported to
+/-- **The collar square of `H_last`**: the core square `squareCorners (−1) (−2)` of the root `(0, −1)`, transported to
 the child square `squareCorners (lv.1 − 1) lv.2` through the child root `c` over `(0, −1)`. -/
 theorem collar_Hlast {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop} (P : OldPolicyRanked frame G seed η)
     (lv : Site) {c : Site} (hc : zTurn (c - lv) = (0, -1))

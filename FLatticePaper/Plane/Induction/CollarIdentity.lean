@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CollarBand
 
-/-! Task 72 (hcollar, band (a), lemma 2): the parent identity for a free conjugate translate.
+/-! The parent identity for a free conjugate translate.
 
 For the conjugate child `(n_c, d_c) = (D − N, D + N)` the translate `p = i U_c + j V_c` of the root `r = zTurn (c − l_v)` gives the
 word-frame V point `v = zTurn (r + p) = (1, −1) − (c − l_v) + (−p.2, p.1)`, and `(−p.2, p.1) = i V_p − j U_p`. Hence, with

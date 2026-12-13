@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.NonfreeBridge
 import FLatticePaper.Plane.Induction.ShortPassages
 
-/-! Task 72 (upstream input of FIXED_FREE §3/§4): the staircase box of the free H trace.
+/-! The staircase box of the free H trace.
 
 `ChildFrame.freeH` is the bottom boundary of `closedPolygon` with `hSpectrum t`. Every free H site `z = (x, y)` satisfies
 `1 ≤ x ≤ d` and `0 ≤ y ≤ n − 1`. The proof uses only the grade bounds of the closed polygon and the H spectrum, with `x, y` integers:

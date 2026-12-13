@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.CollarLeft
 import FLatticePaper.Plane.Induction.CollarRight
 import FLatticePaper.Plane.Induction.ChildNumerator
 
-/-! Task 72 (hcollar, band (a)): the `collarBase` split for `hstrict`.
+/-! The `collarBase` split for `hstrict`.
 
 The bottom and top classes are proved (`bottom_square_strict`, `top_square_strict`). The black exclusions come from the
 laplacian: `laplacian (MW word) (1, 1) = −1`, and the centre reflection preserves the laplacian (`lap_MW_reflect`), so

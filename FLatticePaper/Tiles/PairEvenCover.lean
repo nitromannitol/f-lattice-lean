@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.PairEvenRefl
 
-/-! Task 53, item 2 (covering reduction), section 13 (end): the cover of the cell of the even child `X = 2P + Q` and `propEven`.
+/-! The cover of the cell of the even child `X = 2P + Q` and `propEven`.
 
 For flag false (`δ = +1`) the cell `[0,1]²` is covered by six boxes, each owned by one source of `evenChildS false`
 (`F1`, `RF2`, `F3L`, `F3H`, `RF4L`, `RF4H`). For flag true (`δ = −1`) the cover uses `T1`, `RT2`, `T3L`, `T3H`, `RT4L`, `RT4H`.

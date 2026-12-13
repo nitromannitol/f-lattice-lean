@@ -85,7 +85,7 @@ def IsChartWord (r : ℕ) (w : Word) : Prop :=
 one, `w < 0` in chart two). Physical `C ≥ 3` is `MixedGood (chartOrient r)` of the native grid. -/
 def chartOrient (r : ℕ) : ℤ := if r = 1 then 1 else -1
 
-/-! ### Grid placements (fl-a 288–301)
+/-! ### Grid placements (Section 9.4)
 
 Placement by plane vectors `D` (horizontal part) and `V` (vertical part) translates the grid by
 `(l(D), k(V))` and adds `p(V) ξ + m(D) η` up to a constant. -/
@@ -145,7 +145,7 @@ def wh : ℤ := 2 * T.wz + T.wq
 
 end TileNums
 
-/-! ### Native profiles (fl-a 309–321), in either chart
+/-! ### Native profiles (Section 9.4), in either chart
 
 `L = (w/u) ξ η + σ η + τ ξ + κ` with the chart pair `(u, w)` of the child. In chart one these
 are the physical profiles. -/
@@ -167,7 +167,7 @@ def nativeJ (r : ℕ) (T : TileNums) : Profile :=
   else xyProfile r ((T.wa : ℚ) / T.a) (-1 / (T.a : ℚ)) (-1 / (2 * (T.a : ℚ)))
     (1 - (T.q : ℚ) / (2 * T.a))
 
-/-! ### Normalized profiles and parts (fl-a 406–425, "the part used")
+/-! ### Normalized profiles and parts (the proof of Lemma 9.3, "the part used")
 
 `y = η`; `x = ξ` for `e = 1`, `x = L₀ - ξ` for `e = -1`; then a constant and the allowed multiple
 `M y` coming from the reflection are removed. The signed slope is `β = e w`. -/
@@ -218,7 +218,7 @@ def partRegionH (r : ℕ) (T : TileNums) : Set (ℤ × ℤ) :=
 def partRegionJ (r : ℕ) (T : TileNums) : Set (ℤ × ℤ) :=
   xyBox r 0 (2 * T.a - T.q) 0 T.a ∪ xyBox r T.q (2 * T.a) T.z (T.a + T.z)
 
-/-! ### Statements linking the profiles (card B1)
+/-! ### Statements linking the profiles
 
 All are consequences of the equivariance of `gridFun` (`gridFun_hReflect`, `gridFun_swapChart`,
 `gridFun_shift`) once the profiles are compared; the arithmetic comes from the word identities. -/
@@ -258,7 +258,7 @@ def perX (F : Fraction) : Site := F.modifiedDeck.kernel
 /-- The period vector `Y = (n - d, n + d)` of a fraction. -/
 def perY (F : Fraction) : Site := F.modifiedDeck.transverse
 
-/-- The parts `(D_T, V_T)` of the chart-two table (fl-a 380–388) for the odd standard at the
+/-- The parts `(D_T, V_T)` of the chart-two table (the proof of Lemma 9.3) for the odd standard at the
 chart-two word `w'`: `(X, 0)` with `X` of the odd child. -/
 def chartTwoPartsP (w' : Word) : Site × Site := (perX ((parentsAt w').current .odd), 0)
 
@@ -280,13 +280,13 @@ def chartTwoPartsJ (w' : Word) : Site × Site :=
   let R := perX (parentsAt w').even
   if chartSign w' = -1 then (A + R, 0) else (A + 2 • R, B)
 
-/-- The chart-two grid of a tile from the physical grid of the turned tile (fl-a 380–388):
+/-- The chart-two grid of a tile from the physical grid of the turned tile (the proof of Lemma 9.3):
 `ξ = l(D_T) - 2 i`, `η = j + k(V_T)`, adding `p(V_T) ξ + m(D_T) η` and a constant. In index
 coordinates `(ξ / 2, η)` this is `swapGrid U (l / 2) k (2 p) m K`. -/
 def chartTwoOf (U : ℤ → ℤ → ℤ) (DV : Site × Site) (K : ℤ) : ℤ → ℤ → ℤ :=
   swapGrid U (partL 2 DV.1 / 2) (partK 2 DV.2) (2 * partP 2 DV.2) (partM 2 DV.1) K
 
-/-- Change of charts for the standards (Lemma "Changes of coordinates"): at a physical word `w`
+/-- Change of charts for the standards (Lemma 9.3): at a physical word `w`
 the chart-two odd standard of `swapW w` is the physical even standard of `w` transported. -/
 def ChartTwoLinkP (w : Word) : Prop :=
   ∃ K : ℤ, chartGrid 2 (nativeP 2 (tileNums 2 (Tiles.Standard.swapW w))) =
@@ -314,7 +314,7 @@ def ChartTwoLinkJ (w : Word) : Prop :=
 /-- The other chart of a chart word: `swapW` exchanges chart one and chart two. -/
 def otherChart (r : ℕ) : ℕ := 3 - r
 
-/-- Passing from `Q` to `P` at the other chart (fl-a 427–437), in index coordinates: for
+/-- Passing from `Q` to `P` at the other chart (Section 9.4), in index coordinates: for
 `(r, e) ∈ {(1, +), (2, -)}` the point `(j, i)` of normalized `Q` is `(h - i, j)` of normalized
 `P` at `swapW w`, otherwise `(i, h / r - j)`; values agree up to allowed affine terms. -/
 def OtherChartQ (r : ℕ) (w : Word) : Prop :=

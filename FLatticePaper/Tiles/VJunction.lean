@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.CeilBlocks
 import FLatticePaper.Tiles.IncrementCounts
 import FLatticePaper.Construction.OffsetTables
 
-/-! Task 53, marksIn (vertical junction): the vertical strings of two blocks.
+/-! The vertical strings of two blocks.
 
 The vertical marks of a tile are the vertical string of the reversed, letter-exchanged block word `vert X = (X.map swapLetter).reverse`
 (`markedSites` reads `vw.reverse`), started at `(1,1)` and shifted to `(0,0)` by `VS0`. A vertical step reads the previous letter

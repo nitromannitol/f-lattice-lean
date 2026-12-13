@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.SiteJunction
 import FLatticePaper.Tiles.HorizontalGlue
 import FLatticePaper.Tiles.StandardTiles
 
-/-! Task 53, marksIn (base families): the horizontal strings of the words `3^k` and `2^k`, and of `q p^m`, lie in the base tiles.
+/-! The horizontal strings of the words `3^k` and `2^k`, and of `q p^m`, lie in the base tiles.
 
 The strings are runs: a run of `q`s advances by `(1,1)` per tile and a run of `p`s by `(2,0)`; a `qq` pair is enlarged. The
 bounds below are proved by induction over the snoc recursion (`stringSites_snoc_mem`), and each base tile is a filter over a box,

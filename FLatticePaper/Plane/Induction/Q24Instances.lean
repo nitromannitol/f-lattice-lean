@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.Q24Policy
 import FLatticePaper.Plane.Induction.MinPolicy
 
-/-! Task 72 / Q24: the chain instance of the abstract pair `PairData` (`Q24Policy.lean`): `A = F`, `B = g = F(· + ησ)`, the F-policy
+/-! The chain instance of the abstract pair `PairData` (`Q24Policy.lean`): `A = F`, `B = g = F(· + ησ)`, the F-policy
 `C` and the translated opposite policy `O`. The symmetric instance `(g, F)` is `PairData.swap` of this one, so no second construction is
 needed. The square clauses of the translated `B`-selection are the square clauses of `F` at shifted squares (`sq_shift`). -/
 

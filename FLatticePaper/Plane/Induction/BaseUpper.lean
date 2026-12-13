@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.BaseReflection
 
-/-! The upper bound `D ≤ 2` on `E` from the recurrent comparison (task 36, item 3).
+/-! The upper bound `D ≤ 2` on `E` from the recurrent comparison.
 
 The comparison is applied to `M` (the sheet minimum, which equals `F` on `E`) against the competitor `F(· + σ) + 2`, on
 the finite set `D` of sites of `E` whose four lattice neighbours all lie in `E`. Its incoming boundary lies in `E` and

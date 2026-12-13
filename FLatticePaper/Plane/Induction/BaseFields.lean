@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.TwosPeriods
 import FLatticePaper.Plane.Induction.TwosStripFacts
 import FLatticePaper.Plane.Induction.Packet
 
-/-! Task 41: the base words of the strong estimates.
+/-! The base words of the strong estimates.
 
 The packets at the base words are proved: the reciprocal packet at `3^k` (`reciprocal_packet`) and the twos packet at `2^(k+1)`
 (`twos_packet_standard`, with the twos zero and harmonic strips). What remains of the base is named here:

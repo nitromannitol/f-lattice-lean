@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.PairMargins
 import FLatticePaper.Tiles.PairCellWindows
 
-/-! Task 53, item 2 (covering reduction), section 4: the lower t bound on the box of `P` at zero offset, for the sign
+/-! The lower t bound on the box of `P` at zero offset, for the sign
 `δ = dr − ne = +1` (the note's W0 pairing; the flag-true odd child, with P at zero offset, is `δ = −1`, see `PairBoxesP0`).
 The first box facet.
 

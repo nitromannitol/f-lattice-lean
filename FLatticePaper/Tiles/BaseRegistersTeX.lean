@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.BaseFamily
 import FLatticePaper.Tiles.StandardTiles
 
-/-! # The standard base registers against the TeX base tiles (task 44, step 2)
+/-! # The standard base registers against the TeX base tiles
 
 The constructor's four standard base masks, normalised to the lowest cell at the origin (`BaseMask.tile` then `llCenter`),
 have the same site sets as the TeX closed forms of `childTiles` for the base words:

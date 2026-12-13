@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.I3Application
 import FLatticePaper.Plane.Induction.SheetDifference
 import FLatticePaper.Plane.Induction.W1HagreeNonfree
 
-/-! # Task 84 (continued): the inputs of an M-white tie are ties, and the tie is the level set of the chain potential
+/-! # The inputs of an M-white tie are ties, and the tie is the level set of the chain potential
 
 * `inputs_tie_of_mwhite`: at a sheet point `c` where the sheet minimum `M = min(A, C)` is white (`laplacian M c = 0`) and `C c = A c`
   (a tie), both sheet inputs of `c` are ties. Proof: `Σ (A − M)(input) = lap A c − lap M c = lap A c ≥ 0` and `lap A c ∈ {−1, 0}` give
@@ -28,7 +28,7 @@ theorem sheetC_binary (frame : ChildFrame) (Fp : Field) (hbin : ∀ x, laplacian
   rw [frame.laplacian_sheetC Fp x]
   exact hbin _
 
-/-- **The inputs of an M-white tie are ties** (task 84). -/
+/-- **The inputs of an M-white tie are ties**. -/
 theorem inputs_tie_of_mwhite (frame : ChildFrame) (Fp : Field)
     (hbin : ∀ x, laplacian Fp x = -1 ∨ laplacian Fp x = 0) (c : Site)
     (hM : laplacian (frame.sheetMin Fp) c = 0) (htie : frame.sheetC Fp c = frame.sheetA Fp c) :
@@ -87,7 +87,7 @@ theorem inputs_tie_of_mwhite (frame : ChildFrame) (Fp : Field)
   · rw [h]
     linarith [hAN2, hCN2]
 
-/-- **A tie is the level set of the chain potential** (task 84): `C z − A z + Φ(i3Z(z − lv)) = K` for the chain potential of the phase
+/-- **A tie is the level set of the chain potential**: `C z − A z + Φ(i3Z(z − lv)) = K` for the chain potential of the phase
 `η = eps(word)` of the conjugate frame. -/
 theorem tie_iff_chain (word : Word) (h : ∃ x ∈ word, x ≠ Digit.three) {G : Field}
     (hG : (frameAt (conjWord word)).Packet G) :
@@ -105,7 +105,7 @@ theorem tie_iff_chain (word : Word) (h : ∃ x ∈ word, x ≠ Digit.three) {G :
 def chainPot (word : Word) (G : Field) (x : Site) : ℤ :=
   (frameAt (conjWord word)).chainPotential G (frameAt word).eps x
 
-/-- **The parent inputs of an M-white tie are in the tie band** (task 84): at a sheet tie `c` whose sheet minimum is white, the two
+/-- **The parent inputs of an M-white tie are in the tie band**: at a sheet tie `c` whose sheet minimum is white, the two
 inputs of the parent root `z = zTurn(c − lv)` satisfy `chainPot = K`. -/
 theorem parent_inputs_tie (word : Word) {G : Field}
     (hG : (frameAt (conjWord word)).Packet G) {K : ℤ}
@@ -137,7 +137,7 @@ theorem parent_inputs_tie (word : Word) {G : Field}
   rw [← hzi]
   exact h3
 
-/-- **The chain of an M-white tie stays in the tie band** (task 84): with the root `z = zTurn(c − lv)` in the tie band, a parent input
+/-- **The chain of an M-white tie stays in the tie band**: with the root `z = zTurn(c − lv)` in the tie band, a parent input
 `p0` of `z` in the tie band (`parent_inputs_tie`), and the chain `p0 → p1 → p2 → z` of retained edges along which `chainPot` is
 nonincreasing, the points `p1`, `p2` lie in the tie band too. -/
 theorem chain_in_band (word : Word) {G : Field} {K : ℤ} {Rel : Site → Site → Prop}

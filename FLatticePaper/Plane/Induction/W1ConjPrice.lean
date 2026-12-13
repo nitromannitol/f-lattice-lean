@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.StrongDeckSpan
 import FLatticePaper.Plane.Induction.StrongEstimates
 
-/-! # Task 72 (3): the conjugate's primitive price at any site
+/-! # The conjugate's primitive price at any site
 
 For the strong estimates `S` of the conjugate word `u`, with `P' = (frameAt u).price (standardField u)`:
 the price range `c₀' − 1 ≤ P' ≤ c₀'` holds on the closed polygon `E'`, and the drifts are `P'(z + U) = P'(z) − 1` and

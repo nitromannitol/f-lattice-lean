@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.PairQAbox
 import FLatticePaper.Tiles.PairQBBox
 import FLatticePaper.Tiles.SiteCell
 
-/-! Task 53, item 2 (covering reduction), section 9: the flag-true odd child (`δ = dr − ne = −1`) covers its cell.
+/-! The flag-true odd child (`δ = dr − ne = −1`) covers its cell.
 
 The cell `B0 + [0,1)U + [0,1)V` of `X = P + Q` is split in the cell coordinates `(u, v)` (`α = d/D`, `β = e/D`, `α + β = 1`):
 

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.S3NoFort
 import FLatticePaper.Plane.Induction.SignedPolicy
 import FLatticePaper.Plane.Induction.ParentStepDischarge
 
-/-! Task 57: the S3 orders and the endpoint gate from the canonical signed policy (fix Q1, last part).
+/-! The S3 orders and the endpoint gate from the canonical signed policy (fix Q1, last part).
 
 The canonical policy is the selected graph of the raw-slip game: `policy c i` retains the input `i` of the centre `c`.
 With `P = cutGrade F 1 0 1` (the primitive price) and `J = cutGrade F 0 1 1` (the rounded slip), the selected graph satisfies:

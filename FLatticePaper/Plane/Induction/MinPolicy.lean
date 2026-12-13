@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.TwoRank
 import FLatticePaper.Plane.Induction.W1MRank
 import FLatticePaper.Plane.AlternateMidpoint
 
-/-! Task 72 / Q20: the acyclic minimum policy of the two-rank argument (`TWO_RANK_RAW_PHI_AUDIT.md` §2), as a proof.
+/-! The acyclic minimum policy of the two-rank argument (`TWO_RANK_RAW_PHI_AUDIT.md` §2), as a proof.
 
 Fields: `F` (Laplacian binary, `laplacian F ∈ {−1, 0}`, with unit slip), `g = F(· + ησ)`, `D = slip F η = F − g`, and the minimum
 `m = min(F, g + k)` (`mF`). The minimum is taken with the Laplacian binary for every `k`: at a strict winner the star of the winner is

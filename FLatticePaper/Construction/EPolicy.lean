@@ -5,7 +5,7 @@ import FLatticePaper.Tiles.SiteMaskStair
 import FLatticePaper.Graph
 
 /-!
-# The signed canonical policy e(-1, eta) on the reciprocal field (task 118, W1 base)
+# The signed canonical policy e(-1, eta) on the reciprocal field
 
 The policy of flatrank3.py (`select`), in the native coordinates of the reciprocal tile (`NativeP`, the raw tile of
 `BaseMask.stairEven` at `d = 2k+3`), and its extension to all of `ℤ × ℤ` through the native representative of each deck class.

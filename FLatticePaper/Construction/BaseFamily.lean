@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.BaseRegisters
 import FLatticePaper.Construction.RegisterFamily
 
-/-! # The family of the pure-run base registers, for every run length (task 38, item 1)
+/-! # The family of the pure-run base registers, for every run length
 
 A base register is the tile of a base mask `BaseMask.tile kind den` (trimmed). Its donor form is the centred tile, whose sites
 are the raw sites shifted by the raw lower-left cell (`mem_llCenter_trim`). For each mask the lower-left cell is an explicit

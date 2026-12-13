@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.Q3Field
 
-/-! Checks for task 59 paragraphs 6 and 7 (the negative chart and the reflection): standard axioms only. -/
+/-! Standard axioms only. -/
 #print axioms FLatticePaper.Induction.harmonicGrid_I_sub
 #print axioms FLatticePaper.Induction.harmonicGrid_sub_V
 #print axioms FLatticePaper.Induction.coherentConstantU_eq_zero

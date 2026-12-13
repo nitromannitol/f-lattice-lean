@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.Q3Strong
 
-/-! Task 59, paragraphs 6 and 7: the field identities of the negative chart and the reflection (PROVISIONAL readings).
+/-! The field identities of the negative chart and the reflection (PROVISIONAL readings).
 
 Write `f = quarterTurnField G`, `Z x = (−x₂, x₁ − 1)` (`mapSite_quarterTurn_eq`), `I = (1, −1)`, `U_q = (d_q, n_q)`,
 `V_q = (n_q − d_q, n_q + d_q)`, `a_q = (n_q, −d_q)`, `c_e = (T_q − d_q − n_q)/2 + 2W`, `W = (1+ε)/2`, and `σ_c` the

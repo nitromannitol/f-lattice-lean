@@ -1,6 +1,6 @@
 import FLatticePaper.CanonicalHeadline
 
-/-! Checks for task 72 (nonfree root, deck form): the Laplacian is invariant under the child deck, unseeded forced edges are carried by
+/-! The Laplacian is invariant under the child deck, unseeded forced edges are carried by
 such translations, and a nonfree root of the old policy is black or has its retained edge forced. Each `#guard_msgs` fails unless the
 axioms are standard. -/
 /--

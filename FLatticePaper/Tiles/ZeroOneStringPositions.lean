@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.ZeroOneSentence
 
-/-! The positions of the zero-one families are the offsets of the string (task 16): `stringPositions` of
+/-! The positions of the zero-one families are the offsets of the string: `stringPositions` of
 `ZeroOneOdometers` is the `posF` of the letter sequence, and the first sentence of the lemma holds for every word. -/
 
 namespace FLatticePaper.Tiles

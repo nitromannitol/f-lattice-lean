@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteStrings
 
-/-! Task 53, item 4 (concatenation): the origins of a string split at a block boundary.
+/-! The origins of a string split at a block boundary.
 
 The origins of `A ++ B` are the origins of `A`, followed by the origins of `B` started from the last letter and origin of `A`.
 This is the form in which the marked strings of a child word split into the blocks `pw`, `qw` of `childWords`. -/

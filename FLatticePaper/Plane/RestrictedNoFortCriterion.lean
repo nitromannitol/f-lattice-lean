@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.RestrictedBellmanRank
 import FLatticePaper.Plane.AlternateSlip
 
-/-! A criterion for the restricted no-fort condition (task 28).
+/-! A criterion for the restricted no-fort condition.
 
 `RestrictedNoFort` quantifies over every nonempty restricted fort in every grade half-space. Two facts reduce it to finitely
 many escape statements:

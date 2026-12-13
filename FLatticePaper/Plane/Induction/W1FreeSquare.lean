@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1HagreeNonfree
 
-/-! # Task 82: the free-root square lemma (the table of AUDIT_FREE_THREE_STEP_RETURNS §§2–3)
+/-! # The free-root square lemma (the table of AUDIT_FREE_THREE_STEP_RETURNS §§2–3)
 
 Every row of the audit's return table is a unit square `Q` containing the free white root `z`, whose other three corners form a
 three-edge chain of retained edges ending at `z`: `p0 → p1 → p2 → z`, where `p0` is the rejected input of `z` and each step goes to an

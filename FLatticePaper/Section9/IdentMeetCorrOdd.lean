@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.IdentMeetCorrCore
 
-/-! # The leaves of a corrected tile decomposition meet: after a letter `2` (fl-a 1015–1042)
+/-! # The leaves of a corrected tile decomposition meet: after a letter `2` (the proof of Proposition 9.2)
 
 After a letter `2` the even standard tile `Q` and the odd alternate tile `J` have two copies
 replaced by the odd L-corrections `o^{L,∓}` of the word before the letter. Each L-correction is

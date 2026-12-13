@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.AdmissibleFamilies
 
-/-! Task 51, admissibility, part 5: the families of bottom edges, the base cases, and the final theorem
+/-! The families of bottom edges, the base cases, and the final theorem
 `bottomEdges_admissible`: both edges of every recursion word are admissible in the sense of
 `lemma:almost_square_tiling`. -/
 

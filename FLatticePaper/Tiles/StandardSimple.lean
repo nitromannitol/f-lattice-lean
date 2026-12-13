@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.ArcInequality
 import FLatticePaper.Tiles.StandardBoundary
 import FLatticePaper.Tiles.CheckerFree
 
-/-! Task 53: the standard tiles are simple. The row inequalities of `cellRowChain_of_arc_inequalities` need
+/-! The standard tiles are simple. The row inequalities of `cellRowChain_of_arc_inequalities` need
 (a) the letter classes of the boundary words (`admissible_oddStandard`, `admissible_evenStandard`),
 (b) the two sum inequalities, from the Farey data of the parents (`bottomEdges_odd_sum`, `bottomEdges_even_sum`,
 `parentsAt_swap_eq`, and the unit interval bounds of the parents), and

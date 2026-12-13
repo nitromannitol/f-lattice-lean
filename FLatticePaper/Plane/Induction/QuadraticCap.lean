@@ -5,7 +5,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.LinearCombination
 
-/-! # Task 97: the quadratic cap arithmetic (ALL_SLOPE_STEP, "The uniform quadratic cap")
+/-! # The quadratic cap arithmetic (ALL_SLOPE_STEP, "The uniform quadratic cap")
 
 `capMin k = −k(k−1)/2` is the parabola `m` of the cap. The recurrence of the cap, `2m(k−1) − 1 − m(k−2) = m(k)`, and the monotonicity
 `A_k ≥ 2A_(k−1) − 1 − B_(k−2)` give `A_k ≥ m(k)` by induction, as long as the `B`-bound `B_j ≤ m(j)` holds (ALL_SLOPE_STEP: `B_j ≤ m(j)` for

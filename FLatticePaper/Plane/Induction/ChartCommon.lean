@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ChartGrades
 import FLatticePaper.Plane.Induction.ChartSeparation
 import FLatticePaper.Plane.Induction.InputExit
 
-/-! Task 66 (2)(c): the common chart. For a non-exit input edge `(c, i)` with `c, i ∈ E`, the shifted points `c + σ`, `i + σ`
+/-! The common chart. For a non-exit input edge `(c, i)` with `c, i ∈ E`, the shifted points `c + σ`, `i + σ`
 lie both in `E` (chart `k = 0`) or both `c − εU_q`, `i − εU_q` lie in `E` (chart `k = ε`, the adjacent representative).
 The proof is the `s`-separation (`ChartSeparation`) transported through the grades of the shifted points (`ChartGrades`). -/
 

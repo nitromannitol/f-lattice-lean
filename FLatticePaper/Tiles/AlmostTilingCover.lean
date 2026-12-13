@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.AlmostTiling
 import FLatticePaper.Tiles.RowInterval
 
-/-! Covering for `lemma:almost_square_tiling` (task 17): the covering clause of `IsAlmostTiling` is equivalent to
+/-! Covering for `lemma:almost_square_tiling`: the covering clause of `IsAlmostTiling` is equivalent to
 `Z² = T.vertices + L`, and the cells of a tile with boundary word `w1 w2 hat(rev w1) hat(rev w2)` are the row
 intervals of `mem_iff_interval`. The general covering statement is not proved here; see the report. -/
 

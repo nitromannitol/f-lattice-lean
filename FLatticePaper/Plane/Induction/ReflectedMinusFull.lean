@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.ReflectedFull
 import FLatticePaper.Plane.Induction.ReflectedEdges
 
 /-!
-# Strictness of the reflected plus rank on all policy edges, eta = -1 (task 118, W1 base; bridge iv, part four)
+# Strictness of the reflected plus rank on all policy edges, eta = -1
 
 `R0minus_edge_full`: for every edge `c → i` of `ePolicy` with `η = -1` (arbitrary centres, native or not),
 `R0minus i < R0minus c`. The proof is the sign-`-1` analogue of `ReflectedFull`: reduction to the native representative

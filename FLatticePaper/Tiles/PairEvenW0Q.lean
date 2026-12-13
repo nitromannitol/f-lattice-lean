@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.PairQAbox
 import FLatticePaper.Tiles.EvenIneq
 import FLatticePaper.Tiles.EvenP21
 
-/-! Task 53, item 2 (covering reduction), section 13: the even child `X = 2P + Q` at flag false (`δ = dr − ne = +1`).
+/-! The even child `X = 2P + Q` at flag false (`δ = dr − ne = +1`).
 
 The cell of `X` has periods `U = (2d+e, 2n+r)` and `V = (2n+r−2d−e, 2d+e+2n+r)`, with `β = e/(2d+e)`. The box `[0, β]²` is
 owned by the single source `Q` at `0`: every integer point `z` of the box lies in `H_Q`. Parity splits are by `z₁ + z₂`.

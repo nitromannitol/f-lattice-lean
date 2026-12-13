@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.PolygonGeometry
 import FLatticePaper.Plane.Induction.Binary
 import FLatticePaper.Plane.Induction.SheetCover
 
-/-! Task 66 (4): the H-web condition `hweb` on the free H cut, `0 ≤ t_p ≤ N + D`.
+/-! The H-web condition `hweb` on the free H cut, `0 ≤ t_p ≤ N + D`.
 
 With `L = d + n` (child), `L_p = D + N` (odd parent), `m = x + y`, `t = n x − d y`, `s = L x + (d − n) y`, `T = d² + 2dn − n²`:
 * `L · t_p = L_p · t + ε · m` (every site, from `N d − D n = ε`);

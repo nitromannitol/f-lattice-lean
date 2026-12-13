@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.ChartSupportCases
 
-/-! # Support and axes of the rectangle rule (fl-a 669–694)
+/-! # Support and axes of the rectangle rule (the proof of Lemma 9.4)
 
 Every candidate has support everywhere and equals `L` on the axes of `L`. -/
 
@@ -139,7 +139,7 @@ private theorem suppAt_of_axisL {a b : ℕ} {L : Profile} {V : ℤ → ℤ → �
     · have := d (i - 1); rw [sub_add_cancel] at this; rw [this]
     · rw [d i]
 
-/-- **Support** (fl-a 669–694): every candidate has support everywhere. -/
+/-- **Support** (the proof of Lemma 9.4): every candidate has support everywhere. -/
 private theorem Valid.candSupport (hD : D.Valid) (hcov : D.Coverage) : D.CandSupport := by
   intro V hV j i
   have hAx : ∀ j i, OnAxis D.r D.s D.childProfile j i → (V j i : ℚ) = D.childProfile.eval j i :=
@@ -245,7 +245,7 @@ private theorem Valid.candSupport (hD : D.Valid) (hcov : D.Coverage) : D.CandSup
 
 end RectData
 
-/-- **Support and axes** (fl-a 669–694): for valid data whose pieces cover the plane modulo the
+/-- **Support and axes** (the proof of Lemma 9.4): for valid data whose pieces cover the plane modulo the
 periods, every candidate (a function equal to every piece on its region, with the increments of
 `L` along the periods) has support everywhere and equals `L` on the axes of `L`. -/
 theorem supportStatement : SupportStatement :=

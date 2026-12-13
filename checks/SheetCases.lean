@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.SheetCases
 
-/-! Checks for task 63 (matched policies as Lean objects; leaves wired to the drop lemmas): standard axioms only. The
+/-! Standard axioms only. The
 named inputs of `noBlackPairRise_of_sheet_cases` (cover, first chart, adjacent chart, exit, the exceptional `+1` step) are
 hypotheses, not axioms. -/
 #print axioms FLatticePaper.Induction.zTurn_reflect

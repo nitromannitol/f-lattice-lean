@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosTile
 
-/-! Task 36 (hbaseTwoId), step 3: the nine neighbour cases of the tile identity on the alternate tile. Each case is a lemma
+/-! The nine neighbour cases of the tile identity on the alternate tile. Each case is a lemma
 whose heartbeat use is kept within the default budget by proving the piecewise relation (`C7_Q`) first and closing the
 identity with a linear `omega` on facts without disjunctions. -/
 

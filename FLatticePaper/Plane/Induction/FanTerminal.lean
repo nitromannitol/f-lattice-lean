@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.FanPropagation
 import FLatticePaper.Plane.Induction.W1Exit
 import FLatticePaper.Plane.Induction.W1Finite
 
-/-! # Task 98 (3): the fan's first exit lies on the closed polygon (FIXED_FREE §9's terminals), with the window on the closed polygon only
+/-! # The fan's first exit lies on the closed polygon (FIXED_FREE §9's terminals), with the window on the closed polygon only
 
 The window hypothesis is `m ≤ F` on the closed polygon (the note's hypothesis), used only at the inputs of open-rectangle points, where
 `W1Exit.rectInputs` places them in the closed polygon. The interior predicate is `frame.openRect`, whose finiteness is `strictInterior_finite`.

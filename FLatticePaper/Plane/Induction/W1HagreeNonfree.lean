@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.W1Hagree
 import FLatticePaper.Plane.Induction.DeckForced
 
-/-! # Task 81 (hagree, nonfree roots): the common arrow at a nonfree sheet root
+/-! # The common arrow at a nonfree sheet root
 
 For a sheet point `c` whose parent root `z = Z (c − lv)` is NONFREE, the A pointer `pointerOf (sheetPolicyA P lv) c` is retained by the
 C policy:
@@ -35,7 +35,7 @@ theorem zTurn_neighbors (c lv : Site) (hlv : EvenSite lv) :
     simp only [EvenSite, incomingNeg, incomingPos, zTurn, Prod.mk_sub_mk] at hc hlv ⊢
     split_ifs at hc hlv ⊢ <;> simp only [Prod.mk_sub_mk, Prod.mk.injEq, and_true] <;> repeat' apply And.intro <;> omega
 
-/-- **The A policy retains its pointer** (task 81): at a sheet point whose parent point is binary, the A policy retains
+/-- **The A policy retains its pointer**: at a sheet point whose parent point is binary, the A policy retains
 `pointerOf (sheetPolicyA P lv) c`. The quota at the parent root supplies one retained input (both at a black root), and the parent
 correspondence of `zTurn_neighbors` transports it to the sheet inputs. -/
 theorem sheetPolicyA_pointer_retained {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop}
@@ -70,7 +70,7 @@ theorem sheetPolicyA_pointer_retained {η : ℤ} {frame : ChildFrame} {G : Field
         · exact h1
         · exact absurd h1 hA
 
-/-- **The common arrow at a nonfree sheet root** (task 81, partial hagree): the C policy retains the A pointer at every sheet point whose
+/-- **The common arrow at a nonfree sheet root**: the C policy retains the A pointer at every sheet point whose
 parent root `Z (c − lv)` is nonfree, by the reflection of the policy (the parent edge of the pointer is black or forced). -/
 theorem hagree_at_nonfree_root {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop}
     (P : OldPolicyData frame G seed η) (hP : frame.Packet G)

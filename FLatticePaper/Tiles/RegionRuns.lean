@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.ArcInequality
 
-/-! Task 55 (R2): the run lemma of a walk. Let `u` be a word over the letters `1`, `i`, `-1` with no adjacent pair
+/-! The run lemma of a walk. Let `u` be a word over the letters `1`, `i`, `-1` with no adjacent pair
 `(1, -1)` or `(-1, 1)`, walked from the origin. Let `H = cntI u` (the number of north steps) and let `FF u j` be the
 column of the north step at height `j` (`0 ≤ j < H`), with `FF u (-1) = 0` and `FF u H = (sum u).1`. Then the walk's
 horizontal edges at height `k` run between `FF u (k-1)` and `FF u k`, and its north edges are the north steps:

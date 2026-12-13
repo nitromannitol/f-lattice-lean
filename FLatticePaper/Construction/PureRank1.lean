@@ -5,8 +5,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.IntervalCases
 
-/-! # The explicit strict rank `Q_minus` of the reciprocal family (task 118, W1 base; w3's pure3 note
-`UNIFORM_GLOBAL_RECIPROCAL_STRICT_RANK`, and its z3 model `prove_rank.py`).
+/-! # The explicit strict rank `Q_minus` of the reciprocal family.
 
 Parameters: the odd denominator `d ≥ 3`; deck vectors `U = (d, 1)` and `V = (1 − d, d + 1)`; aliases `(i, j)` with
 `i ∈ [−2, 2]`, `j ∈ [−1, 1]`; `shiftP d p i j = p + i U + j V`.

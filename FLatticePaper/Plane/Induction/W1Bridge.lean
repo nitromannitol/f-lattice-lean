@@ -41,7 +41,7 @@ theorem forcedEdgeIn_congr {F F' : Field} {R : Site → Prop} {seed : Site → S
     · intro c' hc' hne h0
       exact ih c' hc' hne (by rw [hcl c' hc']; exact h0)
 
-/-- **`W1Forced` transfers** (task 90 bridge): for a frame, fields agreeing on the closed polygon have the same `W1Forced`. -/
+/-- **`W1Forced` transfers**: for a frame, fields agreeing on the closed polygon have the same `W1Forced`. -/
 theorem w1Forced_congr (frame : ChildFrame) {F F' : Field} (hEq : ∀ s ∈ frame.closedPolygon, F s = F' s)
     (h : W1Forced frame.child.num frame.child.den F) : W1Forced frame.child.num frame.child.den F' := by
   have hn : 1 ≤ frame.child.num := by have := frame.child_facts.1; omega
@@ -65,7 +65,7 @@ theorem w1Forced_congr (frame : ChildFrame) {F F' : Field} (hEq : ∀ s ∈ fram
     exact hw)
   refine ⟨o, forcedEdgeIn_congr hcl ho⟩
 
-/-- **The bridge** (task 90): `W1Forced` of the sheet minimum gives `W1Forced` of the standard field of the word. -/
+/-- **The bridge**: `W1Forced` of the sheet minimum gives `W1Forced` of the standard field of the word. -/
 theorem W1Forced_standardField_of_MW (word : Word) (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word))
     (hW : W1Forced (frameAt word).child.num (frameAt word).child.den (MW word)) :

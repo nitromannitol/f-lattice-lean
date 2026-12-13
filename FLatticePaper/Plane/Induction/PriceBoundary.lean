@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.PriceH
 import FLatticePaper.Plane.Induction.BaseRange
 
-/-! # The boundary price bound `hbd` from its four sides (task 110, step (1))
+/-! # The boundary price bound `hbd` from its four sides
 
 `hbd` of `priceRange_of_conjugate` asks `P z ≤ c₀` at every `z` with `OnBoundary E z`, where `OnBoundary E z` is an outward unit direction
 leaving `E` at `z`. The boundary splits into four sides by that direction. This file proves the combinator: the four side bounds give `hbd`.

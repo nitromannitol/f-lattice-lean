@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.FreeTraceBox
 
-/-! Checks for task 72 (FIXED_FREE §3-§6 upstream input and §5/§6): the standard axioms only. -/
+/-! The standard axioms only. -/
 /--
 info: 'FLatticePaper.Induction.FreeTraceBox.box_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

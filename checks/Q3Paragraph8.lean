@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.Q3Paragraph8
 
-/-! Checks for task 59 paragraph 8 (the native old H star): standard axioms only. -/
+/-! Standard axioms only. -/
 #print axioms FLatticePaper.Induction.parentN_conjWord
 #print axioms FLatticePaper.Induction.parentD_conjWord
 #print axioms FLatticePaper.Induction.zeroStrip_of_strong

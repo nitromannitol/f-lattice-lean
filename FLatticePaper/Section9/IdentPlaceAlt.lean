@@ -1,14 +1,14 @@
 import FLatticePaper.Section9.IdentPlaceAltPieces
 
-/-! # Placements in chart one with alternate sources (fl-a 869–874, 950–964)
+/-! # Placements in chart one with alternate sources (Lemma 9.8)
 
-Lemma "Placements" for the tiles `P`, `H` (read in chart one) and the leaves whose source is an
+Lemma 9.8 for the tiles `P`, `H` (read in chart one) and the leaves whose source is an
 alternate tile: every such leaf is the placed part of the physical `J` of `v` inside the physical
 grid of the child `w = v δ 3^N`, and the placed cells lie in the part of the child
 (`placementPart_one_alt_in`).
 
 The leaves with an alternate source are the heads of the even L-corrections (`N ≥ 1`) and the
-alternate parent of `H` (`N = 0`). By Lemma "Placements" the heads of the positive correction are
+alternate parent of `H` (`N = 0`). By Lemma 9.8 the heads of the positive correction are
 `J_0, …, J_{t-2}` and those of the opposite correction `J_{t-1}, …, J_1`; the alternate parent of
 `H` at `N = 0` is `J_0`. Each is a translation of the physical `J` of `v` (`Place.wJ`), whose plane
 vector and gradient are the offset and the affine factor of the leaf. The placed cells are cells
@@ -434,7 +434,7 @@ private theorem eq_donorWord {w : Word} (h : ¬ Standard.IsBase w) :
   · exact absurd (Or.inr (Or.inl fun _ hd => List.eq_of_mem_replicate hd)) h
   · exact h'
 
-/-- **Lemma "Placements"** for the tiles `P`, `H` read in chart one and the alternate sources,
+/-- **Lemma 9.8** for the tiles `P`, `H` read in chart one and the alternate sources,
 with the placed parts inside the part of the child: every such leaf (a head `J_i` of an even
 L-correction, or the alternate parent `J_0` of `H`) is a placed grid part, a translation of the
 native physical `J` of `v` at `w = v δ 3^N` that carries the part of `J` at `v` onto cells of the

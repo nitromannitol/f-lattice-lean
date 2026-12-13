@@ -2,7 +2,7 @@ import FLatticePaper.Section9.SlopeGrid.ChartReadings
 import FLatticePaper.Section9.SlopeGrid.ChartSlopeBase
 import FLatticePaper.Section9.SlopeGrid.ChartNormalize
 
-/-! # Support of the rectangle rule: local tools (fl-a 669–694)
+/-! # Support of the rectangle rule: local tools (the proof of Lemma 9.4)
 
 Support at one point and its transfer along allowed affine changes, translations and
 reversals; the periodic deficit of a candidate; the opposite of a candidate; membership in the

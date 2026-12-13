@@ -1,9 +1,9 @@
 import FLatticePaper.Section9.IdentPlaceStdPieces
 import FLatticePaper.Section9.IdentPlaceIn
 
-/-! # Placements in chart one with standard sources (fl-a 852–949)
+/-! # Placements in chart one with standard sources (Section 9.7)
 
-Lemma "Placements" for the tiles `P`, `H` (read in chart one) and the leaves whose source is a
+Lemma 9.8 for the tiles `P`, `H` (read in chart one) and the leaves whose source is a
 standard tile `P` or `Q`: every such leaf is the placed part of the physical grid of its source
 carried into the part of the child, where it agrees with the physical grid of the child
 (`placementPart_one_std_in`).
@@ -485,7 +485,7 @@ private theorem eq_donorWord {w : Word} (h : ¬ Standard.IsBase w) :
   · exact absurd (Or.inr (Or.inl fun _ hd => List.eq_of_mem_replicate hd)) h
   · exact h'
 
-/-- **Lemma "Placements"** for the tiles `P`, `H` read in chart one and the standard sources
+/-- **Lemma 9.8** for the tiles `P`, `H` read in chart one and the standard sources
 `P`, `Q`, with the placed parts inside the part of the child: every such leaf is a placed grid
 part inside the part of its tile, of the native variant. -/
 theorem placementPart_one_std_in : PlacementPart ChartOneType StdType := by

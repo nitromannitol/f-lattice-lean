@@ -1,6 +1,6 @@
 import FLatticePaper.Farey.Recursion
 
-/-! The numerators along the Farey recursion (task 38, item 1).
+/-! The numerators along the Farey recursion.
 
 With `O` and `E` the numerators of the odd and even parent, the digit `one` sets `(O, E) ↦ (O + E, 2O + E)`, the digit
 `two` sets `(O, E) ↦ (O + E, E)`, and the digit `three` sets `(O, E) ↦ (O, 2O + E)`. The walk from the root `(0, 1)`

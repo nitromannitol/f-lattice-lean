@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.RestoredAlternate
 
-/-! Axioms of the ordinary alternate structure with the head restoration (task 45, step 1). -/
+/-! Axioms of the ordinary alternate structure with the head restoration. -/
 
 #print axioms FLatticePaper.Tiles.AlternateOrdinary.ordinaryAlternate_raw_mem
 #print axioms FLatticePaper.Tiles.AlternateOrdinary.ordinaryAlternate_odd_phase0

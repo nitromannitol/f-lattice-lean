@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.Potentials
 import FLatticePaper.Plane.Induction.Reflection
 import FLatticePaper.Plane.Induction.Strips
 
-/-! Task 67, STRONG_PRICE §3 (the H full stars): the short slip `D_η` vanishes on an H full star by the ordinary zero strip.
+/-! The short slip `D_η` vanishes on an H full star by the ordinary zero strip.
 
 The zero strip (`ChildFrame.HasStrips`, the first clause) gives `F = 0` on `t ∈ [1 − d, n + 2d − 1]` at both parities. The short shift
 `σ` has `t(σ) = −2`, so for `t(z) ∈ [3 − d, n + 2d − 3]` both `z` and `z + η σ` (η = ±1) lie in the strip, and `D_η z = 0`

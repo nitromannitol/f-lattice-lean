@@ -2,7 +2,7 @@ import FLatticePaper.Section9.SlopeGrid.ChartNormalize
 import FLatticePaper.Section9.SlopeGrid.ChartChange
 import FLatticePaper.Section9.SlopeGrid.ChartReadings
 
-/-! # `C ≥ 3` through the rectangle induction (fl-a 712–731)
+/-! # `C ≥ 3` through the rectangle induction (the proof of Lemma 9.4)
 
 Mixed differences `sqMixed` are unchanged by translations and by added affine functions, and are
 negated by a horizontal reflection and by the change of chart. Hence:
@@ -190,7 +190,7 @@ private theorem Valid.child_period (hD : D.Valid) (k l : ℤ) :
 
 end RectData
 
-/-- **`C ≥ 3` for the child** (fl-a 712–731): modulo the periods every square lies in a piece,
+/-- **`C ≥ 3` for the child** (the proof of Lemma 9.4): modulo the periods every square lies in a piece,
 where the child's grid is the piece. -/
 theorem mixedStatement : MixedStatement := by
   intro D hD hR hC hPM j i
@@ -277,7 +277,7 @@ private theorem donor_of_not_base {w : Word} (hb : ¬ Tiles.Standard.IsBase w) :
   · exact absurd (Or.inr (Or.inl (fun d hd => List.eq_of_mem_replicate hd))) hb
   · exact h
 
-/-- **`C ≥ 3` for the four tiles** (fl-a 721–725): at a nonbase physical word, `P` and `H`
+/-- **`C ≥ 3` for the four tiles** (the proof of Lemma 9.4): at a nonbase physical word, `P` and `H`
 in each chart from the children, `Q` and `J` from `P` and `H` of the other chart by the change
 of chart, which reverses the orientation. -/
 theorem chartMixedStatement : ChartMixedStatement := by
@@ -602,7 +602,7 @@ private theorem mixedGood_star {r : ℕ} (hr : r = 1 ∨ r = 2) (v : Word) (one 
       rw [show Tv.e = chartSign v from rfl]; ring]
     exact this
 
-/-- **`C ≥ 3` on the pieces** (fl-a 712–731): from the induction hypothesis below the length of
+/-- **`C ≥ 3` on the pieces** (the proof of Lemma 9.4): from the induction hypothesis below the length of
 the chart word, every square inside a piece has mixed difference at least three in the
 orientation `sign b`. -/
 theorem pieceMixedStatement : PieceMixedStatement := by

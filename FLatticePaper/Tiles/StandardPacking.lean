@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.StandardDischarge
 import FLatticePaper.Tiles.PackGap
 
-/-! Task 50, part 2 (Q10): clause (a) of `lemma:standard_tile_properties` from the boundary-word statement alone.
+/-! Clause (a) of `lemma:standard_tile_properties` from the boundary-word statement alone.
 
 The packing fields `packOdd`, `packEven` of `StandardInputs` (`NoFirstCrossing` and `NoFarAdjacency` of the standard tiles) follow
 from the boundary word of the tile (`StandardBoundaryWord`) and the admissibility of the standard words, by

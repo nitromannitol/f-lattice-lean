@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.OrdinaryStandard
 
-/-! Axioms of the ordinary standard tiles against the TeX standard tiles (task 42, part 1). -/
+/-! Axioms of the ordinary standard tiles against the TeX standard tiles. -/
 
 #print axioms FLatticePaper.Tiles.OrdinaryStandard.placedBySlot_mem
 #print axioms FLatticePaper.Tiles.OrdinaryStandard.ordinaryStandard_raw_mem

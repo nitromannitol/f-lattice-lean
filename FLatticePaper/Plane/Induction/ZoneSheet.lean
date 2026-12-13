@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ZoneHarmonic
 
-/-! # The sheet identity of the zone of I1 (task 49, step (b) of the fix)
+/-! # The sheet identity of the zone of I1
 
 With the even parent `n_q/d_q` (so `U_q = (d_q, n_q)`, `V_q = (n_q − d_q, n_q + d_q)`, `a_q = (n_q, −d_q)`), the odd parent `N/D`,
 `ε = N d_q − n_q D = ±1` and `W = (1 + ε)/2`, the sheet `C(z) = f(z − lv − e) + a_q·(z − lv) + c_e` with `lv = (1 − W) U_q`,

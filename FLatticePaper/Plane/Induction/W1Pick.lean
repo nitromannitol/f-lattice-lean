@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1Constructor
 
-/-! Task 46, step 2: the Pick step, in the form the rectangle supports.
+/-! The Pick step, in the form the rectangle supports.
 
 The deck of the child is `U = (d, n)` and `V = (n − d, d + n)` (the unmodified deck, since `L = d + n` is even), with
 `det = T`. On the grades the deck acts by `t(z + iU + jV) = t(z) − jT` and `s(z + iU + jV) = s(z) + iT`, and it preserves the parity

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TipVertex
 
-/-! Checks for task 72 (TIP_THEOREM, the tip vertex): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.Induction.TipVertex.tGrade_tipVertex' depends on axioms: [propext, Quot.sound]
 -/

@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.StandardTiles
 import FLatticePaper.Tiles.IncrementCounts
 
-/-! Task 51, step 1 (the fix of Q9): the four marked strings of a standard tile, as sets of sites.
+/-! The four marked strings of a standard tile, as sets of sites.
 
 The standard tiles are the Lean definitions `Standard.oddTile w` and `Standard.evenTile w` (the literal six-copy supports; the
 Python `std_odd`, `std_even` of `scripts/alt_tiles.py` are the same recursion, `std_children` against `childTiles`). The zero-one

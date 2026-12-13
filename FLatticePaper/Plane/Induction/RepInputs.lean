@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.W1Exit
 import FLatticePaper.Plane.Induction.ExitSlip
 import FLatticePaper.Plane.AlternateSlip
 
-/-! Task 67 (1): the deck representative (hrep).
+/-! The deck representative (hrep).
 
 The period lattice `i U + j V` (`U = (d, n)` the child kernel, `V = (n − d, n + d)` the transverse) acts on a rising pair:
 * `F` is `U`-periodic with constant `0` (`F_add_child_kernel`);

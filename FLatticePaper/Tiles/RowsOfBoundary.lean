@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.RegionBoundary
 
-/-! Task 55 (R1/R2 converse): the rows of a cell tile from its boundary walk.
+/-! The rows of a cell tile from its boundary walk.
 
 If `T` is a cell tile whose directed boundary is the four-arc walk of `boundaryWordOf w1 w2`, then the rows of `T` are the arc
 intervals `[c - FF(H-k-1), FF k)` of the arcs `w1`, `w2`. The argument: for a cell `(x,k)`, the boundary records the change of

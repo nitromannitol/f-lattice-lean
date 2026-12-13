@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.AlmostTiling
 import FLatticePaper.Construction.OffsetTables
 import FLatticePaper.Farey.Rotation
 
-/-! Task 51: the bottom-edge recursion of `lemma:standard_boundary_word_recursion` (Step 2).
+/-! The bottom-edge recursion of `lemma:standard_boundary_word_recursion` (Step 2).
 
 For a recursion word `str` (letters `1, 2, 3`) the odd and even bottom edges `(w, v)` of the odd-even parent pair
 are produced by the registers of the Farey recursion: a letter `1` replaces both registers by the child edges, `2`

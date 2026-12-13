@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteInduction
 
-/-! Task 53, item 2 (covering reduction), section 7: the repeated `Q` cells of the group at `A = 2P` in the flag-true odd child.
+/-! The repeated `Q` cells of the group at `A = 2P` in the flag-true odd child.
 
 Source (Q17, paragraph 2): "Repeated Q cells split along U." The nominal owner is the box `[α, 1] × [0, β]` of `Q`
 (flag-true, `δ = dr − ne = −1`, `α = d/D`, `β = e/D`, `D = d + e`). Its local parameter `λ = (u − α)/(1 − α)` splits the two

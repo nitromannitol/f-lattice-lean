@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.NeighbourDisjoint
 import FLatticePaper.Tiles.BoundaryWalks
 
-/-! Task 50, part 2 (Q10): the row criterion for a boundary walk given only as a walk from a vertex (`IsBoundaryFrom`).
+/-! The row criterion for a boundary walk given only as a walk from a vertex (`IsBoundaryFrom`).
 
 The row description of the tile (`mem_iff_nr`, `not_overlap_of`) uses the lower-left condition of `IsBoundaryWordAt` nowhere: the
 proofs read the walk only through its sum, its nodup and its edge set. These copies take `IsBoundaryFrom`, so that the rotated

@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteMarksCursor
 
-/-! Task 53, item 4 (the forward marks by index): membership in the forward horizontal string of a ceiling word is an explicit
+/-! Membership in the forward horizontal string of a ceiling word is an explicit
 cursor condition.
 
 For a forward word `ℓ` of slope `2n / (d + n)` with `0 < n < d` (so `ℓ` starts with `q`), the sites of the forward string are exactly

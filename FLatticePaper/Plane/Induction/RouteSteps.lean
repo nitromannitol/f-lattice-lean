@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.FreeTraceBox
 import FLatticePaper.Plane.Induction.ShortPassages
 
-/-! Task 72 (route restatements, option (b) of the lead): H_EN and V_NW take their step hypothesis instead of the windows.
+/-! H_EN and V_NW take their step hypothesis instead of the windows.
 
 This module: the odd free V box `1 − c ≤ x ≤ 0`, `1 ≤ y ≤ L − 2` (integer form `vbox_odd`, extraction `freeV_odd_box`). -/
 

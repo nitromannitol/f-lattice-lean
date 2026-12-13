@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.VPathFloor
 
-/-! Checks for task 72 (V-block converse, steps 1-3): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.Induction.even_spectrum_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

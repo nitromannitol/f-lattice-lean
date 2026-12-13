@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.IdentMeetCorrCore
 
-/-! # The even L-corrections in explicit form (fl-a 1015–1042)
+/-! # The even L-corrections in explicit form (the proof of Proposition 9.2)
 
 The even L-correction `o^{L,±}` of a word `v = pre 3^k` consists of the stems (copies of the odd
 register tile of `pre`), the bridge (a copy of its even register tile) and the heads (copies of

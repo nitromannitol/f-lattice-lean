@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.ZeroOneConditions
 import FLatticePaper.Tiles.ZeroOneSlopes
 
-/-! The slope relation of consecutive odometers of a zero-one family, for every word (task 16). -/
+/-! The slope relation of consecutive odometers of a zero-one family, for every word. -/
 
 namespace FLatticePaper.Tiles
 open Finset

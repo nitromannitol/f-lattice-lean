@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.I3Restricted
 import FLatticePaper.Plane.Induction.I3Permits
 
-/-! Task 38: the restricted no-fort condition of the sheet `A` (the field `noA` of `SheetLocalInputs`).
+/-! The restricted no-fort condition of the sheet `A` (the field `noA` of `SheetLocalInputs`).
 
 The earlier word's rank (the phase-`η` policy, weights `(1, 1)`) pulled back by the quarter turn is a constrained burning rank
 for the `Ξ`-permits: its quota, its strict decrease along the policy, and the monotonicity of the policy inside the

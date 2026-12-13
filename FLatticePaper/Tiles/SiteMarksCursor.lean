@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.SiteStrings
 import FLatticePaper.Tiles.CeilWords
 
-/-! Task 53, item 4 (the explicit marks): the origins of a forward horizontal string are the ceiling cursor.
+/-! The origins of a forward horizontal string are the ceiling cursor.
 
 For a horizontal word `ℓ = ℓ₀ :: ℓ'` (forward, `rev = false`, `vert = false`), the origin of the tile of the letter `ℓ_{k+1}` is
 `(2(k+1) − #q(ℓ'.take(k+1)), #q(ℓ'.take(k+1)))`: each letter contributes the step `(2 − [q], [q])`, and the first letter of the

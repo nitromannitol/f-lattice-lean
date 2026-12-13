@@ -465,7 +465,7 @@ theorem altFactsWord_all
         (hstar u hproper htw) (hsheet u hproper htw) (harc u hproper htw) (hodd u hproper htw)
         (hbulk u hproper htw))
 
-/-- `lemma:global_odometers` for both odometers at a birth `(w, p)` of `fraction = n/d`: the standard one (`global_odometers`),
+/-- The extension to the plane (Theorem 9.10) for both odometers at a birth `(w, p)` of `fraction = n/d`: the standard one (`global_odometers`),
 and the alternate `ĝ = altTarget w p` with its identification of the constructor's alternate tile (`htileAlt`) and the
 coverage of that tile (`hcovAlt`). The alternate is the even `planeAlternate` at even births and the odd target of w2
 (`alternateOddTarget`) at odd births; the latter needs the chart `alternateOddChart` to be even, which `evenSite_alternateOddChart` gives

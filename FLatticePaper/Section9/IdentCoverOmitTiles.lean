@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.IdentCoverOmitEven
 
-/-! # The omitted sites in the tiles of types `Q`, `J` and `P` (fl-a 1043–1063)
+/-! # The omitted sites in the tiles of types `Q`, `J` and `P` (the proof of Proposition 9.2)
 
 The leaves of a tile decomposition with omitted sites are the heads of the L-corrected copies and
 the alternate parent `T̂(q_1)` of `J` at `3^a 1`, whose omitted sites are sites of the second

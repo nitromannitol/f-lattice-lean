@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.OddStep
 import FLatticePaper.Plane.Induction.StandardField
 import FLatticePaper.Plane.Induction.WordInduction
 
-/-! The increment law of the odd target along the conjugate lattice (task 49).
+/-! The increment law of the odd target along the conjugate lattice.
 
 The odd output target is `Fp = quarterTurnField (standardField (conjWord w'))`, with `Fp(z) = F(Z z) + harmonicGrid z`,
 `Z z = (-z_2, z_1 - 1)`. For a vector `p` with `p_1 + p_2` even, `harmonicGrid` has affine increments along `p`, and for a

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.S3Canonical
 
-/-! Task 58, step 1: the free H/V boundary of a child frame and its prescribed directions (fix Q1, paragraph 3).
+/-! The free H/V boundary of a child frame and its prescribed directions (fix Q1, paragraph 3).
 
 The sites are the representatives on the closed polygon `E` of the frame, with `L = d + n`.
 

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.QRankPlusDeck
 import FLatticePaper.Plane.Induction.ReflectedRankPlus
 
 /-!
-# The four non-native triples of the sign-(-1) reflected rank (task 118, W1 base; eta = -1, part two)
+# The four non-native triples of the sign-(-1) reflected rank
 
 For `eta = -1` a retained edge from a native centre with a non-native target is one of four cases (see
 `ReflectedMinusFull.minus_white_cases`): the special even centre `(2-d, d)` with `e = (-1, 0)` (`minus_tri_A`); the even

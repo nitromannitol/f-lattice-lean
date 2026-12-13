@@ -2,7 +2,7 @@ import FLatticePaper.Construction.Native
 import FLatticePaper.Construction.OffsetTables
 import FLatticePaper.Farey.Recursion
 
-/-! # Membership in the registers, through the evaluator's trim and centring (task 37, invariants)
+/-! # Membership in the registers, through the evaluator's trim and centring
 
 The registers the evaluator stores are trimmed (`PlacedSchedule.finish .tile`), and a register is used as a donor after
 `llCenter` (`parentsFor`). Both are translations, and the composite is the raw union translated by its lower-left cell:

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.BaseUpper
 
-/-! The range on the halo: the inputs of the sites of `E` that lie outside `E` (task 37, item 2).
+/-! The range on the halo: the inputs of the sites of `E` that lie outside `E`.
 
 Given the range `0 ≤ D ≤ 2` on `E`, the zero strip, the transverse drift and the reflection, every input `u` of a site of
 `E` satisfies `0 ≤ D u ≤ 2`. Each input is covered by one of six facts, checked by linear arithmetic on the `t`-grades:

@@ -1,7 +1,7 @@
 import FLatticePaper.Section9.IdentMeetCorrOdd
 import FLatticePaper.Section9.IdentMeetCorrBase
 
-/-! # The odd L-corrections after `3^(j+1) 2^k` (fl-a 1015–1042)
+/-! # The odd L-corrections after `3^(j+1) 2^k` (the proof of Proposition 9.2)
 
 When the prefix of the odd L-correction is `3^(j+1)`, it has no odd register: the bridge is the
 zero tile `T_{0/1}` shifted by `oddBridgeShift`, and the first head is exempt at the points of

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.StarFromSheets
 
 open FLatticePaper FLatticePaper.Induction
 
-/-! Checks for the star estimates S1, S2 reduced to the star of the fundamental polygon (task 18). -/
+/-! Checks for the star estimates S1, S2 reduced to the star of the fundamental polygon. -/
 
 #print axioms FLatticePaper.Induction.starDiff_add_kernel
 #print axioms FLatticePaper.Induction.starDiff_add_zsmul_transverse

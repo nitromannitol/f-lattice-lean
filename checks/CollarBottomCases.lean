@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CollarBottomCases
 
-/-! Checks for task 72 (hcollar, band (a), bottom direct cases): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.CollarBottomCases.strict_even_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

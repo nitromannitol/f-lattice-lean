@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.PairEvenW0Q
 import FLatticePaper.Tiles.EvenIneq
 import FLatticePaper.Tiles.EvenP21
 
-/-! Task 53, item 2 (covering reduction), section 13 (continued): the even child `X = 2P + Q` at flag true (`δ = dr − ne = −1`).
+/-! The even child `X = 2P + Q` at flag true (`δ = dr − ne = −1`).
 
 The box `[α, 1] × [0, β]` is owned by the source `Q` at `2P = (2d, 2n)`. With `T = e² + 2er − r²`, `K = s_P(Q)`, `G = 2K + T`, the
 `Q`-window coordinates of `z − 2P` are `t = (e+r)/2 + 2 − 2u − G v` and `s = r + G u + 4v − 2K`.

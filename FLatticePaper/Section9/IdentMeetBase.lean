@@ -2,13 +2,13 @@ import FLatticePaper.Section9.IdentMeetAlt
 import FLatticePaper.Tiles.PaperAltDomains
 
 /-! # The leaves of a tile decomposition meet: the alternate tiles after a base word
-(fl-a 1015–1042)
+(the proof of Proposition 9.2)
 
 Without correction, the leaves of an alternate tile at `w = v d` are six standard copies and the
 alternate parent, the base alternate tile of `v`. At a physical word that is not a base word with
 `v` a base word, `v = 3^k` and `d` is `1`, or `2` with `k ≥ 1`. The base alternate tile of `v` is
 given by its printed shape (`PaperAltBase`), so it meets the standard copies at sites read off that
-shape, chosen away from the omitted sites of Lemma "Base readings". -/
+shape, chosen away from the omitted sites of Lemma 9.7. -/
 
 namespace FLatticePaper.Section9.Ident
 

@@ -9,7 +9,7 @@ import Mathlib.Data.Int.Interval
 import Mathlib.Data.Finset.Prod
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
-/-! Task 42: the weight change on a fixed graph (fix Q4-I3, "External facts").
+/-! The weight change on a fixed graph (fix Q4-I3, "External facts").
 
 A deck basis `U, V` with determinant `D ≠ 0` generates the lattice `L = {i U + j V}` (the deck). A relation `retained c i` lists
 the retained inputs of a site. Suppose two deck-affine functions `P, J` (increments `(−1, 0)` and `(0, η)`) do not increase along

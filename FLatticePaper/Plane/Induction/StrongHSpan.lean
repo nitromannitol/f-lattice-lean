@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.PolygonGeometry
 import FLatticePaper.Plane.Induction.Reflection
 import FLatticePaper.Plane.Induction.Strips
 
-/-! Task 67, STRONG_PRICE §1 (the H star): the single two-level span of the primitive price on the H input star.
+/-! The single two-level span of the primitive price on the H input star.
 
 The transverse period `V = (n − d, n + d)` has `s(V) = 0` and `t(V) = −T`, and `P(z + V) = P(z)`. So a site whose `s`-grade lies in the
 `s`-range of the closed polygon `E` (at its parity) is moved into `E` by a `V`-shift alone (`exists_transverse_shift_mem`), and then

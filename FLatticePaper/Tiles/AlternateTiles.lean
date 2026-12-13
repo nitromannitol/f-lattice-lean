@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.StandardTiles
 
-/-! # Alternate tiles (`def:alternate_tiles`), PROVISIONAL reading (task 33)
+/-! # Alternate tiles (`def:alternate_tiles`), PROVISIONAL reading
 
 `def:alternate_tiles` of the paper attaches an alternate tile pair `(T̂(p_0), T̂(q_0))` to each word, by the decomposition
 `eq:alt_decomp` into standard tiles of the parents `(p_1, q_1)` and the alternate tiles of the parents, with the placements of

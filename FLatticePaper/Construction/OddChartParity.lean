@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.AlternateIdentification
 
-/-! # The parity of the odd alternate chart (task 46)
+/-! # The parity of the odd alternate chart
 
 For an odd-parity word `w = p ++ [d]` (`d` is `1` or `3`), the chart `alternateOddChart w = alternateOddDelta w − alternateOddLowerLeft w`
 has an even coordinate sum (`EvenSite`), so the odd target has the even parity required by `global_odometers_pair`.

@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.IdentLeaves
 
-/-! # The sites of the leaves cover the tile (fl-a 1043–1063)
+/-! # The sites of the leaves cover the tile (the proof of Proposition 9.2)
 
 At a physical word `w` that is not a base word, every site of a tile is a site of some leaf of
 its decomposition (`CoverStatement`). The tile is the union of the placed domains of the leaves
@@ -12,7 +12,7 @@ its decomposition (`CoverStatement`). The tile is the union of the placed domain
   omitted site (`excSupplied_leaves`).
 * Its source is a base `H` or the empty `J`, and the site is an omitted site of that source. The
   paper supplies these sites from the preceding copy, or at the ends from `F_*` and `P_0`
-  (fl-a 1043–1052). This is the hypothesis `LeafOmitCover`.
+  (the proof of Proposition 9.2). This is the hypothesis `LeafOmitCover`.
 
 `coverStatement_of_leafOmitCover` derives `CoverStatement` from `LeafOmitCover`. -/
 
@@ -26,7 +26,7 @@ open FLatticePaper.Tiles.SurgicalWeak (regsAt regOdo)
 
 /-- Every omitted site of a leaf that lies in the tile is a site of some leaf (the omitted sites
 of a base `H` or of the empty `J` are supplied by the preceding copy, or at the ends by `F_*` or
-`P_0`, fl-a 1043–1052). -/
+`P_0`, the proof of Proposition 9.2). -/
 def LeafOmitCover : Prop :=
   ∀ f : Word → JSlice, IsJointFamily JointFamilyPaper.paperJointData f →
     ∀ w : Word, Physical w → ¬ Standard.IsBase w → ∀ t : TileType,

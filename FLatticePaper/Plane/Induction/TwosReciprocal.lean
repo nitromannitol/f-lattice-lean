@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.StandardField
 import FLatticePaper.Plane.Induction.TwosSheets
 import FLatticePaper.Plane.Induction.WordInduction
 
-/-! Task 50, step 1: the reciprocal field `reciprocalField k` (the standard field of `3^k`, child `1/(2k+3)`) in explicit
+/-! The reciprocal field `reciprocalField k` (the standard field of `3^k`, child `1/(2k+3)`) in explicit
 integer form. For any deck reduction `z = y + combine i j` with `y` in the tile of the near-one staircase `stairEven`,
 the field at `z` is the tile value at `y` corrected by the generator period formula:
 

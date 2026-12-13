@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ComparisonEmpty
 
-/-! Checks for task 70 part 2 (c): the concrete empty clause, the satisfiability form (W) and its transfer to the comparison fields,
+/-! The concrete empty clause, the satisfiability form (W) and its transfer to the comparison fields,
 and the forced monotonicity from (T) with the concrete empty clause. Each `#guard_msgs` fails unless the axioms are exactly the
 standard three. -/
 /--

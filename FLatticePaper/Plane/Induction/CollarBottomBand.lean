@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.VPathFloor
 
-/-! Task 72 (hcollar, band (a), the bottom corners): the H points of the closed polygon have a floor law and a lower `s`-bound.
+/-! The H points of the closed polygon have a floor law and a lower `s`-bound.
 
 * Even H points `v` (`t(v) ∈ [2, L − 2]`): `v.2 = ⌊2 n l / L⌋` with `l = (v.1 + v.2)/2`, so `l ≥ 1`, `v.2 ≤ l − 1` and
   `s(v) = 2 L l − 2 n v.2 ≥ 2 d l + 2 n`.

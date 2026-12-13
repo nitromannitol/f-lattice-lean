@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.RestoredAlternate
 
-/-! # The inheritance of the missing sets through the alternate pieces (task 45, step 2)
+/-! # The inheritance of the missing sets through the alternate pieces
 
 Let `tp` be parents whose donors are the TeX registers, and `pc` parents whose donors are the constructor's registers, with
 `pc.X = tp.X \ D_X` for the four donors (odd, even standard; odd, even alternate). The ordinary alternate schedule of `pc`

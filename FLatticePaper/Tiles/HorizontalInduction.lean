@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.HorizontalStep
 
-/-! Task 53, marksIn (horizontal induction): the forward horizontal strings of every standard tile lie in the tile.
+/-! The forward horizontal strings of every standard tile lie in the tile.
 
 `HorizontalStep.inv_step_one/two/three` give the invariant `Inv` for every non-base word from the invariant of its prefix. The
 base words (`[]`, `3^n`, `2^n` with `n ≥ 1`) start the induction; they are the hypotheses `hNil`, `hThree`, `hTwo` below. -/

@@ -2,7 +2,7 @@ import FLatticePaper.Section9.IdentMeetCorrOdd
 import FLatticePaper.Section9.IdentMeetCorrBase
 import FLatticePaper.Section9.IdentMeetCorrTriple
 
-/-! # The leaves of a corrected tile decomposition meet (fl-a 1015–1042)
+/-! # The leaves of a corrected tile decomposition meet (the proof of Proposition 9.2)
 
 At a physical word `w` that is not a base word, the leaves of the decompositions of the tile
 odometers with an L-corrected copy meet: `P` and `H` when the last letter is `3`, `Q` and `J`

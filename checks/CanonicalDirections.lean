@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CanonicalDirections
 
-/-! Checks for task 72 (FIXED_FREE §5 and §6): the canonical first directions and the two cut-tip middles. Each `#guard_msgs` fails unless the axioms are as stated. -/
+/-! The canonical first directions and the two cut-tip middles. Each `#guard_msgs` fails unless the axioms are as stated. -/
 /--
 info: 'FLatticePaper.Induction.CanonicalDirections.prescribedH_hLast_sub_U' depends on axioms: [propext,
  Classical.choice,

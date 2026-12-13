@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.Native
 import FLatticePaper.Tiles.AlternateTiles
 
-/-! # The constructor's tiles, as a second reading of `def:alternate_tiles` (task 34, PROVISIONAL)
+/-! # The constructor's tiles, as a second reading of `def:alternate_tiles`
 
 `evaluateNative w` (Construction/Native.lean) runs the delivered constructor on the word `w` and returns the four tiles of
 its current children, with the payloads normalised by `llCenter`. The definitions below read the cell sets of those payloads.

@@ -2,7 +2,7 @@ import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Finset.Image
 import Mathlib.Algebra.Group.Basic
 
-/-! # The missing sites of a union of placed pieces (task 44, step 1)
+/-! # The missing sites of a union of placed pieces
 
 A placed piece has an offset, the TeX donor and the constructor's donor (both in the donor frame). The TeX union covers a
 site `x` when some placed TeX donor contains it; the constructor's union covers `x` when some placed constructor donor

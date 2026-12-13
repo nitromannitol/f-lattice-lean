@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.RouteSteps
 
-/-! Checks for task 72 (route restatements, option (b)): the standard axioms only. -/
+/-! The standard axioms only. -/
 /--
 info: 'FLatticePaper.Induction.RouteSteps.vbox_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

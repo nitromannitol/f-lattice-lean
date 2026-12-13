@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CutTipEscape
 
-/-! Checks for task 72 (TIP_THEOREM, the two-edge cut-tip escape): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.escape_one_of_white' does not depend on any axioms
 -/

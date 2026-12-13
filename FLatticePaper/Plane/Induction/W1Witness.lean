@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.OldPolicy
 import FLatticePaper.Plane.Induction.W1Constructor
 import FLatticePaper.Plane.Induction.S3FreeBoundary
 
-/-! Task 62 (2): the witness data of the earlier canonical policy, as a structure extending `OldPolicyData` (w3's file is not edited).
+/-! The witness data of the earlier canonical policy, as a structure extending `OldPolicyData` (w3's file is not edited).
 
 `OldPolicyWitness frame G seed η` adds to the policy the strict-interior witnesses of its forced whites: for every forced white `c`
 with its forced input `i` (not a seed), the forcing of `(c, i)` is a derivation `ForcedEdgeIn` whose squares lie in the strict interior

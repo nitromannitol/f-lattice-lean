@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosSquareShift
 import FLatticePaper.Plane.Induction.TwosPriceDelta
 
-/-! Task 72 / twos base: the primitive price `P` does not increase along the selected inputs of the twos signed policy.
+/-! The primitive price `P` does not increase along the selected inputs of the twos signed policy.
 
 On the native box (`TwosKey`) the price is two-valued, `P = c₀ − δ` with `δ` the three bands `TwosDelta` (`twos_price_delta`).
 The price changes by `−1` under `U` and is unchanged under `V` (`twos_price_drift_kernel`, `twos_price_drift_transverse`), so a

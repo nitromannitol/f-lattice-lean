@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.RegisterFamily
 
-/-! Axioms of the register-family results (task 37, invariants): the trim and centring identity, the membership of a
+/-! Axioms of the register-family results: the trim and centring identity, the membership of a
 schedule's union, the lex non-negativity of the standard jets, and the family of the ordinary standard children. -/
 
 #print axioms FLatticePaper.Construction.lowerLeft_place

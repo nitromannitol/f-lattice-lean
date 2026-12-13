@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ArcPsi
 import FLatticePaper.Plane.Induction.W0Sheets
 import FLatticePaper.Plane.Induction.ZoneI1
 
-/-! # The E_H identity and the price `P = c₀ − E_H` in both phases (task 118, H_PRICE)
+/-! # The E_H identity and the price `P = c₀ − E_H` in both phases
 
 With `F = standardField word`, `Fq = quarterTurnField (standardField (conjWord word))`, `V_p = tipVertex`, `a_p·x = N x₁ − D x₂`:
 

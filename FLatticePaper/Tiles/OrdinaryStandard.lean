@@ -2,7 +2,7 @@ import FLatticePaper.Construction.ScheduleKinds
 import FLatticePaper.Construction.RegisterFamily
 import FLatticePaper.Tiles.StandardTiles
 
-/-! # The constructor's ordinary standard tiles against the TeX standard tiles (task 42, part 1)
+/-! # The constructor's ordinary standard tiles against the TeX standard tiles
 
 The ordinary standard schedule of a word (`ordinaryStandardSchedule`) places six donor tiles: the donors of the odd output
 are `parents.even` four times and `parents.odd` twice, and the donors of the even output are `parents.even` twice and

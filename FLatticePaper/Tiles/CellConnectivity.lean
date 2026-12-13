@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.AlmostTiling
 
-/-! Task 53, step 2: edge-connectivity of cell sets from edge-connected pieces (no geometry).
+/-! Edge-connectivity of cell sets from edge-connected pieces (no geometry).
 
 `EdgeConnectedIn S`: any two cells of `S` are joined inside `S` by a chain of edge-adjacent cells. The union of two
 edge-connected pieces with a common cell is edge-connected, and a cell set that contains an edge-connected core, with

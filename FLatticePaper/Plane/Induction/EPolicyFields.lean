@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.SignedPolicy
 import FLatticePaper.Tiles.BottomEdges
 
 /-!
-# The white structure of the signed policy e(-1, eta) on the reciprocal field (task 118, W1 base)
+# The white structure of the signed policy e(-1, eta) on the reciprocal field
 
 At a native white `p` the rule of `EPolicy.RetNat` keeps exactly one input, given by the explicit displacement `selDisp`:
 an even white keeps `(eta, 0)` at its free V_last and corner points, `(1, 0)` at its other free-aliased points, and the x-rule

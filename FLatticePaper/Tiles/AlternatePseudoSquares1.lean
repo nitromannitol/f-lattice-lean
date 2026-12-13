@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.PseudoSquareSites
 -- AlternatePseudoSquares1: part 1 of 2; declarations from altStairPred to altLadder6_eq.
 import FLatticePaper.Construction.BaseCaseRecurrence
 
-/-! The alternate tiles of `prop:base_cases` (e) and the one-sided pseudo-square reading (task 22).
+/-! The alternate tiles of `prop:base_cases` (e) and the one-sided pseudo-square reading.
 
 The table gives one word per alternate tile: `q p^{k+1}` (horizontal, `3^k` even) or `p^{2k+1} q` (vertical, `3^k` odd)
 with the other word `-`. The one-sided reading keeps only the strings of that word, placed as in `pseudoStrings`

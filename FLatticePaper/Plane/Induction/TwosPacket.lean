@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.Binary
 import FLatticePaper.Plane.Induction.TwosField
 import FLatticePaper.Construction.LadderRotation
 
-/-! # The packet of the twos words `2^(k+1)` (task 39)
+/-! # The packet of the twos words `2^(k+1)`
 
 * `ChildFrame.packet_of_stripInputs`: a field with the coherent periods, strip inputs and binarity on the closed polygon
   is a packet. This is the assembly of `ChildFrame.packet_of_sheets` without the sheet data.

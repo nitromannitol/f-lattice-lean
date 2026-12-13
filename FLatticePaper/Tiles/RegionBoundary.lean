@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.FourWalks
 import FLatticePaper.Tiles.ArcInequality
 import FLatticePaper.Tiles.RegionArith
 
-/-! Task 55 (R2): the boundary of a cell tile whose rows are the arc intervals of a four-arc loop is that loop.
+/-! The boundary of a cell tile whose rows are the arc intervals of a four-arc loop is that loop.
 
 This file collects the general lemmas: the walk of `boundaryWordOf w1 w2` is the walk `w1 ++ w2` followed by its half-turn
 image; the four directed boundary edges of a cell tile, in terms of the cells. -/

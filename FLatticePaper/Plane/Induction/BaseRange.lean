@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.Sheets
 import FLatticePaper.Plane.Induction.StarFromSheets
 
 /-! The base range `D+(E) ⊂ {0,1,2}` of STRONG_PRICE section 2, with `D = starDiff F σ`, from the arguments of the
-archive (task 34, part 3). The inputs are those the B2 audit (section 1) and the STRONG note use:
+archive. The inputs are those the B2 audit (section 1) and the STRONG note use:
 
 * the boundary outward directions of the closed polygon `E` (a site of `E` with a neighbour outside `E`);
 * `bottomZero`: the pure bottom H arc (outward south only) carries `D = 0` ("D+ and D- vanish on bottom H ... from the

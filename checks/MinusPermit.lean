@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.MinusPermit
 
-/-! Checks for task 72 / Q13 (the H-band minus permit): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.MinusPermit.minus_permit_H' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

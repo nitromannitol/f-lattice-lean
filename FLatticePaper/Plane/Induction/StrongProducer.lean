@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.StrongEstimates
 
-/-! Task 39, step 2: the open part of `StrongEstimates u`.
+/-! The open part of `StrongEstimates u`.
 
 `StrongProducer u` is every field of `StrongEstimates u` except the packet. The packet of the standard field is not a producer
 obligation: it is supplied by the word induction (`packet_standardField`), once the sheet and star inputs hold at every proper

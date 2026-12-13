@@ -131,7 +131,7 @@ theorem black_pair {word : Word} (hpk : (frameAt word).Packet (standardField wor
 
 /-! ### Forced white edges. -/
 
-/-- `P` does not increase along a forced white edge (task 70 (c)): a lower contact root forces a lower contact input (T, W);
+/-- `P` does not increase along a forced white edge: a lower contact root forces a lower contact input (T, W);
 a non-lower root has `P = c₀` on the whole range. -/
 theorem price_nonincrease_forced {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hWord : StrongCore word) {seed : Site → Site → Prop}
@@ -152,7 +152,7 @@ theorem price_nonincrease_forced {word : Word} (h : ∃ x ∈ word, x ≠ Digit.
     omega
   · omega
 
-/-- `J₊` does not increase along a forced white edge (task 70 (c)): `J₊ = ⌈D₊/2⌉` with `D₊ ∈ [0, 2]`; `J₊ = 0` exactly at the
+/-- `J₊` does not increase along a forced white edge: `J₊ = ⌈D₊/2⌉` with `D₊ ∈ [0, 2]`; `J₊ = 0` exactly at the
 contact of `cmpUp`, whose forced input is a contact (T, W). -/
 theorem jplus_nonincrease_forced {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hWord : StrongCore word) {seed : Site → Site → Prop}
@@ -176,7 +176,7 @@ theorem jplus_nonincrease_forced {word : Word} (h : ∃ x ∈ word, x ≠ Digit.
     omega
   · omega
 
-/-- `J₋` does not increase along a forced white edge (task 70 (c)): `J₋ = ⌈D₋/2⌉` with `D₋ ∈ [−2, 0]`; `J₋ = −1` exactly at the
+/-- `J₋` does not increase along a forced white edge: `J₋ = ⌈D₋/2⌉` with `D₋ ∈ [−2, 0]`; `J₋ = −1` exactly at the
 contact of `cmpDown`, whose forced input is a contact (T, W). -/
 theorem jminus_nonincrease_forced {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hWord : StrongCore word)
@@ -203,7 +203,7 @@ theorem jminus_nonincrease_forced {word : Word} (h : ∃ x ∈ word, x ≠ Digit
 
 /-! ### Black edges: both inputs of a black contact root are contacts (`contact_black_E`, no transfer needed). -/
 
-/-- `P` does not increase along a black edge (task 70 (c)). -/
+/-- `P` does not increase along a black edge. -/
 theorem price_nonincrease_black {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hWord : StrongCore word)
     (hpk : (frameAt word).Packet (standardField word)) {c i : Site}
@@ -221,7 +221,7 @@ theorem price_nonincrease_black {word : Word} (h : ∃ x ∈ word, x ≠ Digit.t
     omega
   · omega
 
-/-- `J₊` does not increase along a black edge (task 70 (c)): a black `c` with `D₊(c) = 0` is a contact of `cmpUp`, so both inputs
+/-- `J₊` does not increase along a black edge: a black `c` with `D₊(c) = 0` is a contact of `cmpUp`, so both inputs
 have `D₊ = 0`; otherwise `J₊(c) = 1` and `J₊ ≤ 1` everywhere. -/
 theorem jplus_nonincrease_black {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hpk : (frameAt word).Packet (standardField word)) {c i : Site}
@@ -244,7 +244,7 @@ theorem jplus_nonincrease_black {word : Word} (h : ∃ x ∈ word, x ≠ Digit.t
     omega
   · omega
 
-/-- `J₋` does not increase along a black edge (task 70 (c)): a black `c` with `D₋(c) = −2` is a contact of `cmpDown`, so both inputs
+/-- `J₋` does not increase along a black edge: a black `c` with `D₋(c) = −2` is a contact of `cmpDown`, so both inputs
 have `D₋ = −2`; otherwise `J₋(c) = 0` and `J₋ ≤ 0` everywhere. -/
 theorem jminus_nonincrease_black {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hpk : (frameAt word).Packet (standardField word)) {c i : Site}

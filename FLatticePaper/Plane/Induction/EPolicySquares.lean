@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.SquareClauses
 import FLatticePaper.Plane.Induction.AndOrRank
 
 /-!
-# The unit square clauses of the signed policy e(-1, eta) on the reciprocal field (task 118, W1 base)
+# The unit square clauses of the signed policy e(-1, eta) on the reciprocal field
 
 `SquareClauseSat F sel a b`: some corner of the unit square at `(a, b)` is not kept inside the square. The selection
 `selF` is equivariant under the deck (`selF_deck`), the laplacian is deck invariant, so the clause at `(a, b)` follows from

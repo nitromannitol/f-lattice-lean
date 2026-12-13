@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.Q3Bridge
 import FLatticePaper.Plane.Induction.Q3Adjacent
 
-/-! Task 59, paragraph 5: the lattice bridge `−ε U_q = δ₀ + j U_p` proved from the frame data (no Farey identity beyond
+/-! The lattice bridge `−ε U_q = δ₀ + j U_p` proved from the frame data (no Farey identity beyond
 `t_p(U_q) = ε` and `t_p(δ₀) = −1`, which is derived from `conj.child = rotate` and the child-of-parents relation).
 
 Steps:

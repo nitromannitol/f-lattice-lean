@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.ZeroOneRespects
 
-/-! The checks `respectsB` and `commonB` hold for every zero-one family of a letter sequence (task 16). -/
+/-! The checks `respectsB` and `commonB` hold for every zero-one family of a letter sequence. -/
 
 namespace FLatticePaper.Tiles
 open Finset

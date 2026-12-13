@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ParentCoordinates
 
-/-! Task 57: W1_CONSTRUCTOR §3 and §4, the arithmetic of the aligned collars.
+/-! W1_CONSTRUCTOR §3 and §4, the arithmetic of the aligned collars.
 
 A child `n/d` (`0 < n < d`) with odd parent `N/D` (`0 < N`, `0 < D`), `ε = N d − D n = ±1`, `L = d + n`, `Lp = D + N`,
 `T = d² + 2dn − n²`, `C = D L + N (d − n)`. A site `(x, y)` has physical grades `t = n x − d y`, `s = L x + (d − n) y` and

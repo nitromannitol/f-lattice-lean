@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.SurgicalStandardOdometer
 import FLatticePaper.Tiles.OverlapSides
 
-/-! `lemma:global_odometers`, the standard case, with the horizontal covering hypotheses discharged: `H2X_h` and `H2Y_h` of
+/-! The extension of the standard tile odometers to the plane, with the horizontal covering hypotheses discharged: `H2X_h` and `H2Y_h` of
 `surgical_global_odometer_standard_odd` and `surgical_global_odometer_standard_even` are the theorems
 `OverlapSides.horizontal_H2X_odd`, `horizontal_H2Y_odd`, `horizontal_H2X_even`, `horizontal_H2Y_even`. The two vertical covering
 hypotheses `H2X_v`, `H2Y_v` remain named inputs. -/

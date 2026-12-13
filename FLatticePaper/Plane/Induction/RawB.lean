@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.SlipReflect
 
-/-! Task 69 (b): the raw slip of the sheets, and `hbmono` derived from the policy's raw-slip field.
+/-! The raw slip of the sheets, and `hbmono` derived from the policy's raw-slip field.
 
 With `x = z − l_v`, the sheet difference `B z = C (z + εU_q) − A z` is paragraph 6's left side
 `f (x − V_q) − f x + a_q·x + c_e` (`a_q·εU_q = 0`), which equals `(1 + ε) − Φ_ε (Z x)` with

@@ -3,15 +3,14 @@ import FLatticePaper.Plane.Induction.Packet
 import FLatticePaper.Plane.AlternateMidpoint
 import FLatticePaper.Plane.Induction.SignedPolicy
 
-/-! # The strong estimates of a standard field (task 49, step 0)
+/-! # The strong estimates of a standard field
 
 The induction of the I1 and I2 comparisons (fixes/Q4-strips.md) uses, at the strictly earlier word `u` (the swapped birth prefix),
 the packet of its standard field together with the two price ranges, the short-slip range, and the unit increments and no-cross
 stars of the slip and of the primitive price. This file states these as one structure `StrongEstimates u`, with the notions taken
 from `Potentials.lean` (`slip`, `price`, `cutPrice`, `shortShift`) and `AlternateMidpoint.lean` (`HasUnitSlip`, `NoEvenSlipSaddle`).
 
-The signed-policy notions (quotas, monotonicity along retained edges, reflected policies) are those of `SignedPolicy.lean`
-(task 38, w1). F2 and F3 are the policy of the standard field and its weighted ranks; F4 (the chain mate) follows from F2 and F3 in `ChainReflection.lean`, so it is not a field; the
+The signed-policy notions (quotas, monotonicity along retained edges, reflected policies) are those of `SignedPolicy.lean`. F2 and F3 are the policy of the standard field and its weighted ranks; F4 (the chain mate) follows from F2 and F3 in `ChainReflection.lean`, so it is not a field; the
 drifts of the price and the slip on the generators are fields. Not yet in this structure: the even-parity extension of the odd
 zero strip (NO_ODD_SLIP_AUDIT §§2–4), whose frame (the odd conjugate's own coordinates) is not yet identified with `frameAt u`.
 -/

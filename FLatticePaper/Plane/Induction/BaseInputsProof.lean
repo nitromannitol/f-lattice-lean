@@ -4,7 +4,7 @@ import FLatticePaper.Plane.BellmanRank
 import FLatticePaper.Plane.Induction.Strips
 import FLatticePaper.Plane.Induction.BaseGeometry
 
-/-! Proofs of the inputs of the base range of the S1/S2 window (task 35).
+/-! Proofs of the inputs of the base range of the S1/S2 window.
 
 The recurrent comparison principle of the B2 audit (section 1): "Apply recurrent comparison to M=F on E, against each
 globally binary shifted/affine competitor. It suffices to check the inequalities on the actual inner boundary of X, which

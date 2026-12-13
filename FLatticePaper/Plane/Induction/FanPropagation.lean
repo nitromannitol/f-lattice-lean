@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.ContactCone
 import FLatticePaper.Plane.Induction.W1Finite
 
-/-! # Task 98 (2): the fan propagation of contacts and its first boundary exit (ALL_SLOPE_STEP, the low- and high-slope fans; FIXED_FREE §9)
+/-! # The fan propagation of contacts and its first boundary exit (ALL_SLOPE_STEP, the low- and high-slope fans; FIXED_FREE §9)
 
 Let `S` be a true fort of `F` (`IsIncomingFort F S`), and `m` a comparison field: binary, even sites with laplacian `0` (horizontal inputs,
 the parabola's zero deficit), and `m ≤ F` everywhere (the window bound). A contact is a point of `S` with `F = m`.

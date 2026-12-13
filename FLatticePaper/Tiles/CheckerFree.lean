@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.AlmostTiling
 
-/-! Task 53, step 1: vertex simplicity of a boundary walk from the absence of checkerboard vertices.
+/-! Vertex simplicity of a boundary walk from the absence of checkerboard vertices.
 
 A vertex `v` of a cell tile `T` is a checkerboard vertex when the four cells around `v` (with lower-left corners `v`,
 `v - 1`, `v - 1 - i`, `v - i`) are two opposite cells of `T` and the other two are not. At a vertex with no checkerboard

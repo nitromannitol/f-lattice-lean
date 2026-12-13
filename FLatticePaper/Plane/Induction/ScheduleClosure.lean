@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.SheetFort
 import FLatticePaper.Plane.Induction.S3FreeBoundary
 import FLatticePaper.Plane.Induction.FanPropagation
 
-/-! # Task 100 (c, the closing step of the minus schedule): the fort of the recurrent sheet minimum with only `H_0`, `V_0` left on the boundary
+/-! # The fort of the recurrent sheet minimum with only `H_0`, `V_0` left on the boundary
 
 ALL_SLOPE_STEP, "Physical cut order and core": after the arcs are paid, the only boundary points of `E` not yet excluded are `H_0 = (1,0)` and
 `V_0 = (0,0)`. Neither is an input of a strict-interior point: the points having `H_0` as an input are `V_0` and `H_1 = (2,0)`, and the

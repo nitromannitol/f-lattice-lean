@@ -6,7 +6,7 @@ import FLatticePaper.Construction.LadderReflection
 import FLatticePaper.Construction.QuarterTurnCorrection
 import FLatticePaper.Plane.QuarterTurn
 
-/-! # The near-one ladder of `2^(k+1)` from its odd-ladder source (task 39)
+/-! # The near-one ladder of `2^(k+1)` from its odd-ladder source
 
 The physical near-one field of the child `R(1/d)`, `d = 2k+4`, is the rotation `rotateLadderField d S` of an odd
 ladder field `S` with the periods of `1/d` (`LadderRotation`). For this field:

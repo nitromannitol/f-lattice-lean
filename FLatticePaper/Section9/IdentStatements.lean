@@ -1,27 +1,27 @@
 import FLatticePaper.Section9.IdentDefs
 
-/-! # Identification with the tile odometers: the statements (fl-a 733–1088)
+/-! # Identification with the tile odometers: the statements (Sections 9.6 to 9.8)
 
 The cards of the identification, as `Prop` statements over the notions of `IdentDefs`.
 
-* `BaseReadingsStatement` (card C2, fl-a 786–850): at the base words `3^k` the base part
+* `BaseReadingsStatement` (Lemma 9.7): at the base words `3^k` the base part
   determines the tile odometer up to one constant off the omissions, also with a corner
   increase; the physical inverse is the tile odometer up to a constant on the whole tile; and
   the extra rectangle of `H` with the upper right increase.
-* `LeafStatement` (card D1a): the tile odometer of a nonbase physical word respects its leaves,
+* `LeafStatement`: the tile odometer of a nonbase physical word respects its leaves,
   and each leaf copies the tile odometer of its source, a shorter physical word.
-* `PlacementStatement` (cards D1b–D1e, fl-a 852–964): each leaf with a source is the placed part
+* `PlacementStatement` (Section 9.7): each leaf with a source is the placed part
   of the physical grid of its source, carried into the part of the child, where it agrees with
   the physical grid of the child.
-* `LetterStatement` (card D1f, fl-a 1052–1066): the part of the child determines the readings
+* `LetterStatement` (the proof of Proposition 9.2): the part of the child determines the readings
   of the initial letters.
-* `TransportStatement` (card DT, fl-a 735–741): determination passes to placed grids.
-* `LeafReadingsStatement` (card D2a): by induction, the part of the child determines the
+* `TransportStatement` (Lemma 9.5): determination passes to placed grids.
+* `LeafReadingsStatement`: by induction, the part of the child determines the
   readings of each leaf up to a constant.
-* `CoverStatement`, `MeetStatement` (card D2b, fl-a 1015–1063): the sites of the leaves cover
+* `CoverStatement`, `MeetStatement` (the proof of Proposition 9.2): the sites of the leaves cover
   the tile and are connected by common sites.
-* `IdentificationStatement` (card D2, Proposition "Identification", fl-a 966–1069).
-* `WordTargetPhysical` (card F1, fl-a 1075–1088): the per-word target at the physical nonbase
+* `IdentificationStatement` (Proposition 9.2, the proof of Lemma 9.8).
+* `WordTargetPhysical` (Theorem 9.10): the per-word target at the physical nonbase
   words, whence `OdometersTheorem` by `odometersTheorem_of_physical`. -/
 
 namespace FLatticePaper.Section9.Ident
@@ -47,7 +47,7 @@ def IdentBelow (f : Word → JSlice) (n : ℕ) : Prop :=
   ∀ u : Word, Physical u → u.length < n → ∀ t : TileType,
     IdentAt f u t ∧ (¬ Standard.IsBase u → DetAt f u t)
 
-/-- **Proposition "Identification"** (fl-a 966–1069): at every physical word the physical
+/-- **Proposition 9.2** (the proof of Lemma 9.8): at every physical word the physical
 inverse agrees up to a constant with each tile odometer of a paper joint family, and at the
 nonbase words the part of the tile determines its readings on the entire tile. -/
 def IdentificationStatement : Prop :=
@@ -55,16 +55,16 @@ def IdentificationStatement : Prop :=
     ∀ w : Word, Physical w → ∀ t : TileType,
       IdentAt f w t ∧ (¬ Standard.IsBase w → DetAt f w t)
 
-/-! ### Base readings (card C2) -/
+/-! ### Base readings -/
 
-/-- Lemma "Base readings" at a base word `u`: one constant such that the base part, also with a
+/-- Lemma 9.7 at a base word `u`: one constant such that the base part, also with a
 unit increase at a corner (`PartVariant`), determines the tile odometer plus that constant off
 the omitted sites. -/
 def BaseDetAt (f : Word → JSlice) (u : Word) (t : TileType) : Prop :=
   ∃ c : ℤ, ∀ V : ℤ → ℤ → ℤ, PartVariant u t V →
     Determines (physPart u t) V (t.tile u \ baseOmit u t) (fun x => (t.odometer f u).val x + c)
 
-/-- The extra rectangle of `H` (fl-a 797–798): with the upper right increase the base part of
+/-- The extra rectangle of `H` (Lemma 9.7): with the upper right increase the base part of
 `H` at `u` determines `F = y`, that is `f = y - C(y+1, 2)`, on `[d, d+2] × [0, 2]`, `d` the
 denominator of the even child. -/
 def BaseExtraH (u : Word) : Prop :=
@@ -72,7 +72,7 @@ def BaseExtraH (u : Word) : Prop :=
     {z | (fracEven u).den ≤ z.1 ∧ z.1 ≤ (fracEven u).den + 2 ∧ 0 ≤ z.2 ∧ z.2 ≤ 2}
     (fun z => z.2 - z.2 * (z.2 + 1) / 2)
 
-/-- **Lemma "Base readings"** and the base case of the identification (fl-a 786–850,
+/-- **Lemma 9.7** and the base case of the identification (Lemma 9.7,
 966–975): at every base word `3^k` and tile type, the determination off the omissions, the
 agreement of the physical inverse with the tile odometer on the whole tile, and the extra
 rectangle of `H`. -/
@@ -81,7 +81,7 @@ def BaseReadingsStatement : Prop :=
     BaseDetAt f (List.replicate k Digit.three) t ∧ IdentAt f (List.replicate k Digit.three) t ∧
       BaseExtraH (List.replicate k Digit.three)
 
-/-! ### The leaves (card D1a) -/
+/-! ### The leaves -/
 
 /-- The tile odometer of a nonbase physical word lives on its tile, respects its leaves, and
 each leaf with a source copies the tile odometer of a shorter physical word. -/
@@ -93,7 +93,7 @@ def LeafStatement : Prop :=
           ∀ l ∈ leaves f w t, ∀ (u : Word) (t' : TileType), l.src = some (u, t') →
             l.piece.odo = t'.odometer f u ∧ Physical u ∧ u.length < w.length
 
-/-! ### Placements (cards D1b–D1e) -/
+/-! ### Placements -/
 
 /-- The placement `P` carries the source `(u, t')` to the leaf at offset `off` with affine
 factor `aff`: a translation by `off` with gradient `aff`; or a reversal through
@@ -106,7 +106,7 @@ def Placement.Matches (P : Placement) (u : Word) (t' : TileType) (off aff : Site
 /-- The leaf `(off, aff)` of the tile `(w, t)` with source `(u, t')` is a placed grid part inside
 the part of `(w, t)`: some placement `P` (with even `α`) of a variant `V` of the source grid
 carries the part of `(u, t')` into the part of `(w, t)`, agrees there with the physical grid of
-`(w, t)`, and matches the offset and the affine factor (Lemma "Placements", fl-a 867–964). -/
+`(w, t)`, and matches the offset and the affine factor (Lemma 9.8, Lemma 9.8). -/
 def GridPlaced (w : Word) (t : TileType) (u : Word) (t' : TileType) (off aff : Site) : Prop :=
   ∃ (P : Placement) (V : ℤ → ℤ → ℤ), Even P.α ∧ PartVariant u t' V ∧
     (∀ c ∈ physPart u t', P.cell c ∈ physPart w t ∧
@@ -127,7 +127,7 @@ def ChartOneType (t : TileType) : Prop := t = .P ∨ t = .H
 /-- The standard tile types. -/
 def StdType (t : TileType) : Prop := t = .P ∨ t = .Q
 
-/-- **Lemma "Placements"**: every leaf with a source is a placed grid part inside the part of its
+/-- **Lemma 9.8**: every leaf with a source is a placed grid part inside the part of its
 tile. -/
 def PlacementStatement : Prop := PlacementPart (fun _ => True) (fun _ => True)
 
@@ -139,14 +139,14 @@ def LeafDetermined (w : Word) (t : TileType) (l : Leaf) : Prop :=
   ∃ c : ℤ, Determines (physPart w t) (physGrid w t) l.sites
     (fun x => l.piece.odo.val (x - l.piece.off) + dotS l.piece.aff x + c)
 
-/-- The end letters (fl-a 1052–1066): the part of the child determines the readings of every
+/-- The end letters (the proof of Proposition 9.2): the part of the child determines the readings of every
 leaf without a source. -/
 def LetterStatement : Prop :=
   ∀ f : Word → JSlice, IsJointFamily JointFamilyPaper.paperJointData f →
     ∀ w : Word, Physical w → ¬ Standard.IsBase w → ∀ t : TileType,
       ∀ l ∈ leaves f w t, l.src = none → LeafDetermined w t l
 
-/-- Determination passes to placed grids (fl-a 735–741): if `V` on `R` determines `g` on `S`,
+/-- Determination passes to placed grids (Lemma 9.5): if `V` on `R` determines `g` on `S`,
 then every ambient grid that agrees with the placed `V` on the placed cells reads, at the placed
 site of `z ∈ S`, `g z` plus the gradient and the constant of the placement. -/
 def TransportStatement : Prop :=
@@ -155,17 +155,17 @@ def TransportStatement : Prop :=
       (∀ c ∈ R, U (P.cell c).1 (P.cell c).2 = P.grid V (P.cell c).1 (P.cell c).2) →
         ∀ z ∈ S, invField U (P.site z) = g z + dotS P.slope z + P.const
 
-/-- The readings of the leaves with a source (fl-a 991–1001), given the identification at the
+/-- The readings of the leaves with a source (the proof of Proposition 9.2), given the identification at the
 shorter physical words: the part of the child determines each leaf up to a constant. -/
 def LeafReadingsStatement : Prop :=
   ∀ f : Word → JSlice, IsJointFamily JointFamilyPaper.paperJointData f →
     ∀ w : Word, Physical w → ¬ Standard.IsBase w → IdentBelow f w.length → ∀ t : TileType,
       ∀ l ∈ leaves f w t, l.src ≠ none → LeafDetermined w t l
 
-/-! ### Coverage and constants (card D2b) -/
+/-! ### Coverage and constants -/
 
 /-- The sites of the leaves cover the tile (omissions and exceptional points are supplied by
-other leaves, fl-a 1043–1063). -/
+other leaves, the proof of Proposition 9.2). -/
 def CoverStatement : Prop :=
   ∀ f : Word → JSlice, IsJointFamily JointFamilyPaper.paperJointData f →
     ∀ w : Word, Physical w → ¬ Standard.IsBase w → ∀ t : TileType,
@@ -176,16 +176,16 @@ def LeavesMeet (f : Word → JSlice) (w : Word) (t : TileType) (l l' : Leaf) : P
   l ∈ leaves f w t ∧ l' ∈ leaves f w t ∧ (l.sites ∩ l'.sites).Nonempty
 
 /-- Any two leaves are joined by a chain of leaves meeting at common sites, so one constant
-serves all of them (fl-a 1015–1042). -/
+serves all of them (the proof of Proposition 9.2). -/
 def MeetStatement : Prop :=
   ∀ f : Word → JSlice, IsJointFamily JointFamilyPaper.paperJointData f →
     ∀ w : Word, Physical w → ¬ Standard.IsBase w → ∀ t : TileType,
       ∀ l ∈ leaves f w t, ∀ l' ∈ leaves f w t, Relation.ReflTransGen (LeavesMeet f w t) l l'
 
-/-! ### The final assembly (card F1) -/
+/-! ### The final assembly -/
 
 /-- **The per-word target at the physical nonbase words** (proof of the theorem,
-fl-a 1075–1088), the hypothesis of `odometersTheorem_of_physical`. -/
+Theorem 9.10), the hypothesis of `odometersTheorem_of_physical`. -/
 def WordTargetPhysical : Prop :=
   ∀ f : Word → JSlice, IsJointFamily JointFamilyPaper.paperJointData f →
     ∀ w : Word, Physical w → ¬ Standard.IsBase w → WordTarget f w

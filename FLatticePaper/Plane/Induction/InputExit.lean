@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ExitSlip
 
-/-! Task 66 (3'): the input as the exiting end (the parity table of `Q3Window` with the roles of the centre and its input
+/-! The input as the exiting end (the parity table of `Q3Window` with the roles of the centre and its input
 exchanged). For `c, i ∈ E` with `i` an input of `c`, the input's shifted grade `t(i) − 2` leaves the supported interval from
 below (`t(i) − 2 < a_χ(i) − T`, `a = 2` at an even site and `a = n` at an odd one). The window bounds of the zero-strip
 argument (`slip_eq_two_of_window`) are linear consequences of the `E` bounds, the input step `t(c) = t(i) ± n` (`c` even) or

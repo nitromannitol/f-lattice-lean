@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.InputExit
 import FLatticePaper.Plane.Induction.Q3Para10
 import FLatticePaper.Plane.Induction.Binary
 
-/-! Task 66 (2)(c) plumbing: the grades of the shifted points and their translates, the membership of a point in the closed
+/-! The grades of the shifted points and their translates, the membership of a point in the closed
 polygon from its grades, and the `C`-bounds `0 ≤ 2C ≤ T`, with `C = D L + N (d − n)` (`s(σ) = 2 ε C`, `s(U_p) = 2C`). -/
 
 namespace FLatticePaper.Induction

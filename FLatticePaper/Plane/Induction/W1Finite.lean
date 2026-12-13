@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1Constructor
 
-/-! # Task 89 (1): the strict interior is finite
+/-! # The strict interior is finite
 
 `StrictInterior n d` is the open parity-resolved rectangle `b − T < t < a`, `h < s < T + c` with the affine maps `t = n x − d y` and
 `s = (d + n) x + (d − n) y`. Their determinant is `T = d² + 2dn − n²`, which is positive for `1 ≤ n`, `n + 2 ≤ d`. So `(t, s)` is injective on
@@ -35,7 +35,7 @@ theorem t_s_injective (n d : ℤ) (hT : w1T n d ≠ 0) (x y : Site)
     omega
   exact Prod.ext ex ey
 
-/-- **The strict interior is finite** (task 89 (1)): for `1 ≤ n` and `n + 2 ≤ d`. -/
+/-- **The strict interior is finite**: for `1 ≤ n` and `n + 2 ≤ d`. -/
 theorem strictInterior_finite (n d : ℤ) (hn : 1 ≤ n) (hnd : n + 2 ≤ d) :
     {c : Site | StrictInterior n d c}.Finite := by
   have hT : w1T n d ≠ 0 := by

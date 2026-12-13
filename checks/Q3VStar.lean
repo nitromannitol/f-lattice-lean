@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.Q3VStar
 
-/-! Checks for task 60 (the V star and the translations): standard axioms only. -/
+/-! Standard axioms only. -/
 #print axioms FLatticePaper.Induction.aVal_eq_price
 #print axioms FLatticePaper.Induction.V_box_a_zero_or_one
 #print axioms FLatticePaper.Induction.aVal_translate_V

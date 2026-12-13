@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.EncUpper
 
-/-! Task 53, item 2 (encOdd / encEven): the lower facets of the six natural sources, one family per
+/-! The lower facets of the six natural sources, one family per
 (child type, flag, source parent), split by site parity and side. Generated from the margin identities
 (sympy: lex remainder and quotient); each margin is `linarith` from its quotient and remainder. -/
 

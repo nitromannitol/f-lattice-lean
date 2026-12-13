@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ArcRanges
 import FLatticePaper.Plane.Induction.BothFreeGrades
 import FLatticePaper.Plane.Induction.HFVTip
 
-/-! Task 72 / Q31 step 2, P1: the translated V point lies in the closed polygon.
+/-! The translated V point lies in the closed polygon.
 
 For a native V point `z ∈ freeV` with the window `2 − c ≤ s(z) ≤ L − 2` and a translation `X` of grade `t(X) = 2`, even parity, and
 `c − 2 ≤ s(X) ≤ T − c + 2`, the point `z + X` is in the closed polygon. The grade `t(z)` is in the arc range (`ArcRanges`) for the

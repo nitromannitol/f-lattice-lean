@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1Phase
 
-/-! Task 72 (hcollar, collar squares): the child squares of the collar sides, written from the root `r = zTurn (c − l_v)`.
+/-! The child squares of the collar sides, written from the root `r = zTurn (c − l_v)`.
 
 With `x = c.1 − l_v.1` and `y = c.2 − l_v.2` the root is `r = (−y, x − 1)`, and the three core squares of `W1Phase` give
 the child squares `squareCorners` of the physical centre `c`:

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.SheetCharts
 import FLatticePaper.Plane.Induction.StrongBridge
 import FLatticePaper.Construction.NominalAgreement
 
-/-! Task 65, item (1): the standard field is its sheet minimum on the star.
+/-! The standard field is its sheet minimum on the star.
 
 * `standardField_eq_sheetMin_of_strong`: on the closed polygon `E`, the standard field of a proper word equals the sheet
   minimum `min(A, C)`. The `RespectsPeriodsOn` hypothesis of `standardField_eq_sheetMin` is discharged from the strong

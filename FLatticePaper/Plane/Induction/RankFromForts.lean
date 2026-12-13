@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.AlternateMidpoint
 import FLatticePaper.Plane.BellmanRank
 
-/-! The rank S3 of the sewn standard field (task 19): the constrained burning rank with the slip permits, the
+/-! The rank S3 of the sewn standard field: the constrained burning rank with the slip permits, the
 restricted forts that obstruct it, the local reconciliation with the Bellman rank, and the chain from a restricted
 no-fort hypothesis to an unconstrained burning rank through `exists_burningRank_of_no_incomingFort`. -/
 

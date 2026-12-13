@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.SlipReflect
 
-/-! Checks for task 68 (the reflection R z = centre − z and the signs of the slip): standard axioms only.
+/-! Standard axioms only.
 `noBlackPairRise_of_signs` takes the two named leaves `hNeg` (the A-case for −σ) and `hTie` (the ties) as hypotheses. -/
 #print axioms FLatticePaper.Induction.ChildFrame.slip_reflect
 #print axioms FLatticePaper.Induction.ChildFrame.reflect_input_neg

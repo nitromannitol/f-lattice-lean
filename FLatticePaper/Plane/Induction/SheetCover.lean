@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.SheetPieces
 import FLatticePaper.Plane.Induction.ChildNumerator
 import FLatticePaper.Plane.Induction.PolygonGeometry
 
-/-! Task 65: the cover of a rising black pair by the cases, with the exit case closed.
+/-! The cover of a rising black pair by the cases, with the exit case closed.
 
 * `noBlackPairRise_of_cover`: `NoBlackPairRise` for the word field. The cover `hcover` is the chart split of the shifted
   edge: the first common chart (`FirstChartEdge`), the adjacent chart (`AdjacentChartEdge`), the centre exit

@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.ChartInduction
 
-/-! # The base words of the rectangle induction (fl-a 558–572)
+/-! # The base words of the rectangle induction (the proof of Lemma 9.4)
 
 At the physical base word `3^k` the odd parent is `0/1` and the even parent `1/(2k+1)`; at its
 turn `2^k` they are `k/(k+1)` and `1/1`. All sizes are one, so the four native profiles in either
@@ -337,7 +337,7 @@ private theorem mixedGood_of {σ m : ℤ} {V : ℤ → ℤ → ℤ} (h : ∀ j i
     (hm : 3 ≤ σ * m) : MixedGood σ V := fun j i => by rw [h]; exact hm
 
 /-- The rows (bases) at `3^k`, and `C = m ≥ 3` on all four grids at `3^k` (chart one) and at its
-turn `2^k` (chart two) (fl-a 558–572). -/
+turn `2^k` (chart two) (the proof of Lemma 9.4). -/
 theorem baseStatement : BaseStatement := by
   intro k
   have hk : (0 : ℤ) ≤ k := Int.natCast_nonneg k

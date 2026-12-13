@@ -3,9 +3,9 @@ import FLatticePaper.Section9.IdentBaseStd
 import FLatticePaper.Section9.SlopeGrid.ChartBase
 import FLatticePaper.Section9.SlopeGrid.PhysicalMixed
 
-/-! # Base readings of the alternate tiles (fl-a 824–850, 970–975)
+/-! # Base readings of the alternate tiles (the proof of Lemma 9.7, Proposition 9.2)
 
-Lemma "Base readings" and the base case of the identification for the alternate tile types `H`
+Lemma 9.7 and the base case of the identification for the alternate tile types `H`
 and `J` at the base words `3^k`, the extra rectangle of `H`, and the conjunction
 `baseReadingsStatement` with the standard tiles. -/
 
@@ -314,7 +314,7 @@ private theorem Ffun_period {w : Word} (hw : Physical w) {t : TileType} {n b α 
     (Base.extrema_of_ambient (ambient_physGrid hw t)) (even_iff_two_dvd.2 hα) z
   rwa [hs] at this
 
-/-- The period `X = (d, 1)` of `H` at `3^k`, with `c_X = 0` (fl-a 970–972), read on `F`. -/
+/-- The period `X = (d, 1)` of `H` at `3^k`, with `c_X = 0` (Proposition 9.2), read on `F`. -/
 private theorem Ffun_period_H (k : ℕ) (z : Site) :
     Ffun (physGrid (List.replicate k Digit.three) .H) (z + (2 * (k : ℤ) + 3, 1)) =
       Ffun (physGrid (List.replicate k Digit.three) .H) z + z.2 + 1 := by
@@ -330,7 +330,7 @@ private theorem Ffun_period_H (k : ℕ) (z : Site) :
   rw [this]
   ring
 
-/-- The period `Y = (-1, 3)` of `J` at the empty word (fl-a 973–975), read on `F`. -/
+/-- The period `Y = (-1, 3)` of `J` at the empty word (Proposition 9.2), read on `F`. -/
 private theorem Ffun_period_J_nil (z : Site) :
     Ffun (physGrid [] .J) (z + (-1, 3)) = Ffun (physGrid [] .J) z + z.1 + z.2 + 1 := by
   have hP : (physProfile [] .J).shift 0 1 0 3 0 = physProfile [] .J := by
@@ -346,9 +346,9 @@ private theorem Ffun_period_J_nil (z : Site) :
   rw [this]
   ring
 
-/-! ### Lemma "Base readings" and the identification for `H` and `J` -/
+/-! ### Lemma 9.7 and the identification for `H` and `J` -/
 
-/-- **Lemma "Base readings"** for the even alternate `H` at `3^k` (fl-a 824–850): the base part,
+/-- **Lemma 9.7** for the even alternate `H` at `3^k` (the proof of Lemma 9.7): the base part,
 also with a unit increase at its lower left or upper right corner, determines the tile odometer
 off the omitted sites `(3, d), (3, d + 1)` and their half-turns. -/
 theorem baseDetAt_H_threes {f : Word → JSlice}
@@ -367,7 +367,7 @@ theorem baseDetAt_H_threes {f : Word → JSlice}
   rw [Base.coreH hU (by omega) (by omega) hA hB hr x y hd, hv, he]
   ring
 
-/-- The base case of the identification for `H` at `3^k` (fl-a 970–972): the physical inverse
+/-- The base case of the identification for `H` at `3^k` (Proposition 9.2): the physical inverse
 is the tile odometer on the whole tile; the omitted sites are read through the period
 `X = (d, 1)` with `c_X = 0`. -/
 theorem identAt_H_threes {f : Word → JSlice}
@@ -427,7 +427,7 @@ theorem identAt_H_threes {f : Word → JSlice}
     unfold invField
     rw [core x y hd, he]
 
-/-- **Lemma "Base readings"** for the odd alternate `J` at `3^k`, `k ≥ 1` (fl-a 824–837): the
+/-- **Lemma 9.7** for the odd alternate `J` at `3^k`, `k ≥ 1` (the proof of Lemma 9.7): the
 base part determines the tile odometer on the whole tile. -/
 theorem baseDetAt_J_threes {f : Word → JSlice}
     (hf : IsJointFamily JointFamilyPaper.paperJointData f) (k : ℕ) (hk : 1 ≤ k) :
@@ -445,7 +445,7 @@ theorem baseDetAt_J_threes {f : Word → JSlice}
     show ((x, y) : Site) - (1, 1) = (x - 1, y - 1) from rfl, he]
   ring
 
-/-- **Lemma "Base readings"** for the odd alternate `J` at the empty word (fl-a 838–841, the
+/-- **Lemma 9.7** for the odd alternate `J` at the empty word (the proof of Lemma 9.7, the
 table for parameter three): the base part determines the tile odometer off the omitted sites
 `(3,0), (3,1), (4,0), (4,1), (4,2)` and their half-turns. -/
 theorem baseDetAt_J_nil {f : Word → JSlice}
@@ -462,7 +462,7 @@ theorem baseDetAt_J_nil {f : Word → JSlice}
     show ((x, y) : Site) + (0, 1) = (x, y + 1) by ext <;> simp, he]
   ring
 
-/-- **Lemma "Base readings"** for the odd alternate `J` at every base word `3^k`. -/
+/-- **Lemma 9.7** for the odd alternate `J` at every base word `3^k`. -/
 theorem baseDetAt_J_base {f : Word → JSlice}
     (hf : IsJointFamily JointFamilyPaper.paperJointData f) (k : ℕ) :
     BaseDetAt f (List.replicate k Digit.three) .J := by
@@ -483,7 +483,7 @@ theorem identAt_J_threes {f : Word → JSlice}
     · omega
     · simp]
 
-/-- The base case of the identification for `J` at the empty word (fl-a 973–975): the physical
+/-- The base case of the identification for `J` at the empty word (Proposition 9.2): the physical
 inverse is the tile odometer on the whole tile; the omitted sites are read through the period
 `Y = (-1, 3)`, which adds `x - 2y - 5`. -/
 theorem identAt_J_nil {f : Word → JSlice}
@@ -539,7 +539,7 @@ theorem identAt_J_base {f : Word → JSlice}
 
 /-! ### The extra rectangle of `H` -/
 
-/-- The extra rectangle of `H` at `3^k` (fl-a 797–798, 848–849): with the upper right increase
+/-- The extra rectangle of `H` at `3^k` (Lemma 9.7): with the upper right increase
 the base part determines `F = y` on `[d, d + 2] × [0, 2]`, by the square with `B = 1`. -/
 theorem baseExtraH_threes (k : ℕ) : BaseExtraH (List.replicate k Digit.three) := by
   intro U hU hag z hz
@@ -577,9 +577,9 @@ theorem baseExtraH_threes (k : ℕ) : BaseExtraH (List.replicate k Digit.three) 
       omega
   rw [Base.hF]
 
-/-! ### Lemma "Base readings" -/
+/-! ### Lemma 9.7 -/
 
-/-- **Lemma "Base readings"** and the base case of the identification (fl-a 786–850,
+/-- **Lemma 9.7** and the base case of the identification (Lemma 9.7,
 966–975): at every base word `3^k` and tile type, the base part determines the tile odometer
 off the omissions (also with a corner increase), the physical inverse agrees with the tile
 odometer on the whole tile, and with the upper right increase the base part of `H` determines

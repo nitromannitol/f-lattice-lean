@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteMaskStair
 
-/-! Task 53, item 1: the odd doubled ladder `M2`, `ladderF b = H_{⟨1, b⟩}` for even `b ≥ 4`.
+/-! The odd doubled ladder `M2`, `ladderF b = H_{⟨1, b⟩}` for even `b ≥ 4`.
 
 For `X = ⟨1, b⟩` the type is odd (`b + 1` odd), so `μ = 2`, `T = b² + 2b − 1`, `a = 2` on even sites and `1` on odd sites,
 `l = 0` on even sites and `3 − b` on odd sites. The membership of `ladderF b` is the window with the two corners and the two deleted

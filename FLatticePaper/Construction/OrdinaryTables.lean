@@ -1,7 +1,6 @@
 import FLatticePaper.Construction.OrdinaryComparisons
 
-/-! The written case tables of the ordinary standard (task 41, supplement Part II section II and
-ALL_PROPER_UNC_STANDARD_NOMINAL_PRICES section 1).
+/-! The written case tables of the ordinary standard.
 
 The insertion order of the six copies (Part II, the table of the actual positioned insertion order), and the origins
 and slopes of the odd standard placements in phase 0 and phase 1. The 1-based slot numbers of the paper are the

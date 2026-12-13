@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.PriceBoundary
 import FLatticePaper.Plane.Induction.NonfreeBridge
 import FLatticePaper.Plane.Induction.StrongPriceValues
 
-/-! # The boundary price bound from the deck: the native V trace, the top and right traces, and `hbd` (task 111)
+/-! # The boundary price bound from the deck: the native V trace, the top and right traces, and `hbd`
 
 * `sGrade_parentShift`: the parent shift `v = ε(N−D, N+D)` has `s(v) = 2` (the child is `2·odd + even`, `ε = odd.det even`, `ε² = 1`).
 * `price_on_freeV`: on the native V trace (`z ∈ freeV`), `F = h₀` at `z` and at `z − v` (both s-values lie in the band `[1−2d, 2L−1]` of

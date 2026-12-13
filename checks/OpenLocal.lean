@@ -1,6 +1,6 @@
 import FLatticePaper.MainTheorems
 
-/-! Checks for task 38, item 3: the headline theorem from the open inputs only, and its corollaries. The signature of
+/-! The headline theorem from the open inputs only, and its corollaries. The signature of
 `odometersTheorem_of_openLocalInputs` lists the hypotheses that remain open. -/
 
 #print axioms FLatticePaper.Induction.openInputs_of_inputs

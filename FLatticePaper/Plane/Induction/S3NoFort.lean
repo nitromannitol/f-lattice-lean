@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.Potentials
 import FLatticePaper.Plane.RestrictedBellmanRank
 
-/-! The restricted no-fort premise of S3, from the local inputs of the archive's exit argument (task 31).
+/-! The restricted no-fort premise of S3, from the local inputs of the archive's exit argument.
 
 The archive excludes a fort bounded below in `{K ≥ h}`, `K = A P + C J`, by a minimal-level descent. Let `k0` be the
 minimum of `K` on the fort. A minimal site that is not free has, in the fort, a continuing input: at a black site

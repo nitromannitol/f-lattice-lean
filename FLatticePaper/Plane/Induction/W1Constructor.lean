@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.SquareClauses
 import FLatticePaper.Plane.Induction.PolygonGeometry
 import FLatticePaper.Plane.Induction.ParentCoordinates
 
-/-! Task 45: the W1 constructor (archive `W1_CONSTRUCTOR.md`, §1 and the statement of W1Forced).
+/-! The W1 constructor (archive `W1_CONSTRUCTOR.md`, §1 and the statement of W1Forced).
 
 For a child with `n < d`, `L = d + n`, `T = d² + 2dn − n²` (the period denominator), the archive's §1 gives:
 * the H spectrum `[a, b]`: `[2, L−2]` at even sites and `[n, d]` at odd sites;

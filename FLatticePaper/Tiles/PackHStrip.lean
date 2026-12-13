@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.PackStrips
 
-/-! Task 50, part 2 (Q10): the H-strip of the packing.
+/-! The H-strip of the packing.
 
 The bottom chain `w1` of the tile, repeated with a north step, is the path `(w1 N)^∞` of period `(A, B + 1)`. Its entry column
 into row `s` is `Hent w1 s`: `Hent (s + (B + 1)) = Hent s + A`, and `Hent` is nondecreasing. The rows of the tile satisfy the

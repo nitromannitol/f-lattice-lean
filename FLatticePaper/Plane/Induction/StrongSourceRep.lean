@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.StrongVStar
 import FLatticePaper.Plane.Induction.SheetPieces
 import FLatticePaper.Plane.Induction.TieReduce
 
-/-! Task 70 (a): the source representative: the standard field at a site equals the sheet minimum at a kernel shift lying in `E`. -/
+/-! The source representative: the standard field at a site equals the sheet minimum at a kernel shift lying in `E`. -/
 
 namespace FLatticePaper.StrongSourceRep
 

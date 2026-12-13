@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.OddAlternateCopies
 
-/-! # The shear identity of the odd alternate copies (task 46)
+/-! # The shear identity of the odd alternate copies
 
 The raw odd alternate target of `w` and the standard odd target of its first copy differ, on the sites of the first copy, by a
 constant. The identity has three ingredients, each proved here:

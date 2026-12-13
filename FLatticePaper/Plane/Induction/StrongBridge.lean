@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.HarmWrap
 import FLatticePaper.Plane.Induction.ParentStepDischarge
 import FLatticePaper.Plane.Induction.StrongInduction
 
-/-! Task 50, part 1: the strong induction without star-zone inputs or arc inputs as hypotheses.
+/-! The strong induction without star-zone inputs or arc inputs as hypotheses.
 
 The open inputs `OpenInputs word` of a proper word are the I1 zone cover (`I1_of_strong`), the I2 harmonic band
 (`I2_of_strong`) and the I3 binarity (`i3_binary_of_local_inputs` on `i3_sheetLocalInputs_of_strong`), all from the strong

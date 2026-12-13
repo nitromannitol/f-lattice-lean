@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosTiePiece
 
-/-! Task 50, step 2 (the piece table): generic sheet formulas and the lower tie piece.
+/-! Generic sheet formulas and the lower tie piece.
 
 For a deck reduction `(y1, y2)` of `(2 - w2, w1 - 2)` (sheet A) or `(3 - w2, w1 - 1)` (sheet C) by the integer pair `(i, j)`,
 the sheet value is the tile value at `(y1, y2)` corrected by the period formula, plus the exact harmonic term. -/

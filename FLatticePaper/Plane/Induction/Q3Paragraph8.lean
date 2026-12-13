@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.Q3Field
 
-/-! Task 59, paragraph 8 (the native old H star): both arguments of `a` vanish by the zero strip.
+/-! Both arguments of `a` vanish by the zero strip.
 
 With `f = quarterTurnField (standardField (conjWord word))` and `a(x) = f(x + ε U_q) − f(x)`:
 * the zero strip (`StrongEstimates.zeroStripInterval`): `f(x) = 0` whenever `1 − D ≤ t_p(x) ≤ N + 2D − 1`, where `N, D`

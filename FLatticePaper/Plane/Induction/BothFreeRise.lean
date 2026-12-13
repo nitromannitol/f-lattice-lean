@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwoRank
 import FLatticePaper.Plane.Induction.BothFreeGrades
 
-/-! Task 72 / Q20: the both-free exclusion of a raw rise, with the per-sign prescription link (Q1: the auxiliary game of sign `η`
+/-! The both-free exclusion of a raw rise, with the per-sign prescription link (Q1: the auxiliary game of sign `η`
 prescribes `prescribedH η` / `prescribedV η` at free white centres; the F-policy has sign `η`, the translated opposite g-policy has
 sign `−η`, so its selection at `z + ησ` is the `(−η)`-prescription).
 

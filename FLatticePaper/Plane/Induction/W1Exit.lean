@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.Q3Exit
 import FLatticePaper.Plane.Induction.W1Constructor
 
-/-! Task 46, step 1: the two named hypotheses of w3's exit lemma (`Q3Exit.lean`), discharged.
+/-! The two named hypotheses of w3's exit lemma (`Q3Exit.lean`), discharged.
 
 `ChildFrame.openRect` is the strict interior `StrictInterior` of `W1Constructor` (`openRect_iff_strictInterior`). The inputs of a
 point of the open rectangle lie in the closed rectangle (`rectInputs`, `hRectInputs`), and a point of the closed rectangle outside

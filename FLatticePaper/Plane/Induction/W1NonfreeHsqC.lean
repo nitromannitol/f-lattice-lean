@@ -7,7 +7,7 @@ import FLatticePaper.Plane.Induction.W1Exit
 import FLatticePaper.Plane.Induction.W1CollarFrame
 import FLatticePaper.Plane.Induction.StrongPriceValues
 
-/-! # Task 94: the `hsq` clause at strict centres with `Ψ c < 0` (the `C` side), off the collar
+/-! # The `hsq` clause at strict centres with `Ψ c < 0` (the `C` side), off the collar
 
 The `C` side is the centre reflection `z ↦ K − z` (`K` the sheet centre, even) of the `A` side. `Ψ(K − z) = −Ψ z` (`sheetDiffW_reflect`), the
 sheet minimum's laplacian is reflection invariant (`sheetFacts_of_conjPacket`, `laplacian_reflect_of`), edges reflect with their labels
@@ -208,7 +208,7 @@ theorem transGen_lift_map {α β : Type} {r : α → α → Prop} {p : β → β
   | single hr => exact Relation.TransGen.single (h _ _ hr)
   | tail _ hr ih => exact Relation.TransGen.tail ih (h _ _ hr)
 
-/-- **The `hsq` at a strict `C`-centre off the collar** (task 94). The `A`-square at `K − c` reflects to the square at `c`. -/
+/-- **The `hsq` at a strict `C`-centre off the collar**. The `A`-square at `K − c` reflects to the square at `c`. -/
 theorem hsq_C_offcollar {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     {seed : Site → Site → Prop} (P : OldPolicyRanked (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps)
     (hs : seed = fun _ _ => False)
@@ -328,7 +328,7 @@ theorem hsq_C_offcollar {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (
       rw [hx', phasePolicy_of_neg hc0]
       exact ⟨phaseOK_neg hc0 (by rw [psi_reflect hw hSE p2]; omega), T2'⟩
 
-/-- **The `hsq` at every strict centre with `M`-laplacian `0`** (task 94): the collar case and the free parent roots are named inputs,
+/-- **The `hsq` at every strict centre with `M`-laplacian `0`**: the collar case and the free parent roots are named inputs,
 and the off-collar case is `hsq_offcollar` (`Ψ ≥ 0`) or `hsq_C_offcollar` (`Ψ < 0`). -/
 theorem hsq_all_of_inputs {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     {seed : Site → Site → Prop} (P : OldPolicyRanked (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps)
@@ -350,7 +350,7 @@ theorem hsq_all_of_inputs {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three)
     · exact hsq_offcollar hw hSE P hs hW1 hn3 hfree hcS hcoll hc0 hM
     · exact hsq_C_offcollar hw hSE P hs hW1 hn3 hfree hcS hcoll (by omega) hM
 
-/-- **W1Forced of the sheet minimum from the named inputs** (task 94): the collar and free-root inputs give `W1Forced` of `MW word`. -/
+/-- **W1Forced of the sheet minimum from the named inputs**: the collar and free-root inputs give `W1Forced` of `MW word`. -/
 theorem W1Forced_of_inputs {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     {seed : Site → Site → Prop} (P : OldPolicyRanked (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps)
     (hs : seed = fun _ _ => False)

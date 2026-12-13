@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.StarRangeArgument
 import FLatticePaper.Plane.Induction.RankFromForts
 
-/-! `PermitLocal` for the slip permits of `F` against `F(· + σ)` (task 39).
+/-! `PermitLocal` for the slip permits of `F` against `F(· + σ)`.
 
 Write `D = starDiff F σ = F − F(· + σ)`. At a site `c` with inputs `i₁ = incomingNeg c`, `i₂ = incomingPos c`, the slip
 increments are `eᵢ = D(i) − D(c)`, and they satisfy:

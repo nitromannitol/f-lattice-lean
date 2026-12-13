@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1Forcing
 
-/-! Task 61, §5: at an `M`-white tie both inputs tie (W1_CONSTRUCTOR §5).
+/-! At an `M`-white tie both inputs tie (W1_CONSTRUCTOR §5).
 
 Setting. Two binary sheets `A`, `C` on the square around a site `c`, the field `F = min(A, C)` on `c` and on its two inputs, and
 the sheet difference `Ψ = C − A` with unit increments along edges. A tie is a site with `Ψ(c) = 0` (so `A(c) = C(c) = F(c)`).

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1Constructor
 
-/-! Task 60: the forcing assembly of `W1Forced` from a return structure (W1_CONSTRUCTOR §5–§6).
+/-! The forcing assembly of `W1Forced` from a return structure (W1_CONSTRUCTOR §5–§6).
 
 `W1Forced n d F` asks that every strict-interior white is forced by a derivation `ForcedEdgeIn` whose unit squares lie in the
 strict interior. A unit step at a white `c` needs one square `Q ∋ c` in `R`, one rejected input `o = out c` outside `Q`, and, for every

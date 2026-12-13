@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ArcRanges
 import FLatticePaper.Plane.Induction.BothFreeGrades
 import FLatticePaper.Plane.Induction.VArcLongitudinal
 
-/-! Task 72 / Q31 step 2, input 1: the native V window from `freeV`.
+/-! The native V window from `freeV`.
 
 For `z ∈ freeV` (closed polygon, exit `(z₁ − 1, z₂) ∉ E`, V spectrum):
 * even `z`: `0 ≤ s(z) ≤ 2n`;

@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.FreeVWindow
 import FLatticePaper.Plane.Induction.ParentStrip
 import FLatticePaper.Plane.Induction.CutOnePerProper
 
-/-! Task 72 / Q31 step 2: the clipped identity from `freeV` alone.
+/-! The clipped identity from `freeV` alone.
 
 The windows (`FreeVWindow`), the ordinate bounds (`FreeVOrdinate`, with `CutOnePerProper` for the odd points), and the parent strip
 (`ParentStrip`, with the separate `vLast` case) supply every hypothesis of `ClippedIdentity.clipped_identity`. The only inputs are

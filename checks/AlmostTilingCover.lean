@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.AlmostTilingCover
 
 open FLatticePaper.Tiles
 
-/-! Checks for the covering part of `lemma:almost_square_tiling` (task 17): the reformulation, the interval tile, and
+/-! Checks for the covering part of `lemma:almost_square_tiling`: the reformulation, the interval tile, and
 the decided window instances. The general covering statement is not proved (see the report). -/
 
 #print axioms FLatticePaper.Tiles.mem_cellCorners_add_iff

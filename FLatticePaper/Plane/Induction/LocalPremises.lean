@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.SheetMinFromConj
 import FLatticePaper.Plane.Induction.StarFromSheets
 import FLatticePaper.Plane.Induction.RankFromForts
 
-/-! The local premises of the induction step (task 21). `LocalPremises word` bundles the hypotheses of the five
+/-! The local premises of the induction step. `LocalPremises word` bundles the hypotheses of the five
 reductions (I1, I2, I3, S1 with S2, S3) other than the conjugate Packet, which the induction supplies.
 
 The sheet-difference identity `C − A + Φ' = K` holds with a constant `K` that the conjugate Packet determines, so the

@@ -3,14 +3,14 @@ import FLatticePaper.Section9.IdentTransport
 import FLatticePaper.Section9.IdentLeaves
 import FLatticePaper.Section9.SlopeGrid.PhysicalMixed
 
-/-! # The readings of the leaves with a source (fl-a 991–1001)
+/-! # The readings of the leaves with a source (the proof of Proposition 9.2)
 
 At a nonbase physical word, a leaf of the tile decomposition with a source `(u, t')` copies
 the tile odometer of `u`, a shorter physical word, and its grid part is the placed part of the
 physical grid of `u` (or of a corner variant at a base word) inside the part of the child. By
-the identification at `u` (Lemma "Base readings" at the base words) the part of `u` determines
+the identification at `u` (Lemma 9.7 at the base words) the part of `u` determines
 the tile odometer of `u` up to a constant off the omissions; determination passes to the placed
-grid (fl-a 735–741), which gives the readings of the leaf with the prescribed gradient. For a
+grid (Lemma 9.5), which gives the readings of the leaf with the prescribed gradient. For a
 reversal the half-turn of the physical field of `u` and the half-turn symmetry of its tile
 carry the readings back to the leaf.
 
@@ -211,8 +211,8 @@ private theorem leafDetermined (hB : BaseReadingsStatement) (hP : PlacementState
 
 /-! ### The statement -/
 
-/-- **The readings of the leaves with a source** (fl-a 991–1001): from Lemma "Base readings"
-and Lemma "Placements" with the placed parts inside the part of the child, given the
+/-- **The readings of the leaves with a source** (the proof of Proposition 9.2): from Lemma 9.7
+and Lemma 9.8 with the placed parts inside the part of the child, given the
 identification at the shorter physical words, the part of the child determines each leaf with a
 source up to a constant. -/
 theorem leafReadingsStatement_of (hB : BaseReadingsStatement) (hP : PlacementStatement) :

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1MDescent
 
-/-! # Task 85 (reflection): the centre reflection `z ↦ K₀ − z` with an even centre
+/-! # The centre reflection `z ↦ K₀ − z` with an even centre
 
 For an even centre `K₀` the reflection `R z = K₀ − z` preserves parity, swaps the two inputs of a site (`R (incomingNeg x) = incomingPos (R x)`),
 maps unit squares to unit squares, and therefore carries the unseeded forced edges of a field `F` to forced edges, when the laplacian of `F`
@@ -29,7 +29,7 @@ theorem square_reflect (K0 : Site) (a b : ℤ) (x : Site) :
   simp only [squareCorners, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, Prod.mk_sub_mk]
   constructor <;> intro h <;> omega
 
-/-- **Reflection covariance of the unseeded forced edges** (task 85): for an `R`-invariant laplacian, `R` carries forced edges to forced
+/-- **Reflection covariance of the unseeded forced edges**: for an `R`-invariant laplacian, `R` carries forced edges to forced
 edges. -/
 theorem forcedEdge_reflect (F : Field) (K0 : Site) (hK0 : (K0.1 + K0.2) % 2 = 0)
     (hlap : ∀ x, laplacian F (K0 - x) = laplacian F x) {c o : Site}

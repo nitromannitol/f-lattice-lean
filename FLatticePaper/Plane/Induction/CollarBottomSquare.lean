@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.Binary
 import FLatticePaper.Plane.Induction.CollarBottomBand
 import FLatticePaper.Plane.Induction.CollarUpper
 
-/-! Task 72 (hcollar, band (a), the bottom class): the four corners of the bottom collar square are strict.
+/-! The four corners of the bottom collar square are strict.
 
 For a bottom centre `c` (a strict centre with a free H witness `v`, `|v − c|∞ ≤ 1`, `c ≠ (1,1)`), the centre band of the
 direct cores holds, and the four corners `(c1 − 1, c2)`, `(c1, c2)`, `(c1 − 1, c2 + 1)`, `(c1, c2 + 1)` of

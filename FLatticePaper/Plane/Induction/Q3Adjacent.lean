@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ParentCoordinates
 
-/-! Task 59, step 2 (paragraph 5, the adjacent primary chart): the parent grade of `−e`.
+/-! The parent grade of `−e`.
 
 With the even parent `n_q/d_q`, its kernel `U_q = (d_q, n_q)`, its transverse `V_q = (n_q − d_q, n_q + d_q)`, and
 `e = V_q + ε U_q`, the odd parent's H grade satisfies

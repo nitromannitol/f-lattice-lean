@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.EPolicyValues
 
 /-!
-# Deck transfer of the value inequalities of the signed policy (task 118, W1 base)
+# Deck transfer of the value inequalities of the signed policy
 
 The increments `incr F e z = F (z + e) - F z` of the reciprocal field are invariant under the kernel vector `U = (d, 1)` and shift
 by a constant under the transverse vector `T = (1 - d, 1 + d)`. Hence every edge inequality of `EPolicyValues` (slip, price and

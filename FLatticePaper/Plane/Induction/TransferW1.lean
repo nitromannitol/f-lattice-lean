@@ -49,7 +49,7 @@ theorem nonfree_strictInterior (frame : ChildFrame) {z : Site} (hz : z ∈ frame
   · exact hnf (-Vdeck frame) (span_neg_mem (Vdeck_mem_span frame)) h
   · exact hnf (-Kdeck frame) (span_neg_mem (Kdeck_mem_span frame)) h
 
-/-- **(T) at strict-interior contacts** (task 104 closure): for a comparison field `m` of `standardField word`, a strict-interior white contact
+/-- **(T) at strict-interior contacts**: for a comparison field `m` of `standardField word`, a strict-interior white contact
 `c` with `F c = m c`, and an unrestricted unseeded forced derivation `ForcedEdge F ∅ c o`, the forced input satisfies `F o = m o`; so `m o < F o`
 is excluded and `hT` of `ComparisonTransfer` holds there. It uses (W) and `W1Forced` of the standard field. -/
 theorem hT_strict {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)

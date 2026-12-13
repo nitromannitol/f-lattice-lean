@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.FreeEnum
 import FLatticePaper.Plane.Induction.FreeRows
 
-/-! # Row coverage up to the deck (task 113, step (d))
+/-! # Row coverage up to the deck
 
 The V labels of the minus row (Q13) have indices `r, r−1, …, 1, 0, −1, …, r+1−L`, and those of the plus row (Q1 l.21–30) have indices
 `−r−1, …, −1, 0, 1, …, L−r−2`. Each is a block of `L` consecutive integers, so each contains exactly one representative of every residue

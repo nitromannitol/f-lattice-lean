@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ReflectedNonNative
 import FLatticePaper.Plane.Induction.EPolicyLap
 
 /-!
-# Strictness of the reflected rank on all policy edges, eta = +1 (task 118, W1 base; bridge iv, part five)
+# Strictness of the reflected rank on all policy edges, eta = +1
 
 `R0plus_edge_full`: for every edge `c → i` of `ePolicy` with `η = +1` (arbitrary centres, native or not),
 `R0plus i < R0plus c`. The proof: reduction to the native representative (`R0plus_add_combine`), the flag identity

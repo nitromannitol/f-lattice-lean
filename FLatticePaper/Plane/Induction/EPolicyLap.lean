@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.Seams
 import FLatticePaper.Construction.StaircaseLaplacian
 
 /-!
-# The laplacian of the reciprocal field on the native tile and its deck classes (task 118, W1 base)
+# The laplacian of the reciprocal field on the native tile and its deck classes
 
 The black and white classification of `reciprocalField k` at the native points (`stairEven_laplacian_on_raw`), the native
 membership of the raw tile, and the invariance of the laplacian under the deck. Every site has the laplacian of its native

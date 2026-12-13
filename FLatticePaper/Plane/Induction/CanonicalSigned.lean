@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.S3FreeBoundary
 import FLatticePaper.Plane.Induction.OldPolicy
 import FLatticePaper.Plane.Induction.ReflectionI
 
-/-! Task 71/72: the canonical signed policies, one for each sign `η = ±1` (Q1: the auxiliary game of sign `η` prescribes the
+/-! The canonical signed policies, one for each sign `η = ±1` (Q1: the auxiliary game of sign `η` prescribes the
 horizontal sign `−1` and the vertical sign `η`), and their producing direction to `OldPolicyData` of the same sign.
 
 `CanonicalSignedPolicy frame F η` extends the S3 `CanonicalPolicy frame F η` (quota, `P` and `J` nonincreasing along the policy, the
@@ -175,8 +175,8 @@ theorem reflection_of_canonical {frame : ChildFrame} {F : Field} {η : ℤ} (hF 
       exact (C.quota.1 (reflectionI - c) hbI).2
   · exact forcedRetained_of_canonical C _ _ (forced_reflectI hF hfe)
 
-/-- **The producing direction (task 71, per sign).** The sign-`η` component of the canonical signed games gives an `OldPolicyData` of
-the sign `η` with the empty seed, given the `I`-symmetry of the field (task 72). -/
+/-- **The producing direction.** The sign-`η` component of the canonical signed games gives an `OldPolicyData` of
+the sign `η` with the empty seed, given the `I`-symmetry of the field. -/
 def oldPolicyData_of_canonical {frame : ChildFrame} {F : Field} (hF : ∀ z, F (reflectionI - z) = F z)
     (G : CanonicalSignedGames frame F) (η : ℤ) (hη : η = 1 ∨ η = -1) :
     OldPolicyData frame F (fun _ _ => False) η where

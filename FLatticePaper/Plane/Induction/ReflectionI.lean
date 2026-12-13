@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.OldPolicy
 import FLatticePaper.Plane.Induction.SquareClauses
 
-/-! Task 72 (b): the reflection about `I = (1, −1)` of the clause system.
+/-! The reflection about `I = (1, −1)` of the clause system.
 
 For `F` with `F (I − z) = F z`:
 * the incoming neighbours are exchanged: `incomingNeg (I − x) = I − incomingPos x`, `incomingPos (I − x) = I − incomingNeg x`, so an

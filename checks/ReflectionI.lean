@@ -1,6 +1,6 @@
 import FLatticePaper.CanonicalHeadline
 
-/-! Checks for task 72 (b): the reflection about `I` of the clause system (`ReflectionI.lean`), the restricted `OldPolicyData.reflection`
+/-! The reflection about `I` of the clause system (`ReflectionI.lean`), the restricted `OldPolicyData.reflection`
 at black and forced roots, and the black-root facts used by `nonfree_drop_excluded`. Each `#guard_msgs` fails unless the axioms are
 exactly the standard three (or a subset of them). -/
 /--

@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.OddChartParity
 
-/-! Axioms of the parity of the odd alternate chart (task 46). -/
+/-! Axioms of the parity of the odd alternate chart. -/
 
 #print axioms FLatticePaper.Construction.evenSite_alternateOddChart
 #print axioms FLatticePaper.Construction.evenSite_alternateOddLowerLeft_snoc

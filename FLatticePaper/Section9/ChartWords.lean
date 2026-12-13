@@ -249,7 +249,7 @@ theorem Chart.two_rotate_of_even {F : Fraction} (h : F.Even) :
 
 /-! ## The decomposition `v δ 3^N` -/
 
-/-- The data of a nonbase chart word `v δ 3^N`, `δ ∈ {1, 2}`, in chart `c` (fl-a 456–465): the
+/-- The data of a nonbase chart word `v δ 3^N`, `δ ∈ {1, 2}`, in chart `c` (Section 9.5): the
 parent sizes `z, q` at `v`; the parent pairs `(a, b), (g, f)` at `v δ` with the second entries
 multiplied by the sign `e`; and the even parent `(c, d) = (g + 2Na, f + 2Nb)` at the full word. -/
 structure ChartData (ch : Chart) (word : Word) where

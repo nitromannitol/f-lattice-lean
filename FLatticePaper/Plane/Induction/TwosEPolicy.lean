@@ -5,7 +5,7 @@ import Mathlib.Tactic.IntervalCases
 
 noncomputable section
 
-/-! The signed policy `e(-1,η)` of the twos words, as definitions on the twos tile (task 72).
+/-! The signed policy `e(-1,η)` of the twos words, as definitions on the twos tile.
 
 The selection is the archive's pure-2 policy (`.work/fields/canonical/pure2_initialization/uniform_bulk.py`: `native`,
 `candidate`; `rawall.py`: `free`; `check_flat_rank_formula.py`: the H/V classes), with the parameter `a = 2k+4`, so the word is

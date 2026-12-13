@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.W1ZeroStrip
 import FLatticePaper.Plane.Induction.StrongEstimates
 import FLatticePaper.Plane.Induction.W1Exit
 
-/-! # Task 74 (odd_zero): the odd seed is one orbit, and the seed value reduces the claim to one point
+/-! # The odd seed is one orbit, and the seed value reduces the claim to one point
 
 For a word `u` with child `(n, d)`, `parentN u = (d − n)/2` and `parentD u = (d + n)/2` (`StrongEstimates`), and the odd zero claim
 (`SeedFields.odd_zero`) asks that `quarterTurnField (standardField u) x = 0` on the even sites of the line
@@ -96,7 +96,7 @@ theorem lattice_line {N D δ1 δ2 : ℤ} (hcop : IsCoprime D N) (hD0 : D ≠ 0) 
     · rw [hk1, hr]; ring
     · rw [hk2, hr]; ring
 
-/-- **The odd zero from one seed point** (task 74, odd_zero): if the quarter-turn field of `u` vanishes at one even point `z` of the
+/-- **The odd zero from one seed point**: if the quarter-turn field of `u` vanishes at one even point `z` of the
 line `parentN x₁ − parentD x₂ = 1 − d`, it vanishes at every even point of that line. -/
 theorem odd_zero_of_seed (u : Word) (hpk : (frameAt u).Packet (standardField u)) (z x : Site)
     (hz : EvenSite z) (hzl : parentN u * z.1 - parentD u * z.2 = 1 - (parentD u + parentN u))

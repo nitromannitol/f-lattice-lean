@@ -2,7 +2,7 @@ import FLatticePaper.Section9.IdentMeetStd
 import FLatticePaper.Tiles.AltItem3
 import FLatticePaper.Tiles.ConnectedAltL
 
-/-! # The leaves of a tile decomposition meet: the alternate tiles (fl-a 1015–1042)
+/-! # The leaves of a tile decomposition meet: the alternate tiles (the proof of Proposition 9.2)
 
 Without correction, the leaves of an alternate tile are six standard copies, in two halves of
 three, and the alternate parent. The alternate parent meets a copy of each half at a corner of one

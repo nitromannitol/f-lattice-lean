@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1OffCollar
 
-/-! # Task 90 (hsq): the case analysis of the off-collar lemma, in the grades (t, s)
+/-! # The case analysis of the off-collar lemma, in the grades (t, s)
 
 Each arc membership of a site is stated through its grades `(t, s)` and its parity: `CH` (bottom H arc, with the top arc `CH` at `t + T`)
 and `CV` (left V arc, with the right arc at `s − T`). A site `z + δ` has grades `(t + n δ₁ − d δ₂, s + (d+n) δ₁ + (d−n) δ₂)`, so every
@@ -671,7 +671,7 @@ theorem diag_pm_odd (n d : ℤ) (hn : 3 ≤ n) (hnd : n + 2 ≤ d) (hcop : IsCop
       simp only [EvenSite]
       omega
 
-/-- **The off-collar lemma** (task 90, hsq): a strict site outside all collars has every corner of every unit square through it strict. -/
+/-- **The off-collar lemma**: a strict site outside all collars has every corner of every unit square through it strict. -/
 theorem strict_of_not_collar (n d : ℤ) (hn : 3 ≤ n) (hnd : n + 2 ≤ d) (hcop : IsCoprime n d)
     (hno : n % 2 = 1) (hdo : d % 2 = 1) (z : Site) (hs : StrictInterior n d z) (hc : ¬ Collar n d z)
     (w : Site) (hw1 : |w.1 - z.1| ≤ 1) (hw2 : |w.2 - z.2| ≤ 1) : StrictInterior n d w := by

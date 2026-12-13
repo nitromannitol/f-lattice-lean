@@ -8,7 +8,7 @@ import FLatticePaper.Tiles.PairCoverW0
 import FLatticePaper.Tiles.PairCoverW1
 import FLatticePaper.Tiles.PairEvenCover
 
-/-! Task 53, clause (b): the four-string predicate of every standard tile, with `marksIn` the only hypothesis.
+/-! The four-string predicate of every standard tile, with `marksIn` the only hypothesis.
 
 Every field of `SiteInduction.SourceHyps` except `marksIn` is now proved for all words:
 * `baseEq`, `baseCov`: `SiteBaseDischarge` (the literal base tiles).

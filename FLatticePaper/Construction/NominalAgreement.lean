@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.RawOrigin
 import FLatticePaper.Plane.Induction.OpenLocal
 
-/-! Nominal agreement of the even ordinary standard copies with the plane sheets (task 45).
+/-! Nominal agreement of the even ordinary standard copies with the plane sheets.
 
 The sheet shifts of the frame of a word are the jet offsets of its ordinary even copies: `lv = (1 - W) K_e` and
 `e = T_e + ε K_e`, with `ε = -1` exactly for even phase (`det_walk`). Attainment of the minimum by the sheet of a copy is
@@ -332,7 +332,7 @@ theorem nominal_even_five_of_mirror (parents : TileParents) (word : Word) (hprop
     (fun s hs => sheetC_le_sheetA_of_mirror hstar heps (hE s hs) (hsG s hs))
 
 
-/-- **The upper attainment premise, on the copy sites it is used on (task 48).** For the ordinary even standard output of `word`, on the
+/-- **The upper attainment premise, on the copy sites it is used on.** For the ordinary even standard output of `word`, on the
 sites of its slot-`slot` copy that lie in the upper part `2(d+n) − 1 < sGrade` of the child frame of `word`, `C ≤ A` for the sheets of
 `quarterTurnField (standardField (conjWord word))`. Checked on the words of length at most three that have an ordinary even copy
 (`scripts/upper_attainment_on_copies.py`, data `ordinary_copy_dump.log` and `ordinary_copy_dump_two.log`): slot five holds on all 36

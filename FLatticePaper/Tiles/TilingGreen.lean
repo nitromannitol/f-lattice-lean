@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Fin
 
-/-! Task 32, part 2: Green's identity for cell tiles. For a finite set `T` of cells, the shoelace sum of its directed
+/-! Green's identity for cell tiles. For a finite set `T` of cells, the shoelace sum of its directed
 boundary edges is twice its number of cells: `Σ_{e ∈ ∂T} ω(e) = 2 |T|`, with `ω(a → b) = (a₁ + b₁)(b₂ - a₂)`.
 
 Proof: each cell `c` has four counterclockwise edges `cellEdge c j` (`j : Fin 4`), each with the cell `cellOther c j`

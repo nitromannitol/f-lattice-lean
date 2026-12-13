@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.ClippedArith
 import FLatticePaper.Plane.Induction.GradeCollision
 import FLatticePaper.Plane.Induction.FreeEnum
 
-/-! Task 72 / Q31 psi (i): the parent grade of the native free V cut.
+/-! The parent grade of the native free V cut.
 
 For a child frame with odd parent `N/D`, `r = D + N`, `c_p = D − N`, the parent grade of a site is `pg z = r z₁ + c_p z₂`.
 A nonfinal free V point has its parent grade in the even range `[0, E]` (`E = 2N` or `2N − 2`) or in the odd range `[lo, r]`

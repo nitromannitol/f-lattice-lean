@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.RawOrigin
 
-/-! Checks for task 43: the raw origin of the ordinary standard assembly, and the identification with the chart
+/-! The raw origin of the ordinary standard assembly, and the identification with the chart
 condition discharged for centred donors. -/
 
 #print axioms FLatticePaper.Construction.standardJets_rowNonneg

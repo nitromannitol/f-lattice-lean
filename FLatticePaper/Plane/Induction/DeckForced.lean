@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.OldPolicy
 import FLatticePaper.Plane.Induction.W1Constructor
 import FLatticePaper.Plane.Induction.ComparisonContacts
 
-/-! Task 72 (nonfree roots, deck form): the nonfree root condition with the forced edge at the root itself.
+/-! The nonfree root condition with the forced edge at the root itself.
 
 * `laplacian_span_inv`: the Laplacian of the standard packet is invariant under the child deck (the kernel shifts `F` by a constant, the
   transverse vector shifts it by an affine function, which has zero Laplacian).

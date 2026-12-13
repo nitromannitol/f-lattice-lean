@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteInduction
 
-/-! Task 53, item 4 (the hull band, pure arithmetic): a site of `H_X` whose `t` and `s` lie in the window of the hull note is the
+/-! A site of `H_X` whose `t` and `s` lie in the window of the hull note is the
 unique representative of its class.
 
 With `a, l` taken at the parity of the site, `T = tOf X`, `μ = muOf X`, the window is

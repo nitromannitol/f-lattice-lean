@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.IdentCoverOmitTiles
 
-/-! # The omitted sites are supplied (fl-a 1043–1063)
+/-! # The omitted sites are supplied (the proof of Proposition 9.2)
 
 The alternate parent `T̂(p_1)` of `H` at `1` is the alternate odd tile of the empty word; its
 omitted sites are sites of the first and fourth copies of the even register. With the tiles of
@@ -232,7 +232,7 @@ private theorem coverH {f : Word → JSlice} (hf : IsJointFamily JointFamilyPape
 /-! ### The cover -/
 
 /-- Every omitted site of a leaf of the decomposition of a tile odometer at a physical non-base
-word, placed in the tile, is a site of a leaf of the same decomposition (fl-a 1043–1063). -/
+word, placed in the tile, is a site of a leaf of the same decomposition (the proof of Proposition 9.2). -/
 theorem leafOmitCover : LeafOmitCover := by
   intro f hf w hph hnb t l hl x _ _ hx
   cases t with

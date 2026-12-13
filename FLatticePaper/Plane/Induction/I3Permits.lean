@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.I3Application
 
-/-! Task 38: the sheet permit bridge at the matching phase `eps(word) = ε_u`.
+/-! The sheet permit bridge at the matching phase `eps(word) = ε_u`.
 
 The policy `T c i := policy(Z c)(Z i)` of the earlier word, pulled back by the quarter turn, is a quota for the quarter-turned
 field (the Laplacian of `quarterTurnField G` at `c` is that of `G` at `Z c`, the harmonic summand having zero Laplacian). The

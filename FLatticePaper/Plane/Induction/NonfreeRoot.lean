@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.OldPolicy
 import FLatticePaper.Plane.Induction.W1Constructor
 
-/-! Task 72 (nonfree roots): the root condition of `nonfree_drop_excluded` from the W1 forcing of the earlier word.
+/-! The root condition of `nonfree_drop_excluded` from the W1 forcing of the earlier word.
 
 A nonfree root is a strict-interior white (the W1 statement `W1Forced n d G` forces every strict-interior white by unseeded unit
 propagation). Its retained edge is then the forced edge: `OldPolicyData.forcedWhiteUnique` says the only retained input at a white

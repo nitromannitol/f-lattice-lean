@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosTileCover
 
-/-! Checks for task 72 (the native tile of the twos standard field and the three-shift cover): the axioms are standard. -/
+/-! The axioms are standard. -/
 /--
 info: 'FLatticePaper.Induction.standardField_twos_eq_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

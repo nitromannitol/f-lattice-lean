@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.SlipFields
 import FLatticePaper.Plane.Induction.WeightPolicy
 
-/-! Task 40, step 2: the residual of the strong estimates after the slip fields.
+/-! The residual of the strong estimates after the slip fields.
 
 `StrongResidual u` is the part of `StrongEstimates u` that is not yet proved at `u` from its own data and the conjugate's strong
 data: the price range, the price unit and no-saddle conditions, the price and slip drifts, the zero strip and its even line, and
@@ -60,7 +60,7 @@ structure StrongResidual (u : Word) : Prop where
           (-a) (c * η)
 
 
-/-- The residual with the reduced policy field (task 43): one strict rank with increments `(−1, η)` on the child's generators, and a
+/-- The residual with the reduced policy field: one strict rank with increments `(−1, η)` on the child's generators, and a
 quota policy along which `Φ_η`, the price `P` and the rounded slip `J_η` do not increase. The other fields are those of
 `StrongResidual`. -/
 structure StrongResidualReduced (u : Word) : Prop where

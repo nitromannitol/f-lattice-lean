@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.RestrictedBellmanRank
 
-/-! Task 43, step 2: the AND-OR Bellman rank of `fixes/Q1.md`, paragraphs 7 and 8.
+/-! The AND-OR Bellman rank of `fixes/Q1.md`, paragraphs 7 and 8.
 
 The game is the one of `restrictedInputs`: a black site (laplacian `−1`) reads the maximum of both inputs, a white site
 (laplacian `0`) reads the minimum over its permitted inputs. The iteration `R_{j+1} = max(obstacle, 1 + restrictedInputs R_j)`

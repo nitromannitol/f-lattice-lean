@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteHullOdd
 
-/-! Task 53, item 4 (the hull of the even tile): the words and parameters of the even standard tile of `w`.
+/-! The words and parameters of the even standard tile of `w`.
 
 For `w` a word, the even current fraction `E = curE w = (n, d)` satisfies `0 < n < d`, `n + d` even, `d` odd (`Fraction.rotate_odd_of_even`
 on the reduced even current), and `d − n`, `d + n` are even. The forward word `hWordOf w true` is a ceiling word of slope `n/((d+n)/2)`

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TieReduce
 
-/-! Checks for task 69: the discharged slip range, unit slip and packet (from the conjugate's strong estimates), the
+/-! The discharged slip range, unit slip and packet (from the conjugate's strong estimates), the
 strict-centre monotonicity, the tie reduction to the two narrowed leaves, and `OddBlackNoRise` with those leaves only.
 Standard axioms only (no `sorryAx`). -/
 #print axioms FLatticePaper.Induction.slipRange_of_strong

@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.StandardBoundary
 
-/-! Task 54, numerical check (not part of the build's theorems): the recursion words of the standard tiles, for all words
+/-! The recursion words of the standard tiles, for all words
 of length 0..6, printed for comparison with the arcs of the actual tiles traced from (0,0). -/
 
 namespace SeamWordsCheck

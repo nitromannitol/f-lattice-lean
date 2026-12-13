@@ -3,7 +3,7 @@ import FLatticePaper.Construction.RegisterFamily
 import FLatticePaper.Tiles.AlternateTiles
 import FLatticePaper.Tiles.OrdinaryStandard
 
-/-! # The ordinary alternate schedules are the literal alternate pieces, with the head restoration (task 45, step 1)
+/-! # The ordinary alternate schedules are the literal alternate pieces, with the head restoration
 
 An ordinary alternate schedule (`ordinaryAlternateSchedule`, for the odd output after digits `1` and `3`, and the even
 output after digits `1` and `2`) places six standard donors at the jets `alternateJets`, and one alternate piece: the

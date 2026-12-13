@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CollarLeft
 
-/-! Checks for task 72 (hcollar, band (a), the left class): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.CollarLeft.freeH_below_odd_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

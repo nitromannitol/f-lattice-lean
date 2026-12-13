@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.FreeTraceBox
 import FLatticePaper.Plane.Induction.Binary
 
-/-! # One free H point per abscissa (task 118, step (3))
+/-! # One free H point per abscissa
 
 `ChildFrame.freeH` is the bottom boundary of `closedPolygon` with `hSpectrum (tGrade z)`. Its abscissas lie in `[1, d]`
 (`FreeTraceBox.freeH_box`). Here:

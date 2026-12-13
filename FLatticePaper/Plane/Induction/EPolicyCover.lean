@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.EPolicyTransfer
 
 /-!
-# The native covering of the value inequalities (task 118, W1 base)
+# The native covering of the value inequalities
 
 The three edge inequalities of the signed policy are stated in increments: `SE` (slip), `PE` (price) and `CE` (chain) at a centre
 `r` along a unit step `e`. They are invariant under the deck (`EPolicyTransfer`). At a native centre the policy keeps the step

@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.TwosPeriods
 import FLatticePaper.Construction.AlternateLadderExtension
 import FLatticePaper.Construction.LadderExtension
 
-/-! Task 36 (hbaseTwoId), step 2: the tile identity on the alternate tile. The twos midpoint `twoH` agrees with the
+/-! The tile identity on the alternate tile. The twos midpoint `twoH` agrees with the
 explicit ladder alternate `ladderOddAltValue` on every site of the alternate tile, by explicit reductions of the odd field
 at the two shifted points. -/
 

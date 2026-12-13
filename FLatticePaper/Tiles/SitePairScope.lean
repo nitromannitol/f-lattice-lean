@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteScope
 
-/-! Task 53, item 2 (scope): the source's statements for proper pairs imply the word-indexed hypotheses of `SourceHyps`.
+/-! The source's statements for proper pairs imply the word-indexed hypotheses of `SourceHyps`.
 
 `PairHyps` is the source's scope: for every proper parity-compatible pair `p` (odd type) and `q` (even type) with determinant `±1`,
 the six-source inclusions and the cover conclusions hold, with the orientation flag `decide (det p q = 1)`. At a non-base word the parent

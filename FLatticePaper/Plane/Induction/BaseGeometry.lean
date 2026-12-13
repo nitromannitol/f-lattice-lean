@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.BaseRange
 import FLatticePaper.Plane.Induction.PolygonGeometry
 import FLatticePaper.Plane.Induction.Strips
 
-/-! Geometry of the pure arcs of the closed polygon `E` (task 36).
+/-! Geometry of the pure arcs of the closed polygon `E`.
 
 The pure bottom arc (outward south, neither west nor east) and the pure top arc (outward north, neither west nor east)
 are described by the grades `t` and `s` of their sites. Each statement below is linear in the grades, the numerator and

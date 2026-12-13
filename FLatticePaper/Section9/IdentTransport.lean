@@ -3,12 +3,12 @@ import FLatticePaper.Section9.SlopeGrid.Equivariance
 import FLatticePaper.Section9.SlopeGrid.Inverse
 import FLatticePaper.Section9.SlopeGrid.Moves
 
-/-! # Determination passes to placed grids (fl-a 735–741)
+/-! # Determination passes to placed grids (Lemma 9.5)
 
 A placement (translation or reversal with an even vertical coefficient) is undone by another
 placement of the same kind. An ambient grid that agrees with a placed grid `P.grid V` on the
 placed cells is therefore the placement of an ambient grid that agrees with `V` on the cells
-themselves, and Lemma "Changes of coordinates" (`invField_shiftGrid`, `invField_reverseGrid`)
+themselves, and Lemma 9.3 (`invField_shiftGrid`, `invField_reverseGrid`)
 moves the readings. -/
 
 namespace FLatticePaper.Section9.Ident
@@ -122,7 +122,7 @@ private theorem Placement.invField_grid (P : Placement) (hα : Even P.α) {W : �
     rw [invField_reverseGrid W P.n P.b P.α P.β P.K hW hα z]
     ring
 
-/-- **Determination passes to placed grids** (fl-a 735–741): if `V` on `R` determines `g` on
+/-- **Determination passes to placed grids** (Lemma 9.5): if `V` on `R` determines `g` on
 `S`, then every ambient grid that agrees with the placed `V` on the placed cells reads, at the
 placed site of `z ∈ S`, `g z` plus the gradient and the constant of the placement. -/
 theorem transportStatement : TransportStatement := by

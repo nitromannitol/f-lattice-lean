@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.FreeRows
 
-/-! # The boundary price on the native H arc (task 68, Q13's insertion): the arithmetic of `E_H`
+/-! # The boundary price on the native H arc: the arithmetic of `E_H`
 
 With `a_p = (N, −D)`, `B = D² + 2DN − N²`, `r = D + N` and `c_p = −(B + r)/2`, the boundary input is `E_H(w) = F(w + V_p) − a_p·w − c_p`
 on the native H arc. The sheet offers and the transverse increment give, with the earlier H-source theorem (`Ψ = 0` at the initial vertex

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.StarRangeProof
 
-/-! The range argument of the archive behind S1 and S2 (task 33, part B).
+/-! The range argument of the archive behind S1 and S2.
 
 For `D = starDiff F σ`, `σ = shortShift` (even), the archive's argument for the range has one input from section 2 and
 one identity from section 3:

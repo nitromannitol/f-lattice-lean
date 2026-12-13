@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.W1Seeds
 import FLatticePaper.Plane.Induction.VArcLongitudinal
 
-/-! # Task 75 (odd_zero, field side): the seed `z` and its point `Y = Z z + U` lie in the closed polygon
+/-! # The seed `z` and its point `Y = Z z + U` lie in the closed polygon
 
 For a child frame with odd parent `(N, D)` (`num = N`, `den = D`) and even sibling `(r, e)` (`num = r`, `den = e`), the odd-seed point of
 the fixer's Q14 is `z = (D + N − 1, D − N + 1) + (1 − W)(e + r, e − r)`, `W = phaseW`. Its image `Y = Z z + U` with `Z(x, y) = (−y, x − 1)` and
@@ -35,7 +35,7 @@ theorem tGrade_oddSeedY (frame : ChildFrame) :
   unfold ChildFrame.tGrade oddSeedY oddSeedPoint
   ring
 
-/-- **`Y` lies in the closed polygon** (task 75): the odd branch of `closedPolygon` at the seed image. -/
+/-- **`Y` lies in the closed polygon**: the odd branch of `closedPolygon` at the seed image. -/
 theorem oddSeed_Y_mem (frame : ChildFrame) : oddSeedY frame ∈ frame.closedPolygon := by
   have hcn := frame.child_num_eq
   have hcd := frame.child_den_eq

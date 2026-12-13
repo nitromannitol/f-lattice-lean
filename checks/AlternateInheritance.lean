@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.AlternateInheritance
 
-/-! Axioms of the inheritance of the missing sets through the alternate pieces (task 45, step 2). -/
+/-! Axioms of the inheritance of the missing sets through the alternate pieces. -/
 
 #print axioms FLatticePaper.Tiles.AlternateInheritance.inheritance_pointwise
 #print axioms FLatticePaper.Tiles.AlternateInheritance.mem_shift_sdiff

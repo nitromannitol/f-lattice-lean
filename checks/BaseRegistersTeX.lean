@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.BaseRegistersTeX
 
-/-! Axioms of the base registers against the TeX base tiles (task 44, step 2). -/
+/-! Axioms of the base registers against the TeX base tiles. -/
 
 #print axioms FLatticePaper.Tiles.BaseRegistersTeX.stairOdd_llCenter_sites
 #print axioms FLatticePaper.Tiles.BaseRegistersTeX.stairEven_llCenter_sites

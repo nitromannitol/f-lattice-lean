@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.TwosSlipMono
 
 -- TwosChainMono1: part 1 of 2; declarations from twosDi to even_left_s1_top.
 
-/-! Task 72 / twos base: the chain potential `Φ = D + P(· + σ)` (sign `+1`) does not increase along the selected inputs.
+/-! The chain potential `Φ = D + P(· + σ)` (sign `+1`) does not increase along the selected inputs.
 
 Since `σ = (1,1) − U`, the chain potential is `Φ(z) = D(z) + P(z + (1,1)) + 1` (`twosP_negU`). The claim `Ψ(j) ≤ Ψ(u)` for
 `Ψ = D + P(· + (1,1))` is a combination of the slip claim `D(j) ≤ D(u)` and the price band at the shifted pair: it holds when

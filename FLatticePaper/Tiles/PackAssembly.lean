@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.PackHStrip
 
-/-! Task 50, part 2 (Q10): no lattice translate of the tile overlaps it, hence `NoFirstCrossing`.
+/-! No lattice translate of the tile overlaps it, hence `NoFirstCrossing`.
 
 For a nonzero lattice vector `u = k v₁ + k' v₂` (with `v₁ = (Σw₁ + i)`, `v₂ = (Σw₂ − 1)`), the row criterion `not_overlap_of`
 holds for all rows: for `k' ≥ 1` the translate lies to the left of the tile by the H-strip inequalities (`Nrow_le_H`,

@@ -1,7 +1,7 @@
 import FLatticePaper.Section9.SlopeGrid.ChartInduction
 import FLatticePaper.Section9.SlopeGrid.Periods
 
-/-! # The numbers of the chart words (fl-a 276–307, 452–465)
+/-! # The numbers of the chart words (Section 9.4, Section 9.5)
 
 The chart pairs, signs and tile numbers of `ChartDefs` agree with the word arithmetic of
 `ChartWords` (`Chart.size`, `Chart.second`, `wordSign`) and the physical profiles of `Periods`.

@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosQuota
 import FLatticePaper.Plane.Induction.TwosLaplacianTile
 
-/-! The squares of the twos signed policy (task 72): the free classes on the native box, and the square clause. A native point
+/-! The squares of the twos signed policy: the free classes on the native box, and the square clause. A native point
 `w` lies in a free class exactly when `w` itself, `w - V` or `w - U` is an H or V site: a free alias `w - (i U + l V)` of a native
 point forces `(i, l) ∈ {(0,0), (0,1), (1,0)}` (`alias_bounds`, then a case analysis). -/
 

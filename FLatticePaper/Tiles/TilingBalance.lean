@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.TilingWalk
 import FLatticePaper.Tiles.TilingGreen
 import FLatticePaper.Tiles.TilingCount
 
-/-! Task 32, part 5: the boundary edge balance from the boundary word `w₁ * w₂ * ŵ₁ * ŵ₂`.
+/-! The boundary edge balance from the boundary word `w₁ * w₂ * ŵ₁ * ŵ₂`.
 
 The directed boundary edges of the tile form the list `edges c (w₁ ++ w₂ ++ ŵ₁ ++ ŵ₂)` (each once, by the boundary word).
 Its four pieces are the walk of `w₁`, the walk of `w₂` translated by `Σw₁`, the reversed walk of `w₁` translated by `Σw₂`, and

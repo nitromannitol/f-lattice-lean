@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.ReflectedRankPlus
 import FLatticePaper.Plane.Induction.ReflectedMinusFull
 
 /-!
-# The rank with increments `(-1, eta)` at every `3^k`, from the reciprocal values (task 118; the rank field)
+# The rank with increments `(-1, eta)` at every `3^k`, from the reciprocal values
 
 The reflected deck ranks `R0plus` (`eta = 1`) and `R0minus` (`eta = -1`) are strict along every policy edge
 (`R0plus_edge_full`, `R0minus_edge_full`) and have the characters `(-2d, 2(d+1))` and `(-2d, -2(d+1))` on the frame's

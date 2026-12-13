@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.LocalPremisesRestricted
 
-/-! Task 24: the open inputs (I1), (I2), (I3) of the induction step, reduced to named local inputs.
+/-! The open inputs (I1), (I2), (I3) of the induction step, reduced to named local inputs.
 
 The written arguments give the following, and each named input below is one of them.
 * (I3a) unit increments of the chain potential `Ξ` on edges: the archive's STRONG_PRICE_AND_ALTERNATE_STEP §4, with

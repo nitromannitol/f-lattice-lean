@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.RawOrigin
 
-/-! Variant of `ordinary_copy_dump_probe.lean` (task 48): the even copies of the words ending in digit two, which the original
+/-! Variant of `ordinary_copy_dump_probe.lean`: the even copies of the words ending in digit two, which the original
 probe does not emit (its `ordinaryParities .two` is `[.odd]`). Only words ending in two are dumped. -/
 
 /-! Probe for task 44: dump the six placed copies of each ordinary standard schedule (words of length at most three,

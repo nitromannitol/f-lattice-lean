@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.ComparisonTransfer
 import FLatticePaper.Plane.Induction.StrongCoreDef
 
-/-! Task 70 part 2 (c): the concrete empty clause and the satisfiability form of (W).
+/-! The concrete empty clause and the satisfiability form of (W).
 
 * `EmptyClause G`: the unseeded unit closure of `G` derives a conflict. Either (i) a white site has two distinct forced inputs, or
   (ii) a unit square has every corner black or forced into the square.

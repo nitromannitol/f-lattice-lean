@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.Native
 import Mathlib.Data.Finset.Sort
 
-/-! Task 34: the constructor's output tiles, printed as cell sets for every word of length at most 4.
+/-! The constructor's output tiles, printed as cell sets for every word of length at most 4.
 
 The words are generated breadth first by length: the evaluator is stepped once per letter (`NativeState.advance`, the step
 of `evaluateNativeState`), starting from the empty base run; all words of length `k` are emitted before those of length

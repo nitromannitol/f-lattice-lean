@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.EvenWindow
 
-/-! Checks for task 72 (the even window hWin and the even neighbour zero): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.Induction.harmonicGrid_zTurn' depends on axioms: [propext, Quot.sound]
 -/

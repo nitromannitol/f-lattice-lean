@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.ChartWitness
 import FLatticePaper.Plane.Induction.HWeb
 
-/-! Checks for task 66 (the chart witnesses from the sheets, the common chart, the input exit, hweb): standard axioms only.
+/-! Standard axioms only.
 The named inputs of `noBlackPairRise_of_chart_cover` (the deck representative, the strict root and target, the matched
 policy retention) are hypotheses, not axioms. -/
 #print axioms FLatticePaper.Induction.quarterTurnField_Upar_period

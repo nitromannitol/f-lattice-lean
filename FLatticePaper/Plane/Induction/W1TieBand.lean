@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W1ZeroPitch
 import FLatticePaper.Plane.Induction.StrongResidual
 import FLatticePaper.Plane.Induction.SignedPolicy
 
-/-! # Task 84: the tie band of the earlier chain potential (rank bound and sandwich)
+/-! # The tie band of the earlier chain potential (rank bound and sandwich)
 
 The tie band of a sheet pair is the level set `{Φ = K}` of the chain potential `Φ = frame.chainPotential G η` of the earlier field, in the
 parent coordinates. Two facts about it are proved here, generically:
@@ -19,7 +19,7 @@ namespace FLatticePaper.W1TieBand
 
 open FLatticePaper FLatticePaper.Induction FLatticePaper.W1ZeroPitch
 
-/-- **The rank bound on a level set** (task 84): if `Φ` and `R` drift by `(−1, 2η)` and `(−λ, 2ηλ)` along `U` and `V` and the determinant of
+/-- **The rank bound on a level set**: if `Φ` and `R` drift by `(−1, 2η)` and `(−λ, 2ηλ)` along `U` and `V` and the determinant of
 `U, V` is nonzero, then `R` is bounded above on `{Φ = K}`. -/
 theorem rank_bound_on_band {U V : Site} (hD : U.1 * V.2 - U.2 * V.1 ≠ 0) {Φ R : Site → ℤ} {η lam K : ℤ}
     (hΦU : ∀ x, Φ (x + U) = Φ x - 1) (hΦV : ∀ x, Φ (x + V) = Φ x + 2 * η)
@@ -101,7 +101,7 @@ theorem chainPotential_drift {frame : ChildFrame} {G : Field} {η : ℤ}
     have h2 := (hslip x).2
     linarith
 
-/-- **The chain sandwich** (task 84): along a chain `p₀ → p₁ → p₂ → z` of retained edges, with `Φ` nonincreasing along retained edges,
+/-- **The chain sandwich**: along a chain `p₀ → p₁ → p₂ → z` of retained edges, with `Φ` nonincreasing along retained edges,
 `Φ z = K` and `Φ p₀ = K` force `Φ p₁ = K` and `Φ p₂ = K`. -/
 theorem chain_sandwich {Φ : Site → ℤ} {Rel : Site → Site → Prop} {p0 p1 p2 z : Site} {K : ℤ}
     (hmono : NonincreasingAlong Φ Rel) (h0 : Rel p0 p1) (h1 : Rel p1 p2) (h2 : Rel p2 z)

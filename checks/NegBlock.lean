@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.NegBlock
 
-/-! Checks for task 72 (hNegTie case (b), the −σ V-block mirror): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.Induction.ChildFrame.laplacian_negShift_eq_of_eps_one' depends on axioms: [propext,
  Classical.choice,

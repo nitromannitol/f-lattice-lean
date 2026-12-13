@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.ChartAssembly
 
-/-! # Slope bounds of the rectangle rule: containment and the numbers (fl-a 638–667)
+/-! # Slope bounds of the rectangle rule: containment and the numbers (the proof of Lemma 9.4)
 
 The allowed interval `[aFloor m x, aCeil m x]` of a slope `x` lies in that of `y` when no allowed
 value lies strictly between `x` and `y` on either side. With the slopes written as fractions
@@ -333,7 +333,7 @@ theorem Valid.not_reach_b (hD : D.Valid) {n j : ℤ} (hn : (D.s : ℤ) * n = D.b
   · obtain ⟨⟨k, hk⟩, -, -⟩ := hD.chart_two hr
     rw [hr] at hj; norm_num at hj; omega
 
-/-- The strip profile is admissible (fl-a 548 ff.; `a` odd in chart two, `b` odd in chart
+/-- The strip profile is admissible (Lemma 9.4 ff.; `a` odd in chart two, `b` odd in chart
 one). -/
 theorem Valid.admissible_star (hD : D.Valid) : Admissible D.r D.s D.starProfile where
   a_pos := hD.r_pos

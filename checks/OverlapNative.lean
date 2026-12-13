@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.ScheduleKinds
 import Mathlib.Data.Finset.Sort
 
-/-! Task 37, part 1: the schedules of the constructor, for the words of length at most three, with the absolute cells of every
+/-! The schedules of the constructor, for the words of length at most three, with the absolute cells of every
 placed copy in insertion order (the first copy, then `rest`). For each state `x` (a word of length at most two, evaluated by
 `evaluateNativeState`) and each digit `d` (the step `x ++ [d]`, skipping the pure runs that are base runs of `splitInitial`),
 the program prints the ordinary standard and alternate schedules and, for the digits 2 and 3, the corrected standard and

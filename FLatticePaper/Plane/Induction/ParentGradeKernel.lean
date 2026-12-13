@@ -1,7 +1,7 @@
 import Mathlib.RingTheory.Coprime.Basic
 import Mathlib.Tactic.LinearCombination
 
-/-! Task 72 / Q31 psi (i): the kernel of the parent grade.
+/-! The kernel of the parent grade.
 
 For the odd parent `N/D` of a child frame with `ε = N d − D n = ±1`, put `r = D + N` and `c_p = D − N`. The parent grade of a site
 `(a, b)` is `s_p(a, b) = r a + c_p b`, and the parent deck vector is `V_p = (−c_p, r)` (`tipVertex`). Since `N + D` is odd and

@@ -4,7 +4,7 @@ import FLatticePaper.Construction.NominalAgreement
 import FLatticePaper.Plane.Induction.StrongInduction
 import FLatticePaper.Plane.Induction.SheetFacts
 
-/-! Task 50: the two zero seeds of the paired induction as inherited data (archive `.work/fields/escape/newzeros/`).
+/-! The two zero seeds of the paired induction as inherited data (archive `.work/fields/escape/newzeros/`).
 
 `SeedFields u` (a proper word `u`) collects the two inherited zero seeds:
 * `even_zero`: `G(2 − L) = 0` on the even sites of the line `t = 2 − L` (PAIR_INDUCTION, even role; BASE_TWO_PIXEL_ZEROS §1, §3);
@@ -82,7 +82,7 @@ theorem odd_bottom_of_odd_zero {u : Word}
   rw [hZ, harmonicGrid_quarter_inv] at h
   linarith
 
-/-- The two inherited zero seeds of a proper word `u` (task 50). -/
+/-- The two inherited zero seeds of a proper word `u`. -/
 structure SeedFields (u : Word) : Prop where
   /-- `G(2 − L) = 0` on the even sites of the line `t = 2 − L` (the even seed). -/
   even_zero : ∀ z : Site, EvenSite z →
@@ -320,7 +320,7 @@ theorem even_zero_of_parent {w : Word} (hproper : ∃ x ∈ w, x ≠ Digit.three
     fun site => by simpa using hG.1 site
   rw [hk, (hper.zsmul k) (seedPoint (frameAt w)), hF0]
 
-/-- **The even seed from the packets (task 51, item 1).** `hG` and `hM` of `even_zero_of_parent` are discharged from the
+/-- **The even seed from the packets.** `hG` and `hM` of `even_zero_of_parent` are discharged from the
 packet of the conjugate word and the open inputs of `w`: the packet of `w` is `packet_of_openInputs_step` (its periods
 give `hG`, the zero-character `U` period), and the sheet minimum respects the periods on `E` by `stripInputs_sheetMin`
 and `respectsPeriodsOn_of_heightInputs` (`hM`). The remaining named input is the second-branch sign `hC`. -/
@@ -342,7 +342,7 @@ theorem even_zero_of_packet {w : Word} (hproper : ∃ x ∈ w, x ≠ Digit.three
     exact hp
   exact even_zero_of_parent hproper hpar hG hM hC
 
-/-- **The odd zero and the odd bottom seed are one statement (task 51, item 3).** Through the quarter-turn `Z x = (−x₂, x₁ − 1)`,
+/-- **The odd zero and the odd bottom seed are one statement.** Through the quarter-turn `Z x = (−x₂, x₁ − 1)`,
 the line `t_p = 1 − d` (even sites) is the bottom line `s = 2 − 3d + n` (odd sites) of `standardField u`:
 `odd_zero ↔ odd_bottom`. The converse direction is the one the odd-child step has to supply. -/
 theorem odd_zero_iff_bottom {u : Word} :

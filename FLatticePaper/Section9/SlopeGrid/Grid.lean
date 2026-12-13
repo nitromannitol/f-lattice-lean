@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.GridCost
 
-/-! # The grid function (Lemma "The grid function")
+/-! # The grid function (Lemma 9.1)
 
 For an admissible profile `L` there is a unique integer function `U` agreeing with `L` on
 the axes, with bounded `L - U`, satisfying the difference bounds and support; moreover

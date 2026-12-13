@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.Reflection
 import FLatticePaper.Plane.Induction.Strips
 import FLatticePaper.Plane.Induction.StrongHStrip
 
-/-! Task 67, STRONG_PRICE §3 (the V full stars): the `t`-saturation puts every site of a V full star into `E + Z U`.
+/-! The `t`-saturation puts every site of a V full star into `E + Z U`.
 
 The kernel `U = (d, n)` has `t(U) = 0` and `s(U) = T`, so a kernel shift changes `s` by multiples of `T` and keeps `t` and the parity.
 A site whose `t`-grade lies in the `t`-range of `E` (at its parity) is therefore moved into `E` by a kernel shift alone

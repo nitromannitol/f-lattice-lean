@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosPriceMono
 import FLatticePaper.Plane.Induction.TwosSlipLattice
 
-/-! Task 72 / twos base: the slip `D = F(z) − F(z + σ)` (sign `η = +1`) does not increase along the selected inputs of the
+/-! The slip `D = F(z) − F(z + σ)` (sign `η = +1`) does not increase along the selected inputs of the
 twos signed policy, and the rounded slip `J = (D + 1)/2` does not increase either.
 
 On the key set (`TwosKey`) the slip takes the three values `0, 1, 2` on the bands `TwosSlipZ0`, `TwosSlipZ2` (`twos_slip_value`).

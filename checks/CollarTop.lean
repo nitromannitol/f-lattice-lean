@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CollarTop
 
-/-! Checks for task 72 (hcollar, band (a), the top class): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.CollarTop.centre_eq' depends on axioms: [propext, Quot.sound]
 -/

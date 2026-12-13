@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ConjFreeRoot
 
-/-! Checks for task 72 (case (b), link 2): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.Induction.conj_tGrade_zTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

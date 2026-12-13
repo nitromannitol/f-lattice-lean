@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosPeriods
 
-/-! Task 72 / twos base: the explicit values of the standard field of `2^(k+1)`, the analogue of
+/-! The explicit values of the standard field of `2^(k+1)`, the analogue of
 `TwosReciprocal.reciprocalField_reduction`.
 
 `standardField (2^(k+1))` equals the near-one doubled-staircase height `paperNearLadderValue (2k+4) (z₁, z₂ + 1)` on the closed

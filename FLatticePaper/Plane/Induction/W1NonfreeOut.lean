@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1PrivateSquare
 
-/-! # Task 91: the parent square with its rejected output and corner data (the nonfree off-collar `hsq`)
+/-! # The parent square with its rejected output and corner data (the nonfree off-collar `hsq`)
 
 `ParentSquareOut G R z` is the three-step private square of `parentSquare_of_forced`, with: the rejected input `o` of `z` is the unique
 retained input of `z`, and each corner `q_i` is black (lap `−1`, both inputs retained by the quota) or a white whose unique retained input is
@@ -24,7 +24,7 @@ def ParentSquareOut (G : Field) (R : Site → Site → Prop) (z : Site) : Prop :
     (laplacian G q1 = -1 ∨ (laplacian G q1 = 0 ∧ ∀ j, R q1 j → j = q2)) ∧
     (laplacian G q2 = -1 ∨ (laplacian G q2 = 0 ∧ ∀ j, R q2 j → j = z))
 
-/-- **The parent square with its output and corner data** (task 91). -/
+/-- **The parent square with its output and corner data**. -/
 theorem parentSquareOut_of_forced {G : Field} {R : Site → Site → Prop} {c o : Site}
     (hq : RetainQuota G R)
     (hret : ∀ c' i, ForcedEdge G (fun _ _ => False) c' i → R c' i)

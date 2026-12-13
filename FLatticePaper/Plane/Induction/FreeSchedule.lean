@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.MinPassage
 import FLatticePaper.Plane.Induction.TransferW1
 import FLatticePaper.Plane.Induction.S3FreeBoundary
 
-/-! # The free-site steps of the schedule (task 107): the passage stops at a free site, and the ordered removals
+/-! # The free-site steps of the schedule: the passage stops at a free site, and the ordered removals
 
 * `ordered_removal`: a row `ent 0, …, ent (N−1)` of sites in which each entry lying in a fort forces an earlier entry in the fort (or
   is excluded by its own step) has no entry in the fort. This is the ordering argument of the free removals (Q1, the two lists).

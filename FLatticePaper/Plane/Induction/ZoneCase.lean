@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ZoneSlip
 
-/-! # The case analysis of the zone of I1 (task 49, step (d) of the fix), part one
+/-! # The case analysis of the zone of I1, part one
 
 The difference of the two `F`-values in `C = h₀(w) + (f q − h₀ q)` is `F(Z q) − F(Z w)` with `Z q = Z w + δ`,
 `δ = (n_q + d_q, d_q − n_q)`. For `ε = N d_q − n_q D = ±1` the vector `δ − ε σ` (with `σ` the shortShift of the earlier word)

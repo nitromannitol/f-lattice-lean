@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.W1MSheet
 import FLatticePaper.Plane.Induction.W1HagreeNonfree
 
-/-! # Task 86: the square data of the sheets from the parent squares (the lead's (1))
+/-! # The square data of the sheets from the parent squares (the lead's (1))
 
 The sheet map `c ↦ zTurn (c − lv)` (with `lv` even) carries unit squares to unit squares and inputs to inputs (`zTurn_neighbors`), and its
 inverse is `zTurnInv`. So the sheet square data `hsq` of `a_arrow_forced`, for the relation `sheetQ Q lv`, is the parent square data at the
@@ -63,7 +63,7 @@ def ParentSquare (Q : Site → Site → Prop) (z : Site) : Prop :=
     q0 ≠ q1 ∧ q1 ≠ q2 ∧ q0 ≠ q2 ∧ (q0 = incomingNeg z ∨ q0 = incomingPos z) ∧ ¬ Q z q0 ∧
     Edge q1 q0 ∧ Edge q2 q1 ∧ Edge z q2 ∧ Q q0 q1 ∧ Q q1 q2 ∧ Q q2 z
 
-/-- **The sheet square data from the parent square data** (task 86): for an even sheet shift `lv`, the parent square at `zTurn (c − lv)` gives
+/-- **The sheet square data from the parent square data**: for an even sheet shift `lv`, the parent square at `zTurn (c − lv)` gives
 the square data of `a_arrow_forced` at `c`, for the relation `sheetQ Q lv`. -/
 theorem sheet_square_of_parent {Q : Site → Site → Prop} {lv : Site} (hlv : EvenSite lv) (c : Site)
     (h : ParentSquare Q (zTurn (c - lv))) :
@@ -125,7 +125,7 @@ theorem sheet_square_of_parent {Q : Site → Site → Prop} {lv : Site} (hlv : E
     rw [hp]
     exact hR2
 
-/-- **hsq from the parent squares** (task 86): the square data `hsq` of `a_arrow_forced` for `sheetQ Q`, at every M-white tie, follows from
+/-- **hsq from the parent squares**: the square data `hsq` of `a_arrow_forced` for `sheetQ Q`, at every M-white tie, follows from
 the parent square data at the parent points `zTurn (c − lv)`. The parent data is the free-root table (the rows of `W1FreeSquare`, with the
 rejected input not retained) and the nonfree private squares; both are inputs here. -/
 theorem hsq_of_parent {Q : Site → Site → Prop} {lv : Site} (hlv : EvenSite lv)

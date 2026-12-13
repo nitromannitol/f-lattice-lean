@@ -1,6 +1,6 @@
 import Mathlib.Tactic.Linarith
 
-/-! Task 55 (R2): the integer identities behind the region boundary. `F` is the north-column function of the walk
+/-! The integer identities behind the region boundary. `F` is the north-column function of the walk
 (`F j` for `0 ≤ j < H`), with `F (-1) = 0`, `F H = c` and `F (H-1) = c`. The region's row at height `k` is
 `[c - F (H-k-1), F k)`. The walk's edges of the four types are read off `F`; the half-turn of an east edge is a west edge
 at the reflected height, and the half-turn of a north edge is a south edge. Each identity below compares one edge type. -/

@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.NominalAgreement
 
-/-! Checks for task 45: the phase algebra, the even jet offsets as sheet shifts, the attainment helpers, and the slot-two
+/-! The phase algebra, the even jet offsets as sheet shifts, the attainment helpers, and the slot-two
 nominal agreement. -/
 
 #print axioms FLatticePaper.Construction.eps_parentsAt

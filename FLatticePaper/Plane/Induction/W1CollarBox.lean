@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1Exit
 
-/-! Task 58, part 2: the one-pixel collar implies the box (named (1) of task 57).
+/-! The one-pixel collar implies the box.
 
 A strict site `z = (x, y)` of the child `n/d` (`n`, `d` odd) that lies within Chebyshev distance one of a boundary vertex `h`
 of the H arc has `t(z) ≥ 2 − L` (even) and `t(z) ≥ −d` (odd); the upper bounds `t < 2` (even), `t < n` (odd) are strictness.

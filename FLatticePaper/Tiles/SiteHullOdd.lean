@@ -7,7 +7,7 @@ import FLatticePaper.Tiles.SiteLowLeft
 import FLatticePaper.Tiles.SiteInduction
 import FLatticePaper.Tiles.StandardHalfTurn
 
-/-! Task 53, item 4 (the hull of the odd tile): the words and the parameters of the odd standard tile of `w`.
+/-! The words and the parameters of the odd standard tile of `w`.
 
 For `w` non-base, `n = (curO w).num`, `d = (curO w).den` satisfy `0 < n < d`, `n + d` odd (`Fraction.Odd`); the forward word
 `hWordOf w false` is a ceiling word of slope `2n/(d+n)`; the reversed vertical word `vWordOf w false` (reversed) is a ceiling word

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1FreeDescent
 
-/-! # Task 85: the M-level descent (the common arrow by forcing, Q15 §5)
+/-! # The M-level descent (the common arrow by forcing, Q15 §5)
 
 The earlier minimum `M` is the field of the unseeded unit clauses. Let `T` be the tie predicate (the two sheets agree at the site), `Rel`
 the retained relation of the A policy, and `rankA` its strictly decreasing rank. For a tie `c` with `M` white, the private square gives a unit
@@ -33,7 +33,7 @@ theorem input_unique_of_ne {x o y q : Site} (ho : o = incomingNeg x ∨ o = inco
   rcases ho with ho | ho <;> rcases hy with hy | hy <;> rcases hq with hq | hq <;>
     simp_all
 
-/-- **The M-level descent** (task 85): every M-white tie `c` is M-forced to an input retained by `c`. -/
+/-- **The M-level descent**: every M-white tie `c` is M-forced to an input retained by `c`. -/
 theorem mforced_of_descent (M : Field) (T : Site → Prop) (Rel : Site → Site → Prop) (rankA : Site → ℤ) (B : ℤ)
     (hbinM : ∀ x, laplacian M x = -1 ∨ laplacian M x = 0)
     (hrank : ∀ x y, Rel x y → rankA y < rankA x)

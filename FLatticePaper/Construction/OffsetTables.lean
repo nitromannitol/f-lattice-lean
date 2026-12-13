@@ -4,7 +4,7 @@ namespace FLatticePaper.Construction
 
 open Farey
 
-/-! The offset tables of Section 7 of the paper, `eq:offsets_w1_odd`, `eq:offsets_w1_even`, `eq:alt_offsets`,
+/-! The offset tables of Section 7 of the paper, `eq:offsets_w1_odd`, `eq:offsets_w1_even`, `eq:alt_offsets_w1_odd`, `eq:alt_offsets_w1_even`,
 the doubling vectors `eq:alt_doubled` and the seventh alternate position, against `standardJets`,
 `alternateJets` and `seventhAlternateJet`. The paper's generator vectors are `v_{n/d,1} = 2 𝔳_{n/d,1}` for odd `n/d`
 and `v_{n/d,2} = 𝔳_{n/d,2}`, with `𝔳_{n/d,1} = (d, n)` and `𝔳_{n/d,2} = (n - d, n + d)`. Here `p` is the odd parent
@@ -127,7 +127,7 @@ theorem standard_even_phase1 (word : Word) (h : phase word = 1) :
 
 /-! ### Alternate tiles. The doubling vectors are `S_p = v_{q,1} + v_{p,2}` (W1 even) and `S_q` from `eq:alt_doubled`. -/
 
-/-- Odd alternate, phase 0 (W1 even, `eq:alt_offsets`, `c(T) - c(T̂(p_0))`): `T(q)^+` at 0, `T(q)^-` at
+/-- Odd alternate, phase 0 (W1 even, `eq:alt_offsets_w1_even`, `c(T) - c(T̂(p_0))`): `T(q)^+` at 0, `T(q)^-` at
 `v_{p,1} + 2 v_{p,2} + v_{q,1}`, `T^{ds}(p)^+` at `v_{q,1}`, `T^{ds}(p)^-` at `v_{q,2}`, second pieces at `+ S_p`. -/
 theorem alternate_odd_phase0 (word : Word) (h : phase word = 0) :
     (alternateJets word .odd 0).1 = 0 ∧

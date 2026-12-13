@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.OddCovering
 import FLatticePaper.Plane.Induction.TwosInduction
 
-/-! Task 37, steps 2-3: nominal agreement of the odd ordinary standard copies with the odd plane target.
+/-! Nominal agreement of the odd ordinary standard copies with the odd plane target.
 
 The odd output of a word `w` is the six copies `placedBySlot (standardJets w .odd) (standardSources parents .odd)`, and the
 powers of two `IsTwoPow w` are excluded (the lead's decision: their odd outputs come from the base registers of the pure

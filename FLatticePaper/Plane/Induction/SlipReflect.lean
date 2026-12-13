@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.RepInputs
 import FLatticePaper.Plane.Induction.SheetReflection
 import FLatticePaper.Plane.Induction.ChartCommon
 
-/-! Task 68: the reflection `R z = centre − z` and the two signs of the slip.
+/-! The reflection `R z = centre − z` and the two signs of the slip.
 
 * `D_{−σ}(R z) = D_σ(z) − 2` (`slip_reflect`, checked numerically: `scripts/slip_reflect_check.py`), since the packet
   reflection `F (R z) = F z − tGrade z + k` and `tGrade σ = −2`.
@@ -47,7 +47,7 @@ theorem ChildFrame.reflect_input_pos (frame : ChildFrame) (z : Site) :
     · simp only [Prod.fst_sub]
     · simp only [Prod.snd_sub]; ring
 
-/-- **The reflected slip (task 68):** `D_{−σ}(R z) = D_σ(z) − 2`. -/
+/-- **The reflected slip:** `D_{−σ}(R z) = D_σ(z) − 2`. -/
 theorem ChildFrame.slip_reflect {F : Field} (frame : ChildFrame) (hP : frame.Packet F) (z : Site) :
     F (frame.centre - z) - F (frame.centre - z + -frame.shortShift) =
       (F z - F (z + frame.shortShift)) - 2 := by
@@ -166,7 +166,7 @@ theorem chart_excluded_of_bounds {word : Word} (h : ∃ x ∈ word, x ≠ Digit.
   · exact (frameAt word).not_rising_of_centre_exit hpk hn3 hnd
       ⟨hcE, hiE, hEdge, not_le.mp hnc⟩ hr
 
-/-- **The reduction of `NoBlackPairRise` (task 68).** Mixed signs are impossible by the unit bound. Both strict
+/-- **The reduction of `NoBlackPairRise`.** Mixed signs are impossible by the unit bound. Both strict
 positive is the chart exclusion (proved). Both negative reflects (`rising_reflect`, `sheetDiffW_reflect`) to the
 `−σ`-pair with both bounds positive: the leaf `hNeg`, the A-case for `−σ`. A tie at the centre or the input is the leaf
 `hTie`. -/

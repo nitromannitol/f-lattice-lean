@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.PairW0P
 import FLatticePaper.Tiles.EvenIneq
 
-/-! Task 53, item 2 (covering reduction), section 13 (continued): the even child `X = 2P + Q` at flag true (`δ = dr − ne = −1`).
+/-! The even child `X = 2P + Q` at flag true (`δ = dr − ne = −1`).
 
 The `P`-window coordinates at a site `z` are `t = (d+n)/2 + u − G v` and `s = n + G u − 2v` (`δ = −1`), with `G = 2T_P + K`,
 `T_P = d² + 2dn − n²`, `K = s_P(Q) = (d+n)e + (d−n)r`, and `Gα D = 2 T_P D − 2(d − n)`, `G e = D K + 2(d − n)`.

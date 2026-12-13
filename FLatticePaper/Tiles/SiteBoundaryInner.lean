@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteBoundaryCover
 
-/-! Task 53, item 4 (inner boundary): every site of `H` with a unit neighbour outside `H` is a mark.
+/-! Every site of `H` with a unit neighbour outside `H` is a mark.
 
 The neighbour `e = z + δ` leaves `H` through one of its four window edges. A violation of the upper `t` edge gives the
 `t_hi` witness at `z` (`−n < t`, and `0 < t` for even sites), so `z` is a forward mark (`sh_hi`). A violation of the lower

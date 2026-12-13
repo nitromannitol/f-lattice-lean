@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.TieOpt2
 import FLatticePaper.Plane.Induction.TieParity
 import FLatticePaper.Plane.Induction.StrongBridge
 
-/-! Task 69: the discharged slip range, the strict-centre monotonicity, and the reduction of the tie hypothesis to the two
+/-! The discharged slip range, the strict-centre monotonicity, and the reduction of the tie hypothesis to the two
 narrowed leaves `hResP` (σ) and `hResN` (−σ).
 
 * `slipRange_of_strong`, `hU_of_strong`: the word's slip range on `E` and its unit slip, from the conjugate's strong
@@ -131,7 +131,7 @@ theorem tie_excluded_of_narrow {word : Word} (h : ∃ x ∈ word, x ≠ Digit.th
     have hi1 := strict_centre_target h hSE hpk P hr hcE (by omega)
     omega
 
-/-- **`OddBlackNoRise` (task 69 (c)), from the strong estimates of the conjugate and the old policy, with the two narrowed
+/-- **`OddBlackNoRise`, from the strong estimates of the conjugate and the old policy, with the two narrowed
 leaves `hResP`, `hResN` as the only remaining inputs.** -/
 theorem oddBlackNoRise_of_narrow {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word))

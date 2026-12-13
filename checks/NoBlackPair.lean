@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.NoBlackPair
 
-/-! Checks for task 62 (NoBlackPairRise assembled by the paragraphs' case split): standard axioms only, and the named
+/-! Standard axioms only, and the named
 leaves are hypotheses, not axioms. -/
 #print axioms FLatticePaper.Induction.ChildFrame.slipIncrement_eq_chain_gap
 #print axioms FLatticePaper.Induction.ChildFrame.rise_excluded_at_edge

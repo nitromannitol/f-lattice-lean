@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.AdmissibleLists
 
-/-! Task 51, admissibility, part 2: the admissible shapes of `lemma:almost_square_tiling` (cases (b) and (c))
+/-! The admissible shapes of `lemma:almost_square_tiling` (cases (b) and (c))
 for the augmented-token images, and the `IFollowedBy` facts for their tokens. -/
 
 namespace FLatticePaper.Tiles

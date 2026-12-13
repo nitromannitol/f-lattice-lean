@@ -2,9 +2,9 @@ import FLatticePaper.Section9.IdentLeafRead
 import FLatticePaper.Section9.SlopeGrid.ChartRectangle
 import FLatticePaper.Tiles.JointRot
 
-/-! # Placements in chart one with standard sources: the pieces (fl-a 852–949)
+/-! # Placements in chart one with standard sources: the pieces (Section 9.7)
 
-The pieces of Lemma "Placements" for the tiles `P`, `H` read in chart one and the standard
+The pieces of Lemma 9.8 for the tiles `P`, `H` read in chart one and the standard
 sources `P`, `Q`. At a nonbase physical word `w = v δ 3^N` the rectangle rule
 (`rectangleInduction`) gives the child's normalized grid on the pieces `F_*`, `P_k`, `S_*` and
 their opposites. The child's physical grid is its normalized grid read through `x = j`

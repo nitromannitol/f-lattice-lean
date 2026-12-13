@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.TwosPeriods
 import FLatticePaper.Plane.Induction.TwosEPolicy
 import FLatticePaper.Construction.LadderLaplacian
 
-/-! The Laplacian of the twos field on the native box (task 72). The twos standard field is the rotated odd-ladder source
+/-! The Laplacian of the twos field on the native box. The twos standard field is the rotated odd-ladder source
 (`twos_standardField_eq_rotate`), and its Laplacian at `u` is the source Laplacian at the quarter turn `(2a - u.2, u.1 + 1)`
 (`rotateLadderField_laplacian`). The native box `FLatticePaper.TwosEPolicy.NativeT` is exactly the set of `u` whose quarter
 turn is a raw site of the odd-ladder mask, so the charge table `ladderOdd_laplacian_on_raw` applies at every native point. -/

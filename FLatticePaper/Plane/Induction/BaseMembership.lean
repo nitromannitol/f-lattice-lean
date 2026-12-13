@@ -7,7 +7,7 @@ import FLatticePaper.Plane.Induction.NativeCases
 import FLatticePaper.Plane.Induction.ZoneI1
 import FLatticePaper.Plane.Induction.SheetOffsets
 
-/-! Task 72 / Q31 psi (1), base membership: for a base point `z` of the word's free V cut, with ordinate `i = z₂` in the residue range,
+/-! For a base point `z` of the word's free V cut, with ordinate `i = z₂` in the residue range,
 `I − Z z = (1 + i, −z₁)` is a free H point of the conjugate.
 
 The spectrum of the conjugate at `w = (1 + i, −x)` is `t_C(w) = p + c_p` (`BaseSpec`), the closed polygon of the conjugate is the

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ChildFrame
 
-/-! # The one-step identity of the parent field (task 49, inequality (2) of Q4-strips)
+/-! # The one-step identity of the parent field
 
 With `(p, q)` the odd parent of the earlier word, `ε = ±1`, and the shift `δ = (−ε(p + q), ε(p − q))`, the harmonic grid
 satisfies the identity `ε(p(−x₂) − q(x₁ − 1)) + (h₀(x) − h₀(x + δ)) = −(T − ε(p + q))/2` with `T = q² + 2pq − p²`. This is the

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.SheetMinFromConj
 
-/-! Task 27: the unit increments of the chain potential `Xi = sheetChainPotential`, in the slip form used by the sheet
+/-! The unit increments of the chain potential `Xi = sheetChainPotential`, in the slip form used by the sheet
 argument.
 
 The premise (I3a) of LocalPremises is `Edge i c -> -1 <= Xi i - Xi c <= 1`. The two sheets `A = sheetA`, `C = sheetC`

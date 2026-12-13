@@ -2,7 +2,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
-/-! Task 53, item 2, section 14: the family `P = (2,1)` (HAND_THEOREM section 2) of the even child `X = 2P + Q`.
+/-! The family `P = (2,1)` (HAND_THEOREM section 2) of the even child `X = 2P + Q`.
 
 For `P = (2,1)` the determinant forces `e = 2r − 1` (flag false) or `e = 2r + 1` (flag true), with `r` odd. The real corner facets of
 the odd sites fail there, but no integer point fails. The two lemmas below are the integer steps.

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.OddStep
 
-/-! # The harmonic shifts of the zone argument of I1 (task 49, steps (a) and (b) of the fix)
+/-! # The harmonic shifts of the zone argument of I1
 
 Notation as in fixes/Q4-strips.md: `Z(x) = (−x₂, x₁ − 1)`, `f = quarterTurnField F = F ∘ Z + h₀`, so `f − h₀ = F ∘ Z`.
 The kernel of the earlier conjugate is `κ = (D + N, D − N)`, its transverse vector is `τ = (−2N, 2D)`, and `V_p = (−(D − N), D + N)`.

@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.ReflectedRank
 import FLatticePaper.Plane.Induction.ReflectWitness
 
 /-!
-# The deck-invariant plus rank and the reflected plus rank `R0minus` (task 118, W1 base; eta = -1, part one)
+# The deck-invariant plus rank and the reflected plus rank `R0minus`
 
 The plus analogue of `ReflectedRank`: `QdeckP w = qRankP n + 2d i + 2(d+1) j` for any decomposition `w = n + iU + jV` with `n`
 native (`qdeckP_wd` from the plus shift identities; `QdeckP_eq`, `QdeckP_native`, `QdeckP_add_combine`). `R0minus z =

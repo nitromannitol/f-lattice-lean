@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SiteUnique
 
-/-! Task 53, item 4 (the horizontal band, arithmetic): the index `m = x + y` of a site of `H` in the `t`-band lies in `[1, μL − 1]`.
+/-! The index `m = x + y` of a site of `H` in the `t`-band lies in `[1, μL − 1]`.
 
 With `L = d + n`, `N = 2n`, `C = d − n`, `T = d² + 2dn − n²`, and the identities `t = n x − d y`, `s = L x + C y`, `L s = T (x + y) + N t`:
 * `m = 0` forces `t = L x`, impossible for `0 < t < L`;

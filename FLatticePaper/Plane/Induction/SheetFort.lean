@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.StrongPriceValues
 import FLatticePaper.Plane.Induction.BaseRecurrent
 import FLatticePaper.Plane.Induction.W1MSheet
 
-/-! # Task 99 (2): the field of the fort is the recurrent comparison chart `M = MW word` (ALL_SLOPE_STEP, "true fort")
+/-! # The field of the fort is the recurrent comparison chart `M = MW word` (ALL_SLOPE_STEP, "true fort")
 
 The true fort `S` is an incoming fort of the sheet minimum `M = MW word`, the recurrent comparison chart (`sheetMin_recurrent_of_strong`,
 `sheetMin_binary_recurrent_of_strong`). `RecurrentField M` (no nonempty finite incoming fort, `recurrentField_of_recurrent`) excludes the

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.RestrictedNoFortCriterion
 
-/-! Checks for the finite-quotient criterion of the restricted no-fort condition (task 28): a fort never escapes, the
+/-! Checks for the finite-quotient criterion of the restricted no-fort condition: a fort never escapes, the
 no-fort condition is equivalent to escape from every site at its own level, escape is deck-equivariant, and the
 criterion reduces to a cover of the deck. -/
 

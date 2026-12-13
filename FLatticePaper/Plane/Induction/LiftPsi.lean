@@ -11,7 +11,7 @@ import FLatticePaper.Plane.Induction.FreeEnum
 import FLatticePaper.Plane.Induction.SheetFacts
 import FLatticePaper.Plane.Induction.BaseMembership
 
-/-! Task 72 / Q31 psi (i)–(iii): the lift `ψ(z) = ⌈j/r⌉` on the nonfinal native free V cut.
+/-! The lift `ψ(z) = ⌈j/r⌉` on the nonfinal native free V cut.
 
 Reference values: `hTrace` is the conjugate's H-arc price trace (named hypothesis (a)). The origin and the phase-one top
 reference `(0, −1) + V_p` are fixed by the price at the reflected origin. -/

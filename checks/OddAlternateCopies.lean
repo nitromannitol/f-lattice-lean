@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.OddAlternateCopies
 
-/-! Axioms of the odd alternate copies that are standard copies (task 46). -/
+/-! Axioms of the odd alternate copies that are standard copies. -/
 
 #print axioms FLatticePaper.Construction.ordinaryAlternate_odd_first_eq
 #print axioms FLatticePaper.Construction.ordinaryAlternate_odd_copy_two_eq

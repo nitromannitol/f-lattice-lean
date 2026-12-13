@@ -39,7 +39,7 @@ theorem altLadder6_no_right_string : ∀ s ∈ candLadder6,
         [(5, 0), (10, 2)]) = false := by
   decide +kernel
 
-/-! ### Shifted words (exploration, task 22 follow-up). No statement above is changed.
+/-! ### Shifted words. No statement above is changed.
 
 `binWords n` lists the binary words of length `n`; the decided statements below quantify over all words of length at
 most `L` (`(List.range (L + 1)).flatMap binWords`). A word fits a bottom row (resp. a set of right-side cells) when some

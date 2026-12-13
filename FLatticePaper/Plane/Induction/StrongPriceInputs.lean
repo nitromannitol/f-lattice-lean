@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.TieReduce
 import FLatticePaper.Plane.Induction.SheetPieces
 import FLatticePaper.Plane.Induction.Potentials
 
-/-! Task 68: the price range of a word from the conjugate's strong estimates alone, with the boundary bound as the only named input.
+/-! The price range of a word from the conjugate's strong estimates alone, with the boundary bound as the only named input.
 
 The packet of the word (`packet_of_strong`), the agreement `F = M` on `E` (`standardField_eq_sheetMin_of_strong`), the recurrence and binarity
 of `M` (`sheetMin_binary_recurrent_of_strong`) and the drifts of `P` (`price_kernel`, `price_transverse`, from the packet's periods) are all

@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.BaseRecurrent
 import FLatticePaper.Construction.LadderRank
 import FLatticePaper.Construction.LadderRotation
 
-/-! Task 72 / twos base: the price range `c₀ − 1 ≤ P ≤ c₀` of `standardField (2^(k+1))` on its closed polygon.
+/-! The price range `c₀ − 1 ≤ P ≤ c₀` of `standardField (2^(k+1))` on its closed polygon.
 
 The standard field is recurrent: `ladderOdd_exists_recurrent_extension` gives a recurrent ladder extension `S` at `d = 2k+4`, the
 rotation `rotateLadderField` keeps recurrence (`rotateLadderField_recurrent`), and `twos_standardField_eq_rotate` identifies the

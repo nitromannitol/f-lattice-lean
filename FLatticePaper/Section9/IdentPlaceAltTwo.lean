@@ -1,13 +1,13 @@
 import FLatticePaper.Section9.IdentPlaceAltTwoPieces
 
-/-! # Placements in chart two with alternate sources (fl-a 869–874, 950–964)
+/-! # Placements in chart two with alternate sources (Lemma 9.8)
 
-Lemma "Placements" for the tiles `Q`, `J` (read in chart two at the turn of `w`) and the leaves
+Lemma 9.8 for the tiles `Q`, `J` (read in chart two at the turn of `w`) and the leaves
 whose source is an alternate tile: every such leaf is a placed part of the physical `H` of `v`
 inside the part of the child `w = v δ̃ 2^N` (`placementInPart_two_alt`).
 
 The leaves with an alternate source are the heads of the odd L-corrections (`N ≥ 1`) and the
-alternate parent of `J` (`N = 0`). By Lemma "Placements" the heads of the positive correction are
+alternate parent of `J` (`N = 0`). By Lemma 9.8 the heads of the positive correction are
 the strip parts `J_0, J_1, …` and those of the opposite correction `J_{t-1}, J_{t-2}, …` of the
 rectangle rule of chart two; the alternate parent of `J` at `N = 0` is `J_0`. Each is a
 translation of the physical `H` of `v` for `δ̃ = 3` (with a raised corner of the base part when
@@ -619,7 +619,7 @@ private theorem eq_pw {w : Word} (h : ¬ Standard.IsBase w) : ∃ v one N, w = P
     rw [AltRotStep.swapW_swapW] at h2
     rw [← AltRotStep.swapW_swapW w, hv, ← h2, AltRotStep.swapW_swapW]
 
-/-- **Lemma "Placements"** for the tiles `Q`, `J` read in chart two and the alternate sources,
+/-- **Lemma 9.8** for the tiles `Q`, `J` read in chart two and the alternate sources,
 inside the part of the child: every such leaf (a head of an odd L-correction, or the alternate
 parent of `J`) is a placed part of the physical `H` of `v` at `w = v δ̃ 2^N` whose cells lie in
 the part of `w`. -/

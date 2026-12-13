@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.PackFrom
 import FLatticePaper.Tiles.PackHStrip
 
-/-! Task 50, part 2 (Q10): the gap translates of the H-strip.
+/-! The gap translates of the H-strip.
 
 For a boundary walk `boundaryWordOf W1 W2` (`IsBoundaryFrom`, letters and admissibility of `W1` as in the packing), the translate
 of the tile by `i v₁ + j v₂ − e`, with `v₁ = (Σ W1 .1, B₁ + 1)`, `v₂ = (Σ W2 .1 − 1, B₂)` and `e` a vector with coordinates in

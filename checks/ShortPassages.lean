@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ShortPassages
 
-/-! Checks for task 72 (FIXED_FREE §3-§4): the interior sites of the short H and V passages are nonfree. Each `#guard_msgs` fails unless the axioms are standard. -/
+/-! The interior sites of the short H and V passages are nonfree. Each `#guard_msgs` fails unless the axioms are standard. -/
 /--
 info: 'FLatticePaper.Induction.ShortPassages.nonfree_of_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.TwosDrifts
 import FLatticePaper.Plane.Induction.TwosPeriods
 import FLatticePaper.Plane.Induction.TwosValues
 
-/-! The quota of the twos signed policy at the white centres (task 72): every white centre retains exactly one input.
+/-! The quota of the twos signed policy at the white centres: every white centre retains exactly one input.
 The twos field is periodic under the lattice `⟨U, V⟩` (the child deck of `2^(k+1)`), so the Laplacian is constant along the
 alias translates; a non-free white class has a native copy (`native_copy_exists`), its candidate guard holds there
 (`native_white_cover`, and the freeness of the class), and the native copy is unique (`native_alias_unique`). -/

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosZeroEven
 
-/-! Checks for task 72 (the even zero line of the twos base, from the one-point odd seed): the axioms are standard. -/
+/-! The axioms are standard. -/
 /--
 info: 'FLatticePaper.Induction.twos_seed_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

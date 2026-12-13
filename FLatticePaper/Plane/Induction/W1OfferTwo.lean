@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.W1OfferOne
 import FLatticePaper.Plane.Induction.W1OddSeedZero
 
-/-! # Task 75 (offers): the second offer at the odd seed, through the reflected even seed
+/-! # The second offer at the odd seed, through the reflected even seed
 
 The second offer is the other sheet at `Y`. Its `F_p`-part is `G(Q₂) − h₀(Q₂)` with `Q₂` the `Z` of the sheet argument, and
 the conjugate reflection `G(c − Q) = G(Q) − t'(Q) + s_C` (with `c = centre`, `s_C = symmetryConstant`) together with the even seed
@@ -41,7 +41,7 @@ theorem conj_symmetry (C : ChildFrame) (D N : ℤ) (hb : C.child.num = D - N) (h
       2 * (D - D ^ 2 - 2 * D * N + N ^ 2) := by ring
   rw [h2, Int.mul_ediv_cancel_left _ two_ne_zero]
 
-/-- **The second offer for `ε = +1`** (task 75): the `C`-sheet at `Y` is `−h₀(z)`, through the reflected even seed. -/
+/-- **The second offer for `ε = +1`**: the `C`-sheet at `Y` is `−h₀(z)`, through the reflected even seed. -/
 theorem offer_two_sheetC_pos {w : Word} (h : ∃ x ∈ w, x ≠ Digit.three)
     (hS : StrongEstimates (conjWord w)) (hε : (frameAt w).eps = 1)
     (hseed : ∀ z : Site, EvenSite z →
@@ -176,7 +176,7 @@ theorem offer_two_sheetC_pos {w : Word} (h : ∃ x ∈ w, x ≠ Digit.three)
   rw [hPJ]
   linear_combination hoff - hH2'
 
-/-- **The second offer for `ε = −1`** (task 75): the `A`-sheet at `Y` is `−h₀(z)`, through the reflected even seed. -/
+/-- **The second offer for `ε = −1`**: the `A`-sheet at `Y` is `−h₀(z)`, through the reflected even seed. -/
 theorem offer_two_sheetA_neg {w : Word} (h : ∃ x ∈ w, x ≠ Digit.three)
     (hS : StrongEstimates (conjWord w)) (hε : (frameAt w).eps = -1)
     (hseed : ∀ z : Site, EvenSite z →

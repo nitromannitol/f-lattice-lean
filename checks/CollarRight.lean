@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CollarRight
 
-/-! Checks for task 72 (hcollar, band (a), the right class): the axioms are as stated. -/
+/-! The axioms are as stated. -/
 /--
 info: 'FLatticePaper.CollarRight.t_bounds_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

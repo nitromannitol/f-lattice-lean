@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.ChainDeck
 import FLatticePaper.Plane.Induction.TransferW1
 import FLatticePaper.Plane.Induction.CollarBand
 
-/-! Task 72 / Q28: the chain monotonicity from the W1 classification, with no joint hypothesis.
+/-! The chain monotonicity from the W1 classification, with no joint hypothesis.
 
 The packet `hpk : frame.Packet F` supplies the Laplacian and price drifts (`ChainDeck`), the strips and the binarity. Each root of a rising
 edge is moved into the closed polygon by a deck translate (`closedPolygon_covers`); `rise_roots_not_SI` applies to the translated rise, and

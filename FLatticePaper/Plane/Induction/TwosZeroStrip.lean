@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.TwosPeriods
 import FLatticePaper.Plane.Induction.TwosStripFacts
 import FLatticePaper.Plane.Induction.W1ZeroStrip
 
-/-! Task 72 / twos base: the zero strip field `zeroStripInterval` of `StrongResidual (2^(k+1))`.
+/-! The zero strip field `zeroStripInterval` of `StrongResidual (2^(k+1))`.
 
 It is not a new computation. The twos packet `twos_packet_standard` (with the twos zero strip `twos_zero_strip` and the harmonic
 strip `twos_harm_strip` on the closed polygon) gives the strips of the standard field, and `zeroStripInterval_of_packet` turns the

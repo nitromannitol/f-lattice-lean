@@ -1,6 +1,6 @@
 import FLatticePaper.Section9.SlopeGrid.ChartRect
 
-/-! # The rectangle induction on words (fl-a 452–465, 523–537, 712–731)
+/-! # The rectangle induction on words (Section 9.5, the proof of Lemma 9.4)
 
 The numbers of `RectData` at a chart word `v δ 3^N = donorWord v one N` (`one` is `δ = 1`), the
 statements that link the child's grid and the pieces to the tiles of earlier words, and the
@@ -47,7 +47,7 @@ def InductionClaim (r : ℕ) (w : Word) : Prop :=
 /-- The induction hypothesis below length `n`, in both charts. -/
 def ClaimBelow (n : ℕ) : Prop := ∀ r u, IsChartWord r u → u.length < n → InductionClaim r u
 
-/-! ### Links between the child, the pieces and the tiles (card B1) -/
+/-! ### Links between the child, the pieces and the tiles -/
 
 /-- The child's grid of `RectData` is the normalized `P` read at `(x + c, y)` minus `d y`. -/
 def ChildLinkP (r : ℕ) (v : Word) (one : Bool) (N : ℕ) : Prop :=
@@ -59,7 +59,7 @@ def ChildLinkP (r : ℕ) (v : Word) (one : Bool) (N : ℕ) : Prop :=
 def ChildLinkH (r : ℕ) (v : Word) (one : Bool) (N : ℕ) : Prop :=
   (rectData r v one N 1).childGrid = chartGrid r (normH r (tileNums r (donorWord v one N)))
 
-/-- `J_*` is the normalized `J` of `v` at the arguments of (args) (fl-a 504–511):
+/-- `J_*` is the normalized `J` of `v` at the arguments of (args) (Section 9.5):
 `(2a - x, y - a)` adding `b x + 2b (y - a) - 1` for `δ = 1`, `(x, y - q)` adding `f x` for
 `δ = 2`; normalized with the sign at `v`. -/
 def ArgsLink (r : ℕ) (v : Word) (one : Bool) (N eps : ℕ) : Prop :=
@@ -70,7 +70,7 @@ def ArgsLink (r : ℕ) (v : Word) (one : Bool) (N eps : ℕ) : Prop :=
     else V j (i - D.q) + D.f * ((r : ℤ) * j)
 
 /-- Horizontal reflection of a standard on its width `μ u` negates the slope and adds
-`μ w y` (fl-a 479–482). -/
+`μ w y` (Section 9.5). -/
 def StdReflect (r : ℕ) (u w μ : ℤ) : Prop :=
   ∀ j i, stdGrid r u (-w) j i = stdGrid r u w (μ * u / r - j) i - μ * w * i
 
@@ -88,13 +88,13 @@ def LinksStatement : Prop :=
     LinksAt 1 w ∧ LinksAt 2 (Tiles.Standard.swapW w) ∧
       ChartTwoLinkP w ∧ ChartTwoLinkQ w ∧ ChartTwoLinkH w ∧ ChartTwoLinkJ w
 
-/-- The numbers of every nonbase chart word satisfy `RectData.Valid` (card B-W). At the chart-two
+/-- The numbers of every nonbase chart word satisfy `RectData.Valid`. At the chart-two
 words `2^(k+1)` (base, `g = 0`, `N = 0`) the field `g_zero` fails. -/
 def ValidStatement : Prop :=
   ∀ r v one N, IsChartWord r (donorWord v one N) → ¬ Tiles.Standard.IsBase (donorWord v one N) →
     ∀ eps ≤ 1, (rectData r v one N eps).Valid
 
-/-! ### The base words (fl-a 523–537) -/
+/-! ### The base words (Section 9.5) -/
 
 /-- The rows (bases) at the physical base word `3^k`: `n = 1`, `m = d + 1` of the child. -/
 def BaseRows (k : ℕ) : Prop :=
@@ -119,12 +119,12 @@ def BaseStatement : Prop :=
 
 /-! ### The induction step -/
 
-/-- The overlap clause from the induction hypothesis at `v` (fl-a 562–586). -/
+/-- The overlap clause from the induction hypothesis at `v` (the proof of Lemma 9.4). -/
 def OverlapStatement : Prop :=
   ∀ r v one N, IsChartWord r (donorWord v one N) → ¬ Tiles.Standard.IsBase (donorWord v one N) →
     ClaimBelow (v.length + 1) → ∀ eps ≤ 1, (rectData r v one N eps).OverlapAffine
 
-/-- `C ≥ 3` on every piece from the induction hypothesis (fl-a 712–731). -/
+/-- `C ≥ 3` on every piece from the induction hypothesis (the proof of Lemma 9.4). -/
 def PieceMixedStatement : Prop :=
   ∀ r v one N, IsChartWord r (donorWord v one N) → ¬ Tiles.Standard.IsBase (donorWord v one N) →
     ClaimBelow (donorWord v one N).length →
@@ -137,7 +137,7 @@ def ChartMixedStatement : Prop :=
     ChildMixedAt 2 (Tiles.Standard.swapW w) →
       ChartMixedAt 1 w ∧ ChartMixedAt 2 (Tiles.Standard.swapW w)
 
-/-- **The rectangle induction** (Lemma "Rectangle rule"): at every physical word and its turn,
+/-- **The rectangle induction** (Lemma 9.4): at every physical word and its turn,
 the rectangle rule and `C ≥ 3` for the four tiles. -/
 def RectangleInduction : Prop :=
   ∀ w, IsChartWord 1 w → InductionClaim 1 w ∧ InductionClaim 2 (Tiles.Standard.swapW w)

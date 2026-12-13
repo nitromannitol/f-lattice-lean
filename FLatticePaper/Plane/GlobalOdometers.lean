@@ -16,7 +16,8 @@ import FLatticePaper.Plane.HarmonicConstant
 import FLatticePaper.Plane.Induction.AlternateFacts
 import FLatticePaper.Plane.BaseAlternate
 
-/-! `lemma:global_odometers` for the standard odometers (global_recurrence.tex 56-101), for every birth parity.
+/-! The extension of the standard tile odometers to the plane, with the growth and periodicity of Theorem 9.10
+(`theorem:global_extension`) of the paper, for every birth parity.
 
 For a birth `(w, p)` of a reduced `0 < n/d < 1`, the standard tile odometer is the plane field `planeTarget w p`: the even
 standard field `standardField w`, or the quarter turn `quarterTurnField (standardField (swapW w))` at odd births.
@@ -311,9 +312,9 @@ theorem facts_odd {w : Word} {fr : Fraction} (hfr : (frameAt (swapW w)).child = 
   rw [quarterTurnField_eq]
   exact growth_of_affine_remainder hgr harmonicGrid _ _ _ (growth_identity hodd hT)
 
-/-! ### `lemma:global_odometers` -/
+/-! ### The extension to the plane -/
 
-/-- `lemma:global_odometers` at a birth `(w, p)` of `fraction = n/d`, with the remaining inputs named in the signature.
+/-- The extension of the standard tile odometer to the plane (Theorem 9.10) at a birth `(w, p)` of `fraction = n/d`, with the remaining inputs named in the signature.
 
 Open local inputs (the headline's, at the proper words that are not powers of two): `hstar`, `hsheet`, `harc`, `hodd`,
 `hbulk`. Standard tile facts for every word: `bdOdd`, `bdEven`, `simpleOdd`, `simpleEven`. Identification of the finite

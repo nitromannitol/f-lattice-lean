@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.Sheets
 import FLatticePaper.Plane.Induction.Periodization
 import FLatticePaper.Construction.NearOneBaseCases
 
-/-! # The periods of the twos sheet minimum, and the identification with the physical near-one field (task 39)
+/-! # The periods of the twos sheet minimum, and the identification with the physical near-one field
 
 * `periods_combine`: a field with generator periods has the period increment at every `combine i j`.
 * `rotate_tile_identity`: the physical near-one field `rotateLadderField d S` takes the TeX value at the point `x`

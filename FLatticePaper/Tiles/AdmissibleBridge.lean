@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.AdmissibleForms
 import FLatticePaper.Tiles.BinaryWords
 
-/-! Task 51, admissibility, part 3: the bridge between the register recursion `bottomFrom` and the binary
+/-! The bridge between the register recursion `bottomFrom` and the binary
 quadruples `quadAt` (BinaryWords.lean), through the augmented token morphism `muOf A B`. -/
 
 namespace FLatticePaper.Tiles
