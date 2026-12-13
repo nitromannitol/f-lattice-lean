@@ -5,6 +5,7 @@ import FLatticePaper.TraceHeadline
 import FLatticePaper.MainTheorems
 import FLatticePaper.Plane.GlobalOdometersAll
 import FLatticePaper.OdometersInputs
+import FLatticePaper.Section9.OdometersFinal
 
 /-! The axiom report of the headline declarations. CI compiles this file with `lake env lean` and requires the three standard
 axioms `propext`, `Classical.choice` and `Quot.sound` (and no `sorryAx`) for each report. -/
@@ -17,3 +18,5 @@ axioms `propext`, `Classical.choice` and `Quot.sound` (and no `sorryAx`) for eac
 #print axioms FLatticePaper.circlePacking_of_odometersTheorem
 #print axioms FLatticePaper.GlobalOdometers.global_odometers_all
 #print axioms FLatticePaper.OdometersInputs.odometersTheorem_of_inputs
+#print axioms FLatticePaper.Section9.odometersTheorem
+#print axioms FLatticePaper.Section9.wordTarget_all
