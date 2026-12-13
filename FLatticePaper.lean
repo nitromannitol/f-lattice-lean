@@ -256,6 +256,7 @@ import FLatticePaper.Tiles.WordFacts3
 import FLatticePaper.Tiles.SuccessorProof
 import FLatticePaper.Tiles.RowConvexCrossing
 import FLatticePaper.MainTheorems
+import FLatticePaper.Theorems
 import FLatticePaper.Plane.Induction.SignedPolicy
 import FLatticePaper.Plane.Induction.I3Local
 import FLatticePaper.Plane.Induction.I3Unit
