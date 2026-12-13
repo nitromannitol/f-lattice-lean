@@ -8,8 +8,8 @@ The odometer theorem, Theorem 1.3, is the Lean theorem `FLatticePaper.Section9.o
 
 | Statement | Line | Lean | Note |
 | --- | --- | --- | --- |
-| Theorem 1.1 `theorem:circle_packing` | [90](paper/farey_recursion.tex#L90) | `MainTheorems.circlePacking_of_odometersTheorem` | Stated with `OdometersTheorem` as a hypothesis, which `Section9.OdometersFinal.odometersTheorem` proves. |
-| Theorem 1.2 `theorem:hyperbola` | [122](paper/farey_recursion.tex#L122) | `MainTheorems.hyperbola_of_odometersTheorem` | Stated with `OdometersTheorem` as a hypothesis, which `Section9.OdometersFinal.odometersTheorem` proves. |
+| Theorem 1.1 `theorem:circle_packing` | [90](paper/farey_recursion.tex#L90) | `Theorems.circlePackingTheorem`, which is `MainTheorems.circlePacking_of_odometersTheorem` applied to `Section9.OdometersFinal.odometersTheorem` | |
+| Theorem 1.2 `theorem:hyperbola` | [122](paper/farey_recursion.tex#L122) | `Theorems.hyperbolaTheorem`, which is `MainTheorems.hyperbola_of_odometersTheorem` applied to `Section9.OdometersFinal.odometersTheorem` | |
 | Theorem 1.3 `theorem:odometers` | [176](paper/farey_recursion.tex#L176) | `Section9.OdometersFinal.odometersTheorem`; the statement is `Plane.OdometersStatement.OdometersTheorem` and `Plane.OdometerTheorem.OdometersTheoremAt` | The two odometers are also distinct and their difference is not an integer affine function. |
 
 The basic objects of Section 1 are in [Graph.lean](FLatticePaper/Graph.lean): `Site`, `Field`, `laplacian`, `Superharmonic` and the in-neighbors of a site. `Plane.OdometerTheorem.IsOdometer` and `Plane.OdometerTheorem.SatisfiesPeriodicity` state the definition of an odometer and the periodicity condition (9).

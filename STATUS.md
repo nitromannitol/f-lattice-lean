@@ -1,12 +1,15 @@
 # Status
 
-The odometer theorem of the paper, Theorem 1.3, is proved in Lean with no hypotheses:
+The main theorems of the paper are proved in Lean with no hypotheses:
 
-```lean
-theorem FLatticePaper.Section9.odometersTheorem : OdometersTheorem
-```
+| Paper | Lean |
+| --- | --- |
+| Theorem 1.1 (circle packing) | [`FLatticePaper.circlePackingTheorem`](FLatticePaper/Theorems.lean) |
+| Theorem 1.2 (hyperbola) | [`FLatticePaper.hyperbolaTheorem`](FLatticePaper/Theorems.lean) |
+| Theorem 1.3 (odometers) | [`FLatticePaper.Section9.odometersTheorem`](FLatticePaper/Section9/OdometersFinal.lean) |
+| Theorem 9.10 (extension to the plane) | [`FLatticePaper.Section9.wordTarget_all`](FLatticePaper/Section9/OdometersFinal.lean) |
 
-It is in [Section9/OdometersFinal.lean](FLatticePaper/Section9/OdometersFinal.lean). The hyperbola theorem (Theorem 1.2) and the circle packing theorem (Theorem 1.1) are [`hyperbola_of_odometersTheorem`](FLatticePaper/MainTheorems.lean) and [`circlePacking_of_odometersTheorem`](FLatticePaper/MainTheorems.lean). Both take `OdometersTheorem` as a hypothesis, so with `Section9.odometersTheorem` they hold with no hypotheses.
+Theorems 1.1 and 1.2 are [`circlePacking_of_odometersTheorem`](FLatticePaper/MainTheorems.lean) and [`hyperbola_of_odometersTheorem`](FLatticePaper/MainTheorems.lean), which take `OdometersTheorem` as a hypothesis, applied to `Section9.odometersTheorem`.
 
 The statements follow the final edition of the paper in [paper/](paper/README.md). [SOURCE-MAP.md](SOURCE-MAP.md) lists the Lean declarations for each numbered statement.
 
@@ -28,6 +31,8 @@ Lean uses a few names that the paper does not. The coordinate systems r = 1 and 
 ## Other declarations
 
 Some files state the odometer theorem or parts of it from named hypotheses: `FLatticePaper/*Headline.lean`, [OdometersInputs.lean](FLatticePaper/OdometersInputs.lean), [Plane/GlobalOdometersAll.lean](FLatticePaper/Plane/GlobalOdometersAll.lean) and the theorems `odometersTheorem_of_*` in [MainTheorems.lean](FLatticePaper/MainTheorems.lean). The proof of `Section9.odometersTheorem` does not import them.
+
+The root module [FLatticePaper.lean](FLatticePaper.lean) builds 3,016 modules. The four theorems above need 1,502 of them: the modules imported, directly or not, by [Section9/OdometersFinal.lean](FLatticePaper/Section9/OdometersFinal.lean) and [Plane/HyperbolaBoundary.lean](FLatticePaper/Plane/HyperbolaBoundary.lean). Their proofs use no declaration of the other 1,514 modules. These are the files with named hypotheses above, the modules imported by [MainTheorems.lean](FLatticePaper/MainTheorems.lean) for its theorems `odometersTheorem_of_*` and the modules imported by those (867 in [Plane/Induction/](FLatticePaper/Plane/Induction), 587 in [Tiles/](FLatticePaper/Tiles), 37 in [Construction/](FLatticePaper/Construction), 9 elsewhere in [Plane/](FLatticePaper/Plane)), and `Farey.RationalBirth`, `Farey.SlopeDensity` (Lemma 3.2), `Section9.AltWidth` and `Section9.AltWidthBase`. They are kept, and CI builds them.
 
 The folder [GeneralK/](FLatticePaper/GeneralK) concerns the lattices F^(k) of Section 1.3, which are not part of the theorems of the paper. Its main result is [`growthSet_eq_closure_columnCones`](FLatticePaper/GeneralK/MatrixClassification.lean).
 

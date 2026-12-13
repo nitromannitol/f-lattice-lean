@@ -14,25 +14,23 @@ The F-lattice is a periodic subgraph of the square lattice with oriented edges. 
 
 | Paper | Lean | File |
 | --- | --- | --- |
+| Theorem 1.1 (circle packing) | `FLatticePaper.circlePackingTheorem` | [Theorems.lean](FLatticePaper/Theorems.lean) |
+| Theorem 1.2 (hyperbola) | `FLatticePaper.hyperbolaTheorem` | [Theorems.lean](FLatticePaper/Theorems.lean) |
 | Theorem 1.3 (odometers) | `FLatticePaper.Section9.odometersTheorem : OdometersTheorem` | [Section9/OdometersFinal.lean](FLatticePaper/Section9/OdometersFinal.lean) |
-| Theorem 1.2 (hyperbola) | `FLatticePaper.hyperbola_of_odometersTheorem` | [MainTheorems.lean](FLatticePaper/MainTheorems.lean) |
-| Theorem 1.1 (circle packing) | `FLatticePaper.circlePacking_of_odometersTheorem` | [MainTheorems.lean](FLatticePaper/MainTheorems.lean) |
+| Theorem 9.10 (extension to the plane) | `FLatticePaper.Section9.wordTarget_all` | [Section9/OdometersFinal.lean](FLatticePaper/Section9/OdometersFinal.lean) |
+
+All four have no hypotheses.
 
 `OdometersTheorem` is defined in [Plane/OdometersStatement.lean](FLatticePaper/Plane/OdometersStatement.lean) and [Plane/OdometerTheorem.lean](FLatticePaper/Plane/OdometerTheorem.lean). For every reduced fraction `0 < n/d < 1` it gives two functions on `ℤ²`, both integer superharmonic and recurrent with quadratic growth `M(n,d)`, both satisfying the periodicity condition (9) of the paper, and whose difference is not an integer affine function.
 
-Theorems 1.1 and 1.2 are stated with `OdometersTheorem` as a hypothesis. Applied to `Section9.odometersTheorem` they hold with no hypotheses, for example
-
-```lean
-example (t : ℝ) (ht : 0 ≤ t) (hu : t ≤ 1) :=
-  FLatticePaper.hyperbola_of_odometersTheorem FLatticePaper.Section9.odometersTheorem t ht hu
-```
+`circlePackingTheorem` and `hyperbolaTheorem` apply `circlePacking_of_odometersTheorem` and `hyperbola_of_odometersTheorem` ([MainTheorems.lean](FLatticePaper/MainTheorems.lean)), which take `OdometersTheorem` as a hypothesis, to `Section9.odometersTheorem`.
 
 [SOURCE-MAP.md](SOURCE-MAP.md) lists the Lean declarations for each numbered statement of the paper, and [STATUS.md](STATUS.md) describes how the proof is organized.
 
 ## Checking the proofs
 
 - **No `sorry`.** The library `FLatticePaper` has none.
-- **Axioms.** CI prints the axioms of the declarations listed in [checks/HeadlineAxiomReport.lean](checks/HeadlineAxiomReport.lean) and checks with [tools/check_axioms.py](tools/check_axioms.py) that they are only `propext`, `Classical.choice` and `Quot.sound`. To print the axioms of the main theorem, run
+- **Axioms.** CI prints the axioms of the declarations listed in [checks/HeadlineAxiomReport.lean](checks/HeadlineAxiomReport.lean) and checks with [tools/check_axioms.py](tools/check_axioms.py) that they are only `propext`, `Classical.choice` and `Quot.sound`. The list includes the four theorems above. To print the axioms of the main theorem by hand, run
 
   ```sh
   printf 'import FLatticePaper\n#print axioms FLatticePaper.Section9.odometersTheorem\n' | lake env lean --stdin
