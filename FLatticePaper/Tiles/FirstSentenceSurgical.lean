@@ -106,7 +106,7 @@ theorem PTFamily.translate_within (F : PTFamily) (s : GInt) (h : WithinCommon F)
     ((PTFamily.mem_translate_dom F s j hj x).1 hxj)
 
 /-- The tile type of a zero-one string of orientation `o` at position `k` of the letter sequence `ℓ`: the enlarged tile
-after `qq` in a horizontal string (lines 1294-1301 of `paper/farey_recursion.tex`, every horizontal string), the letter's
+after `qq` in a horizontal string (lines 1295-1302 of `paper/farey_recursion.tex`, every horizontal string), the letter's
 tile in a vertical one. -/
 def zoTileAt : Orientation → (ℕ → Letter) → ℕ → ZTile
   | .horizontal, ℓ, k => hTileAt ℓ k

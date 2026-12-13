@@ -10,7 +10,7 @@ respecting `B_w` and `{o_i^-}` respecting the reversed string `B^r_{rev w}` with
 
 Choices made here, each taken from the text:
 * the zero-one strings have no doubled tiles (the zero and one tiles only; the vertical strings exclude doubled tiles,
-  line 1351 of `paper/farey_recursion.tex`, and the zero-one strings of `lemma:stacked_zero_one_string` are the letter
+  line 1352 of `paper/farey_recursion.tex`, and the zero-one strings of `lemma:stacked_zero_one_string` are the letter
   strings `B_w`);
 * the positions of `B_w` are the zero-one positions `posF` (eq:zero-one-bs), and the reversed string has the
   reversed positions `posF _ true`;

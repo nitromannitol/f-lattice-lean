@@ -11,7 +11,7 @@ of d = 3 (see `checks/PseudoSquareSites.lean`). The conventions below are the on
 definition. Each is documented where it is used. -/
 
 /-- The vertices of a horizontal zero-one tile type relative to its corner (Section 5.4): `T_{0/1}` is
-`{0, i, 2i, 1, 1+i, 1+2i}`, `T_{1/1}` is `{0, i, 1, 1+i}`, and `T^d_{1/1} = T_{1/1} ∪ {i-1, 1-i}` (line 1299 of
+`{0, i, 2i, 1, 1+i, 1+2i}`, `T_{1/1}` is `{0, i, 1, 1+i}`, and `T^d_{1/1} = T_{1/1} ∪ {i-1, 1-i}` (line 1300 of
 `paper/farey_recursion.tex`). -/
 def tileShape : ZTile → List GInt
   | .zero => [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)]
@@ -51,15 +51,15 @@ def letterZTile : Letter → ZTile
   | .p => .zero
   | .q => .one
 
-/-- The horizontal zero-one string `B_w` with its tile types and positions. Doubling is the rule of line 1299 of
+/-- The horizontal zero-one string `B_w` with its tile types and positions. Doubling is the rule of line 1300 of
 `paper/farey_recursion.tex`; the first tile is at the given corner. Convention: the first letter of `w` is `q` (a
-horizontal string begins with `T_{1/1}`, line 1283 of `paper/farey_recursion.tex`). -/
+horizontal string begins with `T_{1/1}`, line 1284 of `paper/farey_recursion.tex`). -/
 def hStringAt (w : BinaryWord) (c : GInt) : List (ZTile × GInt) :=
   (tileSeq w).zip (List.scanl (· + ·) c (w.tail.map hOffset))
 
 /-- The reversed horizontal string `B^r_u` with its positions. The enlargement applies in the letter order of `u` (the
 second `T_{1/1}` of every consecutive `q q` of `u` is `T^d_{1/1}`, Section 5.4), so the tiles are `tileSeq u`,
-as for `hStringAt`. The first letter of `u` is `p` for a reversed horizontal string (`T_{0/1}`, line 1283 of
+as for `hStringAt`. The first letter of `u` is `p` for a reversed horizontal string (`T_{0/1}`, line 1284 of
 `paper/farey_recursion.tex`). -/
 def hRevStringAt (u : BinaryWord) (c : GInt) : List (ZTile × GInt) :=
   (tileSeq u).zip
@@ -72,12 +72,12 @@ theorem tileSeqAux_none_eq (w : BinaryWord) : tileSeqAux none w = tileSeqAux (so
   | nil => rfl
   | cons x xs => cases x <;> rfl
 
-/-- The vertical zero-one string `B_w` (no doubling; the first letter of `w` is `p`, line 1351 of
+/-- The vertical zero-one string `B_w` (no doubling; the first letter of `w` is `p`, line 1352 of
 `paper/farey_recursion.tex`). -/
 def vStringAt (w : BinaryWord) (c : GInt) : List (ZTile × GInt) :=
   (w.map letterZTile).zip (List.scanl (· + ·) c (w.tail.map vOffset))
 
-/-- The reversed vertical string `B^r_u` (the first letter of `u` is `q`, line 1351 of `paper/farey_recursion.tex`). -/
+/-- The reversed vertical string `B^r_u` (the first letter of `u` is `q`, line 1352 of `paper/farey_recursion.tex`). -/
 def vRevStringAt (u : BinaryWord) (c : GInt) : List (ZTile × GInt) :=
   (u.map letterZTile).zip
     (List.scanl (· + ·) c ((u.zip u.tail).map fun ab => vRevOffset ab.1 ab.2))

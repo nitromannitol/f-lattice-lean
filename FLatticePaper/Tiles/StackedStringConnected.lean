@@ -11,7 +11,7 @@ Reading. A finite set `S` of cells (a cell is its lower-left corner) is simply c
 Stacked string. For a word `w` the site set of its stacked string is the union of the placed tiles of `B_w` (letters `w`,
 offsets `stringPositions o false w`) and of `B^r_{rev w}` (letters `w.reverse`, offsets `stringPositions o true w.reverse`,
 translated by `c(T_1^+) - c(T_1^-)`). Horizontal strings use the enlarged one-tile `T^d_{1/1}` after a one-tile
-(paper line 1299), vertical strings none (paper line 1351).
+(paper line 1300), vertical strings none (paper line 1352).
 
 Method. Two one-dimensional conditions suffice: `RowConvex S` (every row meets `S` in an interval) gives holes-freeness,
 and with `RowsLinked S` (consecutive rows share a column) it gives 4-connectivity. Both are decidable and are checked by
@@ -23,7 +23,7 @@ open Relation
 
 /-! ### The site set of a stacked zero-one string -/
 
-/-- The enlarged one-tile `T^d_{1/1} = T_{1/1} ∪ {i - 1, 1 - i}` (paper line 1299). -/
+/-- The enlarged one-tile `T^d_{1/1} = T_{1/1} ∪ {i - 1, 1 - i}` (paper line 1300). -/
 def oneTileEnlargedSites : List Site := oneTileSites ++ [((-1 : ℤ), (1 : ℤ)), ((1 : ℤ), (-1 : ℤ))]
 
 /-- The sites of a tile: `T_{0/1}` for `p`; for `q` the one-tile, enlarged when its flag is set. -/

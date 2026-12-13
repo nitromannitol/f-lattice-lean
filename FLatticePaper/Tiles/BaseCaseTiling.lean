@@ -151,7 +151,7 @@ theorem mem_stairVertices (d : ℤ) (hd : 3 ≤ d) (x : GInt) :
     · exact ⟨(x.1, x.2 - 1), (mem_stairCells d (by omega) _).2 h, (mem_cellCorners_iff _ x).2 (by omega)⟩
     · exact ⟨(x.1 - 1, x.2 - 1), (mem_stairCells d (by omega) _).2 h, (mem_cellCorners_iff _ x).2 (by omega)⟩
 
-/-- The lower-left vertex of the reciprocal staircase cell tile is `(0,0)` (line 1101 of
+/-- The lower-left vertex of the reciprocal staircase cell tile is `(0,0)` (line 1102 of
 `paper/farey_recursion.tex`). -/
 theorem stairCells_lowerLeft (d : ℤ) (hd : 3 ≤ d) : IsLowerLeft (stairCells d) (0, 0) := by
   unfold IsLowerLeft

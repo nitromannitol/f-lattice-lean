@@ -27,7 +27,7 @@ def zTileLetter : ZTile → Letter
   | .oneD => .q
 
 /-- The base odometer of a tile type: the zero-odometer, the one-odometer, and the enlarged one-odometer on the enlarged one
-tile, which equals the one-odometer on `T_{1/1}`, with value `-2` at `i - 1` and `0` at `1 - i` (line 1558). -/
+tile, which equals the one-odometer on `T_{1/1}`, with value `-2` at `i - 1` and `0` at `1 - i` (line 1559). -/
 def zTileOdo : ZTile → Site → ℤ
   | .zero => zeroOdometer
   | .one => oneOdometer

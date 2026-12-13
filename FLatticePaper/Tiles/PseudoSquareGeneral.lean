@@ -15,7 +15,7 @@ unit steps and sum to zero around every closed walk of the overlap graph. The st
 * that `w_h` and `w_v` are almost palindromes: the hypothesis of the Moreover of `lemma:stacked_zero_one_string`, which the
   proof applies and the statement of the lemma does not include;
 * three named inputs that the text asserts in the proof of `lemma:almost_square_tiling` without a proof for a general tile:
-  `NoFirstCrossing` (line 934), `NoFarAdjacency` (line 823), and the site-level corner facts `SiteContacts` (line 932, the
+  `NoFirstCrossing` (line 935), `NoFarAdjacency` (line 824), and the site-level corner facts `SiteContacts` (line 933, the
   unit gap to the diagonal neighbour, for every translate other than `T ± v_1` and `T ± v_2`). -/
 
 namespace FLatticePaper.Tiles.PseudoSquareGeneral
@@ -26,7 +26,7 @@ open FLatticePaper.Tiles.SurgicalWeak (RespectsAnchored)
 open FLatticePaper.Tiles.StandardClause (cellTileOf)
 open FLatticePaper.Tiles.Standard (HasCornerCell)
 
-/-- **The site-level corner facts** (line 932, for every translate): no site of `T` lies in a translate `T + k v_1 + k' v_2`
+/-- **The site-level corner facts** (line 933, for every translate): no site of `T` lies in a translate `T + k v_1 + k' v_2`
 with `|k| ≥ 2` or `|k'| ≥ 2`, nor in a diagonal translate `T ± (v_1 + v_2)`, `T ± (v_1 - v_2)`. -/
 def SiteContacts (T : Finset GInt) (v1 v2 : GInt) : Prop :=
   (∀ k k' : ℤ, (2 ≤ |k| ∨ 2 ≤ |k'|) → ∀ z ∈ T, z - (k * v1.1 + k' * v2.1, k * v1.2 + k' * v2.2) ∉ T) ∧

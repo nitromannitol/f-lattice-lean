@@ -377,7 +377,7 @@ theorem swap_e45 (D : JointData) (hS : D.S = paperS) (f : Word → JSlice) (w u1
       · exact SwapContainMain.contain_e45_of v hb hph U1 U2 hT1 hT2 hU1 hU2 h1 h2
       · exact SwapContainMain.contain_e45_ef v hb hph U1 U2 hT1 hT2 hU1 hU2 h1 h2
 
-/-- **`SwapContainInput`** (proof of `lemma:tile-odometer-existence`, line 4558 of `paper/farey_recursion.tex`): the
+/-- **`SwapContainInput`** (proof of `lemma:tile-odometer-existence`, line 4606 of `paper/farey_recursion.tex`): the
 overlap of a meeting swapped pair of copies of one parent lies in one copy of the decomposition of the register, placed
 at the same point with the same affine factor in the two frames. -/
 theorem swapContain_paper (D : JointData) : GlueFull.SwapContainInput D := by

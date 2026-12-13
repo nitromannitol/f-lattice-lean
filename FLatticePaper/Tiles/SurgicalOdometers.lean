@@ -6,8 +6,8 @@ A partial odometer is a function `h : T → ℤ` on a point set `T` (`dom`), wit
 the square terms over the unit squares contained in `T` (Section 5.2, the definition of a partial odometer; the slope
 is `ZeroOneOdometers.slopeOf`). The offsets `a_{n/d,1} = 0`, `a_{n/d,2} = (n, −d)` (the printed `a = M(n,d) v`,
 eq:affine_terms) are integer vectors. Two partial odometers are translations (`IsTranslationOf`) and respect the tile
-translations (`RespectTileTranslations`, line 3465 of `paper/farey_recursion.tex`), and two weak odometers are lattice
-adjacent (`LatticeAdjacent`, line 3503 of `paper/farey_recursion.tex`). Everything here is data; the existence and the
+translations (`RespectTileTranslations`, line 3466 of `paper/farey_recursion.tex`), and two weak odometers are lattice
+adjacent (`LatticeAdjacent`, line 3504 of `paper/farey_recursion.tex`). Everything here is data; the existence and the
 properties of weak standard odometers are not in this file. -/
 
 namespace FLatticePaper.Tiles
@@ -33,14 +33,14 @@ def IsTranslationOf (o₁ o₂ : PartialOdometer) (v a : ℤ × ℤ) (b : ℤ) :
   o₁.dom = o₂.dom.image (· + v) ∧
     ∀ x ∈ o₁.dom, o₁.val x = o₂.val (x - v) + (a.1 * x.1 + a.2 * x.2) + b
 
-/-- Two partial odometers `o(n/d)` and `o(n'/d')` respect the tile translations for `i` (line 3465 of
+/-- Two partial odometers `o(n/d)` and `o(n'/d')` respect the tile translations for `i` (line 3466 of
 `paper/farey_recursion.tex`): the slope of `o(n'/d')` minus the slope of `o(n/d)` is `a_{n/d,i}`, and the domains are
 the tiles `T(n/d)` and `T(n'/d')`. -/
 def RespectTileTranslations (n d : ℤ) (i : Bool) (T T' : Finset Site) (o o' : PartialOdometer) : Prop :=
   o.dom = T ∧ o'.dom = T' ∧
     o'.slope - o.slope = (((offsetA n d i).1 : ℚ), ((offsetA n d i).2 : ℚ))
 
-/-- Lattice adjacency of two weak odometers (line 3503 of `paper/farey_recursion.tex`): the lower-left vertices differ
+/-- Lattice adjacency of two weak odometers (line 3504 of `paper/farey_recursion.tex`): the lower-left vertices differ
 by `v_{n/d,i}` and the slopes differ by `a_{n/d,i}`. -/
 def LatticeAdjacent (n d : ℤ) (i : Bool) (c c' : Site) (vi : Site) (o o' : PartialOdometer) : Prop :=
   c - c' = vi ∧ o.slope - o'.slope = (((offsetA n d i).1 : ℚ), ((offsetA n d i).2 : ℚ))

@@ -319,7 +319,7 @@ def evenLInitOff (w : Word) (plus : Bool) : Site :=
 def evenLInitAff (w : Word) (plus : Bool) : Site :=
   if plus then q0Aff w .p1DPlus else q0Aff w .p1DMinus + aP2 w
 
-/-- The enlarged one-odometer `o^d_{1/1}` on `T^d_{1/1}` (line 1556 of `paper/farey_recursion.tex`). -/
+/-- The enlarged one-odometer `o^d_{1/1}` on `T^d_{1/1}` (line 1557 of `paper/farey_recursion.tex`). -/
 def enlOdo : PartialOdometer := ⟨(tileShape ZTile.oneD).toFinset, zTileOdo ZTile.oneD⟩
 
 /-- The pieces of the odd L-corrected odometer `o^{L,±}_{p_0}` of the odd child of `w = w_1 s 2^k` (`pre = w_1 s`, `p_2, q_2` the

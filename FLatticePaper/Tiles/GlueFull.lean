@@ -1101,7 +1101,7 @@ theorem glueFullInput_of (D : JointData) (hS : D.S = paperS) (hsl : WeakStepAsse
 
 At a child that is not corrected, a swapped pair of copies `i`, `j` of one register that meet do so in one copy `G` of
 the grandparent tile, which lies in the decomposition of the register in both frames, with the same affine factor (text,
-Case 1, line 4558 of `paper/farey_recursion.tex`; numerically, the sub-copies are odd `(0,1) → (1,0)`, `(2,5) → (3,0)`,
+Case 1, line 4606 of `paper/farey_recursion.tex`; numerically, the sub-copies are odd `(0,1) → (1,0)`, `(2,5) → (3,0)`,
 `(3,4) → (3,0)`, even `(1,2) → (4,3)` or `(5,2)`, `(4,5) → (5,4)`; never an L-correction entry). -/
 
 /-- The swap data of the entries `i`, `j` of `ps` through the decomposition `dec` of their register: when the two copies meet,
@@ -1121,7 +1121,7 @@ abbrev decO (D : JointData) (f : Word → JSlice) (u : Word) : List Piece :=
 abbrev decE (D : JointData) (f : Word → JSlice) (u : Word) : List Piece :=
   tileEvenPieces D.S (fun v => (below f u v).tOdd) (fun v => (below f u v).tEven) (fun v => (below f u v).lOdd) u
 
-/-- **Case 1, the overlap of a swapped pair** (text, lines 4546-4562 of `paper/farey_recursion.tex`, geometric part), at
+/-- **Case 1, the overlap of a swapped pair** (text, lines 4594-4610 of `paper/farey_recursion.tex`, geometric part), at
 a register word that is not a base word: the overlap of the two copies is the copy `G` of the grandparent tile
 (`SwapData`). Stated, not proved. -/
 def SwapContainInput (D : JointData) : Prop :=
@@ -1134,7 +1134,7 @@ def SwapContainInput (D : JointData) : Prop :=
       (¬ IsBase u1 → SwapData (evenFull f w) 0 3 (decO D f u1) ∧ SwapData (evenFull f w) 1 2 (decO D f u1)) ∧
       (¬ IsBase u2 → SwapData (evenFull f w) 4 5 (decE D f u2)))
 
-/-- **Case 1, the base cases** (text, lines 4564-4570): at a register word that is a base word, the swapped pairs are compatible.
+/-- **Case 1, the base cases** (text, lines 4612-4618): at a register word that is a base word, the swapped pairs are compatible.
 Stated, not proved. -/
 def SwapBaseInput (D : JointData) : Prop :=
   D.S = paperS → ∀ (f : Word → JSlice) (w u1 u2 : Word), GoodBelow D f w.length → ¬ IsBase w →
@@ -1146,7 +1146,7 @@ def SwapBaseInput (D : JointData) : Prop :=
       (IsBase u1 → PairCompat (evenFull f w) 0 3 ∧ PairCompat (evenFull f w) 1 2) ∧
       (IsBase u2 → PairCompat (evenFull f w) 4 5))
 
-/-- **Case 1, the non-swapped pairs** (text, lines 4527-4544): the disjointness half of `SameParentInput`. Stated, not proved
+/-- **Case 1, the non-swapped pairs** (text, lines 4575-4592): the disjointness half of `SameParentInput`. Stated, not proved
 here (see `SameParentStd.stdOdd_same_disjoint`, `stdEven_same_disjoint`). -/
 def SameDisjointInput (D : JointData) : Prop :=
   D.S = paperS → ∀ (f : Word → JSlice) (w : Word), GoodBelow D f w.length → ¬ IsBase w →

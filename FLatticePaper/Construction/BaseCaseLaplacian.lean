@@ -20,7 +20,7 @@ open Farey
 set_option maxHeartbeats 400000 in
 set_option maxHeartbeats 400000 in
 set_option maxHeartbeats 400000 in
-/-- `∂⁻T`, the sites of `T` with a lattice neighbour outside `T` (line 2330 of `paper/farey_recursion.tex`). -/
+/-- `∂⁻T`, the sites of `T` with a lattice neighbour outside `T` (line 2331 of `paper/farey_recursion.tex`). -/
 def innerBoundary (T : Set Site) : Set Site :=
   {x | x ∈ T ∧ ((x.1 + 1, x.2) ∉ T ∨ (x.1 - 1, x.2) ∉ T ∨ (x.1, x.2 + 1) ∉ T ∨ (x.1, x.2 - 1) ∉ T)}
 

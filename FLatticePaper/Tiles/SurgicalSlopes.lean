@@ -7,7 +7,7 @@ import Mathlib.Tactic.NormNum
 `ZeroOneOdometers.slopeDiff` is the table used by the earlier proofs (`respectsB`, `deltaOf`). On horizontal strings it is the
 table of a *reversed* horizontal string: `(p,q) ↦ -1/2`, `(q,p) ↦ 1/2`. The paper (eq:zero-one-odometer_slopes-horizontal)
 gives the forward horizontal table `pq ↦ 1/2`, `qp ↦ -1/2`, and says the signs of `pq` and `qp` are exchanged for a reversed
-horizontal string (line 1582 of `paper/farey_recursion.tex`). The vertical tables agree.
+horizontal string (line 1583 of `paper/farey_recursion.tex`). The vertical tables agree.
 
 `surgicalSlopeDiff` is the paper's table. The old table is not changed. -/
 

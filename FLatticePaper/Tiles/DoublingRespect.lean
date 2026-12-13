@@ -6,7 +6,7 @@ import FLatticePaper.Tiles.SiteStrings
 
 The text: `d(o)^±_{n/d} = o_{n/d} ∪ o*_{n/d}` with `o*` on the partial tile `T^{h±/v±} + v_{n/d}`, and "after being
 restricted to the relevant zero-one boundary strings, `o*` and `o` respect the tile translations"
-(`def:standard_odometer_doubling`). Respect of the tile translations (line 3465 of `paper/farey_recursion.tex`): the
+(`def:standard_odometer_doubling`). Respect of the tile translations (line 3466 of `paper/farey_recursion.tex`): the
 slope of the second odometer minus the slope of the first is `a_{n/d,i}`.
 
 Here the relevant string is the side string of the partial tile: `T^{h±/v±}` coincides with `T` on one side `s`
@@ -33,11 +33,11 @@ def regWords (b : Bool) : Option Word → BinaryWord × BinaryWord
   | none => if b then ([Letter.p], [Letter.p]) else ([Letter.q], [Letter.q])
   | some u => (hWordOf u (!b), vWordOf u (!b))
 
-/-- The tile-wise respect of the tile translation for the relevant side string (`def:partial_tile`, and line 3465 of
+/-- The tile-wise respect of the tile translation for the relevant side string (`def:partial_tile`, and line 3466 of
 `paper/farey_recursion.tex` applied to the tiles of the string): for every placed tile `t` of the side string
 `sideString wh wv (0,0) s`, the second copy restricted to the translate `t + v` has slope minus the slope of the first
 copy on `t` equal to `a_{n/d,i}`, and the domains of the two restrictions are the tiles, the second translated by `v`.
-The restricted domains are the tiles of the string, so the respect is between odometers on TILES (line 3465), not on the
+The restricted domains are the tiles of the string, so the respect is between odometers on TILES (line 3466), not on the
 whole string. -/
 def RespectsSideTranslation (n d : ℤ) (i : Bool) (wh wv : BinaryWord) (s : Side) (v : ℤ × ℤ)
     (o ostar : PartialOdometer) : Prop :=

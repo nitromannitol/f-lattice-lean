@@ -54,10 +54,10 @@ def flipLetter : Letter → Letter
 /-- The flip `F(w)` of a word. -/
 def flipW (w : BinaryWord) : BinaryWord := w.map flipLetter
 
-/-- `G(w_v) = i · G(F(w_v))` (line 1689 of `paper/farey_recursion.tex`), with `i ·` acting letterwise. -/
+/-- `G(w_v) = i · G(F(w_v))` (line 1690 of `paper/farey_recursion.tex`), with `i ·` acting letterwise. -/
 def gV (w : BinaryWord) : F2Word := (gH (flipW w)).map Unit4.mulI
 
-/-- `G(w_h, w_v) = (G(w_h), G(w_v))` (line 1691 of `paper/farey_recursion.tex`). -/
+/-- `G(w_h, w_v) = (G(w_h), G(w_v))` (line 1692 of `paper/farey_recursion.tex`). -/
 def gPseudo (wh wv : BinaryWord) : F2Word × F2Word := (gH wh, gV wv)
 
 /-- The rotation `R(w_h, w_v) = (F(w_v), F(w_h))` of a pair of strings (eq:rotate_boundary_string). -/

@@ -626,7 +626,7 @@ theorem stair_contain (k : ℕ) (x : GInt)
   rcases hx with ((((h | ⟨j, hj, h⟩) | (⟨j, hj, h⟩ | h)) | (h | ⟨j, hj, h⟩)) | (⟨j, hj, h⟩ | h))
   all_goals (simp only [oneAt, zeroAt] at *; omega)
 
-/-- The lower-left vertex `c(T) = (0,0)` of the stair tile (line 1101 of `paper/farey_recursion.tex`). -/
+/-- The lower-left vertex `c(T) = (0,0)` of the stair tile (line 1102 of `paper/farey_recursion.tex`). -/
 theorem stair_lowerLeft (k : ℕ) :
     (0 : GInt) ∈ paperStairTile (2 * (k : ℤ) + 3) ∧
       ∀ y ∈ paperStairTile (2 * (k : ℤ) + 3),
@@ -675,13 +675,13 @@ theorem stair_cover (k : ℕ) (x : GInt)
 
 /-! ### The predicate on sets and the stair family -/
 
-/-- `c` is the lower-left vertex `c(T)` of a set `T` (line 1101 of `paper/farey_recursion.tex`): smallest imaginary
+/-- `c` is the lower-left vertex `c(T)` of a set `T` (line 1102 of `paper/farey_recursion.tex`): smallest imaginary
 part, then smallest real part. -/
 def IsLowerLeftVertex (T : Set GInt) (c : GInt) : Prop :=
   c ∈ T ∧ ∀ y ∈ T, c.2 < y.2 ∨ (c.2 = y.2 ∧ c.1 ≤ y.1)
 
 /-- The walk-placement pseudo-square clauses for a set `T` at the corner `c`: the placed strings lie in `T`
-and cover `∂⁻T` (`innerBoundary`, line 2330 of `paper/farey_recursion.tex`). -/
+and cover `∂⁻T` (`innerBoundary`, line 2331 of `paper/farey_recursion.tex`). -/
 def IsPseudoSquareAlongSet (T : Set GInt) (c : GInt) (wh wv : BinaryWord) : Prop :=
   (∀ x ∈ placedSites (alongStrings wh wv c), x ∈ T) ∧
     (∀ x ∈ innerBoundary T, x ∈ placedSites (alongStrings wh wv c))

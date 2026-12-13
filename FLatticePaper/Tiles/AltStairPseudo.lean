@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.BaseCasePseudoSquares
 /-! # The alternate staircase as a partial `w_h`-pseudo-square (`lemma:basecase_3k_even_alt`)
 
 The Moreover clause of the lemma and the strings of its proof: for `d = 2k + 3`, `T̂_{1/d}` has a `w_h = q p^{k+1}`
-horizontal boundary string starting at `c(T̂_{1/d}) = (0,0)` (the exception to the lower-left vertex, `c` at line 3730
+horizontal boundary string starting at `c(T̂_{1/d}) = (0,0)` (the exception to the lower-left vertex, `c` at line 3731
 of `paper/farey_recursion.tex`) and a `rev(w_h)` reversed horizontal string starting at `(4 − 2d, d − 2)`. Only the
 horizontal pair is claimed (the vertical entry of the table is `-`).
 

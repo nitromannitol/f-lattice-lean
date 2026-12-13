@@ -29,7 +29,7 @@ abbrev CellTile := Finset GInt
 def CellTile.vertices (T : CellTile) : Finset GInt := T.biUnion cellCorners
 
 /-- `c` is the lower-left vertex of `T`: the vertex with the smallest imaginary part, then the smallest real part
-(Sec. 5.2, line 1101 of `paper/farey_recursion.tex`). -/
+(Sec. 5.2, line 1102 of `paper/farey_recursion.tex`). -/
 def IsLowerLeft (T : CellTile) (c : GInt) : Prop :=
   c ∈ T.vertices ∧ ∀ v ∈ T.vertices, c.2 ≤ v.2 ∧ (v.2 = c.2 → c.1 ≤ v.1)
 
@@ -96,7 +96,7 @@ def CellTile.boundaryEdges (T : CellTile) : Finset (GInt × GInt) :=
     (((cellEdgesWithOther c).filter fun e => e.2.2 ∉ T).toFinset).image fun e => (e.1, e.2.1)
 
 /-- `w` traces the boundary of `T` counterclockwise from its lower-left vertex `c`: the closed walk traverses each
-directed boundary edge of `T` exactly once and no other edge (Sec. 4, line 730 of `paper/farey_recursion.tex`). -/
+directed boundary edge of `T` exactly once and no other edge (Sec. 4, line 731 of `paper/farey_recursion.tex`). -/
 def IsBoundaryWordAt (T : CellTile) (c : GInt) (w : F2Word) : Prop :=
   IsLowerLeft T c ∧ w.sum = 0 ∧
     ((F2Word.walk c w).zip (F2Word.walk c w).tail).Nodup ∧
@@ -109,12 +109,12 @@ def IsBoundaryWord (T : CellTile) (w : F2Word) : Prop := ∃ c, IsBoundaryWordAt
 def CellAdj (x y : GInt) : Prop := y = x + gOne ∨ y = x - gOne ∨ y = x + gI ∨ y = x - gI
 
 /-- Edge-connectivity of a tile: any two of its cells are joined by a chain of cells of the tile, consecutive cells
-sharing an edge. This is the paper's "simply connected union of cells" (Sec. 4, line 727 of
+sharing an edge. This is the paper's "simply connected union of cells" (Sec. 4, line 728 of
 `paper/farey_recursion.tex`). -/
 def EdgeConnected (T : CellTile) : Prop :=
   ∀ x ∈ T, ∀ y ∈ T, Relation.ReflTransGen (fun a b => a ∈ T ∧ b ∈ T ∧ CellAdj a b) x y
 
-/-- A tile: a union of cells that is edge-connected (Sec. 4, line 727), whose boundary is a simple closed curve, i.e.
+/-- A tile: a union of cells that is edge-connected (Sec. 4, line 728), whose boundary is a simple closed curve, i.e.
 its boundary word visits no vertex twice (Sec. 4). -/
 def IsSimpleTile (T : CellTile) : Prop :=
   (∃ c w, IsBoundaryWordAt T c w ∧ ((F2Word.walk c w).dropLast).Nodup) ∧ EdgeConnected T
@@ -123,7 +123,7 @@ def IsSimpleTile (T : CellTile) : Prop :=
 def latticeOf (v₁ v₂ : GInt) : Set GInt :=
   {v | ∃ k k' : ℤ, v = (k * v₁.1 + k' * v₂.1, k * v₁.2 + k' * v₂.2)}
 
-/-- Almost tiling (Sec. 4, lines 756-757 of `paper/farey_recursion.tex`), for the family of translates `T + v`, `v ∈ L`:
+/-- Almost tiling (Sec. 4, lines 757-758 of `paper/farey_recursion.tex`), for the family of translates `T + v`, `v ∈ L`:
 every cell lies in at most one translate, and every lattice point is a vertex of a cell of some translate. -/
 def IsAlmostTiling (T : CellTile) (L : Set GInt) : Prop :=
   (∀ c : GInt, ∀ v ∈ L, ∀ v' ∈ L, c - v ∈ T → c - v' ∈ T → v = v') ∧
