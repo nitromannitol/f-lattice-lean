@@ -1,0 +1,4 @@
+import FLatticePaper.Plane.OddPhaseAlternate
+
+#print axioms FLatticePaper.GlobalOdometers.global_odometers
+#print axioms FLatticePaper.OddPhaseAlternate.global_odometers_pair

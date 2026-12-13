@@ -1,0 +1,7 @@
+import FLatticePaper.Plane.Induction.W1MFinal
+import FLatticePaper.Plane.Induction.W1PrivateSquare
+import FLatticePaper.Plane.Induction.W1NonfreeSquare
+
+#print axioms FLatticePaper.W1PrivateSquare.parentSquare_of_forced
+#print axioms FLatticePaper.W1NonfreeSquare.parentSquare_nonfree
+#print axioms FLatticePaper.W1MFinal.hagree_M_tie_of_inherited

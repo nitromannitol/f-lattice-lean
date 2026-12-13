@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=.43cm,y=.32cm,draw=black!80,line width=.55pt]
+\foreach \dx/\g/\low/\high/\id in {0/7/5/7/1,15/3/3/5/2}{
+ \begin{scope}[shift={(\dx,0)}]
+  \fill[cyan!12] (0,0) rectangle (\g,\g);
+  \fill[cyan!22] (\g,0) rectangle (10,5);
+  \fill[orange!17] (0,\g) rectangle (7,\g+5);
+  \fill[orange!17] (3,5) rectangle (10,10);
+  \fill[orange!60] (3,\low) rectangle (7,\high);
+  \draw (0,0) -- (10,0) -- (10,10) -- (3,10) -- (3,5) -- (10,5);
+  \draw (0,0) -- (0,\g+5) -- (7,\g+5) -- (7,\g) -- (0,\g);
+  \draw (\g,0) -- (\g,\g);
+  \draw[black,line width=.95pt] (3,\low) rectangle (7,\high);
+  \node at ({\g/2},2) {$F_*$};
+  \node at ({5+\g/2},2) {$P_0$};
+  \node at (5,\high+1.4) {$J_0$};
+  \node at (5,{\low+1}) {$\scriptstyle 2z\times z$};
+  \node[left] at (0,\g) {$g$};
+  \node[right] at (10,5) {$a$};
+  \foreach \p/\lab in {0/0,3/q,7/2a-q,10/2a}{
+    \draw (\p,0) -- ++(0,-.25) node[below] {$\lab$};
+  }
+  \node at (5,-2.75) {$\delta=\id$};
+ \end{scope}
+}
+\end{tikzpicture}

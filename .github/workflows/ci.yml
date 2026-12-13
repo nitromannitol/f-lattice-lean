@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: [self-hosted, Linux, X64, flattice-suna]
+    timeout-minutes: 720
+    permissions:
+      contents: read
+    env:
+      LEAN_NUM_THREADS: "2"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Prepare pinned Lean and the local Lake cache
+        run: |
+          test -n "$F_LATTICE_RUNNER_CACHE"
+          fingerprint=$(sha256sum lean-toolchain lake-manifest.json | sha256sum | cut -d ' ' -f 1)
+          lake_cache="$F_LATTICE_RUNNER_CACHE/lake-$fingerprint"
+          mkdir -p "$lake_cache"
+          ln -s "$lake_cache" .lake
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          df -h "$lake_cache"
+
+      - name: Get Mathlib cache
+        run: lake exe cache get
+
+      - name: Build the library
+        run: |
+          lake build FLatticePaper 2>&1 | tee build.log
+          lake build --no-build FLatticePaper
+
+      - name: Fail on any error or warning
+        run: |
+          if grep -E '^(error|warning):' build.log; then
+            echo "The library build emitted an error or a warning."
+            exit 1
+          fi
+
+      - name: Audit the headline declarations
+        run: |
+          lake env lean checks/HeadlineAxiomReport.lean 2>&1 | tee axioms.log
+          python3 tools/check_axioms.py axioms.log

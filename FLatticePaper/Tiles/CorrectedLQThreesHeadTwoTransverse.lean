@@ -1,0 +1,84 @@
+import FLatticePaper.Tiles.CorrectedLQThreesHeadBounds
+
+/-! # Transverse bounds for the second exit from a base word of threes
+
+The lower bound separates the origin from the remaining even sites; at odd
+sites the linear lower bound follows from the lower edge of the ladder.
+-/
+
+namespace FLatticePaper.Tiles.CorrectedLQThreesHeadTwoTransverse
+
+open FLatticePaper.Farey FLatticePaper.Tiles
+open Standard CorrectedLQThreesHeadBounds
+
+/-- Transverse determinant bounds for the second exit, including the last head. -/
+theorem exit_two (d n j a b : ℤ) (hd : 4 ≤ d) (hn : 1 ≤ n)
+    (hj : 1 ≤ j) (hj' : j ≤ 2 * n)
+    (hz : (a, b) ∈ shift (PaperAltBase.ladderAltF d) (1, 1)) :
+    let u := d - 1 + 2 * d * n
+    let v := 1 + 2 * n
+    let f := 2 * d ^ 2 + 4 * d - 2
+    let c := d ^ 2 + d - 2 + n * f
+    let m := (2 * n + 1) * c - u - v
+    let t := (d - 1) * (a + b) + 2 * a
+    let l := (2 * n + 1) * (t + 2) - (a + b) - 2 * j
+    l ≤ m ∧ ((a + b) % 2 = 0 → 0 ≤ l) ∧
+      ((a + b) % 2 = 1 → 3 * v - u ≤ l) := by
+  dsimp only
+  let u := d - 1 + 2 * d * n
+  let v := 1 + 2 * n
+  let f := 2 * d ^ 2 + 4 * d - 2
+  let c := d ^ 2 + d - 2 + n * f
+  let m := (2 * n + 1) * c - u - v
+  let t := (d - 1) * (a + b) + 2 * a
+  let l := (2 * n + 1) * (t + 2) - (a + b) - 2 * j
+  change l ≤ m ∧ ((a + b) % 2 = 0 → 0 ≤ l) ∧
+    ((a + b) % 2 = 1 → 3 * v - u ≤ l)
+  obtain ⟨ha, _, _, _, hs, _, _, hs0⟩ := ladder_bounds d a b hd hz
+  have ht : (d - 1) * (a + b) + 4 - 2 * d ≤ t := by
+    dsimp only [t]
+    nlinarith
+  have htopbound : t ≤ f + d - 3 := by
+    by_cases htop : (a, b) = (d + 1, d + 3)
+    · simp only [Prod.mk.injEq] at htop
+      obtain ⟨rfl, rfl⟩ := htop
+      dsimp only [t, f]
+      nlinarith
+    · have h := ladder_cross_upper d a b hd hz htop
+      dsimp only [t, f]
+      nlinarith
+  have hf : 0 ≤ f := by dsimp only [f]; nlinarith [sq_nonneg d]
+  have hnf : 0 ≤ (n - 1) * f := mul_nonneg (by omega) hf
+  have hc : d + 1 ≤ c - t - 2 := by
+    dsimp only [c]
+    nlinarith [sq_nonneg d]
+  have hupper : 0 ≤ (2 * n + 1) * (c - t - 2 - (d + 1)) :=
+    mul_nonneg (by omega) (by omega)
+  have hcoef : 0 ≤ (2 * n + 1) * (d - 1) - 1 := by
+    nlinarith [mul_nonneg (show 0 ≤ 2 * n by omega) (show 0 ≤ d - 1 by omega)]
+  refine ⟨?_, ?_, ?_⟩
+  · dsimp only [l, m, u, v]
+    nlinarith
+  · intro he
+    by_cases hzero : (a, b) = (0, 0)
+    · simp only [Prod.mk.injEq] at hzero
+      obtain ⟨rfl, rfl⟩ := hzero
+      dsimp only [l, t]
+      nlinarith
+    · have hs' : 2 ≤ a + b := by have := hs0 hzero; omega
+      have hinc : 0 ≤ (2 * n + 1) * (t + 2 - ((d - 1) * (a + b - 2) + 4)) :=
+        mul_nonneg (by omega) (by nlinarith [ht])
+      have hlin : 0 ≤ ((2 * n + 1) * (d - 1) - 1) * (a + b - 2) :=
+        mul_nonneg hcoef (by omega)
+      dsimp only [l]
+      nlinarith
+  · intro ho
+    have hs' : 1 ≤ a + b := by omega
+    have hinc : 0 ≤ (2 * n + 1) * (t + 2 - ((d - 1) * (a + b - 1) + (5 - d))) :=
+      mul_nonneg (by omega) (by nlinarith [ht])
+    have hlin : 0 ≤ ((2 * n + 1) * (d - 1) - 1) * (a + b - 1) :=
+      mul_nonneg hcoef (by omega)
+    dsimp only [l, u, v]
+    nlinarith
+
+end FLatticePaper.Tiles.CorrectedLQThreesHeadTwoTransverse
