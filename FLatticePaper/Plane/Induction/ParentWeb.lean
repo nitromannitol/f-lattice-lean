@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.ParentCoordinates
 import FLatticePaper.Plane.Induction.S3FreeBoundary
 
-/-! The exceptional values of the odd parent's web (W1 constructor, sections 3–4).
+/-! The exceptional values of the odd parent's web.
 
 In the parent's own coordinates (`t_p = N x₁ − D x₂`, `s_p = (D+N) x₁ + (D−N) x₂`, `ε = N d − D n`):
 * the special sites `H_0 = (1,0)` and `V_0 = (0,0)` have `t_p = N`, `s_p = D + N` and `s_p = 0`;
