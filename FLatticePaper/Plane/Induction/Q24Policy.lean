@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.W1MRank
 import FLatticePaper.Plane.Induction.W1Constructor
 
-/-! Task 72 / Q24 (`fixes/Q24.md`, GAP (b)): the level-`k` policy of the forced-transfer repair, over an abstract pair of fields.
+/-! The level-`k` policy of the forced transfer, over an abstract pair of fields.
 
 Let `A`, `B` be binary fields on the lattice with `D = A − B`. A `PairData A B β` gives an `A`-policy `pA` with selection `selA`
 (kept inputs have `D` no larger, `KA` strictly smaller at equal `D`) and a `B`-policy `pB` with selection `selB` (kept inputs have `D` no
@@ -11,9 +11,9 @@ smaller, `KB` strictly smaller at equal `D`). In the chain, `A = F`, `B = g = F(
 Fix a level `k`. Off the level `D = k` the selection is `selA`. On the level, at a white centre, an input of strictly lower `D` is chosen
 if one exists; otherwise the tie: `selB` when both inputs tie, the tied input when the other steps up. The rank `q24Key` is the pair
 `(D, KB)` on the level and `(D, KA)` off it. Every kept input has a strictly smaller key (`black_key_lt`, `white_key`), so
-`squareClauses_of_burning` gives every unit square clause. Hence every forced literal of `A` is the Q24 selection (`q24_forced`), a flat
-white-white tie forces the `B` choice (`forced_flat_eq_selB`), and a disagreement forces neither literal (`neither_forced_of_disagree`).
-The rising-edge reduction (`rise_both`) gives both roots unforced. -/
+`squareClauses_of_burning` gives every unit square clause. Hence every forced literal of `A` is the level-`k` selection (`q24_forced`),
+a flat white-white tie forces the `B` choice (`forced_flat_eq_selB`), and a disagreement forces neither literal
+(`neither_forced_of_disagree`). The rising-edge reduction (`rise_both`) gives both roots unforced. -/
 
 namespace FLatticePaper.Q24Policy
 
@@ -97,7 +97,7 @@ theorem Dd_split (c : Site) :
   unfold Dd laplacian
   ring
 
-/-- The Q24 rank: the pair `(D, KB)` on the level `D = k`, and `(D, KA)` off it. -/
+/-- The level-`k` rank: the pair `(D, KB)` on the level `D = k`, and `(D, KA)` off it. -/
 def q24Key (P : PairData A B β) (k : ℤ) (x : Site) : Lex (ℤ × β) :=
   toLex (Dd A B x, if Dd A B x = k then P.KB x else P.KA x)
 
@@ -106,7 +106,7 @@ def tieSel (P : PairData A B β) (k : ℤ) (c : Site) : Site :=
   if Dd A B (incomingNeg c) = k ∧ Dd A B (incomingPos c) = k then P.selB c
   else if Dd A B (incomingNeg c) = k then incomingNeg c else incomingPos c
 
-/-- The Q24 selection: the `A`-selection off the level; on it, a lower input if one exists, otherwise the tie. -/
+/-- The level-`k` selection: the `A`-selection off the level; on it, a lower input if one exists, otherwise the tie. -/
 def q24Sel (P : PairData A B β) (k : ℤ) (c : Site) : Site :=
   if Dd A B c = k then
     if Dd A B (incomingNeg c) < k then incomingNeg c
@@ -167,7 +167,7 @@ theorem pB_keeps_tie (P : PairData A B β) {k : ℤ} {c x : Site} (hw : laplacia
     have := hy _ hz hzx
     omega
 
-/-- **The black roots decrease.** Both inputs of an `A`-black centre have a smaller Q24 rank. -/
+/-- **The black roots decrease.** Both inputs of an `A`-black centre have a smaller level-`k` rank. -/
 theorem black_key_lt (P : PairData A B β) (k : ℤ) {c x : Site} (hb : laplacian A c = -1)
     (hx : x = incomingNeg c ∨ x = incomingPos c) : q24Key P k x < q24Key P k c := by
   have hkeep : P.pA c x := by
@@ -192,7 +192,7 @@ theorem black_key_lt (P : PairData A B β) (k : ℤ) {c x : Site} (hb : laplacia
     · exact key_lt_lower P k hlt
     · exact key_lt_A P k hc hkeep heq
 
-/-- **The white selection decreases.** At an `A`-white centre the Q24 selection is an input whose Q24 rank is smaller. -/
+/-- **The white selection decreases.** At an `A`-white centre the level-`k` selection is an input whose level-`k` rank is smaller. -/
 theorem white_key (P : PairData A B β) (k : ℤ) {c : Site} (hw : laplacian A c = 0) :
     (q24Sel P k c = incomingNeg c ∨ q24Sel P k c = incomingPos c) ∧
       q24Key P k (q24Sel P k c) < q24Key P k c := by
@@ -243,18 +243,18 @@ theorem white_key (P : PairData A B β) (k : ℤ) {c : Site} (hw : laplacian A c
     · exact key_lt_lower P k hlt
     · exact key_lt_A P k hc hkeep heq
 
-/-- **The Q24 square clauses.** Every unit square clause of `A` holds for the Q24 selection (`squareClauses_of_burning`). -/
+/-- **The level-`k` square clauses.** Every unit square clause of `A` holds for the level-`k` selection (`squareClauses_of_burning`). -/
 theorem q24_squares (P : PairData A B β) (k : ℤ) (a b : ℤ) : SquareClauseSat A (q24Sel P k) a b :=
   squareClauses_of_burning (R := q24Key P k) (sel := q24Sel P k) P.binA
     (fun _ hb _ hi => black_key_lt P k hb hi) (fun _ hw => white_key P k hw) a b
 
-/-- **Soundness of unit propagation for Q24.** Every forced literal of `A` is the Q24 selection. -/
+/-- **Soundness of unit propagation for the level-`k` policy.** Every forced literal of `A` is the level-`k` selection. -/
 theorem q24_forced (P : PairData A B β) (k : ℤ) {c i : Site}
     (h : ForcedEdge A (fun _ _ => False) c i) : q24Sel P k c = i :=
   forced_sound A (fun _ _ => False) (q24Sel P k) (fun _ hw => (white_key P k hw).1)
     (fun _ _ h => False.elim h) (q24_squares P k) c i h
 
-/-- At a flat tie (both inputs at level `k`), the Q24 selection is the `B` selection. -/
+/-- At a flat tie (both inputs at level `k`), the level-`k` selection is the `B` selection. -/
 theorem q24_flat (P : PairData A B β) {k : ℤ} {c : Site} (hc : Dd A B c = k)
     (hT : Dd A B (incomingNeg c) = k ∧ Dd A B (incomingPos c) = k) : q24Sel P k c = P.selB c := by
   have h1 : ¬ Dd A B (incomingNeg c) < k := by omega
@@ -275,7 +275,7 @@ theorem forcedB_eq_selB (P : PairData A B β) {c i : Site}
   forced_sound B (fun _ _ => False) P.selB (fun x hw => P.selB_input x hw)
     (fun _ _ h => False.elim h) P.squaresB c i h
 
-/-- **A disagreement forces neither literal.** If the Q24 selection differs from the `A` selection at a centre, neither is forced. -/
+/-- **A disagreement forces neither literal.** If the level-`k` selection differs from the `A` selection at a centre, neither is forced. -/
 theorem neither_forced_of_disagree (P : PairData A B β) (k : ℤ) {z : Site} (hne : q24Sel P k z ≠ P.selA z) :
     ¬ ForcedEdge A (fun _ _ => False) z (P.selA z) ∧ ¬ ForcedEdge A (fun _ _ => False) z (q24Sel P k z) := by
   constructor
@@ -304,7 +304,7 @@ theorem inputs_both (f : Site → ℤ) (k : ℤ) {z u v : Site} (hu : u = incomi
   · exact ⟨hfv, hfu⟩
   · exact absurd rfl huv
 
-/-- **The rising-edge reduction (`Q24.md`, the rising paragraph).** Let `P'` be the shifted price of the `B`-side, non-increasing along the
+/-- **The rising-edge reduction.** Let `P'` be the shifted price of the `B`-side, non-increasing along the
 kept `B`-inputs and with unit increments along the edges. At a kept `A`-edge `z → u` with `Φ z < Φ u`, where `Φ = D + P'`, both roots are
 white, the two inputs of `z` tie at the level `D(z)`, and the `B` choice differs from the `A` choice. -/
 theorem rise_reduction (P : PairData A B β) (P' : Site → ℤ)
@@ -354,7 +354,7 @@ theorem rise_reduction (P : PairData A B β) (P' : Site → ℤ)
   exact ⟨hw, hgw, by rw [hCsel]; exact hvu, hT⟩
 
 /-- **Both roots are unforced at a rising edge.** At a rising `A`-edge `z → u`, the `A`-literal and the `B`-literal at `z` are not forced
-(`A` by the Q24 disagreement, `B` by the swapped Q24 policy). -/
+(`A` by the disagreement, `B` by the swapped level-`k` policy). -/
 theorem rise_both (P : PairData A B β) (P' : Site → ℤ)
     (hPB : ∀ c i, P.pB c i → P' i ≤ P' c) (hPu : ∀ c i, Edge i c → P' i - P' c ≤ 1)
     {z u : Site} (hC : P.pA z u) (hrise : Dd A B z + P' z < Dd A B u + P' u) :

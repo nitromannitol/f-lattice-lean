@@ -12,7 +12,7 @@ import FLatticePaper.Plane.Induction.FreeClosure
 import FLatticePaper.Plane.Induction.NonfreeBridge
 import FLatticePaper.Plane.Induction.EndpointDeck
 
-/-! # The acyclic passage (Q36, reading (a)): a natural-number rank of the nonfree passage
+/-! # The acyclic passage: a natural-number rank of the nonfree passage
 
 The passage of `FreeSchedule.plus_passage_free` / `minus_passage_free` moves along `PassageStep n d F`: a black site to one of its
 inputs, a white site to a W1-forced input inside the strict interior `E° = StrictInterior n d` (the forced edges supplied by `W1At`).
@@ -87,7 +87,7 @@ theorem nonfree_add_span (frame : ChildFrame) {z v : Site} (hz : Nonfree frame z
 
 /-! ## The rank of the passage -/
 
-/-- **The passage rank (Q36).** For the sheet minimum `M` with a global burning rank `R`, and `F = M` on the closed polygon, a nonfree
+/-- **The passage rank.** For the sheet minimum `M` with a global burning rank `R`, and `F = M` on the closed polygon, a nonfree
 passage step between nonfree points of the closed polygon strictly lowers `R`: a black step to an input by `IsBurningRank`, a white
 step along a W1-forced edge of the strict interior by `forcedEdgeIn_congr` and `TransferSat.forced_sound_R` (the selection of `M`
 is the forced input). The counting rank of `nat_rank_of_key` then decreases along every such step. No translates are needed:
@@ -156,7 +156,7 @@ theorem sheetMin_burning_of_strong {word : Word} (h : ∃ x ∈ word, x ≠ Digi
 
 /-! ## The passage reaches a free site, with the acyclic rank -/
 
-/-- **The `K₊`-passage stops at a free site (Q36).** The acyclic rank of the passage is `passage_rank`, from the sheet minimum's
+/-- **The `K₊`-passage stops at a free site.** The acyclic rank of the passage is `passage_rank`, from the sheet minimum's
 burning rank; the white steps are the W1-forced edges of `W1At`. -/
 theorem plus_passage_free_Q36 {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hPR : FLatticePaper.PassagePR.PriceRangeOn word)
@@ -171,7 +171,7 @@ theorem plus_passage_free_Q36 {word : Word} (h : ∃ x ∈ word, x ≠ Digit.thr
   exact FreeSchedule.plus_passage_free h hSE hPR hW hW1 hfort hz₀S hz₀E hmin
     ⟨ρ, fun z o hz hnz hG ho hno => hρ z o ⟨hz.2.1, hnz⟩ ⟨ho.2.1, hno⟩ hG⟩
 
-/-- **The `K₋`-passage stops at a free site (Q36).** The same statement for `K₋`. -/
+/-- **The `K₋`-passage stops at a free site.** The same statement for `K₋`. -/
 theorem minus_passage_free_Q36 {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hPR : FLatticePaper.PassagePR.PriceRangeOn word)
     (hW : HasSatSelection (standardField word))

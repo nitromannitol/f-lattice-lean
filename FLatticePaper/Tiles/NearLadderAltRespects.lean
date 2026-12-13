@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.AltStairRespects
 import FLatticePaper.Construction.NearOneBaseCases
 
-/-! # The alternate near-ladder tile `T̂_{q_1}` as a partial `w_h`-pseudo-square (surgical `lemma:basecase_2k_even_alt`)
+/-! # The alternate near-ladder tile `T̂_{q_1}` as a partial `w_h`-pseudo-square (`lemma:basecase_2k_even_alt`)
 
 For `d = 2k+2` (so `q_1 = (2k+1)/(2k+3)`, `k ≥ 1`), the word is `w_h = q^{2k+1} p`. The tile `T̂_{q_1}` contains the forward
 string at its lower-left point `(0,1)` and the reversed string of `p q^{2k+1}` at a free anchor `(-2, 4k+2)`, and the odometer
@@ -83,7 +83,7 @@ theorem nla_hStringAt (m : ℕ) (c : GInt) :
 
 /-! ### Reversed runs of the enlarged tile sequence
 
-The enlargement applies in the letter order of the reversed word (surgical lines 1293-1300): the second `T_{1/1}` of each
+The enlargement applies in the letter order of the reversed word (Section 5.4): the second `T_{1/1}` of each
 consecutive `q q` is `T^d_{1/1}`. -/
 
 theorem hRev_p_cons_q (L : BinaryWord) (c : GInt) :
@@ -308,7 +308,7 @@ theorem nla_inside (k : ℕ) (hk : 1 ≤ k) :
       simp only [Prod.ext_iff]
       omega
 
-/-- The lower-left point of `T̂_{q_1}` is `(0,1)` (surgical `c(T̂_{q_1})`, `d = 2k+2 ≥ 4`). -/
+/-- The lower-left point of `T̂_{q_1}` is `(0,1)` (the paper's `c(T̂_{q_1})`, `d = 2k+2 ≥ 4`). -/
 theorem nla_lowerLeft (k : ℕ) (hk : 1 ≤ k) :
     IsLowerLeftPt (paperNearLadderAltTile (2 * (k : ℤ) + 2)) (0, 1) := by
   refine ⟨?_, ?_⟩
@@ -767,7 +767,7 @@ theorem nla_rev_tiles (k : ℕ) (hk : 1 ≤ k) :
       (paperNearLadderAltValue (2 * (k : ℤ) + 2)) :=
   ⟨nlaRev k, rfl, nla_rev_agree k hk, nla_rev_respects k hk⟩
 
-/-- `T̂_{q_1}` is a partial `w_h`-pseudo-square with the lower-left anchor `(0,1)` (surgical `lemma:basecase_2k_even_alt`,
+/-- `T̂_{q_1}` is a partial `w_h`-pseudo-square with the lower-left anchor `(0,1)` (`lemma:basecase_2k_even_alt`,
 Moreover, `w_h = q^{2k+1} p`), and `ĝ_{q_1}` respects it. -/
 theorem nla_respectsPartialH (k : ℕ) (hk : 1 ≤ k) :
     RespectsPartialH (paperNearLadderAltTile (2 * (k : ℤ) + 2)) (nlaWord k)

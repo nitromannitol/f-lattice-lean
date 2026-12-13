@@ -5,7 +5,7 @@ import FLatticePaper.Tiles.NearOneAlmostTiling
 import FLatticePaper.Tiles.BaseCasePseudoSquares
 import FLatticePaper.Tiles.NearOneRotation
 
-/-! `prop:base_cases` (paper lines 1901-1963), assembled per base family.
+/-! `prop:base_cases`, assembled per base family.
 
 Each family is one theorem stating the proved items together:
 - (a) the almost pseudo-square tiling under `L'(n/d)` (the cell tile, `IsAlmostTiling`);
@@ -14,7 +14,7 @@ Each family is one theorem stating the proved items together:
 - (d) the pseudo-square, by the boundary-walk placement (`IsPseudoSquareAlongT`), or by the rotated placement
   (`IsRotPseudoSquareT`) for the near-one rows.
 
-Item (e), the exact translations of earlier odometers (paper lines 1939-1962), is not stated: its parity obstruction is
+Item (e), the exact translations of earlier odometers, is not stated: its parity obstruction is
 recorded in SOURCE-MAP, Root and pure cases row. -/
 
 namespace FLatticePaper.Construction

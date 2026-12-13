@@ -1,10 +1,11 @@
 import FLatticePaper.Tiles.StandardTiles
 
-/-! Task 55 (R1), stated on cell rows. A child tile is a union of shifted register tiles. On a row `y`, a shifted register
-tile `shift T o` has row `{x | lo (y - o.2) + o.1 ≤ x < hi (y - o.2) + o.1}`, where `lo, hi` are the row ends of the
-register tile `T`. The first lemma is the end pattern of the odd child in the false phase whose only nonempty pieces on
-row `y` are the two copies of `T1` at offsets `texV1Even q + texV1Even q` and `texV2 q`: the child's row is the
-interval from the left end of the second copy to the right end of the first copy, under the no-gap inequalities. -/
+/-! The rows of the child tiles, stated on cell rows. A child tile is a union of shifted register tiles. On a row `y`, a
+shifted register tile `shift T o` has row `{x | lo (y - o.2) + o.1 ≤ x < hi (y - o.2) + o.1}`, where `lo, hi` are the
+row ends of the register tile `T`. The first lemma is the end pattern of the odd child in the false phase whose only
+nonempty pieces on row `y` are the two copies of `T1` at offsets `texV1Even q + texV1Even q` and `texV2 q`: the child's
+row is the interval from the left end of the second copy to the right end of the first copy, under the no-gap
+inequalities. -/
 
 namespace FLatticePaper.Tiles.Standard
 

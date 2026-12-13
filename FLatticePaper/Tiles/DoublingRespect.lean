@@ -4,13 +4,15 @@ import FLatticePaper.Tiles.SiteStrings
 
 /-! Clause (2) of `def:standard_odometer_doubling`, defined from `def:partial_tile`.
 
-The text: `d(o)^±_{n/d} = o_{n/d} ∪ o*_{n/d}` with `o*` on the partial tile `T^{h±/v±} + v_{n/d}`, and "after being restricted to
-the relevant zero-one boundary strings, `o*` and `o` respect the tile translations" (surgical line 3377). Respect of the tile
-translations (line 3375): the slope of the second odometer minus the slope of the first is `a_{n/d,i}`.
+The text: `d(o)^±_{n/d} = o_{n/d} ∪ o*_{n/d}` with `o*` on the partial tile `T^{h±/v±} + v_{n/d}`, and "after being
+restricted to the relevant zero-one boundary strings, `o*` and `o` respect the tile translations"
+(`def:standard_odometer_doubling`). Respect of the tile translations (line 3465 of `paper/farey_recursion.tex`): the
+slope of the second odometer minus the slope of the first is `a_{n/d,i}`.
 
-Here the relevant string is the side string of the partial tile: `T^{h±/v±}` coincides with `T` on one side `s` (`def:partial_tile`,
-line 3317), and that side's string is `sideString wh wv c s` (`SurgicalPartial`). The first copy restricts to that string placed
-at `c = 0` (the normalisation of the standard tiles, as in `RespectsAnchored`), the second to the same string translated by `v`.
+Here the relevant string is the side string of the partial tile: `T^{h±/v±}` coincides with `T` on one side `s`
+(`def:partial_tile`), and that side's string is `sideString wh wv c s` (`SurgicalPartial`). The first copy restricts to
+that string placed at `c = 0` (the normalisation of the standard tiles, as in `RespectsAnchored`), the second to the
+same string translated by `v`.
 
 The side of a doubled piece: `h^±` for the odd child, whose doubling is by `v_{q,1}` (horizontal stacking), and `v^±` for the
 even child, whose doubling is by `v_{p,2}` (vertical stacking); the sign `+` is the forward side, `-` the reversed one. -/
@@ -31,11 +33,12 @@ def regWords (b : Bool) : Option Word → BinaryWord × BinaryWord
   | none => if b then ([Letter.p], [Letter.p]) else ([Letter.q], [Letter.q])
   | some u => (hWordOf u (!b), vWordOf u (!b))
 
-/-- The tile-wise respect of the tile translation for the relevant side string (`def:partial_tile`, line 3375 applied to the
-tiles of the string): for every placed tile `t` of the side string `sideString wh wv (0,0) s`, the second copy restricted to the
-translate `t + v` has slope minus the slope of the first copy on `t` equal to `a_{n/d,i}`, and the domains of the two restrictions
-are the tiles, the second translated by `v`. The restricted domains are the tiles of the string, so the respect is between
-odometers on TILES (line 3375), not on the whole string. -/
+/-- The tile-wise respect of the tile translation for the relevant side string (`def:partial_tile`, and line 3465 of
+`paper/farey_recursion.tex` applied to the tiles of the string): for every placed tile `t` of the side string
+`sideString wh wv (0,0) s`, the second copy restricted to the translate `t + v` has slope minus the slope of the first
+copy on `t` equal to `a_{n/d,i}`, and the domains of the two restrictions are the tiles, the second translated by `v`.
+The restricted domains are the tiles of the string, so the respect is between odometers on TILES (line 3465), not on the
+whole string. -/
 def RespectsSideTranslation (n d : ℤ) (i : Bool) (wh wv : BinaryWord) (s : Side) (v : ℤ × ℤ)
     (o ostar : PartialOdometer) : Prop :=
   ∀ t ∈ sideString wh wv (0, 0) s,

@@ -3,9 +3,9 @@ import FLatticePaper.Plane.Induction.W1NonfreeHsq
 import FLatticePaper.Plane.Induction.SheetPieces
 import FLatticePaper.Plane.Induction.StrongCoreDef
 
-/-! §3 of the canonical V raw-slip monotonicity note, as a chain of named premises.
+/-! The monotonicity of the canonical V raw slip, as a chain of named premises.
 
-For a free V white `w` with prescribed input `u`, the shifted sites `w + X` and `u + X` (note convention) carry
+For a free V white `w` with prescribed input `u`, the shifted sites `w + X` and `u + X` carry
 the sheet minimum, so `D₊(w) = F(w) − min(A(w+X), C(w+X))` with `A(w+X) = F_p(w)`. The h0 equality `F(w) = F_p(w)` then gives
 `D₊(w) = −min(0, Ψ(w+X))`. The canonical retention of the native edge `zTurn(w+X−lv) → zTurn(u+X−lv)` and `psi_mono` give
 `Ψ(w+X) ≤ Ψ(u+X)`, hence `D₊(u) ≤ D₊(w)`. The premises (h0 equalities, shifted stars in E, retention) are stated, not assumed globally. -/

@@ -12,7 +12,7 @@ import FLatticePaper.Plane.Induction.ChildNumerator
 * `hNF`: `WestNonfree.not_freeClosure_exceptional` (proved);
 * `hSouth`: `SouthPolicy.sheetPolicyA_south` (proved, from the conjugate's prescription at its free H origin and the deck invariance);
 * `hsq`: `W1NonfreeHsqC.hsq_all_of_inputs`, from the route square `hfree` and the collar input `hcollar`;
-* `HasSatSelection`: the Q1 rank, given.
+* `HasSatSelection`: the satisfiable selection rank, given.
 
 The remaining premises are `hfree` (the route's free-root square) and `hcollar` (the collar square, which `CollarChain` derives from `hRow`). -/
 
@@ -22,7 +22,7 @@ open Farey FLatticePaper FLatticePaper.Induction FLatticePaper.W1Phase FLatticeP
 open FLatticePaper.W1Step FLatticePaper.W1MSheet FLatticePaper.W1NonfreeOut FLatticePaper.W1NonfreeHsqNonneg FLatticePaper.FreePolicy
 
 /-- **The exceptional west input of the free policy.** Given the conjugate's ranked policy `P` with the canonical game `G`, the route square
-`hfree`, the collar square `hcollar`, and the Q1 satisfiability `hsat`, the free policy of sign `η` retains the west input of the
+`hfree`, the collar square `hcollar`, and the satisfiability `hsat`, the free policy of sign `η` retains the west input of the
 exceptional vertex. -/
 theorem westAtException_of_routes {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hWord : StrongCore word)

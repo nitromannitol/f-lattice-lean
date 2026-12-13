@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.VerticalStepOne
 
 /-! # The corner values `eq:std_corner_values` from the boundary strings
 
-Surgical edition 274ad18, proof of `lemma:tile-odometer-existence`, first paragraph: for an odometer that respects
+Proof of `lemma:tile-odometer-existence`, first paragraph: for an odometer that respects
 `(w_h(n/d), w_v(n/d))` (`RespectsAnchored`), normalised so that it is `o_{1/1}` on the first tile `A` at `c(T) = 0`, the formula
 for horizontal strings along `w_h` gives `o(0) = o(1) = o(X - i) = o(X) = 0`, and the formula for vertical strings along
 `rev(w_v)` (from `A`, so `a_0 = 0` and `K^- = 0`) on the tile `D` at `c(D) = Y + 1 - 2i`, and along `w_v` (from the last bottom tile

@@ -1,16 +1,16 @@
 import FLatticePaper.Plane.Induction.W1HagreeNonfree
 
-/-! # The free-root square lemma (the table of AUDIT_FREE_THREE_STEP_RETURNS §§2–3)
+/-! # The free-root square lemma (the table of three-step returns)
 
-Every row of the audit's return table is a unit square `Q` containing the free white root `z`, whose other three corners form a
+Every row of the return table is a unit square `Q` containing the free white root `z`, whose other three corners form a
 three-edge chain of retained edges ending at `z`: `p0 → p1 → p2 → z`, where `p0` is the rejected input of `z` and each step goes to an
-input of the previous point. Up to translation the rows fall into seven SHAPES (lower-left corner of `Q`, chain, and parity of `z`).
+input of the previous point. Up to translation the rows fall into seven shapes (lower-left corner of `Q`, chain, and parity of `z`).
 
 Each shape lemma proves, from its three retained edges, the private square in the form of `OldPolicyWitness.privateSquare`: `z ∈ Q` and
 every other corner of `Q` is `TransGen`-joined to `z` along retained edges `x → y` with `y` an input of `x`. The retained edges of a row are
 the table's content and are the hypotheses of the shape lemma. The corners, the chain's edges, and the parities are proved here.
 
-Table (rows of the audit, both signs; `z = (z1, z2)`, `E = (1,0)`, `N = (0,1)`):
+Table (both signs; `z = (z1, z2)`, `E = (1,0)`, `N = (0,1)`):
 * S1 (z odd, Q = ll(z), chain `z+N → z+E+N → z+E → z`): H-midpoint; H0; Hlast−U (eta minus); V-odd, eta minus, axial (else branch).
 * S2 (z even, Q = ll(z), chain `z+E → z+E+N → z+N → z`): H-diagonal; Hpenultimate−U (eta plus); Vlast (both signs).
 * S3 (z even, Q = ll(z−N), chain `z+E → z+E−N → z−N → z`): H-axial; Hpenultimate−U (eta minus); V0 (eta plus); V-midpoint, even, eta plus.
@@ -20,7 +20,7 @@ Table (rows of the audit, both signs; `z = (z1, z2)`, `E = (1,0)`, `N = (0,1)`):
 * S7 (z odd, Q = ll(z−E−N), chain `z−N → z−E−N → z−E → z`): V1 (eta plus); V-odd, eta plus, axial (else branch).
 
 The bulk rows (H-midpoint, H-diagonal, H-axial, V-midpoint, V-diagonal, V-axial) take their first bulk edge from the forward or reflected
-fans (FIXED_FREE §§8-9, ALL_SLOPE_STEP), which w3 has not formalized. Their shape lemmas are proved for any retained chain; the fan facts are
+fans, which are not formalized here. Their shape lemmas are proved for any retained chain; the fan facts are
 the hypotheses at the call sites. -/
 
 set_option linter.unusedSimpArgs false

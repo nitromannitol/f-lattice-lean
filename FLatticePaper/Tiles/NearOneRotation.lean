@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.BaseCasePseudoSquares
 import FLatticePaper.Construction.NearOneBaseCases
 
-/-! The near-one base tiles of `prop:base_cases` (d) as quarter-turns of the reciprocal tiles (eq:rotate_tile, line 1689).
+/-! The near-one base tiles of `prop:base_cases` (d) as quarter-turns of the reciprocal tiles (eq:rotate_tile).
 
 The near-one tile of denominator `d`, read in the chart `chartDown` (the TeX tile shifted so that its lower-left vertex is
 the origin, `c(T) = (0,0)` as for the reciprocal tile), is the image of the reciprocal tile under the quarter turn

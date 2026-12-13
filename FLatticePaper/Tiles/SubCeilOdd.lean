@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SubBlockOdd
 
-/-! Task Q25 (sub), the odd bottom walk: the ceiling bridge in abstract form.
+/-! The odd bottom walk: the ceiling bridge in abstract form.
 
 The childP word of the odd child is a ceiling word of slope `2N / L` with `L = 2N + C` (`C = D − N`): its letters `ε j = [x_j = q]`
 and the ceiling values `g j = L · qPrefix j − 2N j` satisfy `0 ≤ g j < L` and `g (j+1) = g j + L ε j − 2N`. From these alone

@@ -3,15 +3,14 @@ import FLatticePaper.Plane.Induction.TipVertex
 
 /-! The grade `J = ceil(slip / 2)` and the boundary profiles.
 
-The escape game grade is `J_η(z) = ceil(D_η(z) / 2)`, `D_η = ChildFrame.slip F η`. The two boundary profiles of TIP_THEOREM are
-the values of the slip on the V cut (source: `.work/fields/canonical/cut_origin/ANCESTRAL_PSI_V_CUT_PROOF.md` §§1–3, with the
-V-arc range `VArcOffers`):
+The escape game grade is `J_η(z) = ceil(D_η(z) / 2)`, `D_η = ChildFrame.slip F η`. The two boundary profiles of the cut tip are
+the values of the slip on the V cut (with the V-arc range `VArcOffers`):
 
 * `D_η(V_p) = −1` at the tip root `V_p` (so `J = 0`);
 * `D_η(V_p + (−1,1)) = −2` at the port (so `J = −1`).
 
-The profiles are hypotheses here (named). The permits of the route edges are `slipPermits` in the source; they are kept as
-hypotheses `hru`, `hpu` until the sheet gap values at the route sites are derived (see the report). The whiteness of the root and
+The profiles are hypotheses here (named). The permits of the route edges are `slipPermits`; they are kept as
+hypotheses `hru`, `hpu` until the sheet gap values at the route sites are derived. The whiteness of the root and
 the middle is derived (`TipWhiteness.W1_tip_white`). -/
 
 namespace FLatticePaper

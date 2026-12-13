@@ -106,7 +106,7 @@ theorem mem_ladderList_iff (d : ℤ) (hd : 4 ≤ d) (x : GInt) :
     obtain ⟨h1, _⟩ := h
     rcases h1 with h1 | h1 | h1 | h1 <;> omega
 
--- The base tiles of prop:base_cases (d) with the words of its table (lines 1912-1920).
+-- The base tiles of prop:base_cases (d) with the words of its table.
 def qpp : BinaryWord := [Letter.q, Letter.p, Letter.p]
 def ppppq : BinaryWord := [Letter.p, Letter.p, Letter.p, Letter.p, Letter.q]
 def qp : BinaryWord := [Letter.q, Letter.p]

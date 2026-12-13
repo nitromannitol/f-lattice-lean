@@ -8,7 +8,7 @@ import FLatticePaper.Plane.Induction.ComparisonEmpty
 
 * `policy_zeroPitch_rank`: for a reduced strong residual, the conjugate's policy from `F2F3_policy` (increments `(−a, c η)`, taken with
   `a = 1`, `c = 2`) has a strict rank with increments `−λ` along `U` and `2ηλ` along `V`, hence EXACTLY periodic under
-  `W = 2η U + V` (the zero-pitch rank of `K = P + 2J`). This is the note's hypothesis 2, for the conjugate policy.
+  `W = 2η U + V` (the zero-pitch rank of `K = P + 2J`). This is the periodicity hypothesis of the zero-pitch rank, for the conjugate policy.
 * `zTurn_add_W`, `sheetRank_W_periodic`, `sheetRankC_W_periodic`: the parent map `Z` carries the sheet translation `(W₂, −W₁)` to the
   parent translation `W`, so the sheet ranks `r (Z (c − lv))` and `r (Z (centre − c − lv))` are periodic under `(W₂, −W₁)`.
 * `sheetPolicyC_of_sheetPolicyA`: with the exchange centre `I + 2 lv`, the C-sheet policy at `(c, i)` is the reflection of the A-sheet
@@ -20,7 +20,7 @@ namespace FLatticePaper.W1Hagree
 
 open Farey FLatticePaper FLatticePaper.Induction FLatticePaper.W1ZeroPitch
 
-/-- **The zero-pitch rank of the conjugate policy** (note hypothesis 2): a quota policy with a strict rank that is exactly periodic under
+/-- **The zero-pitch rank of the conjugate policy** (the periodicity hypothesis): a quota policy with a strict rank that is exactly periodic under
 `W = 2η U + V`, from the reduced strong residual. -/
 theorem policy_zeroPitch_rank {u : Word} (R : StrongResidualReduced u) {η : ℤ} (hη : η = 1 ∨ η = -1) :
     ∃ policy : Site → Site → Prop, RetainQuota (standardField u) policy ∧

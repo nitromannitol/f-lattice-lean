@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.W1Constructor
 import FLatticePaper.Plane.Induction.PolygonGeometry
 import FLatticePaper.Plane.Induction.BaseGeometry
 
-/-! # Strict representatives of deck classes (Q39 §5, the representative lift of the passage)
+/-! # Strict representatives of deck classes (the representative lift of the passage)
 
 For a child frame with `0 < n < d` (child `n/d`), the strict interior `E° = StrictInterior` contains at most one point of each
 deck class `z + span`: a strict site and a closed-polygon site that differ by a span vector coincide. The proof is arithmetic:
@@ -126,7 +126,7 @@ theorem strict_span_zero (frame : ChildFrame) {p q : Site} (hp : p ∈ frame.clo
     simp
 
 
-/-! ## Representative shifts and bulk selections (Q39 §5) -/
+/-! ## Representative shifts and bulk selections -/
 
 theorem span_sub_mem (frame : ChildFrame) {a b : Site} (ha : a ∈ frame.child.modifiedDeck.span)
     (hb : b ∈ frame.child.modifiedDeck.span) : a - b ∈ frame.child.modifiedDeck.span := by
@@ -310,7 +310,7 @@ theorem eq_of_two_inputs {o i' B P Q : Site} (ho : o = P ∨ o = Q) (hi : i' = P
     (hB : B = P ∨ B = Q) (hoi : o ≠ i') (hBi : B ≠ i') : o = B := by
   rcases ho with h1 | h1 <;> rcases hi with h2 | h2 <;> rcases hB with h3 | h3 <;> simp_all
 
-/-- **Forced-output uniqueness (Q39 §5).** Every unseeded forced white of `F` is nonfree, and its forced input is the bulk
+/-- **Forced-output uniqueness.** Every unseeded forced white of `F` is nonfree, and its forced input is the bulk
 selection of its representative. -/
 theorem forced_bulk (frame : ChildFrame) {F M : Field} (hW : ProtectedWeb.WebHyp frame F)
     (hFM : ∀ z ∈ frame.closedPolygon, F z = M z) (sel : Site → Site)

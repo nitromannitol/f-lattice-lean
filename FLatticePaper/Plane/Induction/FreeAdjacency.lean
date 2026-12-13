@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ReturnTable
 import FLatticePaper.Plane.Induction.AndOrRank
 import FLatticePaper.Plane.Induction.FanCompat
 
-/-! # A nonfree white selects a free white input (AUDIT_FREE_THREE_STEP_RETURNS §1, "Nonfree/free adjacency")
+/-! # A nonfree white selects a free white input (nonfree/free adjacency)
 
 A forced white `c` with forcing square `Q` (the unit rule `ForcedEdge.unit`) rejects its outside input `o`. Its other input lies inside `Q`.
 If that inside input `o'` were a white free site, it would be a corner of `Q` with `laplacian = 0` and `≠ c`, so the unit rule forces it

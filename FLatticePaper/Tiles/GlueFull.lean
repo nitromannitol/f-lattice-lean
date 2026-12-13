@@ -7,8 +7,8 @@ import FLatticePaper.Tiles.SameParentStd
 The weak odometer of a child that is not corrected is glued on the kept parts of the six copies of its decomposition
 (`WeakStepAssembly.GluedChildren`); `keptPart` removes the overlaps of two copies of the same parent that are not a doubled pair.
 `GlueFullInput` asks that the glue respect the full copies. The half-turn `x ↦ D - x` of the child permutes the copies
-(odd child `(0 1)(2 5)(3 4)`, even child `(0 3)(1 2)(4 5)`; numerics `tmp-w6/chk14.py`), and every removed overlap that is not
-empty is a swapped pair (`tmp-w6/chk13.py`).
+(odd child `(0 1)(2 5)(3 4)`, even child `(0 3)(1 2)(4 5)`; checked numerically), and every removed overlap that is not
+empty is a swapped pair (checked numerically).
 
 `SameParentInput` is the geometric part of Case 1 of the proof of `lemma:tile-odometer-existence`, stated here, not proved: at a
 child that is not corrected, the two copies of one parent that the half-turn does not swap do not meet (the bounds by the strip
@@ -326,7 +326,7 @@ theorem offO_vals (w : Word) :
 
 /-- **The constants of the swapped pairs of the odd child are equal**: along a spanning tree of overlaps of copies that agree
 (copies of different registers, and the two copies of a doubled piece), with witnesses at corner points of the register tiles
-(`tmp-w6/chk17.py`). -/
+(checked numerically). -/
 theorem oddK (w : Word) (F : ℕ → Site → ℤ) (PT QT : Finset Site) (Dc a : Site) (K : ℕ → ℤ)
     (hK : HalfTurnRel F (pieceSet (oddP w) (oddQ w) ↑PT ↑QT) Dc a σO K)
     (hmix : ∀ k l, k < 2 → 2 ≤ l → l < 6 → AgreeOn F (pieceSet (oddP w) (oddQ w) ↑PT ↑QT) k l)
@@ -1099,10 +1099,10 @@ theorem glueFullInput_of (D : JointData) (hS : D.S = paperS) (hsl : WeakStepAsse
 
 /-! ### Case 1 from its parts: the swapped pairs through the grandparent copy
 
-At a child that is not corrected, a swapped pair of copies `i`, `j` of one register that meet do so in one copy `G` of the
-grandparent tile, which lies in the decomposition of the register in both frames, with the same affine factor (text, Case 1,
-line 4557; numerics `tmp-w6/chk18.py`, `chk19.py`: the sub-copies are odd `(0,1) → (1,0)`, `(2,5) → (3,0)`, `(3,4) → (3,0)`,
-even `(1,2) → (4,3)` or `(5,2)`, `(4,5) → (5,4)`; never an L-correction entry). -/
+At a child that is not corrected, a swapped pair of copies `i`, `j` of one register that meet do so in one copy `G` of
+the grandparent tile, which lies in the decomposition of the register in both frames, with the same affine factor (text,
+Case 1, line 4558 of `paper/farey_recursion.tex`; numerically, the sub-copies are odd `(0,1) → (1,0)`, `(2,5) → (3,0)`,
+`(3,4) → (3,0)`, even `(1,2) → (4,3)` or `(5,2)`, `(4,5) → (5,4)`; never an L-correction entry). -/
 
 /-- The swap data of the entries `i`, `j` of `ps` through the decomposition `dec` of their register: when the two copies meet,
 there are entries `X`, `Y` of `dec` with the same odometer and no exceptional points, placed at the same point in the two frames
@@ -1121,8 +1121,9 @@ abbrev decO (D : JointData) (f : Word → JSlice) (u : Word) : List Piece :=
 abbrev decE (D : JointData) (f : Word → JSlice) (u : Word) : List Piece :=
   tileEvenPieces D.S (fun v => (below f u v).tOdd) (fun v => (below f u v).tEven) (fun v => (below f u v).lOdd) u
 
-/-- **Case 1, the overlap of a swapped pair** (text, lines 4545-4561, geometric part), at a register word that is not a base word:
-the overlap of the two copies is the copy `G` of the grandparent tile (`SwapData`). Stated, not proved. -/
+/-- **Case 1, the overlap of a swapped pair** (text, lines 4546-4562 of `paper/farey_recursion.tex`, geometric part), at
+a register word that is not a base word: the overlap of the two copies is the copy `G` of the grandparent tile
+(`SwapData`). Stated, not proved. -/
 def SwapContainInput (D : JointData) : Prop :=
   D.S = paperS → ∀ (f : Word → JSlice) (w u1 u2 : Word), GoodBelow D f w.length → ¬ IsBase w →
     regsAt w = (some u1, some u2) →
@@ -1133,7 +1134,7 @@ def SwapContainInput (D : JointData) : Prop :=
       (¬ IsBase u1 → SwapData (evenFull f w) 0 3 (decO D f u1) ∧ SwapData (evenFull f w) 1 2 (decO D f u1)) ∧
       (¬ IsBase u2 → SwapData (evenFull f w) 4 5 (decE D f u2)))
 
-/-- **Case 1, the base cases** (text, lines 4563-4569): at a register word that is a base word, the swapped pairs are compatible.
+/-- **Case 1, the base cases** (text, lines 4564-4570): at a register word that is a base word, the swapped pairs are compatible.
 Stated, not proved. -/
 def SwapBaseInput (D : JointData) : Prop :=
   D.S = paperS → ∀ (f : Word → JSlice) (w u1 u2 : Word), GoodBelow D f w.length → ¬ IsBase w →
@@ -1145,8 +1146,8 @@ def SwapBaseInput (D : JointData) : Prop :=
       (IsBase u1 → PairCompat (evenFull f w) 0 3 ∧ PairCompat (evenFull f w) 1 2) ∧
       (IsBase u2 → PairCompat (evenFull f w) 4 5))
 
-/-- **Case 1, the non-swapped pairs** (text, lines 4528-4543): the disjointness half of `SameParentInput`. Stated, not proved
-here (w5: `SameParentStd.stdOdd_same_disjoint`, `stdEven_same_disjoint`). -/
+/-- **Case 1, the non-swapped pairs** (text, lines 4527-4544): the disjointness half of `SameParentInput`. Stated, not proved
+here (see `SameParentStd.stdOdd_same_disjoint`, `stdEven_same_disjoint`). -/
 def SameDisjointInput (D : JointData) : Prop :=
   D.S = paperS → ∀ (f : Word → JSlice) (w : Word), GoodBelow D f w.length → ¬ IsBase w →
     (¬ CorrectedAfterThree w → PairDisjoint (oddFull f w) 2 4 ∧ PairDisjoint (oddFull f w) 3 5) ∧

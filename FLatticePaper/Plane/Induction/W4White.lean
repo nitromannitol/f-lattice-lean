@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.Binary
 import FLatticePaper.Plane.Induction.DeckParentSquare
 import FLatticePaper.Plane.Induction.W4Boundary
 
-/-! # W4 (Q35): the white condition `hwhite` of the retained edge, from the strict interior and the A-contact
+/-! # The white condition `hwhite` of the retained edge, from the strict interior and the A-contact
 
 For a strictly interior white `c` of the word with `Ψ(c) = C(c) − A(c) ≥ 0`: the word's field is `min(A, C)` on the closed polygon, so
 `F(c) = A(c)` and `F ≤ A` at both inputs of `c` (which lie in the closed polygon since `c` is strict). The white `lap F(c) = 0` then gives

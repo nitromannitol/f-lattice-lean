@@ -334,8 +334,8 @@ theorem nominal_even_five_of_mirror (parents : TileParents) (word : Word) (hprop
 
 /-- **The upper attainment premise, on the copy sites it is used on.** For the ordinary even standard output of `word`, on the
 sites of its slot-`slot` copy that lie in the upper part `2(d+n) − 1 < sGrade` of the child frame of `word`, `C ≤ A` for the sheets of
-`quarterTurnField (standardField (conjWord word))`. Checked on the words of length at most three that have an ordinary even copy
-(`scripts/upper_attainment_on_copies.py`, data `ordinary_copy_dump.log` and `ordinary_copy_dump_two.log`): slot five holds on all 36
+`quarterTurnField (standardField (conjWord word))`. Checked on the words of length at most three that have an ordinary even copy:
+slot five holds on all 36
 such words, both phases; slot four holds on the 23 words ending in one or three and fails on the 13 words ending in two, whose even
 standard tile is the corrected one (`tableKind .two .standardEven = .shortL`), so the premise does not apply to them. -/
 def UpperAttainmentOn (parents : TileParents) (word : Word) (slot : Fin 6) : Prop :=

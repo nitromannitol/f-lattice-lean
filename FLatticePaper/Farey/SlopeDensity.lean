@@ -50,7 +50,7 @@ private theorem slopeValue_eq_curve {fraction : Fraction} (hden : 0 < fraction.d
   unfold Fraction.slopeValue slopeCurve
   rw [hnum, hdenom, div_div_div_cancel_right₀ (pow_ne_zero 2 hd)]
 
-/-- The lemma at line 457 (it has no TeX label): `(d²-n²)/(d²+2dn-n²)` is dense in `[0,1]` over reduced fractions
+/-- Lemma 3.2 (line 458 of `paper/farey_recursion.tex`; it has no TeX label): `(d²-n²)/(d²+2dn-n²)` is dense in `[0,1]` over reduced fractions
 `0 ≤ n/d ≤ 1`. -/
 theorem slopeValue_dense :
     {x : ℝ | ∃ fraction : Fraction, fraction.Reduced ∧ fraction.InUnitInterval ∧ x = fraction.slopeValue} ⊆

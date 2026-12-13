@@ -454,8 +454,7 @@ noncomputable def oddSlotTile (parents : TileParents) (w : Word) (k : Fin 6) : H
 /-- **The named sheet facts and window facts of the copies of the odd ordinary alternate of `w`.** Each copy is, on its sites, one of
 the standard expressions of the swapped word (the F-branch `alternateOddPlane`, the G-branch `alternateOddGPlane`, or the zero-shift
 standard target `planeTarget`), or a copy of the raw target itself; the windows are the gap ranges of the copies on their sites. The
-standard identities and windows are checked numerically for the odd words of length at most three
-(`scripts/odd_copy_candidates.py`, `scripts/odd_copy_gap.py`). -/
+standard identities and windows are checked numerically for the odd words of length at most three. -/
 structure OddAlternateFacts (parents : TileParents) (w : Word) : Prop where
   firstStd : ∃ g : ℤ, (ordinaryStandardCopy parents w .odd 0).val.Agrees
     (fun y => planeTarget w .odd (y - oddStdChart w)) g

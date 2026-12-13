@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.HLinHorizontal
 
-/-! The vertical linear hypothesis, in the lead's frame: `v = v_{n/d,1}` and `a = 0`.
+/-! The vertical linear hypothesis, in the frame `v = v_{n/d,1}` and `a = 0`.
 
 The forward family `FA` lies on the right vertical side `vStringAt wv (lastPosOf (hStringAt wh 0))` of the standard tile,
 whose first tile is the bottom-right corner `B = lastPosOf (hStringAt wh 0)` (a zero tile). The reversed family `FB` lies on

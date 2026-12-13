@@ -7,10 +7,10 @@ import FLatticePaper.Plane.Induction.ContactCone
 import FLatticePaper.Plane.BellmanRank
 import Mathlib.RingTheory.Coprime.Basic
 
-/-! # The short route from an ordinary odd H midpoint (Q23, step 3, the case `d ≤ 3n`)
+/-! # The short route from an ordinary odd H midpoint (the case `d ≤ 3n`)
 
 Let `b` be an ordinary odd free H site (`b ∈ freeH`, `b ≠ H_{d−1}`) with `t(b) ≥ N + 2`, the cone start convention (`t(H_i) = t(H_i − U)`,
-and `F (z + U) = F z`, so the base is `b = H_i` in `E`, the note's `H_i − U` on `E − U`).
+and `F (z + U) = F z`, so the base is `b = H_i` in `E`, rather than `H_i − U` on `E − U`).
 
 The route is `b → v = north(b) → e = east(v) → s = south(e)`. The short argument needs no cap:
 * `F v = F w = F e = F s = 0` by the zero strip, since their t-grades lie in `[1 − d, n + 2d − 1]`, except `F n₂ = 0` for `n₂ = north(e)`,
@@ -149,7 +149,7 @@ theorem north_open (frame : ChildFrame) {b : Site} (hb : b ∈ frame.freeH) (hod
   · rw [hs']
     linarith
 
-/-- **The short route exit** (Q23 step 3, `d ≤ 3n`). For an ordinary odd free H site `b` (`b ≠ H_{d−1}`, `t(b) ≥ n + 2`) whose north input
+/-- **The short route exit** (`d ≤ 3n`). For an ordinary odd free H site `b` (`b ≠ H_{d−1}`, `t(b) ≥ n + 2`) whose north input
 `v` lies in `S`: `v` and `e = east(v)` are white zero contacts, and `s = south(e)` is in `S`. The exit `s` is a contact on the parabola of
 `b` on the closed polygon, outside the open rectangle. The zero values come from the strip, except `F (north e) = 0`, which is the even
 zero extension `hEZ` (its `t`-grade `t(b) + n − 2d` is in `[2 − L, 1 − d]` exactly when `d ≤ 3n`). -/

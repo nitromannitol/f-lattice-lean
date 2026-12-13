@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.W1Step
 import FLatticePaper.Plane.Induction.W1HagreeNonfree
 import FLatticePaper.Plane.Induction.StrongCoreDef
 
-/-! # W4 (Q34): the sign `−1` permit at a forced nonfree white, adjacent chart, from one named input
+/-! # The sign `−1` permit at a forced nonfree white, adjacent chart, from one named input
 
 With `uq = ε U_q`, the sheet quantities of the negative chart are
 
@@ -16,7 +16,7 @@ At an `A`-root `c` with `c + uq` in the polygon, `D₋(c) = −min(a c, B c)` (`
 `D₋(i) ≤ D₋(c)` at an input `i` of `c` is `min(a i, B i) ≥ min(a c, B c)`. Given `B c ≤ B i`, the unit bound `|a c − a i| ≤ 1`
 and the a-fall exclusion `NoAFallForced` (the named input, the statement `hnofall_forced`) this holds.
 
-`NoAFallForced` is the only input that is not a theorem here; the retained-edge hypothesis `hret` is the `A`-edge of the W4
+`NoAFallForced` is the only input that is not a theorem here; the retained-edge hypothesis `hret` is the `A`-edge of the
 statement (monotonicity of `B` along it, `hbmono_of_raw`). -/
 
 namespace FLatticePaper.W4Reduction
@@ -108,7 +108,7 @@ theorem slip_minus_forced_adjacent_sheetOut {word : Word} (h : ∃ x ∈ word, x
 `B(x) ≥ 1` on a forced nonfree `A`-edge does not occur. Numerically the rise population is empty (no pair among 1378). The reduction
 `slip_minus_forced_adjacent` still uses `NoAFallForced`: a fall `2 → 1` with `B ≥ 2` is not a rise and needs the rounding argument.
 
-**Strictness `hSI` is an input of the caller.** A forced edge `ForcedEdge` has no region, so the reduction does not derive `StrictInterior` at `c`. The supply (the lead's argument, not formalised here): every nonfree white has a deck translate in the closed polygon (`PeriodDeck.exists_square_representative`, quotient coverage); a closed nonfree site is strict, since `BoundarySpectrum.spectrum_even` and `spectrum_odd` put every closed site with an outside 4-neighbour in `freeH`, `freeV`, `freeV + K` or `freeH + V`; and the deck invariance of the permit transfers nonfreeness to the translate. With that, `hSI` is supplied. -/
+**Strictness `hSI` is an input of the caller.** A forced edge `ForcedEdge` has no region, so the reduction does not derive `StrictInterior` at `c`. The supply (an argument not formalised here): every nonfree white has a deck translate in the closed polygon (`PeriodDeck.exists_square_representative`, quotient coverage); a closed nonfree site is strict, since `BoundarySpectrum.spectrum_even` and `spectrum_odd` put every closed site with an outside 4-neighbour in `freeH`, `freeV`, `freeV + K` or `freeH + V`; and the deck invariance of the permit transfers nonfreeness to the translate. With that, `hSI` is supplied. -/
 noncomputable def NoRiseForced {word : Word} {seed : Site → Site → Prop}
     (P : OldPolicyData (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps) : Prop :=
   ∀ c i : Site,
@@ -124,7 +124,7 @@ noncomputable def NoRiseForced {word : Word} {seed : Site → Site → Prop}
 /-- **The rounded monotonicity on forced edges (named input `RoundedMonoForced`).** The statement of
 `jminus_nonincrease_forced_of_sat` (ComparisonEmpty.lean:183): for a forced white `c` with forced input `o` in the polygon,
 `roundedSlip(−1)(o) ≤ roundedSlip(−1)(c)`, with `roundedSlip(η)(z) = (slip η z + 1)/2`. Its hypotheses are `HasSatSelection`
-(the Q1 no-fort item) and `hT` of the source lemma. -/
+(the no-fort condition) and `hT` of the source lemma. -/
 noncomputable def RoundedMonoForced (word : Word) : Prop :=
   ∀ c o : Site, c ∈ (frameAt word).closedPolygon → o ∈ (frameAt word).closedPolygon →
     laplacian (standardField word) c = 0 → SquareClauses.ForcedEdge (standardField word) (fun _ _ => False) c o →
@@ -134,7 +134,7 @@ noncomputable def RoundedMonoForced (word : Word) : Prop :=
 /-- **The sign `−1` permit at a forced nonfree white, from the rise form and the rounding.** The cap `D₋ ∈ [−2, 0]` on the
 polygon (`slip_minus_range`) leaves the drops `2 → 1` (excluded by the rounding) and `1 → 0` (excluded by `NoRiseForced`).
 
-**Strictness `hSI` is an input of the caller.** A forced edge `ForcedEdge` has no region, so the reduction does not derive `StrictInterior` at `c`. The supply (the lead's argument, not formalised here): every nonfree white has a deck translate in the closed polygon (`PeriodDeck.exists_square_representative`, quotient coverage); a closed nonfree site is strict, since `BoundarySpectrum.spectrum_even` and `spectrum_odd` put every closed site with an outside 4-neighbour in `freeH`, `freeV`, `freeV + K` or `freeH + V`; and the deck invariance of the permit transfers nonfreeness to the translate. With that, `hSI` is supplied. -/
+**Strictness `hSI` is an input of the caller.** A forced edge `ForcedEdge` has no region, so the reduction does not derive `StrictInterior` at `c`. The supply (an argument not formalised here): every nonfree white has a deck translate in the closed polygon (`PeriodDeck.exists_square_representative`, quotient coverage); a closed nonfree site is strict, since `BoundarySpectrum.spectrum_even` and `spectrum_odd` put every closed site with an outside 4-neighbour in `freeH`, `freeV`, `freeV + K` or `freeH + V`; and the deck invariance of the permit transfers nonfreeness to the translate. With that, `hSI` is supplied. -/
 theorem slip_minus_forced_adjacent_rise {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hW : StrongCore word) (hSE : StrongEstimates (conjWord word))
     (hpk : (frameAt word).Packet (standardField word))

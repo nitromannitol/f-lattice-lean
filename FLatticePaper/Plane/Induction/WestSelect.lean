@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.StrictNonfree
 import FLatticePaper.Plane.Induction.DeckForced
 import FLatticePaper.Plane.Induction.ShortRoute
 
-/-! # The west arrow `z+S → z+SW` at an odd free H root (Q32 he1, §C.1 of the source)
+/-! # The west arrow `z+S → z+SW` at an odd free H root (he1)
 
 At an odd free H root `z` with `n + 2 ≤ t(z)`, `z ≠ hLast`, white `z+S` and white `z+SW`, the forced edge `z+S → z+SW` holds.
 Proof: the strict-interior translate `x1 = z+S+V` (V = Vdeck) is forced by `W1Forced`; the regional region

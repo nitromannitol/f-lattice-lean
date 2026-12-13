@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.CollarLeft
 
-/-! Task 72 (hcollar, band (a), the right class). A strict right centre `c` (not bottom, not top, not left, with a free V
-witness `v − U`) has its lower-left square `squareCorners (c1 − 1) (c2 − 1)` strict.
+/-! The collar squares (`hcollar`), the free-root band: the right class. A strict right centre `c` (not bottom, not top,
+not left, with a free V witness `v − U`) has its lower-left square `squareCorners (c1 − 1) (c2 − 1)` strict.
 
 The upper `t` bounds come from `¬BottomArc` and the lower `t` bounds from `¬TopArc` (as in the left class). The right
 witness gives the lower `s` bound: `s(U) = T`, so `s(v − U) ≥ 2 − d + n` forces `s(c) ≥ T + 2 − 3d + n`. -/

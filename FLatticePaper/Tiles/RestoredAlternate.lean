@@ -10,7 +10,7 @@ literal base tiles `altBase`. The recursion is the literal one with the restored
 the alternate retained tiles are the restored children of the birth words, unrestored (as the constructor stores them).
 
 The base words take the constructor's own base masks (`BaseRun.registers` of the pure run, normalised, alternate current
-tiles), not the PROVISIONAL TeX alternate base tiles `altBase`: the constructor's alternate base registers are explicit Lean
+tiles), not the TeX alternate base tiles `altBase`: the constructor's alternate base registers are explicit Lean
 objects (the masks `stairOddAlt`, `stairEvenAlt`, `ladderOddAlt`, `ladderEvenAlt` of BaseMasks.lean). Numerically they agree
 with the TeX alternate base tiles for the pure words of length at most 3.
 

@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.SeamFieldsLowSymm
 import FLatticePaper.Tiles.SeamSub
 import FLatticePaper.Tiles.SeamCoverFinal
 
-/-! Task Q25, the seam structures for every word: `BottomSeamOdd u` and `BottomSeamEven u` hold for every word `u`.
+/-! The seam structures for every word: `BottomSeamOdd u` and `BottomSeamEven u` hold for every word `u`.
 
 Each field is proved: `low` (`SeamFieldsLowSymm.low_odd`, `low_even`), `symm` (`symm_odd_field`, `symm_even_field`), `sub` (`SeamSub.subOdd_all`,
 `subEven_all`), and `cover`, `nodup` (`SeamCoverFinal.coverNodupOdd_all`, `coverNodupEven_all`). -/

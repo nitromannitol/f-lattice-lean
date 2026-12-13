@@ -1,10 +1,10 @@
 import FLatticePaper.Construction.LadderRotationTile
 
-/-! # The alternate doubled identity (surgical `lemma:doubled_staircase_laplacian`, line 2581; E18)
+/-! # The alternate doubled identity (`lemma:doubled_staircase_laplacian`)
 
 For even `d ≥ 4`, with the near-one alternate doubled odometer translated by `e₂`:
 `ĝ_{near}(z + e₂) = ĝ_{1/d}(2d − 2 − z₂, z₁ + 1) + corr(z) + z₁ + 1`, where `corr = centeredQuarterTurnCorrection`
-(the operator's `−h₀`). The correction `corr + z₁ + 1` is harmonic, so the Laplacian identity follows. -/
+(that is, `−h₀`). The correction `corr + z₁ + 1` is harmonic, so the Laplacian identity follows. -/
 
 namespace FLatticePaper.Construction
 
@@ -125,7 +125,7 @@ theorem rotateAltLadderField_sub_eq (d : ℤ) (F : Field) (y : Site) :
   rw [hc]
   ring
 
-/-- **The global identity, alternate doubled (surgical line 2581, E18).** For the near-one alternate doubled odometer `field`
+/-- **The global identity, alternate doubled.** For the near-one alternate doubled odometer `field`
 and the standard alternate odometer `F` of `1/d`: `field (x + e₂) = rotateAltLadderField d F x` for all `x ∈ Z²`. -/
 theorem nearLadderAlt_plus_eq_rotate {d : ℤ} (hd : 4 ≤ d ∧ d % 2 = 0) (F : Field)
     (hFtile : ∀ z ∈ paperLadderAltTile d, F z = paperLadderAltValue d z)
@@ -242,7 +242,7 @@ theorem nearLadderAlt_plus_eq_rotate {d : ℤ} (hd : 4 ≤ d ∧ d % 2 = 0) (F :
   show rotateAltLadderField d F (x + (0, 1) - (0, 1)) = rotateAltLadderField d F x
   rw [add_sub_cancel_right]
 
-/-- **The Laplacian identity of surgical `lemma:doubled_staircase_laplacian` (line 2581).** For the near-one alternate doubled
+/-- **The Laplacian identity of `lemma:doubled_staircase_laplacian`.** For the near-one alternate doubled
 odometer `field` and the standard alternate odometer `F` of `1/d`:
 `Δ (z ↦ field (z + e₂)) (x) = Δ F (2d − 2 − x₂, x₁ + 1)` for every `x ∈ Z²`. -/
 theorem doubled_alt_laplacian_rotation {d : ℤ} (hd : 4 ≤ d ∧ d % 2 = 0) (F : Field)

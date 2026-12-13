@@ -7,7 +7,7 @@ namespace FLatticePaper.Farey
 /-- Multiplication by `I` on `ℤ[I] = ℤ²`. -/
 def mulI (site : Site) : Site := (-site.2, site.1)
 
-/-- `lemma:rot_parity-laplace` (line 539): the rotation `(n,d) ↦ (d-n, n+d)`, halved for even fractions, is reduced
+/-- `lemma:rot_parity-laplace`: the rotation `(n,d) ↦ (d-n, n+d)`, halved for even fractions, is reduced
 and flips parity. -/
 theorem rot_parity_laplace {fraction : Fraction} (hinterval : fraction.InUnitInterval)
     (hreduced : fraction.Reduced) :
@@ -35,7 +35,7 @@ theorem rot_parity_laplace {fraction : Fraction} (hinterval : fraction.InUnitInt
     refine Int.isCoprime_iff_gcd_eq_one.mp ⟨-k * (y - x), 1 - k * (x + y), ?_⟩
     linear_combination (-2 * k) * h + hk
 
-/-- `lemma:lattice_rotation` (line 683), odd case. -/
+/-- `lemma:lattice_rotation`, odd case. -/
 theorem lattice_rotation_odd {fraction : Fraction} (hodd : fraction.Odd) :
     fraction.rotate.unmodifiedDeck.kernel = -mulI fraction.unmodifiedDeck.transverse ∧
       fraction.rotate.unmodifiedDeck.transverse = mulI ((2 : ℤ) • fraction.unmodifiedDeck.kernel) := by
@@ -45,7 +45,7 @@ theorem lattice_rotation_odd {fraction : Fraction} (hodd : fraction.Odd) :
     omega
   · refine Prod.ext ?_ ?_ <;> simp [mulI, Fraction.unmodifiedDeck] <;> omega
 
-/-- `lemma:lattice_rotation` (line 683), even case. -/
+/-- `lemma:lattice_rotation`, even case. -/
 theorem lattice_rotation_even {fraction : Fraction} (heven : fraction.Even) :
     (2 : ℤ) • fraction.rotate.unmodifiedDeck.kernel = -mulI fraction.unmodifiedDeck.transverse ∧
       fraction.rotate.unmodifiedDeck.transverse = mulI fraction.unmodifiedDeck.kernel := by

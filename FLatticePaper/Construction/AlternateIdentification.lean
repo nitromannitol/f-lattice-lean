@@ -7,7 +7,7 @@ import FLatticePaper.Plane.AlternateMidpoint
 
 The plane alternate field of a word is the rounded midpoint of the standard even field `F` of the word and its translate
 `G(s) = F(s + σ)`, with `σ = 2 ε (D, N)` for the even child `N/D` of the word and `ε` the frame sign (`-1` for even phase).
-The numerical check (scripts/alt_plane_check.py, scripts/alt_copy_check.py) finds that the ordinary even alternate outputs of
+A numerical check finds that the ordinary even alternate outputs of
 words of length at most three, and all their copies, agree with this target at zero translation; on every copy the gap
 `F(s) - F(s + σ)` lies in `[0, 2]`.
 
@@ -21,7 +21,7 @@ namespace FLatticePaper.Construction
 open Farey FLatticePaper FLatticePaper.Induction HeightTile
 
 /-- The shift of the alternate midpoint: `σ = 2 ε (D, N)`, with `N / D` the odd parent of the word (the left parent of its
-Farey pair, as `parents(w)[0]` in scripts/proto2.py) and `ε` the frame sign. -/
+Farey pair) and `ε` the frame sign. -/
 def alternateSigma (word : Word) : Site :=
   (2 * (frameAt word).eps * (parentsAt word).odd.den, 2 * (frameAt word).eps * (parentsAt word).odd.num)
 
@@ -56,8 +56,8 @@ def alternateOddSlope (word : Word) : Site :=
   if phase word = 1 then ((parentsAt word).odd.num, -(parentsAt word).odd.den) else 0
 
 /-- **The odd plane target of an ordinary alternate.** The quarter turn of the alternate midpoint of the swapped word, read in
-the llCenter chart `alternateOddChart`, plus the transverse slope `alternateOddSlope` of the odd parent in phase one. The
-numerical check (scripts/odd_chart_formula.py) finds that every ordinary odd alternate output of length at most three agrees
+the llCenter chart `alternateOddChart`, plus the transverse slope `alternateOddSlope` of the odd parent in phase one. A
+numerical check finds that every ordinary odd alternate output of length at most three agrees
 with this target, with one constant on its sites. -/
 noncomputable def alternateOddTarget (word : Word) : Field := fun x =>
   quarterTurnField (alternateTarget (word.map Digit.swapTwoThree)) (x - alternateOddChart word) +
@@ -681,7 +681,7 @@ theorem ordinaryAlternate_odd_identifies_raw (parents : TileParents) (beforePush
 /-- **The ordinary odd alternate agrees with its llCenter target `alternateOddTarget`.** The raw output is shifted by its
 lower-left site (`llCenter`); the named hypothesis `hLL` is the normalisation formula: the lower-left of the raw output is
 `alternateOddLowerLeft` (the lexicographic minimum of the offsets of the seven copies; checked numerically on the odd outputs of
-length at most three, scripts/odd_chart_formula.py). -/
+length at most three). -/
 theorem ordinaryAlternate_odd_identifies (parents : TileParents) (beforePush : Word) (digit : Digit)
     (hnb : ¬ FLatticePaper.Tiles.Standard.IsBase (beforePush ++ [digit]))
     (context : String)

@@ -1,12 +1,12 @@
 import FLatticePaper.Plane.Induction.CapRay
 import FLatticePaper.Plane.Induction.FanTerminal
 
-/-! # The first exit of a fan with the cone window (Q23, step 2: FanTerminal with the star-restricted cap in place of `hwin`)
+/-! # The first exit of a fan with the cone window (`FanTerminal` with the star-restricted cap in place of `hwin`)
 
 The fan of a window root `v0` (open rectangle and cone, `CapRay.ConeRoot`) leaves the window at a first point `w`. The window
 `WindowOn (openRect ∧ ConeRoot) F (parabolaField b_y)` is `CapRay.cone_window`, so the steps from window roots are fan steps
 (`fan_path_exists`). A step from a window root to an open contact is again a window root (`CapRay.fan_next_P`, the two height bounds of
-step 1), so the first point outside the window is not open: it is a boundary contact on the closed polygon (`rectInputs`). -/
+the cone), so the first point outside the window is not open: it is a boundary contact on the closed polygon (`rectInputs`). -/
 
 namespace FLatticePaper.ConeTerminal
 
@@ -17,7 +17,7 @@ theorem cone_finite (frame : ChildFrame) (b : Site) (K : ℕ) :
     {c | frame.openRect c ∧ ConeRoot b K c}.Finite :=
   (FLatticePaper.FanTerminal.openRect_finite frame).subset (fun _ hc => hc.1)
 
-/-- **The first exit of the cone fan** (step 2): from a window root `v0` that is a contact, the fan leaves the window at a contact `w`
+/-- **The first exit of the cone fan**: from a window root `v0` that is a contact, the fan leaves the window at a contact `w`
 on the closed polygon which is not open. -/
 theorem fan_terminal_cone_fortAt {N : Site → Prop} {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
     (hsig : ∀ w ∈ frame.closedPolygon, F w - F (w - frame.shortShift) ≤ 0)
@@ -66,7 +66,7 @@ theorem fan_terminal_cone {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
   fan_terminal_cone_fortAt frame hP hsig hs K hK2 hKs hKr hcap b hb (N := fun _ => True) (fortAt_of_incoming hfort)
     (fun _ _ => trivial) v0 hv0S hv0c hv0P
 
-/-- **The contradiction of the cone fan** (step 2, the form used by the fort argument): a fort with a window contact leaves the window at a
+/-- **The contradiction of the cone fan** (the form used by the fort argument): a fort with a window contact leaves the window at a
 boundary contact, which the paid exclusion forbids. -/
 theorem fan_terminal_cone_contradiction_fortAt {N : Site → Prop} {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
     (hsig : ∀ w ∈ frame.closedPolygon, F w - F (w - frame.shortShift) ≤ 0)
@@ -104,7 +104,7 @@ theorem fan_terminal_cone_contradiction {F : Field} (frame : ChildFrame) (hP : f
 
 /-- **The cone kind of starts** (the hypothesis `hcone` of `FreeRows.free_row_empty`): every window start `(v0, b)` with `t b ≥ N + 2`
 and `ConeRoot b K v0`, touching its parabola, exits on a boundary contact of `S` on that parabola (`fan_terminal_cone`). The base `b`
-is the H midpoint `H_i` in `E` (the note's `H_i − U` on `E − U`; `F (z + U) = F z`). -/
+is the H midpoint `H_i` in `E` (equivalently `H_i − U` on `E − U`, since `F (z + U) = F z`). -/
 theorem cone_kind_exit_fortAt {N : Site → Prop} {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
     (hsig : ∀ w ∈ frame.closedPolygon, F w - F (w - frame.shortShift) ≤ 0)
     {p q : ℤ} (hs : frame.child.num * p - frame.child.den * q = 2 - frame.child.num) (K : ℕ)

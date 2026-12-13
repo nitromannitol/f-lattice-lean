@@ -7,7 +7,7 @@ import FLatticePaper.Plane.Induction.C2Axial
 For an even free H root `z` with the free west neighbour `b = z − (1, 0)`, the middle source `m = (z.1 − 1, z.2 + 1)` and the middle
 target `p = (z.1, z.2 + 1) = incomingPos m`. If `m` is strictly interior and the target `p` is white, `white_route_policy` keeps
 `p` at `m` (the input `z` of `p` is not strictly interior, `z ≠ m`). The whiteness of `p` is an explicit hypothesis here: it is
-`HEasyP.lap_p_zero_of_free` when `d + 1 ≤ t(z)`, and the open claim (Q37) when `t(z) ≤ d`. -/
+`HEasyP.lap_p_zero_of_free` when `d + 1 ≤ t(z)`, and an open claim when `t(z) ≤ d`. -/
 
 namespace FLatticePaper.RouteH3Easy
 

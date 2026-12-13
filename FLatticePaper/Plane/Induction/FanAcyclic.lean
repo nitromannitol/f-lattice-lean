@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.FanPropagation
 import FLatticePaper.Plane.Induction.ContactCone
 
-/-! # Contact-fan acyclicity (AUDIT_FREE_THREE_STEP_RETURNS §1, "Contact-fan acyclicity")
+/-! # Contact-fan acyclicity
 
 A fan step goes east from an even root and vertically from an odd root (`FanRules`). The rank `fanRank z = −2 x + parity` drops by one on
 every fan step, so a fan never revisits a site. An even contact is white (its input excesses are nonnegative and the parabola has zero

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosSlipUnit
 
-/-! Task 118, base slip at `2^(k+1)`: `F1_noSlipSaddle` (no even slip saddle).
+/-! Base slip at `2^(k+1)`: `F1_noSlipSaddle` (no even slip saddle).
 
 At a polygon point `y` with `D(y)` even, the two incoming slip increments are not opposite unit steps. The horizontal pair (at an
 even `y`) or the vertical pair (at an odd `y`) of incoming neighbours each has a cover candidate in the polygon, related to the

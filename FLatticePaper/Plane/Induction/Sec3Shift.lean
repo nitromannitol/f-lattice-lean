@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.Reflection
 import FLatticePaper.Plane.Induction.StrongEstimates
 import FLatticePaper.Plane.Induction.StrongCoreDef
 
-/-! §3 of the canonical V raw-slip monotonicity note: the shifted offers, in the note's convention.
+/-! The shifted offers of the canonical V raw-slip monotonicity.
 
 The shift is `X = U_p` at ε = +1 (W1) and `X = U_q` at ε = −1 (W0), with `U_p = Upar = (2D, 2N)` and `U_q` the even parent's kernel. Proved: `F(z + σ) = F(z + X)` for the word's standard field with `σ = shortShift = ε U_p`, from the kernel period (`U_p + U_q` is the child kernel and its constant is `0`); `t(X) = −2`; and `A(z + X) = F_p(z)`. -/
 
@@ -13,7 +13,7 @@ namespace FLatticePaper.Sec3Shift
 
 open Farey FLatticePaper FLatticePaper.Induction FLatticePaper.W1MSheet
 
-/-- The shift `X` of §3 (note convention): `U_p` at ε = +1, `U_q` at ε = −1. -/
+/-- The shift `X`: `U_p` at ε = +1, `U_q` at ε = −1. -/
 noncomputable def sec3X (word : Word) : Site :=
   if (frameAt word).eps = 1 then Upar word else (frameAt word).parents.even.unmodifiedDeck.kernel
 

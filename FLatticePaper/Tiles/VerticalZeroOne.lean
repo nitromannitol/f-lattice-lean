@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.PartialBoundary
 import FLatticePaper.Tiles.ZeroOneH0
 import FLatticePaper.Tiles.SurgicalAffineChain
 
-/-! Lemma A(b) of the standard decompositions (condition (C)), the vertical zero-one constancy with `h_0`.
+/-! The vertical zero-one constancy with `h_0` (proof of `lemma:weak_standard_odometer_properties`).
 
 For a vertical zero-one tile of letter `l` and orientation `rev`, the canonical position is `cstarV l rev` (the tile
 position at which the base identity holds with `h_0` at the argument `u + cstarV`), and `linV l rev` is the affine term of
@@ -58,7 +58,8 @@ theorem canonV_tile (l : Letter) (rev : Bool) (d : Site) (p q : ℤ) (hd : (d.1 
 forward string and `vRevOffset` for the reversed one. -/
 def stepV (rev : Bool) (l l' : Letter) : Site := if rev then vRevOffset l l' else vOffset l'
 
-/-- `ℓ(d) = (p, q)` of the manuscript: `2p = -d_1 - d_2`, `2q = d_2 - d_1` for `d` of even coordinate sum. -/
+/-- `ℓ(d) = (p, q)` of the proof of `lemma:weak_standard_odometer_properties`: `2p = -d_1 - d_2`, `2q = d_2 - d_1` for
+`d` of even coordinate sum. -/
 def ellV (d : Site) : Site := ((-d.1 - d.2) / 2, (d.2 - d.1) / 2)
 
 theorem ellV_spec (d : Site) (h : (d.1 + d.2) % 2 = 0) :

@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosSheets
 import FLatticePaper.Plane.Induction.SheetMinFromConj
 
-/-! Task 29, the premise I3a at the twos words. The chain potential of `2^(k+1)` depends only on the reciprocal field
+/-! The premise I3a at the twos words. The chain potential of `2^(k+1)` depends only on the reciprocal field
 `G = reciprocalField k` (the standard field of the conjugate `3^k`) and on the signs `eps = -1` of the frames of `2^k` and
 `2^(k+1)`, with the odd parent of the conjugate `0/1`. The earlier chain price then reduces to
 

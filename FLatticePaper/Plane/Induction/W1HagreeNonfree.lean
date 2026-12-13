@@ -13,7 +13,7 @@ C policy:
 * `hagree_at_nonfree_root`: the parent edge of the pointer is black or forced (`nonfree_root_forced_nonfree`), so the reflection
   `sheetPolicyC_of_sheetPolicyA` gives the C retention.
 
-The free roots (`¬ Nonfree`) are NOT covered here: their common arrow needs the collar squares or the descent of the note. -/
+The free roots (`¬ Nonfree`) are NOT covered here: their common arrow needs the collar squares or the rank descent. -/
 
 namespace FLatticePaper.W1HagreeNonfree
 

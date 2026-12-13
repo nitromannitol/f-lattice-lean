@@ -25,7 +25,7 @@ exit `w` (the first point outside the open rectangle along a walk of the rules `
 identification `hexit` says every walk exit is an earlier label translated by `U` (verified numerically on the black east-north sites,
 267 of 267 branch exits at words ≤ 4). Then `w − U ∈ E ∩ S`, contradicting `E ∩ S = ∅`. Hence `o₂ ∉ S`.
 
-`hexit` is the named walk-identification input (the uniform fan closure, Q1 ALL_WHITE section B). -/
+`hexit` is the named walk-identification input (the uniform fan closure). -/
 
 namespace FLatticePaper.Rank4Fort
 

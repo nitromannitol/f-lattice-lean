@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.TwosInduction
 /-! Nominal agreement of the odd ordinary standard copies with the odd plane target.
 
 The odd output of a word `w` is the six copies `placedBySlot (standardJets w .odd) (standardSources parents .odd)`, and the
-powers of two `IsTwoPow w` are excluded (the lead's decision: their odd outputs come from the base registers of the pure
+powers of two `IsTwoPow w` are excluded (their odd outputs come from the base registers of the pure
 runs). Each donor tile sits at a chart: its agreement is with the target translated by the jet of its donor slot
 `donorSlot slot` (slots 0-3 use the even donor, whose chart is the jet of slot 0; slots 4, 5 the odd donor, whose chart is
 the jet of slot 4). The copy of a slot is the donor placed at its own jet `J`, so its heights are the target translated by
@@ -12,7 +12,7 @@ the jet of slot 4). The copy of a slot is the donor placed at its own jet `J`, s
 
 Proved here: the residual is zero for the two slots that are their own donor slot (slots 0 and 4), so these copies agree
 outright from the chart inputs. For the slots 1, 2, 3, 5 the residual is the named input `hres`: a translation identity of
-the odd target on the copy sites (it does not hold on all sites; see the report). -/
+the odd target on the copy sites (it does not hold on all sites). -/
 
 namespace FLatticePaper.Construction
 

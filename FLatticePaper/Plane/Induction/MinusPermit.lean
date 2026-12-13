@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.CanonicalSigned
 import FLatticePaper.Plane.Induction.BothFreeGrades
 
-/-! Task 72 / Q13 (the minus permit), the H-band part.
+/-! The minus permit, the H-band part.
 
 The minus raw slip is `D₋(w) = F w − F (w − σ)`. At a free H site the minus prescription (`prescribedH (−1)`) is east at even
 sites and north at odd sites. The zero strip of `HasStrips` (`F = 0` on the grades `t ∈ [1 − d, n + 2d − 1]`) covers the four sites

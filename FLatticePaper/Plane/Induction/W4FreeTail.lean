@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.W4Reduction
 import FLatticePaper.Plane.Induction.W4Cases
 
-/-! # W4 (Q34): the rise exclusion, by the conjugate class (i) and the named free-tail input
+/-! # The rise exclusion, by the conjugate class (i) and the named free-tail input
 
 `NoRiseForced P` (W4Reduction) says that a rise `a(x) ≥ 1`, `a(x') = 0`, `B(x) ≥ 1` does not occur on a forced nonfree
 `A`-edge with retained policy `P`. The conjugate Nonfree dichotomy splits the proof:
@@ -10,10 +10,10 @@ import FLatticePaper.Plane.Induction.W4Cases
   root condition `laplacian (zTurn x) = −1 ∨ ForcedEdge (zTurn x) (zTurn x')` holds (`nonfree_root_forced_nonfree`, from the
   conjugate W1 forcing `hW1`), and the retained edge is then monotone: `a(x) ≤ a(x')`. A fall `a(x') = 0` is impossible.
 * **Free tail** (the named input `FreeTailRise`): if `zTurn x` is not conjugate nonfree, some deck translate `zTurn x + t` is a
-  conjugate free point (freeH or freeV). This is the free-tail case of Q34's class (i) sentence, *reflection preserves the
-  intrinsically forced input, so P' is nonincreasing on this reflected old edge*, with the intrinsic forced input read at a
+  conjugate free point (freeH or freeV). This is the free-tail case of the class (i) principle (reflection preserves the
+  intrinsically forced input, so `P'` is nonincreasing on the reflected old edge), with the intrinsic forced input read at a
   conjugate free point as the prescribed input. It is not a theorem here: at a free tail the root condition of the reflection
-  fails, so the reflection of the retained edge is not available from `hpol` alone (Q35 files the gap).
+  fails, so the reflection of the retained edge is not available from `hpol` alone.
 
 `noRiseForced_of_free_tail` proves `NoRiseForced P` from `FreeTailRise P` and the proved class (i).
 
@@ -26,7 +26,7 @@ namespace FLatticePaper.W4FreeTail
 open Farey FLatticePaper FLatticePaper.Induction FLatticePaper.W1MSheet FLatticePaper.W1Step FLatticePaper.W4Reduction
 
 /-- **The monotone form of `nonfree_drop_excluded`.** With the root condition at `zTurn x`, the retained edge `x → x'` gives
-`jumpA x ≤ jumpA x'` (the reflected price permit, with `Q31` in `jumpA_eq_cutPrice`). The argument is the one of
+`jumpA x ≤ jumpA x'` (the reflected price permit, through `jumpA_eq_cutPrice`). The argument is the one of
 `nonfree_drop_excluded`, without the assumption `jumpA x = 1`. -/
 theorem jumpA_mono_of_root {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word))
@@ -61,11 +61,11 @@ theorem rise_excluded_nonfree {word : Word} (h : ∃ x ∈ word, x ≠ Digit.thr
   have hmono := jumpA_mono_of_root h hSE P hpol (nonfree_root_forced_nonfree P hSE.packet hW1 hnf hpol)
   omega
 
-/-- **The free-tail input (named, Q35).** At a forced nonfree white `c` with forced input `i` (both in the polygon, retained
+/-- **The free-tail input (named).** At a forced nonfree white `c` with forced input `i` (both in the polygon, retained
 `sheetPolicyA P` edge, `laplacian c = 0`, `c` nonfree), where the conjugate tail `zTurn (c − shift)` is a deck translate of a free
 point (freeH or freeV) of the conjugate frame, a rise does not occur: `a(c) ≤ a(i)` with `a(c) ≥ 1`, `B(c) ≥ 1`.
-Quoted from Q34's class (i) sentence: *reflection preserves the intrinsically forced input, so P' is nonincreasing on this
-reflected old edge*, with the intrinsic input read at a conjugate free point as the prescribed input. -/
+This is the class (i) principle (reflection preserves the intrinsically forced input, so `P'` is nonincreasing on the
+reflected old edge), with the intrinsic input read at a conjugate free point as the prescribed input. -/
 def FreeTailRise {word : Word} {seed : Site → Site → Prop}
     (P : OldPolicyData (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps) : Prop :=
   ∀ c i : Site,

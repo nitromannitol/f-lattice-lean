@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ConeRoot
 import FLatticePaper.Plane.Induction.RotatedCap
 import FLatticePaper.Plane.Induction.FanPropagation
 
-/-! # The cone bounds of a fan exit (Q41 section 3, step 3)
+/-! # The cone bounds of a fan exit
 
 A contacting exit `u` of a fan node `q` (the east input of an even node, a vertical input of an odd node) satisfies, at the native site
 `Zs u = (−u_2, u_1 − 1)`: the second coordinate is at least `w_2 + 1` (the apex's first coordinate) and the coordinate sum is at least 1,

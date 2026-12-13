@@ -123,7 +123,7 @@ theorem phase1 {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : Stro
   rw [key]
   exact min_shift _ _
 
-/-- **The clipped identity (Q31 step 2):** `D_−(z) = F(z) − F(z − σ) = −min(g, 2)` with `g = Fp(z + ε U_q) − Fp(z)`, for a native
+/-- **The clipped identity:** `D_−(z) = F(z) − F(z − σ) = −min(g, 2)` with `g = Fp(z + ε U_q) − Fp(z)`, for a native
 V point `z ∈ freeV` in the window `2 − c ≤ s ≤ L − 2` (and `0 ≤ s ≤ 2n` when `z` is even). -/
 theorem clipped_identity {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     (hpk : (frameAt word).Packet (standardField word)) {z : Site}

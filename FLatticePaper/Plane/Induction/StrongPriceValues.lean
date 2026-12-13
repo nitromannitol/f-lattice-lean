@@ -2,15 +2,15 @@ import FLatticePaper.Plane.Induction.I3CSheet
 import FLatticePaper.Plane.Induction.OpenLocal
 import FLatticePaper.Plane.Induction.W1Lower
 
-/-! The price and slip facts of STRONG_PRICE_AND_ALTERNATE_STEP §§1–3 that are proved here.
+/-! The price and slip facts of the strong price and the alternate step that are proved here.
 
-§1, the V star: on a site whose two sources (the site and its parent shift `z − v`) carry the harmonic grid `h0` (the true zero/h0 strips),
+The V star: on a site whose two sources (the site and its parent shift `z − v`) carry the harmonic grid `h0` (the true zero/h0 strips),
 the primitive price is the constant `cutPrice` (`price_eq_cutPrice_of_harmonic`, from the polynomial identity `harmonicGrid_shift_price`).
 
-§2–3, the rounded slip `J_η = ⌈D_η/2⌉`: it is monotone in `D_η` (`roundedSlip_mono`). The monotonicity of `D_η` itself on the selected white
-edge is the note's comparison, not proved here.
+The rounded slip `J_η = ⌈D_η/2⌉`: it is monotone in `D_η` (`roundedSlip_mono`). The monotonicity of `D_η` itself on the selected white
+edge is a separate comparison, not proved here.
 
-§4 remainder, the recurrence of `M = min(A, C)`: it follows from the strong estimates of the conjugate (`sheetMin_recurrent_of_strong`):
+The recurrence of `M = min(A, C)`: it follows from the strong estimates of the conjugate (`sheetMin_recurrent_of_strong`):
 `i3_sheetLocalInputs_of_strong` supplies the sheet local inputs, and the constrained burning ranks of `A` and `C` give the recurrence
 (`sheetMin_binary_recurrent_of_chain`). No new input is needed for `M` beyond the conjugate's strong estimates. -/
 

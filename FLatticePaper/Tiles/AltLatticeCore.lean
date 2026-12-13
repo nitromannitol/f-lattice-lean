@@ -6,7 +6,7 @@ For a partial odometer `o` and a period `v` with affine factor `a`, the defect `
 `O_v = {x : x, x + v ∈ dom o}` is constant exactly when `o` is `LatticeSelfCompatible` along `v`. If `o` has a half-turn
 identity `2(o(D - y) - o(y)) = Lᵀy + M` on its domain (as (b) of `lemma:tile-odometer-existence`), then `x ↦ D - v - x` maps
 `O_v` to itself and `2 g(D - v - x) = -2 g(x) + K₀` with `K₀ = -Lᵀv - 2aᵀ(D - v)` (`defect_halfTurn`). This is the route of the
-proof of Case 4 in the text (surgical 7712fe2): the constant on a completely shared subtile, which the half-turn maps to itself,
+proof of Case 4 in the text: the constant on a completely shared subtile, which the half-turn maps to itself,
 is `K₀ / 4`, and it suffices to show `4 g = K₀` at the remaining sites (`latticeSelfCompatible_of_four`). -/
 
 namespace FLatticePaper.Tiles.AltLatticeCore

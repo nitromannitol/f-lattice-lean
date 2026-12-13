@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.W1Exit
 import FLatticePaper.Plane.Induction.StrongEstimates
 import FLatticePaper.Plane.Induction.W1Lower
 
-/-! Task 59, step 1 and step 2 (the zero fields at a general word).
+/-! The zero fields at a general word.
 
 For a child frame with child `n/d` (both odd), write `Nu = (d − n)/2` and `Du = (d + n)/2` (these are the values of
 `parentN`, `parentD` of the word whose standard field is the frame's own field). Put `Z x = (−x₂, x₁ − 1)` and `y = Z x`.
@@ -77,7 +77,7 @@ theorem zeroStripInterval_of_packet (u : Word) (hP : (frameAt u).Packet (standar
   fun x h1 h2 => zeroStrip_of_strips (frameAt u) hP.strips x h1 h2
 
 /-- The sandwich: if `h` does not increase along the odd fibre (`h(s + 2) ≤ h(s)`) and vanishes at both ends, it vanishes
-between them. This is the mechanism of `NO_ODD_SLIP_AUDIT` §3: it fills the interval from its two endpoints. -/
+between them. It fills the interval from its two endpoints. -/
 theorem sandwich_zero (h : ℤ → ℤ) (a b : ℤ) (hstep : ∀ s, a ≤ s → s + 2 ≤ b → h (s + 2) ≤ h s)
     (ha : h a = 0) (hb : h b = 0) (hab : (b - a) % 2 = 0) (s : ℤ) (hs : a ≤ s) (hsb : s ≤ b)
     (hpar : (s - a) % 2 = 0) : h s = 0 := by

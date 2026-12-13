@@ -7,7 +7,7 @@ import FLatticePaper.Plane.Induction.SheetCharts
 import FLatticePaper.Plane.Induction.ParentStepDischarge
 import FLatticePaper.Plane.Induction.RawB
 
-/-! Task Q27 (short route): the exceptional corner `V_p + I` at `ε = +1` has `Ψ ≥ 1`.
+/-! The exceptional corner `V_p + I` at `ε = +1` has `Ψ ≥ 1`.
 
 With `ε = +1` the sheet shift is `0`, the sheet offset is `e = V_q + U_q = (n, 2n + d)` and the sheet difference is
 `Ψ z = F (z − e) − F z + a_q·z + c_e`, where `F = quarterTurnField G`, `a_q·z = n z₁ − d z₂` and
@@ -15,7 +15,7 @@ With `ε = +1` the sheet shift is `0`, the sheet offset is `e = V_q + U_q = (n, 
 
 * the transverse deck law `F (w + V_p) = F w + h₀(w + V_p) − h₀ w` (`W0Sheets.quarterTurnField_add_tipVertex`);
 * the harmonic strip at `I = (1, −1)` and `y = I − V_q = (1 + (d − n), −1 − (d + n))` (`quarterTurnField_eq_harmonic_of_sp`);
-* the paragraph-5 identity at `y`: `F (y − U_q) − F y = c₀ − P'(Z y)` (`sheetA_sub_uq_eq_cutPrice`);
+* the cut-price identity at `y`: `F (y − U_q) − F y = c₀ − P'(Z y)` (`sheetA_sub_uq_eq_cutPrice`);
 * the price floor `P'(Z y) − c₀ ≤ −parentFloor y ≤ 0` (`price_floor_bound_of_strong`, `parentFloor_nonneg`).
 
 The harmonic bookkeeping of the corner is the integer identity `K = 1` (`corner_harmonic_identity`), so
@@ -94,7 +94,7 @@ theorem corner_ge_one_of_data (N D n d ce c0 Pp : ℤ) (Fq : Site → ℤ)
     ring
   linarith [E1, E2, hPI, hFy, hK, hΔ]
 
-/-- **The corner of the exceptional V-block (Q27, short route).** At `ε = +1` the sheet difference at `V_p + I` is at
+/-- **The corner of the exceptional V-block.** At `ε = +1` the sheet difference at `V_p + I` is at
 least `1`, hence nonzero: this discharges the named corner input of the H-cut case. -/
 theorem sheetDiffW_corner_ge_one {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (heps : (frameAt word).eps = 1) :

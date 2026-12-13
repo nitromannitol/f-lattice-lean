@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.FortAt
 import FLatticePaper.Plane.Induction.SignedPolicy
 import FLatticePaper.Plane.BellmanRank
 
-/-! # The retained-quota core (Q23 step 4): the strict-interior part of a fort is empty
+/-! # The retained-quota core: the strict-interior part of a fort is empty
 
 A fort `S` of the field `M` (`IsIncomingFort M S`) lies in a region `P`, and its boundary points (`P` minus the open region `Q`) are
 among candidates `C`. The retained relation `R` of the W1 policy (`RetainQuota G R`: a black centre retains both inputs, a white centre at

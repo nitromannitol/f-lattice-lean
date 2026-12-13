@@ -46,7 +46,7 @@ theorem tGrade_add (frame : ChildFrame) (x y : Site) : frame.tGrade (x + y) = fr
   simp only [Prod.fst_add, Prod.snd_add]
   ring
 
-/-- **The congruence of two native representatives (Q28, equation (1)).** If `w₁ = w₀ + ησ + λ₀ − λ₁` with `λᵢ` modified-deck vectors
+/-- **The congruence of two native representatives.** If `w₁ = w₀ + ησ + λ₀ − λ₁` with `λᵢ` modified-deck vectors
 `combine iᵢ jᵢ`, then `t(w₁) − t(w₀) + 2η = T (j₁ − j₀)`: the two grades agree modulo the period `T` up to the shift `−2η`. -/
 theorem t_congruence (frame : ChildFrame) (w0 w1 : Site) (η : ℤ) (i0 j0 i1 j1 : ℤ)
     (hw : w1 = w0 + η • frame.shortShift + frame.child.modifiedDeck.combine i0 j0 -

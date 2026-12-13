@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.RankFromForts
 import FLatticePaper.Plane.Induction.StrictNonfree
 import FLatticePaper.Plane.Induction.W1Exit
 
-/-! # The fan closure in the restricted-fort form (Q1 fans for the no-fort)
+/-! # The fan closure in the restricted-fort form (the fans of the no-fort argument)
 
 A restricted fort `S` for `permitsQ1` (`IsRestrictedFort`) is an incoming fort at the nonfree sites: a nonfree black site has an input
 in `S` (both inputs are permitted), a nonfree white site has both inputs in `S` (both are permitted). So the fan machinery of

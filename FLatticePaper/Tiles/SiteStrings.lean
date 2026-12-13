@@ -8,7 +8,7 @@ Python `std_odd`, `std_even` of `scripts/alt_tiles.py` are the same recursion, `
 words are the quads of `IncrementCounts`: `hWordOf w par` is the forward horizontal word (`childP` for the odd tile, `childQ` for
 the even one), and `vWordOf w par` is the reversed-vertical word, the child word of the swapped word with the letters exchanged.
 
-The strings are read as in the Python check `check_standard_strings.py` (`family`): a letter at a tile of the string sits at the
+The strings are read as follows: a letter at a tile of the string sits at the
 origin reached by the offsets of `dxdy`; a horizontal `qq` pair is enlarged by the two tips `(-1,1)`, `(1,-1)` of the second tile.
 The four marked strings of the tile with lower-left vertex `c` are: the forward horizontal string of `w_h` at `c`; the reversed
 vertical string of `rev w_v` at `c - (1,1)`; and their images under the half-turn of the site set `(x,y) ↦ (rx - x, ry - y)` with
@@ -104,8 +104,8 @@ def markedSites (T : Finset (ℤ × ℤ)) (wh vw : List Letter) : List (ℤ × �
   let Sv := (stringSites true true vw.reverse).map fun z => (z.1 + c.1 - 1, z.2 + c.2 - 1)
   Sh ++ Sv ++ Sh.map (halfTurn T) ++ Sv.map (halfTurn T)
 
-/-- **The Q9 four-string predicate** on a finite site set `T`: clause 1, the marked sites lie in `T`; clause 2, the inner boundary
-`∂⁻T` is covered by the marked sites. -/
+/-- **The four-string predicate** on a finite site set `T`: clause 1, the marked sites lie in `T`; clause 2, the inner
+boundary `∂⁻T` is covered by the marked sites. -/
 def FourStrings (T : Finset (ℤ × ℤ)) (wh vw : List Letter) : Prop :=
   (∀ z ∈ markedSites T wh vw, z ∈ T) ∧ (∀ z ∈ T, InnerBoundary T z → z ∈ markedSites T wh vw)
 
@@ -145,7 +145,7 @@ def vWordOf (w : Word) (par : Bool) : List Letter :=
 /-- The standard tile of `w` with parity `par` (`false`: odd, `true`: even). -/
 def tileOf (w : Word) (par : Bool) : Finset (ℤ × ℤ) := if par then evenTile w else oddTile w
 
-/-- The Q9 four-string predicate for the standard tile of `w` with parity `par`. -/
+/-- The four-string predicate for the standard tile of `w` with parity `par`. -/
 def StandardFourStrings (w : Word) (par : Bool) : Prop :=
   FourStrings (tileOf w par) (hWordOf w par) (vWordOf w par)
 

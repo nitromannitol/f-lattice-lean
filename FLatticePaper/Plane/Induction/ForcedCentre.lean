@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.SlipReflect
 import FLatticePaper.Plane.Induction.ReflectionI
 
-/-! # Unseeded forced edges are carried by the reflection about a point `(c1, c2)` (Q34, sign `−1`, direct route)
+/-! # Unseeded forced edges are carried by the reflection about a point `(c1, c2)` (sign `−1`, direct route)
 
 `ForcedEdge F` depends on the field only through its Laplacian and the square structure. The centre reflection `x ↦ (c1,c2) − x`
 maps the unit square with corners `squareCorners a b` onto `squareCorners (c1 − a − 1) (c2 − b − 1)`, exchanges the two inputs of a

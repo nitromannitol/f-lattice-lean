@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosPriceForm
 
-/-! Task 118, base inputs at `2^(k+1)`: the closed forms of the twos price on the three shift classes, with the quadratic
+/-! Base inputs at `2^(k+1)`: the closed forms of the twos price on the three shift classes, with the quadratic
 terms of the near-one height cancelled by `sq_div4_add`. The closed forms are linear in `z` up to bounded pieces (`min`,
 `max`, and the indicator of `A ∪ B`), which `omega` reads directly.
 

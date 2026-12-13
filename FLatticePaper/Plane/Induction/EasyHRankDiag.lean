@@ -15,7 +15,7 @@ input `p − U`, with `p = z + (1,0)`:
   (`east_nonfree_of_diag`: the translate `p + transverse` lies in the strict interior, in the easy regime `2n ≤ d`);
 * `p − U` is white and nonfree, so its permitted input is any input; the input `z + (1,1) − U = hAt (m+1−d)` is the earlier entry.
 
-The split is numerical (`scratchpad/rank2.py`): on all proper words of length ≤ 6 the diagonal case always has an even `z`
+The split is numerical: on all proper words of length ≤ 6 the diagonal case always has an even `z`
 (56028 cases), and in the easy regime every odd chain entry has a free east step. -/
 
 namespace FLatticePaper.EasyHRankDiag

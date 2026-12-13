@@ -2,14 +2,14 @@ import FLatticePaper.Plane.Induction.TwosSheets
 import FLatticePaper.Plane.Induction.Packet
 import FLatticePaper.Plane.Induction.WordInduction
 
-/-! Task 30, the strip pieces of min(A, C) on E for the twos words.
+/-! The strip pieces of min(A, C) on E for the twos words.
 
 The reciprocal field `G = reciprocalField k = standardField (3^k)` (child `1/(2k+3)`) vanishes on its transverse zone
 `1 - d <= y_1 - d y_2 <= 2d` and equals `harmonicGrid` on its longitudinal zone `1 - 2d <= (d+1) y_1 + (d-1) y_2 <= 2d+1`
 (the strips of the reciprocal packet, `d = 2k+3`). The sheets of `2^(k+1)` read `G` at `Z(z - (1,1))` and `Z(z - (0,2))`,
 `Z(x) = (-x_2, x_1 - 1)`. Where those points lie in a strip, the sheets are explicit harmonic expressions, with no tile
 values. The pieces where both points are in strips are closed here; the tile pieces need the tile values and the deck
-reduction (see the report). -/
+reduction. -/
 
 namespace FLatticePaper.Induction
 open Farey Construction

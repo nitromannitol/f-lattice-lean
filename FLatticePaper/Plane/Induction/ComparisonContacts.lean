@@ -3,14 +3,14 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 
-/-! The comparison-field contacts (fixes/Q1.md paragraph 4, local part).
+/-! The comparison-field contacts (local part).
 
-Paragraph 4, verbatim: "Each comparison field m is binary, is bounded above by F on the closed polygon by the window estimates,
-and realizes the corresponding lower contact. If F=m at a black root, the sum of its two nonnegative input gaps is ΔF−Δm≤0, so
-both inputs are contacts. If a forced white has a positive gap at its forced input, the same sum is at most one. The forced input
-has gap one, the other input gap zero, and m is black there."
+The argument: each comparison field `m` is binary, is bounded above by `F` on the closed polygon by the window estimates,
+and realizes the corresponding lower contact. If `F = m` at a black root, the sum of its two nonnegative input gaps is
+`ΔF − Δm ≤ 0`, so both inputs are contacts. If a forced white has a positive gap at its forced input, the same sum is at most
+one: the forced input has gap one, the other input gap zero, and `m` is black there.
 
-The input gap at an input `i` of a root `c` is `F i − m i`, nonnegative when `m ≤ F`. The three comparison fields of the fix are
+The input gap at an input `i` of a root `c` is `F i − m i`, nonnegative when `m ≤ F`. The three comparison fields are
 `F(z − v) + ε a·z + c0 − 1`, `F(z + σ)` and `F(z − σ) − 2`; they are binary when `F` is, since the shifts preserve parity and the
 affine and constant terms have zero Laplacian. -/
 

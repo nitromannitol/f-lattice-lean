@@ -5,14 +5,14 @@ import FLatticePaper.Plane.Induction.SignedPolicy
 
 /-! # The strong estimates of a standard field
 
-The induction of the I1 and I2 comparisons (fixes/Q4-strips.md) uses, at the strictly earlier word `u` (the swapped birth prefix),
+The induction of the I1 and I2 comparisons uses, at the strictly earlier word `u` (the swapped birth prefix),
 the packet of its standard field together with the two price ranges, the short-slip range, and the unit increments and no-cross
 stars of the slip and of the primitive price. This file states these as one structure `StrongEstimates u`, with the notions taken
 from `Potentials.lean` (`slip`, `price`, `cutPrice`, `shortShift`) and `AlternateMidpoint.lean` (`HasUnitSlip`, `NoEvenSlipSaddle`).
 
 The signed-policy notions (quotas, monotonicity along retained edges, reflected policies) are those of `SignedPolicy.lean`. F2 and F3 are the policy of the standard field and its weighted ranks; F4 (the chain mate) follows from F2 and F3 in `ChainReflection.lean`, so it is not a field; the
 drifts of the price and the slip on the generators are fields. Not yet in this structure: the even-parity extension of the odd
-zero strip (NO_ODD_SLIP_AUDIT §§2–4), whose frame (the odd conjugate's own coordinates) is not yet identified with `frameAt u`.
+zero strip, whose frame (the odd conjugate's own coordinates) is not yet identified with `frameAt u`.
 -/
 
 namespace FLatticePaper.Induction
@@ -42,7 +42,7 @@ def RankWithIncrements (retained : Site → Site → Prop) (U V : Site) (p q : �
     (∀ z, rank (z + U) - rank z = p * lam) ∧ (∀ z, rank (z + V) - rank z = q * lam)
 
 /-- The odd parent `N / D` of the current word whose conjugate is `u`, read from the child of `u`: `D − N` is the numerator and
-`D + N` the denominator of the earlier child (the fix's `b` and `r`). -/
+`D + N` the denominator of the earlier child. -/
 def parentN (u : Word) : ℤ := ((frameAt u).child.den - (frameAt u).child.num) / 2
 
 /-- The denominator `D` of the odd parent of the current word whose conjugate is `u`, see `parentN`. -/
@@ -74,14 +74,14 @@ structure StrongEstimates (u : Word) : Prop where
       (frameAt u).slip (standardField u) η (z + (frameAt u).child.modifiedDeck.transverse) -
         (frameAt u).slip (standardField u) η z = 2 * η
   /-- The zero strip of the quarter-turned earlier field in the parent transverse coordinate `t_p = N x₁ − D x₂`:
-  `f = h₀ + F_u(Z ·) = quarterTurnField (standardField u)` vanishes for `1 − D ≤ t_p ≤ N + 2D − 1` (fix Q4-strips, the zero
+  `f = h₀ + F_u(Z ·) = quarterTurnField (standardField u)` vanishes for `1 − D ≤ t_p ≤ N + 2D − 1` (the zero
   region). Checked numerically on the proper words of length at most three. -/
   zeroStripInterval : ∀ x : Site,
     1 - parentD u ≤ parentN u * x.1 - parentD u * x.2 →
       parentN u * x.1 - parentD u * x.2 ≤ parentN u + 2 * parentD u - 1 →
         quarterTurnField (standardField u) x = 0
-  /-- The even-parity extension of the zero strip at `t_p = −D`: `f = 0` at the even sites with `t_p = −D` (fix Q4-strips,
-  `f_even(−D) = 0`). Checked numerically on the proper words of length at most three. -/
+  /-- The even-parity extension of the zero strip at `t_p = −D`: `f = 0` at the even sites with `t_p = −D`
+  (`f_even(−D) = 0`). Checked numerically on the proper words of length at most three. -/
   zeroEvenLine : ∀ x : Site, (x.1 + x.2) % 2 = 0 →
     parentN u * x.1 - parentD u * x.2 = -parentD u → quarterTurnField (standardField u) x = 0
   /-- F1, the slip: unit increments of `F` against its σ-translate on every edge. -/

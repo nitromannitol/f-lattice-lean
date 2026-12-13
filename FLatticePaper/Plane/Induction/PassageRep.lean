@@ -8,7 +8,7 @@ import FLatticePaper.Plane.Induction.TieReduce
 import FLatticePaper.Plane.Induction.PassageInv
 import FLatticePaper.Plane.Induction.WordWebHyp
 
-/-! # The passage from an arbitrary start on strict representatives (Q36, T1–T2)
+/-! # The passage from an arbitrary start on strict representatives
 
 * `fortAt_span_translate`: a fort for the nonfree condition is carried by span translations (T1).
 * `price_span`, `slip_span`, `kMinus_span`, `kPlus_span`: the price, the slip and the potentials `K_±` shift additively along the

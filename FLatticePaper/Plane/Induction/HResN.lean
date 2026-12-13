@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.HResP
 
-/-! Task 72 (hResN, the reduction to the positive tie with a positive input).
+/-! `hResN`: the reduction to the positive tie with a positive input.
 
 `hResN` concerns a rising pair of the shift `−σ` with a tied centre and an input of value `−1`. Reflecting the whole configuration
 about the centre (`rising_reflect_neg`, `sheetDiffW_reflect`) gives a rising pair of the shift `σ` with a tied centre and an input of

@@ -4,11 +4,12 @@ import FLatticePaper.Tiles.CorrectedLQBase
 
 /-! # The L entries of the even alternate decomposition after a `3` against their opposite Q copies
 
-For `w = u 3` with `u` ending with a `3` this is `CorrectedLQOppAlt.opp_alt`, fed with the short L entry of `tOP` against its
-opposite copy (`CorrectedLQOddAll.opp_all`), the two L entries of `aEP` (`hLL`) and the other L entry against its adjacent
-copy (`CorrectedLQ.adj_alt`, or `CorrectedLQFam.adj_alt_fam_all` after a power of `2`). When `u` does not end with a `3` the
-added head of the elongated L-correction meets the opposite copy away from the other L-correction and the short part, and the
-text ties the constant by the edge argument (lines 4751-4769 of the edition): that case is the input `AltOppZeroInput`. -/
+For `w = u 3` with `u` ending with a `3` this is `CorrectedLQOppAlt.opp_alt`, fed with the short L entry of `tOP`
+against its opposite copy (`CorrectedLQOddAll.opp_all`), the two L entries of `aEP` (`hLL`) and the other L entry
+against its adjacent copy (`CorrectedLQ.adj_alt`, or `CorrectedLQFam.adj_alt_fam_all` after a power of `2`). When `u`
+does not end with a `3` the added head of the elongated L-correction meets the opposite copy away from the other
+L-correction and the short part, and the text ties the constant by the edge argument (Case 4 of the proof of
+`lemma:tile-odometer-existence`): that case is the input `AltOppZeroInput`. -/
 
 namespace FLatticePaper.Tiles.CorrectedLQAltAll
 

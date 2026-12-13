@@ -6,11 +6,11 @@ import FLatticePaper.Plane.Induction.BaseGeometry
 
 /-! Proofs of the inputs of the base range of the S1/S2 window.
 
-The recurrent comparison principle of the B2 audit (section 1): "Apply recurrent comparison to M=F on E, against each
-globally binary shifted/affine competitor. It suffices to check the inequalities on the actual inner boundary of X, which
-is contained in the four boundary arcs of E." The general form is the one of EXACT_TAIL_AND_BARRIER: "For any admitted
-integer F and finite D, F ≥ B on the incoming exterior boundary implies F ≥ B on D. If not, maximize the positive
-integer B − F in D. The maximum set is a fort for B ... Recurrent B excludes that set." -/
+The recurrent comparison principle: apply recurrent comparison to `M = F` on `E`, against each globally binary
+shifted or affine competitor; it suffices to check the inequalities on the inner boundary of `X`, which is contained in
+the four boundary arcs of `E`. In general form: for an admitted integer `F` and a finite `D`, `F ≥ B` on the incoming
+exterior boundary implies `F ≥ B` on `D`. If not, maximize the positive integer `B − F` in `D`; the maximum set is a fort
+for `B`, and a recurrent `B` excludes that set. -/
 
 namespace FLatticePaper
 

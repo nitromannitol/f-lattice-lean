@@ -3,11 +3,11 @@ import FLatticePaper.Plane.Induction.FreeAdjacency
 import FLatticePaper.Plane.Induction.CanonicalSigned
 import FLatticePaper.Plane.Induction.GameFort
 
-/-! # The prescription edge and the reflected shape (AUDIT §2 under the sign convention of `prescribedH`)
+/-! # The prescription edge and the reflected shape (under the sign convention of `prescribedH`)
 
 The policy the table runs on is `oldPolicyData_of_canonical`, whose free whites keep their prescribed input (`PrescribedAt`).
-`prescribedH η` is `E` at even H sites (away from `hFirst`, `hLast`) and `N` at odd ones: the audit's horizontal sign `+` table is
-the reflected `I − z` picture (`W` ↔ `E`, `S` ↔ `N`). Under this convention the audit's shape 1 (`z+N → z+E+N → z+E → z`) becomes the
+`prescribedH η` is `E` at even H sites (away from `hFirst`, `hLast`) and `N` at odd ones: the horizontal sign `+` table of returns is
+drawn in the reflected `I − z` picture (`W` ↔ `E`, `S` ↔ `N`). Under this convention its shape 1 (`z+N → z+E+N → z+E → z`) becomes the
 disjunct `z+S → z+SW → z+W → z` (the disjunct 7 of `TableShape`), whose last edge `z+W → z` is a prescription (`z+W` even, prescribed `E`).
 
 `EdgeP` adds the prescription case to `EdgeOK`. `shapeSeven_of_edgeP` gives the table's disjunct 7 from its three edges;
@@ -61,7 +61,7 @@ theorem edgeOK_of_free_input {frame : ChildFrame} {G : Field} {seed : Site → S
     have hyi : y = i := P.freeInputForced x i y hi hw hy hyfree hyw
     exact Or.inr (by rw [hyi]; exact hi)
 
-/-- **Shape 7 (the reflected audit shape 1) from its three edges.** `z+S → z+SW` (the fan edge, named as `e1`), `z+SW → z+W`
+/-- **Shape 7 (the reflected shape 1) from its three edges.** `z+S → z+SW` (the fan edge, named as `e1`), `z+SW → z+W`
 (free adjacency, `e2`), `z+W → z` (the prescription, `e3`), with the `S`-memberships of the chain points. -/
 theorem shapeSeven_of_edgeP {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop} {η : ℤ}
     (P : OldPolicyData frame G seed η) (hpres : PrescribedAt frame G η P.retained) {S : Set Site} {z1 z2 : ℤ}

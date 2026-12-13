@@ -4,7 +4,7 @@ import FLatticePaper.Tiles.SurgicalAffineChain
 
 /-! # The boundary-string formula of Step 1 for horizontal strings
 
-Surgical edition 274ad18, Step 1 of `lemma:weak_standard_odometer_properties`: if partial odometers respect a horizontal (resp.
+Step 1 of `lemma:weak_standard_odometer_properties`: if partial odometers respect a horizontal (resp.
 reversed horizontal) zero-one boundary string, then on every tile `T_i` of the string they are one fixed function of the tile
 type, read at `x - c(T_i)`, plus one affine function and one constant for the whole string: `o_{type(i)}` for the forward string
 and `ô_{type(i)}` for the reversed one (`o_i(x) - a_0^T x = o_{type(i)}(x - c(T_i)) + K`).

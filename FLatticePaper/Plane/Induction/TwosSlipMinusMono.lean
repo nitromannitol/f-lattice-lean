@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.TwosSlipMinus
 import FLatticePaper.Plane.Induction.TwosBaseSlip
 import FLatticePaper.Plane.Induction.Q3Field
 
-/-! Task 118, the sign `η = −1` of the twos slip monotonicity.
+/-! The sign `η = −1` of the twos slip monotonicity.
 
 The standard field is symmetric under the reflection `z ↦ (1,−1) − z` (`packet_reflection_I`), and the sign `−1` slip is the
 reflected `+1` slip: `slip (−1) z = twosSlip k ((1,−1) − z)` (`slip_minus_eq_iRefl`). The reflection preserves the laplacian and

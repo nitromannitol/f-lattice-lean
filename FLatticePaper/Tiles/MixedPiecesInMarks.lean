@@ -12,9 +12,9 @@ lies in the marked strings of both copies, that is in `shiftS (marksOdd u1) a` a
 translated tile are the translated marks (`lowLeft` and `halfTurn` are covariant), so `shiftS` is the marks of the copy.
 
 Only copies of different parents are claimed. The overlaps of two copies of the same parent lie inside the tile, and the
-existence step deletes them first (`lemma:tile-odometer-existence`, Step 1). The numerical check of this statement is in the
-worker notes: all 3772 mixed pairs of words of length at most 5 satisfy it, and the stronger claim with the inner boundary
-of both copies fails (an overlap site can be interior to one copy). -/
+existence step deletes them first (`lemma:tile-odometer-existence`, Step 1). Numerically, all 3772 mixed pairs of words of
+length at most 5 satisfy it, and the stronger claim with the inner boundary of both copies fails (an overlap site can be
+interior to one copy). -/
 
 namespace FLatticePaper.Tiles.MixedPieces
 

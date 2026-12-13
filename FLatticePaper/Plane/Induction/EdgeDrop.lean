@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.NeighbourDrop
 
-/-! Task 72 (case (b), the H drop along an edge, with the sharp conjugate band).
+/-! The H drop along an edge, with the sharp conjugate band.
 
 For an edge `i ∈ {incomingNeg c, incomingPos c}`, the parent `t`-grade changes by `±N` from an even centre (the neighbour is odd) and
 by `±D` from an odd centre (the neighbour is even). With the sharp conjugate V band `1 ≤ t_p x + k T_p ≤ N + D − 1` at the root

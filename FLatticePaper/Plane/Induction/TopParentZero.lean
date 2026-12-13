@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.W1ZeroStrip
 import FLatticePaper.Plane.Induction.Q3VStar
 import FLatticePaper.Plane.Induction.W1ArcBottom
 
-/-! # The parent's even zero interval for the top price (Q23-style step 2 input, PsiFaceSign)
+/-! # The parent's even zero interval for the top price (an input of `PsiFaceSign`)
 
 Let `G = standardField (conjWord word)` be the conjugate field, `N/D` the odd parent of the word (`N = odd.num`, `D = odd.den`).
 Its child frame has `num = D − N`, `den = D + N` (`frameAt_conj_num_den`), and the parent query `p(x) = N x₁ − D x₂` is the

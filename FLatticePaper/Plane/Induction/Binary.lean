@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.Coherence
 import FLatticePaper.Plane.Induction.Seams
 
 /-! The sewn standard is binary: its zero and harmonic strips and its central reflection give the Laplacian
-values `-1` or `0` on the whole plane (supplement Part I, step 1). -/
+values `-1` or `0` on the whole plane. -/
 
 namespace FLatticePaper.Induction
 open Farey

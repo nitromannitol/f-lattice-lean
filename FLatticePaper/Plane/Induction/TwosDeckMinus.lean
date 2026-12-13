@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.TwosDeckEta
 
 The window of `deck_special_1` (sign `+1`) is the same list with `η = -1`: its guards do not depend on the sign, so the first true
 guard is again the `V`-entry of the address `(-1, a)`, whose value for sign `-1` at height `y = a` is `2` (`freeV_minus_mid`).
-The archive value is `2` (the closed bulk formula gives `2a+4` there, so this point is special, as for sign `+1`). -/
+The value there is `2` (the closed bulk formula gives `2a+4` there, so this point is special, as for sign `+1`). -/
 
 noncomputable section
 

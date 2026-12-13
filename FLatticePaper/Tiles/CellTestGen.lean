@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.SubCriteria
 import FLatticePaper.Tiles.SubBlockEven
 
-/-! Task Q25 (completeness of the seam), the four-test bound (1) of `fixes/Q25.md` for every fraction.
+/-! Completeness of the seam: the four-test bound (1) for every fraction.
 
 For a fraction `f = (N, D)` with `0 < N < D`, the lower-left corner `(x, y)` of a cell lies in the cell tile of `H_f` (all four corners in
 `H_f`) exactly when `2D − T − k ≤ t ≤ k` and `λ ≤ s ≤ μT − 2(D − N) − λ`, with `t = N x − D y`, `s = (D + N) x + (D − N) y`, `μ = muOf f`,

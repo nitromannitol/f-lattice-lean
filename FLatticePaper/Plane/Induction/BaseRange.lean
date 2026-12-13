@@ -1,18 +1,17 @@
 import FLatticePaper.Plane.Induction.Sheets
 import FLatticePaper.Plane.Induction.StarFromSheets
 
-/-! The base range `D+(E) ⊂ {0,1,2}` of STRONG_PRICE section 2, with `D = starDiff F σ`, from the arguments of the
-archive. The inputs are those the B2 audit (section 1) and the STRONG note use:
+/-! The base range `D+(E) ⊂ {0,1,2}`, with `D = starDiff F σ`. The inputs are:
 
 * the boundary outward directions of the closed polygon `E` (a site of `E` with a neighbour outside `E`);
-* `bottomZero`: the pure bottom H arc (outward south only) carries `D = 0` ("D+ and D- vanish on bottom H ... from the
-  genuine zero strip");
-* `topTwo`: the pure top H arc (outward north only) carries `D = 2` ("on top H they are 2 ... by their V characters");
-* `leftRange`: the V arcs (outward west or east, including their corners) carry `D ∈ {0,1,2}` ("the genuine ancestral V
-  cut gives D+ in {0,1,2} on left V, hence also on right V");
+* `bottomZero`: the pure bottom H arc (outward south only) carries `D = 0` (`D+` and `D-` vanish on bottom H, from the
+  zero strip);
+* `topTwo`: the pure top H arc (outward north only) carries `D = 2` (by the V characters);
+* `leftRange`: the V arcs (outward west or east, including their corners) carry `D ∈ {0,1,2}` (the ancestral V
+  cut gives `D+ ∈ {0,1,2}` on left V, hence also on right V);
 * `boundaryCover`: every boundary site of `E` is in one of the three cases (a lattice fact about `E`);
-* `comparison`: the recurrent comparison principle on the interior of `E` ("apply recurrent comparison to M = F on E,
-  against each globally binary shifted/affine competitor"): a range on the boundary of `E` gives a range on `E`.
+* `comparison`: the recurrent comparison principle on the interior of `E` (recurrent comparison applied to `M = F` on
+  `E`, against each globally binary shifted or affine competitor): a range on the boundary of `E` gives a range on `E`.
 
 The conclusion `base` is the range on `E`. -/
 

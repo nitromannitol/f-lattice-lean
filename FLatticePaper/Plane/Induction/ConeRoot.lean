@@ -1,6 +1,6 @@
 import FLatticePaper.Graph
 
-/-! The cone of the fan (ALL_SLOPE_STEP, "Propagation"): the cone roots and the cone inputs from the start `b`.
+/-! The cone of the fan (propagation): the cone roots and the cone inputs from the start `b`.
 Kept separate from the cap module so that the row lemmas (`FreeRows`) can use `ConeRoot` without the cap's imports. -/
 
 namespace FLatticePaper.CapRay

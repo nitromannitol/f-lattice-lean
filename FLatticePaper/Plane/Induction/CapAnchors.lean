@@ -1,12 +1,12 @@
 import FLatticePaper.Plane.Induction.CapRecursion
 import FLatticePaper.Plane.Induction.Binary
 
-/-! The strip values of the all-slope cap (ALL_SLOPE_STEP, "The uniform quadratic cap").
+/-! The strip values of the all-slope cap (the uniform quadratic cap).
 
 The strips are the packet's (`ChildFrame.HasStrips`): `F = 0` where the t-grade is in the zero strip, and `F = h0` where the s-grade is in
 the harmonic strip. The even harmonic anchor `z_j = (1−j, j−1)` has s-grade `2n(1−j)`, so it lies in the harmonic strip for `2n(j−1) ≤ 2d−1`,
 and there `F z_j = h0 z_j = m(j)` (`harmonicGrid_anchor`). The sheet monotonicities that the cap uses are no longer named: they follow
-from the signed comparison on the closed polygon (`SheetMonoChild.sheetMono_even_of_signed`, `SheetMonoChild.sheetMono_odd_of_signed`, Q26). -/
+from the signed comparison on the closed polygon (`SheetMonoChild.sheetMono_even_of_signed`, `SheetMonoChild.sheetMono_odd_of_signed`). -/
 
 namespace FLatticePaper.CapAnchors
 

@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.NoBlackPair
 import FLatticePaper.Plane.Induction.Q3White
 
-/-! Task 72 (hNegTie, case (b): the V block for the negative slip `−σ`).
+/-! `hNegTie`, case (b): the V block for the negative slip `−σ`.
 
 For a rising pair with slip `−σ` (its black translate is `c + (−σ)`), the child kernel `U_c` gives the black pair:
 for `ε = +1`, `c − σ = (c + U_q) − U_c`, so the pair is `{c, c + U_q}`; for `ε = −1`, `c − σ = (c − U_q) + U_c`, so the pair is

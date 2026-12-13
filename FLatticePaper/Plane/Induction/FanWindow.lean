@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.RotatedMono
 import FLatticePaper.Plane.Induction.CapRayGrades
 import FLatticePaper.Plane.Induction.RouteStay
 
-/-! # The cone window of the rotated fan at an even free V entry (Q41 section 3)
+/-! # The cone window of the rotated fan at an even free V entry
 
 For an even free V entry `w` with `1 ≤ w_2 ≤ L − 2` in a hard-type frame (`n ≥ 3`, `n + 2 ≤ d < 2n`), the rotated residual field
 `quarterTurnField G` (`G` a field with the frame's packet, prices and drifts) is a window on the cone of apex `(w_2 + 1, −w_1)`

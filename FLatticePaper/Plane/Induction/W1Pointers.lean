@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.SheetMinRank
 import FLatticePaper.Plane.Induction.Potentials
 import FLatticePaper.Plane.Induction.W1Exit
 
-/-! The §5 pointers from the sheet policies, and the tie consequences (W1_CONSTRUCTOR §5).
+/-! The pointers from the sheet policies, and the tie consequences.
 
 * Translation by an even vector and reflection about an even centre commute with the input pairs (`incomingNeg`, `incomingPos`),
   so the laplacian and the quota transfer (`laplacian_translate`, `laplacian_reflect`, `reflect_quota`, `translate_quota`).
@@ -16,7 +16,7 @@ import FLatticePaper.Plane.Induction.W1Exit
 * At a tie (`Ψ(c) = 0`) with `F` white both parents are white (`tie_parents_white`), and the inputs of a tie are ties
   (`tie_inputs_tie`). The monotonicity of the matched policies gives nothing more at a tie: the A-policy needs `Ψ(i) ≥ 0` and the
   C-policy `Ψ(i) ≤ 0`, both already given by the tied inputs. So the agreement of the two arrows at ties is NOT a consequence of the
-  monotonicity; it needs the rank descent of §5 (the archive's recurrence argument), which is a named hypothesis here. -/
+  monotonicity; it needs the rank descent (a recurrence argument), which is a named hypothesis here. -/
 
 namespace FLatticePaper.W1Pointers
 
@@ -221,7 +221,7 @@ theorem tie_parents_white (A C F : Site → ℤ) (c : Site)
   unfold laplacian at hw hA hC ⊢
   constructor <;> omega
 
-/-- A tie's inputs are ties (the A-private return of §5 stays on `Ψ = 0`). -/
+/-- A tie's inputs are ties (the A-private return stays on `Ψ = 0`). -/
 theorem tie_inputs_tie (A C F : Site → ℤ) (c : Site)
     (htie : A c = C c) (hFc : F c = min (A c) (C c))
     (hFi : ∀ i, (i = incomingNeg c ∨ i = incomingPos c) → F i = min (A i) (C i))

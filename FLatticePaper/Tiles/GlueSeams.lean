@@ -5,8 +5,8 @@ import FLatticePaper.Tiles.PTFamilySlope
 
 At a seam of a child string the last tile of one placed block and the first tile of the next overlap (with offset `1 + i`,
 `1`, `-1 + 2i`, `-1 + i` for the bottom, top, left and right strings), so the boundary clause of `PTFamily.SeamClause` is
-vacuous, and the slope clause is a relation between the affine factors of the two tiles (`slope_tile`): with the surgical
-table, the next factor is the last one plus `0`, `(1, 0)`, `(0, -1)`, `(1, -1)` respectively. -/
+vacuous, and the slope clause is a relation between the affine factors of the two tiles (`slope_tile`): with the slope
+table `surgicalSlopeDiff`, the next factor is the last one plus `0`, `(1, 0)`, `(0, -1)`, `(1, -1)` respectively. -/
 
 namespace FLatticePaper.Tiles.GlueSeams
 

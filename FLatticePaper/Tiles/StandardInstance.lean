@@ -6,7 +6,7 @@ import FLatticePaper.Tiles.VerticalMoreoverProof
 import FLatticePaper.Tiles.SurgicalCornerThird
 import FLatticePaper.Tiles.SurgicalWeakOdometers
 
-/-! The linear hypotheses of the standard tile, from the surgical odometer `(oddO w).val`.
+/-! The linear hypotheses of the standard tile, from the weak standard odometer `(oddO w).val`.
 
 * The almost-palindrome conditions of both Moreover halves hold for the standard words (`almost_palindrome_one`).
 * `hlin_standard_horizontal`: the horizontal pair, with `v = -v_{n/d,2}`, `a = -a_{n/d,2}`, and `hC3` from `corner_3_family`.

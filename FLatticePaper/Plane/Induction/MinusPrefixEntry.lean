@@ -7,7 +7,7 @@ import FLatticePaper.Plane.Induction.Q3White
 import FLatticePaper.Plane.Induction.ArcRanges
 import FLatticePaper.Plane.Induction.ListPrefix
 
-/-! # The even V entries of the minus-prefix block are refuted (Q41 section 4, block 1)
+/-! # The even V entries of the minus-prefix block are refuted (block 1)
 
 For an even hard V entry `w = V_j` of the minus prefix (`1 ≤ j ≤ r`): the entry is white with its prescribed input `w + (−1, 0)`
 (`permitsQ1` by `freeClosure` and `FreePresc`), and that input is the start `Zs v₀` of the rotated fan. The fan is refuted at `v₀` by

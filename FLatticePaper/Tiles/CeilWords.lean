@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.SiteScope
 /-! The forward horizontal words are ceiling words.
 
 `CeilWord x k l` says: `x` has length `l`, and for every prefix of length `j ≤ l`, with `c` its number of `q`s, `l c − l < j k ≤ l c`,
-i.e. `c = ⌈j k / l⌉`. The Q9 cursor `b_j = ⌈N j / L⌉` is this property with `(k, l) = (N, L)`.
+i.e. `c = ⌈j k / l⌉`. The cursor `b_j = ⌈N j / L⌉` is this property with `(k, l) = (N, L)`.
 
 `ceil_append` is the concatenation rule for adjacent slopes (`k1 l2 − k2 l1 = 1`). The word recursion `childWords` concatenates the
 two current words in the order given by the parity of the number of ones, so the quad invariant follows by induction over the word

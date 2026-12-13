@@ -1,12 +1,12 @@
 import FLatticePaper.Tiles.SiteInduction
 
-/-! A site of `H_X` whose `t` and `s` lie in the window of the hull note is the
+/-! A site of `H_X` whose `t` and `s` lie in the hull window is the
 unique representative of its class.
 
 With `a, l` taken at the parity of the site, `T = tOf X`, `μ = muOf X`, the window is
 `L − a − T < t < a`, `2N − l < s < l + μT` (`L = D + N`, `N = 2n`). The periods change `t` by `−T` (the second period `V`) and `s`
 by `μT` (the first period `U`), and preserve physical parity, so a second representative in `H` forces `t` or `s` outside the window
-(`unique_of_bounds`). This is the set `J` of the hull note. -/
+(`unique_of_bounds`). These sites form the set `J`. -/
 
 namespace FLatticePaper.Tiles.SiteUnique
 

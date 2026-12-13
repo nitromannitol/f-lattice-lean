@@ -30,7 +30,7 @@ theorem word_induction {P : Word → Prop}
   intro word
   exact key _ word rfl
 
-/-- The three open inputs I1, I2, I3 of the step at a proper word (STATUS.md, Open). -/
+/-- The three open inputs I1, I2, I3 of the step at a proper word. -/
 def OpenInputs (word : Word) : Prop :=
   let frame := frameAt word
   let Fp := quarterTurnField (standardField (conjWord word))

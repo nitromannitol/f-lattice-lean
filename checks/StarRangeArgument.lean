@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.StarRangeArgument
 
 open FLatticePaper
 
-/-! The S1/S2 range argument of the archive (triple, base, binary difference). -/
+/-! The S1/S2 range argument (triple, base, binary difference). -/
 
 #print axioms FLatticePaper.Induction.laplacian_starDiff
 #print axioms FLatticePaper.Induction.laplacian_starDiff_mem

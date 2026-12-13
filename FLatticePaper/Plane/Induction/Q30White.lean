@@ -1,10 +1,10 @@
 import FLatticePaper.Plane.Induction.GameFort
 
-/-! # Whiteness of the V-route middles (Q30, READING (a))
+/-! # Whiteness of the V-route middles
 
 The harmonic grid `harmonicGrid` is harmonic (`ChildFrame.harmonicGrid_harmonic`). A field `F` that agrees with `harmonicGrid` at a site
 and at its two inputs has zero Laplacian there, so such a site is white. The strips give agreement with `harmonicGrid` in the two grade
-rows of Q30:
+rows:
 
 * the ordinary strip `hstrip`: `F = harmonicGrid` on the grades `[2 − 2d, 2L − 2]` (all parities), `L = d + n`;
 * the odd extension `hodd`: `F = harmonicGrid` on odd sites with grades `[2 − 3d + n, 3d + n − 2]`.
@@ -83,7 +83,7 @@ theorem even_incomingPos_of_odd {c : Site} (hc : ¬ EvenSite c) : EvenSite (inco
   dsimp only at hc ⊢
   omega
 
-/-- **Even centre row (Q30).** An even centre whose grade lies in `[2 − 2d + 2n, 2d − 2]`, with the ordinary strip at the centre and
+/-- **Even centre row.** An even centre whose grade lies in `[2 − 2d + 2n, 2d − 2]`, with the ordinary strip at the centre and
 the odd extension at its two horizontal inputs, is white. -/
 theorem even_centre_white (frame : ChildFrame) {F : Field}
     (hstrip : ∀ w : Site, 2 - 2 * frame.child.den ≤ frame.sGrade w →
@@ -101,7 +101,7 @@ theorem even_centre_white (frame : ChildFrame) {F : Field}
   · exact hodd _ (not_even_incomingPos_of_even he)
       (by rw [sGrade_pos_even frame he]; linarith) (by rw [sGrade_pos_even frame he]; linarith)
 
-/-- **Odd centre row (Q30).** An odd centre whose grade lies in `[2 − L, d + 3n − 2]` is white when the ordinary strip covers it and its
+/-- **Odd centre row.** An odd centre whose grade lies in `[2 − L, d + 3n − 2]` is white when the ordinary strip covers it and its
 two vertical inputs. -/
 theorem odd_centre_white (frame : ChildFrame) {F : Field}
     (hstrip : ∀ w : Site, 2 - 2 * frame.child.den ≤ frame.sGrade w →
@@ -115,7 +115,7 @@ theorem odd_centre_white (frame : ChildFrame) {F : Field}
   · exact hstrip _ (by rw [sGrade_neg_odd frame ho]; linarith) (by rw [sGrade_neg_odd frame ho]; linarith)
   · exact hstrip _ (by rw [sGrade_pos_odd frame ho]; linarith) (by rw [sGrade_pos_odd frame ho]; linarith)
 
-/-- **The north middle of an odd V root (Q30, `hu_white` of `game_NW`).** -/
+/-- **The north middle of an odd V root (`hu_white` of `game_NW`).** -/
 theorem V_NW_hu_white (frame : ChildFrame) {F : Field}
     (hstrip : ∀ w : Site, 2 - 2 * frame.child.den ≤ frame.sGrade w →
       frame.sGrade w ≤ 2 * (frame.child.den + frame.child.num) - 2 → F w = harmonicGrid w)
@@ -144,7 +144,7 @@ theorem V_NW_hu_white (frame : ChildFrame) {F : Field}
     rw [h]
     linarith
 
-/-- **The west middle of an even internal V root (Q30, `hu_white` of `game_WNE`).** -/
+/-- **The west middle of an even internal V root (`hu_white` of `game_WNE`).** -/
 theorem V_WNE_hu_white (frame : ChildFrame) {F : Field}
     (hstrip : ∀ w : Site, 2 - 2 * frame.child.den ≤ frame.sGrade w →
       frame.sGrade w ≤ 2 * (frame.child.den + frame.child.num) - 2 → F w = harmonicGrid w)
@@ -170,8 +170,8 @@ theorem V_WNE_hu_white (frame : ChildFrame) {F : Field}
     rw [h]
     linarith
 
-/-- **The second middle of the west, north, east route (Q30, `hm_white` of `game_WNE`).** It needs the extra grade bound
-`2 − 2d + 4n ≤ s(z)` (the audit's `σ ≥ 2 − 2d + 4n`; it holds for every internal midpoint when `d ≥ 2n`). -/
+/-- **The second middle of the west, north, east route (`hm_white` of `game_WNE`).** It needs the extra grade bound
+`2 − 2d + 4n ≤ s(z)` (that is, `σ ≥ 2 − 2d + 4n`; it holds for every internal midpoint when `d ≥ 2n`). -/
 theorem V_WNE_hm_white (frame : ChildFrame) {F : Field}
     (hstrip : ∀ w : Site, 2 - 2 * frame.child.den ≤ frame.sGrade w →
       frame.sGrade w ≤ 2 * (frame.child.den + frame.child.num) - 2 → F w = harmonicGrid w)
@@ -200,7 +200,7 @@ theorem V_WNE_hm_white (frame : ChildFrame) {F : Field}
     rw [h]
     linarith
 
-/-- **`game_NW` with its north-middle whiteness supplied by Q30.** -/
+/-- **`game_NW` with its north-middle whiteness supplied by the strips.** -/
 theorem game_NW_of_strips (frame : ChildFrame) {F : Field} {S : Set Site}
     (hG : IsGameFort frame (-1) F S)
     (hstrip : ∀ w : Site, 2 - 2 * frame.child.den ≤ frame.sGrade w →
@@ -216,7 +216,7 @@ theorem game_NW_of_strips (frame : ChildFrame) {F : Field} {S : Set Site}
     (z.1 - 1, z.2 + 1) ∈ S :=
   game_NW frame hG hzS hzV hzH ho hzW hS1 hS2 ht1 ht2 (V_NW_hu_white frame hstrip hodd ho hS1 hS2)
 
-/-- **`game_WNE` with both middle whitenesses supplied by Q30.** The second middle needs the grade bound `hsig`. -/
+/-- **`game_WNE` with both middle whitenesses supplied by the strips.** The second middle needs the grade bound `hsig`. -/
 theorem game_WNE_of_strips (frame : ChildFrame) {F : Field} {S : Set Site}
     (hG : IsGameFort frame (-1) F S)
     (hstrip : ∀ w : Site, 2 - 2 * frame.child.den ≤ frame.sGrade w →

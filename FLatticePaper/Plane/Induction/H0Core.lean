@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.FanTerminal
 import FLatticePaper.Plane.Induction.S3FreeBoundary
 import FLatticePaper.Plane.Induction.W1Exit
 
-/-! # The `H_0` core (Q23 step 4): the minus and the plus candidates
+/-! # The `H_0` core: the minus and the plus candidates
 
 The core removes the candidates of the last row entries. The strict-interior part of a fort is empty by `RetainedCore.interior_empty_of_retained`
 (the retained-quota fort of the W1 policy, with rank `Rk`; the retained structure `(G, R, Rk)` is supplied by the policy).

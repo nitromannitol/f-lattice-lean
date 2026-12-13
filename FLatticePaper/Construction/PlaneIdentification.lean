@@ -5,8 +5,8 @@ import FLatticePaper.Plane.Induction.StandardField
 
 The native tile of an ordinary standard at a word `w` agrees, up to one constant and in the plane chart, with the plane
 standard field of the output: `standardField w` for the even output, and for the odd output the odd parent of
-`w ++ [one]`, which is the quarter turn of the conjugate standard field `standardField (conjWord (w ++ [one]))`. The
-numerical check (scripts/ordinary_tile_check.py) finds all 49 ordinary tiles of words of length at most three equal to
+`w ++ [one]`, which is the quarter turn of the conjugate standard field `standardField (conjWord (w ++ [one]))`. A
+numerical check finds all 49 ordinary tiles of words of length at most three equal to
 their target at zero translation, each with its own constant. -/
 
 namespace FLatticePaper.Construction

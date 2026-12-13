@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosSlipLattice
 
-/-! Task 118, base slip at `2^(k+1)`: `F1_unitSlip` (unit increments of the slip on every edge). -/
+/-! Base slip at `2^(k+1)`: `F1_unitSlip` (unit increments of the slip on every edge). -/
 
 namespace FLatticePaper.Induction
 open Farey Construction

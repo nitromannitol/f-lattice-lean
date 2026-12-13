@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.BaseFields
 import FLatticePaper.Plane.Induction.TwosSlipSaddle
 
-/-! Task 118, base slip at `2^(k+1)`: the named base input `BaseSlip` (`F1_unitSlip`, `F1_noSlipSaddle`, `slipRange`).
+/-! Base slip at `2^(k+1)`: the named base input `BaseSlip` (`F1_unitSlip`, `F1_noSlipSaddle`, `slipRange`).
 
 The slip `slip 1 z = F z − F (z + σ)` on the closed polygon is `twosSlip k z`, which takes the values `0, 1, 2` by
 `twos_slip_value`; the unit slip and the no-even-saddle fields are `twos_slipUnit` and `twos_noSlipSaddle`. -/

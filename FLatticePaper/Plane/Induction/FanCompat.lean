@@ -2,11 +2,11 @@ import FLatticePaper.Plane.Induction.SquareClauses
 import FLatticePaper.Plane.Induction.FanAcyclic
 import FLatticePaper.Plane.Induction.AndOrRank
 
-/-! # Fan compatibility with the W1-forced whites (AUDIT_FREE_THREE_STEP_RETURNS §1, "Fan compatibility")
+/-! # Fan compatibility with the W1-forced whites
 
 Let `G` be a directed graph on a vertex set `V` with: each black vertex has both inputs as successors; each white vertex has one successor,
 an input; successors of vertices of `V` lie in `V`; and `G` lowers a rank strictly along its edges (the contact fan's rank, `FanAcyclic`).
-Then every W1-forced white of `V` (a `ForcedEdge` at a vertex of `V`) is selected by `G` with the forced input. The proof is the audit's:
+Then every W1-forced white of `V` (a `ForcedEdge` at a vertex of `V`) is selected by `G` with the forced input. The proof:
 a conflicting selection starts a walk inside the forcing square, which by the induction hypothesis stays in `G` and must close, contradicting
 the strictly decreasing rank. -/
 
@@ -74,10 +74,10 @@ def fanRel (F : Field) (D : Set Site) (free : Site → Prop) (sel : Site → Sit
   x ∈ D ∧ ((laplacian F x = -1 ∧ (y = incomingNeg x ∨ y = incomingPos x) ∧ y ∈ D) ∨
     (laplacian F x = 0 ∧ ¬ free x ∧ y = sel x ∧ y ∈ D))
 
-/-- **Fan compatibility (audit §1).** On a physical subgraph `D` whose black sites have both inputs in `D`, whose non-free white
+/-- **Fan compatibility.** On a physical subgraph `D` whose black sites have both inputs in `D`, whose non-free white
 sites have their selected input in `D`, and which has no fan-relation cycle, every W1-forced non-free white of `D` selects its forced
 input. The proof: if it selected the other input, the in-square inputs of the four corners form a closed walk in the fan relation,
-which has a repeated corner by pigeonhole, a cycle. The hypothesis `hforcedNF` (forced whites are non-free) is the audit's
+which has a repeated corner by pigeonhole, a cycle. The hypothesis `hforcedNF` (forced whites are non-free) is a
 structural input; it is the part of the forcing square that the W1 adjacency lemma must supply. -/
 theorem fan_agrees_forced {F : Field} {seed : Site → Site → Prop} {sel : Site → Site}
     {D : Set Site} {free : Site → Prop}

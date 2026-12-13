@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.SurgicalWeakOdometers
 import FLatticePaper.Tiles.SurgicalDict
 import FLatticePaper.Tiles.SurgicalCorners
 
-/-! # The weak alternate odometers of the surgical edition (`def:alternate_doubled_tile`, `def:weak_alternate_odometers`)
+/-! # The weak alternate odometers (`def:alternate_doubled_tile`, `def:weak_alternate_odometers`)
 
 The alternate tiles `T̂(p_0)`, `T̂(q_0)` have the alternate decomposition `eq:alt_decomp`: the odd alternate child is
 `ds(o)_{p_1}^± ∪ o_{q_1}^± ∪ ô(q_1)` and the even one is `o_{p_1}^± ∪ ds(o)_{q_1}^± ∪ ô(p_1)`, where `ds(o)` are the weak
@@ -11,8 +11,8 @@ parents (`WeakData` registers), and `ô(q_1)`, `ô(p_1)` are the alternate paren
 
 Offsets are the printed tables `eq:alt_offsets_w1_odd/even` and the alternate parent positions of `def:alternate_tiles`,
 written as coefficient vectors `(c_{p,1}, c_{p,2}, c_{q,1}, c_{q,2})`; a piece at offset `Σ c_i v_i` carries the affine factor
-`Σ c_i a_i` (the operator's rule, `coeffAffine`). The parent piece is omitted in the printed `-` cases (type 2 for the odd
-child, type 3 for the even child). Assumptions, to be confirmed: `odd-first` means `W_1` odd; the type `s` of a child is the
+`Σ c_i a_i` (`coeffAffine`). The parent piece is omitted in the printed `-` cases (type 2 for the odd
+child, type 3 for the even child). Assumptions: `odd-first` means `W_1` odd; the type `s` of a child is the
 last letter of the word whose children are decomposed. -/
 
 namespace FLatticePaper.Tiles.SurgicalAlt
@@ -62,7 +62,7 @@ def altP1Coeff (odd : Bool) (ty : Digit) : Option AltCoeff :=
     (if ty = .one then some (1, 1, -1, 0) else if ty = .two then some (0, 0, 0, 1) else none)
 
 /-- The alternate type of the quadruple labelled by `w`: the last letter of `w`, where `w` labels `(p_0, q_0)` (the child
-word, `oddO w`, `evenO w`), as the operator confirms for `def:alternate_tiles` (the children's own word; `w = w' * s` with `s`
+word, `oddO w`, `evenO w`), as in `def:alternate_tiles` (the children's own word; `w = w' * s` with `s`
 selecting the parents). `W_1` is counted in the same `w` (`phase w`). -/
 def altTypeOf (w : Word) : Option Digit := w.getLast?
 
@@ -78,7 +78,7 @@ odd alternate child and Type 3 for the even one; otherwise both copies are full)
 def altPartial (S : WeakData) (u : Option Word) (b corrected : Bool) (lab : Bool) : Finset Site :=
   if corrected then S.partialT u b lab else S.bdry u b
 
-/-- The alternate weak doubling (`def:alternate_doubled_tile`, manuscript f9cf1c2), defined like `IsWeakDoublingStd`: the doubled
+/-- The alternate weak doubling (`def:alternate_doubled_tile`), defined like `IsWeakDoublingStd`: the doubled
 odometer `d = o ∪ o*`, the given odometer `o` on the full copy and `o*` on the partial copy. With the partial tile on the second copy
 (`firstPartial = false`), `o` is at `0` and `o*` on `T^h + S`; with the partial tile on the first copy (`firstPartial = true`,
 `T^{ds} = T^{h/v,±} ∪ (T^b + S)`), `o*` is on `T^h` and the full copy carries the translate `o_2` of `o` by `S` with the affine factor
@@ -138,7 +138,7 @@ of the odd register (shift `S_p`), the plain pieces `o_{q_1}^±` of the even reg
 alternate register (when the type of `w` is not `two`). `child` is the alternate odometer of the child; the standard registers come from `pOdd`,
 `pEven` and the alternate registers from `aOdd`, `aEven` (the tile odometers in the joint family). As in `OddNodeP`, the standard
 pieces are placed on the kept parts of their copies (Step 1: the second shifted doubling minus its overlaps with the copies of the
-first, the second plain copy minus its overlap with the first; S7_FIXES 7.2 reports the same incompatible overlaps for the weak
+first, the second plain copy minus its overlap with the first; the same overlaps are incompatible for the weak
 alternates at the corrected children); the alternate parent piece forms its own group and is placed on its whole copy. The copies
 are taken in the order of `copies6O`: a copy loses its overlap with each earlier copy of its register other than its doubled
 partner, so a same-parent overlap is deleted from the copy that carries no block of the half strings `w_v`, `rev(w_v)` (the first
@@ -245,7 +245,7 @@ point-set construction of `SurgicalAltTiles` supplies it. -/
 structure AltAnchors where
   cHat : Word → Bool → GInt
 
-/-- The offset `s` of the odd alternate (`lemma:alternate_tile_properties` (3)(b), line 3606, operator answer): `s = 0` in the
+/-- The offset `s` of the odd alternate (`lemma:alternate_tile_properties` (3)(b)): `s = 0` in the
 even-first orientation (`W_1` even), and `s = -v_{q_1,1} + v_{p_1,2}` in the odd-first orientation (`W_1` odd), with the
 parents of `w`. -/
 def altOffsetS (w : Word) : GInt :=
@@ -263,13 +263,13 @@ def altFwdHAnchor (anc : AltAnchors) (w : Word) : GInt :=
   anc.cHat w true
 
 /-- `o` respects the horizontal boundary word of an even alternate: the forward string at `c(T̂)` and the reversed string
-somewhere (existential: the text gives no anchor for `rev(w_h)`, operator answer (B)). -/
+somewhere (existential: the text gives no anchor for `rev(w_h)`). -/
 def RespectsHalfH (cFwd : GInt) (wh : BinaryWord) (S : GInt → ℤ) : Prop :=
   RespectsTiles .horizontal false (hStringAt wh cFwd) S ∧
     ∃ c' : GInt, RespectsTiles .horizontal true (hRevStringAt wh.reverse c') S
 
 /-- `o` respects the vertical boundary word of an odd alternate: the reversed string at the given anchor `cRev` (`c(T̂) + s`)
-and the forward string somewhere (existential, operator answer (B)). -/
+and the forward string somewhere (existential). -/
 def RespectsHalfV (cRev : GInt) (wv : BinaryWord) (S : GInt → ℤ) : Prop :=
   RespectsTiles .vertical true (vRevStringAt wv.reverse cRev) S ∧
     ∃ c' : GInt, RespectsTiles .vertical false (vStringAt wv c') S
@@ -291,9 +291,9 @@ def IsWeakAltFamily (S : WeakData) (altBdry : Option Word → Bool → Finset GI
 
 /-- The alternate base condition of the base words (`prop:base_cases`, the alternate tiles and values): the same pairs of
 tiles as `PaperBaseCond`, with the alternate tiles `paperStairAltTile` and the alternate values; the `N`-tiles are read at
-`x + (0, 1)`. Membership is in the paper tiles (as sets). Each alternate is placed with `c(T̂) = 0` (line 3694: the lower-left
-vertex, except `c(T̂_{1/d}) = (0, 0)` for `paperStairAltTile`): the odd alternate of `3^k`, `paperLadderAltTile`, has its
-lower-left vertex at `(-1, -1)`, so it is read at `x - (1, 1)`. -/
+`x + (0, 1)`. Membership is in the paper tiles (as sets). Each alternate is placed with `c(T̂) = 0`
+(`def:alternate_tiles`: the lower-left vertex, except `c(T̂_{1/d}) = (0, 0)` for `paperStairAltTile`): the odd alternate
+of `3^k`, `paperLadderAltTile`, has its lower-left vertex at `(-1, -1)`, so it is read at `x - (1, 1)`. -/
 def PaperAltBaseCond (w : Word) (O E : PartialOdometer) : Prop :=
   (w = [] →
     (∀ x : GInt, x ∈ O.dom ↔ x + (0, 1) ∈ paperNearStairAltTile 3) ∧
@@ -317,7 +317,7 @@ def IsPaperWeakAltFamily (zeroO oneO : PartialOdometer) (bdry : Option Word → 
     (anc : AltAnchors) (oddO evenO altOdd altEven : Word → PartialOdometer) : Prop :=
   IsWeakAltFamily (paperWeakData zeroO oneO bdry partialT) altBdry PaperAltBaseCond anc oddO evenO altOdd altEven
 
-/-- (a) of `lemma:weak_alternate_odometer_properties` for the concrete instance, as the surgical text states it: `ô(n/d)`
+/-- (a) of `lemma:weak_alternate_odometer_properties` for the concrete instance, as the paper states it: `ô(n/d)`
 respects `w_h(n/d)` if `n/d` is even and `w_v(n/d)` if it is odd. Even children are the even alternate `altEven w` (the word
 `hWordOf w true`), odd children the odd alternate `altOdd w` (`hWordOf w false`). A projection of the family predicate. -/
 theorem alt_respects_statement (zeroO oneO : PartialOdometer) (bdry : Option Word → Bool → Finset Site)

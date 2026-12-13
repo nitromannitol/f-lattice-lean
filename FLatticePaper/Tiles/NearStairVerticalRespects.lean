@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.LadderVerticalRespects
 import FLatticePaper.Construction.NearOneBaseCases
 
-/-! # The vertical half of the Moreover of the alternate near-one staircase (surgical line 2303)
+/-! # The vertical half of the Moreover of the alternate near-one staircase (`lemma:basecase_2k_odd_alt`)
 
 For `d = 2k+3` and the word `w_v = p q^{k+1}`, the tile `T̂_{p_1} = paperNearStairAltTile d` has the reversed vertical string of
 `w_v` anchored at its lower-left point `(0,1)`, and the forward vertical string of `w_v` at `(2k+2, 4k+3)`. The forward family has
@@ -568,8 +568,9 @@ theorem pq_rev_agree (k : ℕ) : ∀ j < (pqRev k).n, ∀ x ∈ (pqRev k).dom j,
     rw [pqRev_tile_last k]
     exact pq_rev_zero_agree k x hx
 
-/-- The vertical respect of `paperNearStairAltValue (2k+3)` on `T̂_{p_1}` for the word `w_v = p q^{k+1}` (2303):
-the reversed string anchored at the lower-left point `(0,1)` and the forward string at `(2k+2,4k+3)`. -/
+/-- The vertical respect of `paperNearStairAltValue (2k+3)` on `T̂_{p_1}` for the word `w_v = p q^{k+1}` (proof of
+`lemma:basecase_2k_odd_alt`): the reversed string anchored at the lower-left point `(0,1)` and the forward string at
+`(2k+2,4k+3)`. -/
 theorem pq_respectsPartialV (k : ℕ) :
     RespectsPartialV (paperNearStairAltTile (2 * (k : ℤ) + 3)) (pqWord k) (paperNearStairAltValue (2 * (k : ℤ) + 3)) :=
   ⟨(0, 1), pq_lowerLeft k, (2 * (k : ℤ) + 2, 4 * (k : ℤ) + 3), pq_inside k,

@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.PolygonGeometry
 import FLatticePaper.Plane.Induction.ChildNumerator
 import FLatticePaper.Plane.Induction.StandardField
 
-/-! Task 56 (Q2, the longitudinal exits of the V-arc range).
+/-! The longitudinal exits of the V-arc range.
 
 Let `z ∈ E` have a horizontal neighbour outside `E` whose transverse bounds hold (so the neighbour fails its `s`-bound).
 Let `U = (d, n)` be the child kernel, `T = d² + 2dn − n²` the period, and `X = U_p` (`W = 0`) or `U_q` (`W = 1`).
@@ -14,8 +14,8 @@ Let `U = (d, n)` be the child kernel, `T = d² + 2dn − n²` the period, and `X
 * `F (v + X) = min(A(v + X), C(v + X))` (sewn data on `E`); the offers satisfy `A(v+X) ≥ h₀(v)` and `C(v+X) = h₀(v) + 2`.
 Hence `D_−(z) = h₀(v) − min(A, C) ∈ [−2, 0]`.
 
-The two offer facts are the named input `LongitudinalOffers` of Q2 (for all `v ∈ E` in the `s`-range): `mem` (`v + X ∈ E`),
-`first` (`h₀(v) ≤ A(v+X)`, which Q2 derives from `ParentStepSign` and the old zero strip), and `second` (`C(v+X) = h₀(v) + 2`).
+The two offer facts are the named input `LongitudinalOffers` (for all `v ∈ E` in the `s`-range): `mem` (`v + X ∈ E`),
+`first` (`h₀(v) ≤ A(v+X)`, which follows from `ParentStepSign` and the old zero strip), and `second` (`C(v+X) = h₀(v) + 2`).
 The sewn data are the strip inputs, the agreement with the sheet minimum on `E`, and the periods with `cU = 0`. -/
 
 namespace FLatticePaper.Induction
@@ -32,14 +32,14 @@ def uP : Site := (2 * frame.parents.odd.den, 2 * frame.parents.odd.num)
 /-- `U_q = (d_q, n_q)`, the kernel of the even parent. -/
 def uQ : Site := (frame.parents.even.den, frame.parents.even.num)
 
-/-- The offset `X` of Q2: `U_p` at `W = 0`, `U_q` at `W = 1`. -/
+/-- The offset `X`: `U_p` at `W = 0`, `U_q` at `W = 1`. -/
 def offsetX : Site := if frame.phaseW = 0 then frame.uP else frame.uQ
 
 /-- The `s`-range of the longitudinal reduction: `2 − c ≤ s ≤ L − 1`. -/
 def longRange (v : Site) : Prop :=
   2 - (frame.child.den - frame.child.num) ≤ frame.sGrade v ∧ frame.sGrade v ≤ frame.child.den + frame.child.num - 1
 
-/-- The named offer input of Q2 (see the module comment). -/
+/-- The named offer input (see the module comment). -/
 structure LongitudinalOffers (Fp : Field) : Prop where
   mem : ∀ v, v ∈ frame.closedPolygon → frame.longRange v → v + frame.offsetX ∈ frame.closedPolygon
   first : ∀ v, v ∈ frame.closedPolygon → frame.longRange v →
@@ -277,7 +277,7 @@ theorem dMinus_core {F Fp : Field} (hS : frame.StripInputs (frame.sheetMin Fp))
   rw [hFz, hFv, hsh, hag]
   constructor <;> omega
 
-/-! ### The longitudinal exits of Q2 -/
+/-! ### The longitudinal exits -/
 
 /-- East exit (longitudinal): `−2 ≤ D_−(z) ≤ 0`. -/
 theorem dMinus_long_east {F Fp : Field} (hS : frame.StripInputs (frame.sheetMin Fp))
@@ -432,7 +432,7 @@ theorem F_centre_sub {F M : Field} (hH : frame.HeightInputs M)
     exact hper
   exact frame.reflection_of_heightInputs hH hagree hper' z
 
-/-- Q2, the reflection: `D_+(z) = D_−(R − z) + 2` on the V arcs, so `D_+ ∈ [0, 2]` there. -/
+/-- The reflection: `D_+(z) = D_−(R − z) + 2` on the V arcs, so `D_+ ∈ [0, 2]` there. -/
 theorem leftRange_of_dMinus {F Fp : Field} (hS : frame.StripInputs (frame.sheetMin Fp))
     (hH : frame.HeightInputs (frame.sheetMin Fp))
     (hagree : ∀ y ∈ frame.closedPolygon, F y = frame.sheetMin Fp y)
@@ -491,7 +491,7 @@ namespace FLatticePaper.Induction
 
 open Farey
 
-/-- The V-arc range of Q2, from the named offers, the sewn data and the reflection: `VArcInputs.leftRange`. -/
+/-- The V-arc range, from the named offers, the sewn data and the reflection: `VArcInputs.leftRange`. -/
 theorem vArcInputs_of_longitudinal {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three) {F Fp : Field}
     (hS : (frameAt word).StripInputs ((frameAt word).sheetMin Fp))
     (hH : (frameAt word).HeightInputs ((frameAt word).sheetMin Fp))

@@ -7,11 +7,11 @@ import FLatticePaper.Plane.Induction.StrongVStar
 import FLatticePaper.Plane.Induction.StrongPriceValues
 import FLatticePaper.Plane.Induction.BaseRecurrent
 
-/-! Task 67, STRONG_PRICE §2 (the price range): `c₀ − 1 ≤ P ≤ c₀` on the closed polygon `E`, from the recurrent comparison of `M`.
+/-! The price range: `c₀ − 1 ≤ P ≤ c₀` on the closed polygon `E`, from the recurrent comparison of `M`.
 
 Upper bound (`price_upper_of_recurrent`): the comparison of `M = F` on `E` against the binary competitor
 `g(z) = F(z − v) + ε(N z₁ − D z₂) + c₀` (`P z ≤ c₀ ⇔ F z ≤ g z`), on the finite set of sites of `E` whose four neighbours lie in `E`, with the
-boundary of `E` as the named input `P ≤ c₀` on `∂E` (the arc data of the note). The recurrence of `M` enters through `RecurrentField M`.
+boundary of `E` as the named input `P ≤ c₀` on `∂E` (the arc data). The recurrence of `M` enters through `RecurrentField M`.
 
 Lower bound (`price_lower_of_upper`): the reflection identity `P z + P (R − z + v) = 2c₀ − 1` (from the reflection of `F` and the
 constant `2c₀ − 1 = t(v) − ε a·(R + v)`), with `P ≤ c₀` on the upper half-plane `E + ℕU + ℤV` (the points with `s` above the `s`-range of

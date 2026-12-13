@@ -107,7 +107,7 @@ theorem mem_ladderList_iff (d : ℤ) (hd : 4 ≤ d) (x : GInt) :
     obtain ⟨h1, _⟩ := h
     rcases h1 with h1 | h1 | h1 | h1 <;> omega
 
--- The words of the table at lines 1912-1920.
+-- The words of the table of prop:base_cases (d).
 def qp : BinaryWord := [Letter.q, Letter.p]
 def ppq : BinaryWord := [Letter.p, Letter.p, Letter.q]
 def qpp : BinaryWord := [Letter.q, Letter.p, Letter.p]
@@ -127,7 +127,7 @@ theorem along_stair_seven : IsPseudoSquareAlong (stairList 7) qppp pppppppq := b
 theorem along_ladder_four : IsPseudoSquareAlong (ladderList 4) qpqpp pppq := by decide
 theorem along_ladder_six : IsPseudoSquareAlong (ladderList 6) qppqppp ppppp_q := by decide
 
-/-! The Lemma 4.2 sums of the words for d = 6 and d = 7: Σw_1 + i = v_{1/d,1} and Σw_2 - 1 = v_{1/d,2}, with
+/-! The `lemma:almost_square_tiling` sums of the words for d = 6 and d = 7: Σw_1 + i = v_{1/d,1} and Σw_2 - 1 = v_{1/d,2}, with
 v_{1/6,1} = (12, 2) (odd child, doubled), v_{1/6,2} = (-5, 7), and v_{1/7,1} = (7, 1), v_{1/7,2} = (-6, 8). -/
 theorem sums_ladder_six : F2Word.sum (gPseudo qppqppp ppppp_q).1 + gI = (12, 2) ∧
     F2Word.sum (gPseudo qppqppp ppppp_q).2 - gOne = (-5, 7) := by decide

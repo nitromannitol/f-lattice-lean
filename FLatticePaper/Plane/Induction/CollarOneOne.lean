@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TieReduce
 import FLatticePaper.Plane.Induction.W1MSheet
 
-/-! Task 72 (hcollar, the black corner `(1, 1)`): at the bottom collar the corner `(1, 1)` is black.
+/-! The collar squares (`hcollar`), the black corner `(1, 1)`: at the bottom collar the corner `(1, 1)` is black.
 
 The site `(1, 1)` is even with horizontal inputs `(0, 1)` and `(2, 1)`, both odd. On the child polygon the three sites lie in `E`,
 where the sheet minimum `MW` agrees with the standard field (`standardField_eq_sheetMin_of_strong`). The standard strips of the

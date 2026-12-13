@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.RegisterInduction
 import FLatticePaper.Tiles.RegisterLink
 
-/-! Task Q25 (c), the register identification.
+/-! The register identification.
 
 The registers after a word are the bottom edges of its sources: the odd register after `u` is the odd bottom edge of the
 prefix before the last letter `1` or `2`, and the even register after `u` is the even bottom edge of the prefix before the
@@ -70,12 +70,12 @@ theorem regsAfter_snd (u : Word) (h : ∃ y ∈ u, y = Digit.one ∨ y = Digit.t
       simp only [updateRegs, if_neg (show ¬(Digit.two = Digit.one ∨ Digit.two = Digit.three) by decide)]
       exact ih h'
 
-/-- **The odd register is the ceiling pair word of the odd parent (Q25 (c)).** -/
+/-- **The odd register is the ceiling pair word of the odd parent.** -/
 theorem regsAfter_fst_gH (u : Word) (h : ∃ y ∈ u, y = Digit.one ∨ y = Digit.two) :
     (regsAfter u).1 = gH (quadAt [] u).parentP := by
   rw [regsAfter_fst u h, parentP_eq_childP_srcOf u h, oddBottom_eq_gH]
 
-/-- **The even register is the ceiling pair word of the even parent (Q25 (c)).** -/
+/-- **The even register is the ceiling pair word of the even parent.** -/
 theorem regsAfter_snd_gH (u : Word) (h : ∃ y ∈ u, y = Digit.one ∨ y = Digit.three) :
     (regsAfter u).2 = gH (quadAt [] u).parentQ := by
   rw [regsAfter_snd u h, parentQ_eq_childQ_srcOf u h, evenBottom_eq_gH]

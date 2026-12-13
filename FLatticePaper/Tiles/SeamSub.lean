@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.SubOddCopy
 import FLatticePaper.Tiles.SubEvenCopy
 import FLatticePaper.Tiles.RightSub
 
-/-! Task Q25 (sub), the `sub` fields of the seam for every word.
+/-! The `sub` fields of the seam for every word.
 
 The bottom walk of the odd (resp. even) child lies on the boundary of its tile (`bottomCopyOdd_all`, `bottomCopyEven_all`). The right
 walk of the odd (resp. even) child lies on the boundary by `RightSub.right_sub_odd` (resp. `right_sub_even`), which takes the bottom copy

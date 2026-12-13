@@ -7,7 +7,7 @@ import FLatticePaper.Plane.Induction.TieChainStep
 `hsq_C_collar` assumes `Ψ c < 0`. At a white tie `Ψ c = 0` the reflected centre `r = K − c` has `Ψ r = 0` and white, so its three
 inputs are ties (`W1TieInputs.inputs_tie_of_mwhite`), and the `A`-chains of the reflected square stay on ties (`psi_mono`). The one
 premise that does not come from the sheets is the tie agreement `hagree`: at a tie the `A` and `C` policies retain the same arrows
-(the common arrow of a tie; Q15). With it, `sheetOut` at the tie is the `C` pointer, and the reflected `A`-chains are `A`-chains at `c`. -/
+(the common arrow of a tie). With it, `sheetOut` at the tie is the `C` pointer, and the reflected `A`-chains are `A`-chains at `c`. -/
 
 namespace FLatticePaper.CollarTie
 

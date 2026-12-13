@@ -1,13 +1,13 @@
 import FLatticePaper.Plane.Induction.StripsM
 import FLatticePaper.Plane.Induction.Q30White
 
-/-! # The Q30 strip premises of a word, from the packet and the seed fields
+/-! # The strip premises of the V-route whiteness for a word, from the packet and the seed fields
 
 For a word `word` with its conjugate's strong estimates `hSE`, the standard field `standardField word` has:
 
-* `hstrip` (Q30's ordinary strip): `F = harmonicGrid` on the grades `[2 − 2d, 2L − 2]`, from the packet's harmonic strip
-  (`ChildFrame.HasStrips`, `packet_of_strong`), weakened to Q30's range;
-* `hodd` (Q30's odd extension): `F = harmonicGrid` on odd sites with grades in `[2 − 3d + n, 3d + n − 2]`. The grades split into three
+* `hstrip` (the ordinary strip): `F = harmonicGrid` on the grades `[2 − 2d, 2L − 2]`, from the packet's harmonic strip
+  (`ChildFrame.HasStrips`, `packet_of_strong`), weakened to this range;
+* `hodd` (the odd extension): `F = harmonicGrid` on odd sites with grades in `[2 − 3d + n, 3d + n − 2]`. The grades split into three
   ranges. Below `1 − 2d`: the lower odd strip `hlowW_word`, from the price range, the price drifts and the odd seed line
   (`SeedFields.odd_bottom`). In `[1 − 2d, 2L − 1]`: the packet's harmonic strip. Above: the upper odd strip `odd_h0_upper`, by the
   reflection `ι` (`hIsym_word`) from the lower strip.
@@ -21,7 +21,7 @@ namespace FLatticePaper.Q30Strips
 open FLatticePaper FLatticePaper.Induction FLatticePaper.StripsM FLatticePaper.Q30White
 open FLatticePaper.GameFort Farey
 
-/-- **Q30's ordinary strip** of the standard field of a word, from the packet's harmonic strip. -/
+/-- **The ordinary strip** of the standard field of a word, from the packet's harmonic strip. -/
 theorem hstrip_of_strong {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) :
     ∀ z : Site, 2 - 2 * (frameAt word).child.den ≤ (frameAt word).sGrade z →
@@ -32,7 +32,7 @@ theorem hstrip_of_strong {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three)
   unfold ChildFrame.HasStrips at hS
   exact hS.2 z (by linarith) (by linarith)
 
-/-- **Q30's odd extension** of the standard field of a word: the three ranges below, inside and above the packet's harmonic strip. -/
+/-- **The odd extension** of the standard field of a word: the three ranges below, inside and above the packet's harmonic strip. -/
 theorem hodd_of_strong {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word))
     (hbd : ∀ z, OnBoundary (frameAt word).closedPolygon z →
@@ -53,7 +53,7 @@ theorem hodd_of_strong {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three)
   · exact W1Strips.odd_h0_upper (frameAt word) (hIsym_word hw hSE) hlow z hz
       (le_of_lt (not_le.mp hB)) h2
 
-/-- **`game_NW` for the standard field of a word.** The north middle's whiteness is discharged by Q30 from the word's strips. -/
+/-- **`game_NW` for the standard field of a word.** The north middle's whiteness is discharged by `Q30White` from the word's strips. -/
 theorem game_NW_of_strong {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word))
     (hbd : ∀ z, OnBoundary (frameAt word).closedPolygon z →

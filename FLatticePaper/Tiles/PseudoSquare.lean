@@ -3,11 +3,11 @@ import FLatticePaper.Tiles.BoundaryStrings
 
 namespace FLatticePaper.Tiles
 
-/-! Pseudo-square tiles and boundary words (paper Section 5.6, lines 1617-1704). The combinatorial maps
-`G` and `R` and the boundary-word shape are formalized here; the geometric identities of Table 1 (line 1697) enter
+/-! Pseudo-square tiles and boundary words (paper Section 5.6). The combinatorial maps
+`G` and `R` and the boundary-word shape are formalized here; the geometric identities of Table 1 enter
 only as explicit hypotheses in `IsPseudoSquare`. -/
 
-/-- The zero-one tile types of a horizontal string (lines 1262-1282 and 1273-1276). `zero` is `T_{0/1}` (letter `p`),
+/-- The zero-one tile types of a horizontal string (Section 5.4). `zero` is `T_{0/1}` (letter `p`),
 `one` is `T_{1/1}` (letter `q`), and `oneD` is the enlarged `T^d_{1/1}` that replaces a `q` following a `q`. -/
 inductive ZTile
   | zero
@@ -16,7 +16,7 @@ inductive ZTile
   deriving DecidableEq, Repr
 
 /-- The doubled tile sequence, read left to right with the previous letter: `p` gives `zero`; `q` gives `oneD` after a
-`q` and `one` otherwise (lines 1273-1276). -/
+`q` and `one` otherwise (Section 5.4). -/
 def tileSeqAux : Option Letter → BinaryWord → List ZTile
   | _, [] => []
   | prev, x :: xs =>
@@ -25,11 +25,11 @@ def tileSeqAux : Option Letter → BinaryWord → List ZTile
       | .q, some .q => ZTile.oneD
       | .q, _ => ZTile.one) :: tileSeqAux (some x) xs
 
-/-- The tile sequence of a horizontal word (lines 1273-1276): the doubling rule `q q ↦ q q_d` applied to the letters
+/-- The tile sequence of a horizontal word (Section 5.4): the doubling rule `q q ↦ q q_d` applied to the letters
 of the word. The reading of the rule on runs `qqq` is the one stated here. -/
 def tileSeq (w : BinaryWord) : List ZTile := tileSeqAux none w
 
-/-- `g` on a pair of consecutive tiles (eq:g_boundary_word_pairwise, lines 1647-1663). The three pairs that cannot
+/-- `g` on a pair of consecutive tiles (eq:g_boundary_word_pairwise). The three pairs that cannot
 occur in a tile sequence are sent to the empty word. -/
 def gPair : ZTile → ZTile → F2Word
   | .zero, .one => [Unit4.one, Unit4.i]
@@ -40,13 +40,13 @@ def gPair : ZTile → ZTile → F2Word
   | .oneD, .oneD => [Unit4.i, Unit4.one]
   | _, _ => []
 
-/-- `G` on a horizontal word (eq:g_boundary_word_w_h, line 1666): `g` on the consecutive pairs of the tile sequence,
+/-- `G` on a horizontal word (eq:g_boundary_word_w_h): `g` on the consecutive pairs of the tile sequence,
 then the final `* 1`. -/
 def gH (w : BinaryWord) : F2Word :=
   let ts := tileSeq w
   ((ts.zip ts.tail).flatMap fun ab => gPair ab.1 ab.2) ++ [Unit4.one]
 
-/-- The flip `F` of a letter (line 1636: `F` flips every `p` to a `q` and conversely). -/
+/-- The flip `F` of a letter (the flipping operator of Section 5.6: `F` flips every `p` to a `q` and conversely). -/
 def flipLetter : Letter → Letter
   | .p => .q
   | .q => .p
@@ -54,16 +54,16 @@ def flipLetter : Letter → Letter
 /-- The flip `F(w)` of a word. -/
 def flipW (w : BinaryWord) : BinaryWord := w.map flipLetter
 
-/-- `G(w_v) = i · G(F(w_v))` (line 1670), with `i ·` acting letterwise. -/
+/-- `G(w_v) = i · G(F(w_v))` (line 1689 of `paper/farey_recursion.tex`), with `i ·` acting letterwise. -/
 def gV (w : BinaryWord) : F2Word := (gH (flipW w)).map Unit4.mulI
 
-/-- `G(w_h, w_v) = (G(w_h), G(w_v))` (line 1671). -/
+/-- `G(w_h, w_v) = (G(w_h), G(w_v))` (line 1691 of `paper/farey_recursion.tex`). -/
 def gPseudo (wh wv : BinaryWord) : F2Word × F2Word := (gH wh, gV wv)
 
-/-- The rotation `R(w_h, w_v) = (F(w_v), F(w_h))` of a pair of strings (eq:rotate_boundary_string, line 1645). -/
+/-- The rotation `R(w_h, w_v) = (F(w_v), F(w_h))` of a pair of strings (eq:rotate_boundary_string). -/
 def rotPseudo (wh wv : BinaryWord) : BinaryWord × BinaryWord := (flipW wv, flipW wh)
 
-/-- The boundary word shape `w_1 * w_2 * hat(rev w_1) * hat(rev w_2)` of the lemma at line 1686. -/
+/-- The boundary word shape `w_1 * w_2 * hat(rev w_1) * hat(rev w_2)` of `lemma:pseudo-square-boundary-word`. -/
 def pseudoBoundaryWord (w1 w2 : F2Word) : F2Word :=
   w1 ++ w2 ++ F2Word.hat (F2Word.rev w1) ++ F2Word.hat (F2Word.rev w2)
 
@@ -84,7 +84,7 @@ theorem Unit4.mulNegI_mulI (x : Unit4) : x.mulI.mulNegI = x := by
 theorem Unit4.neg_neg' (x : Unit4) : x.neg.neg = x := by
   cases x <;> rfl
 
-/-- `hat (rev w)` is the letterwise negation of `w` (the half-turn of the string, lines 1645-1698). -/
+/-- `hat (rev w)` is the letterwise negation of `w` (the half-turn of the string). -/
 theorem hat_rev_eq_map_neg (w : F2Word) : F2Word.hat (F2Word.rev w) = w.map Unit4.neg := by
   simp [F2Word.hat, F2Word.rev, List.map_reverse]
 
@@ -103,7 +103,7 @@ theorem map_mulI_mulNegI (l : F2Word) : (l.map Unit4.mulI).map Unit4.mulNegI = l
 /-! ### The half-turn and the quarter-turn of the boundary word -/
 
 /-- The boundary word of a pseudo-square is invariant under the half-turn: negating every letter and rotating by
-half the length gives the same word (line 1698, "180-degree symmetric"). -/
+half the length gives the same word (`lemma:pseudo-square-boundary-word`, "180-degree symmetric"). -/
 theorem pseudoBoundaryWord_halfTurn (w1 w2 : F2Word) :
     (pseudoBoundaryWord w1 w2).map Unit4.neg =
       (pseudoBoundaryWord w1 w2).rotate (w1.length + w2.length) := by
@@ -117,8 +117,8 @@ theorem pseudoBoundaryWord_halfTurn (w1 w2 : F2Word) :
   simp [List.append_assoc]
 
 /-- The boundary word of the rotated pair is the quarter-turn of the boundary word: the first and second words become
-`-i w_2` and `i w_1`, and the boundary word is a rotation of `i` times the original (line 1698, "R(T) is a 90-degree
-rotation of T"). -/
+`-i w_2` and `i w_1`, and the boundary word is a rotation of `i` times the original
+(`lemma:pseudo-square-boundary-word`, "R(T) is a 90-degree rotation of T"). -/
 theorem pseudoBoundaryWord_rotation (w1 w2 : F2Word) :
     pseudoBoundaryWord (w2.map Unit4.mulNegI) (w1.map Unit4.mulI) =
       ((pseudoBoundaryWord w1 w2).map Unit4.mulI).rotate (w1.length + w2.length + w1.length) := by
@@ -150,17 +150,18 @@ theorem gPseudo_rotPseudo (wh wv : BinaryWord) :
 
 /-! ### Pseudo-squares and the boundary-word lemma -/
 
-/-- A `(w_h, w_v)`-pseudo-square (Definition def:tile_boundary_strings, lines 1626-1633). The boundary of `T`, read
+/-- A `(w_h, w_v)`-pseudo-square (Definition def:tile_boundary_strings). The boundary of `T`, read
 counterclockwise from a lower-left vertex `c`, is the concatenation of four traces: the lower trace `lo` and the right
-trace `ri` of the two zero-one strings, and the upper and left traces, which are the half-turns of the reversed strings
-(line 1698). The Table 1 identities `lo = G(w_h)` and `ri = G(w_v)` (line 1697, "by checking Table 1 and the figures")
-are geometric, so they are explicit fields here, not proved. The subtile decomposition is not formalized. -/
+trace `ri` of the two zero-one strings, and the upper and left traces, which are the half-turns of the reversed strings.
+The Table 1 identities `lo = G(w_h)` and `ri = G(w_v)` (checked on Table 1 in the proof of
+`lemma:pseudo-square-boundary-word`) are geometric, so they are explicit fields here, not proved. The subtile
+decomposition is not formalized. -/
 structure IsPseudoSquare (T : CellTile) (wh wv : BinaryWord) : Prop where
   trace : ∃ c : GInt, ∃ lo ri : F2Word,
     IsBoundaryWordAt T c (lo ++ ri ++ F2Word.hat (F2Word.rev lo) ++ F2Word.hat (F2Word.rev ri)) ∧
       lo = (gPseudo wh wv).1 ∧ ri = (gPseudo wh wv).2
 
-/-- The boundary-word lemma (line 1686): the boundary word of a `(w_h, w_v)`-pseudo-square is
+/-- The boundary-word lemma (`lemma:pseudo-square-boundary-word`): the boundary word of a `(w_h, w_v)`-pseudo-square is
 `w_1 * w_2 * hat(rev w_1) * hat(rev w_2)` with `(w_1, w_2) = G(w_h, w_v)`. The proof is the assembly of the four traces
 from the Table 1 fields of `IsPseudoSquare`. -/
 theorem pseudoSquare_boundaryWord {T : CellTile} {wh wv : BinaryWord} (hT : IsPseudoSquare T wh wv) :
@@ -170,8 +171,9 @@ theorem pseudoSquare_boundaryWord {T : CellTile} {wh wv : BinaryWord} (hT : IsPs
   rw [← hlo, ← hri]
   exact hb
 
-/-- "In particular, `T` is 180-degree symmetric" (line 1686): the boundary word of a pseudo-square is a boundary word
-and is invariant under the half-turn, which negates the letters and rotates by half the length. -/
+/-- "In particular, `T` is 180-degree symmetric" (`lemma:pseudo-square-boundary-word`): the boundary word of a
+pseudo-square is a boundary word and is invariant under the half-turn, which negates the letters and rotates by half the
+length. -/
 theorem pseudoSquare_halfTurn {T : CellTile} {wh wv : BinaryWord} (hT : IsPseudoSquare T wh wv) :
     IsBoundaryWord T (pseudoBoundaryWord (gPseudo wh wv).1 (gPseudo wh wv).2) ∧
       (pseudoBoundaryWord (gPseudo wh wv).1 (gPseudo wh wv).2).map Unit4.neg =
@@ -179,8 +181,8 @@ theorem pseudoSquare_halfTurn {T : CellTile} {wh wv : BinaryWord} (hT : IsPseudo
           ((gPseudo wh wv).1.length + (gPseudo wh wv).2.length) :=
   ⟨pseudoSquare_boundaryWord hT, pseudoBoundaryWord_halfTurn _ _⟩
 
-/-- "In particular, `R(T)` is a 90-degree rotation of `T`" (line 1686): the boundary word of the rotated pair is a
-rotation of the `i`-multiple of the boundary word of `T`. -/
+/-- "In particular, `R(T)` is a 90-degree rotation of `T`" (`lemma:pseudo-square-boundary-word`): the boundary word of
+the rotated pair is a rotation of the `i`-multiple of the boundary word of `T`. -/
 theorem pseudoSquare_quarterTurn (wh wv : BinaryWord) :
     pseudoBoundaryWord (gPseudo (rotPseudo wh wv).1 (rotPseudo wh wv).2).1
         (gPseudo (rotPseudo wh wv).1 (rotPseudo wh wv).2).2 =

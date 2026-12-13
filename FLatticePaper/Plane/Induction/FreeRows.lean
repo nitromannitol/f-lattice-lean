@@ -6,14 +6,14 @@ import FLatticePaper.Plane.Induction.ConeRoot
 /-! # The full free rows of the schedule: the minus row and the plus row, and the per-entry trichotomy
 
 The free sites of one deck period are labelled by `V j` (the free V cut `V_j`) and `H j` (the free H trace `H_j`), with `V_{j+L} = V_j + V`
-and `H_{j+d} = H_j + U` (Q13's insertion). The two rows of Q1 l.21–30, with the H entries of Q13's insertion (`H_{j+d} = H_j + U`):
+and `H_{j+d} = H_j + U` (the insertion). The two rows, with the H entries of the insertion (`H_{j+d} = H_j + U`):
 
 * minus: `V_r, …, V_1, H_0, V_0, H_{-1}, …, H_{1-d}, V_{-1}, …, V_{r+1-L}` (`r = D+N`, `L = d+n`);
 * plus:  `V_{-r-1}, …, V_{-1}, H_0, V_0, V_1, …, V_{L-r-2}, H_{-1}, …, H_{1-d}` (`H_{d-1}-U, …, H_1-U`).
 
 Each row has `L + d` entries, one for each free label of a deck period.
 
-The removal (Q1 l.30, the trichotomy): if the entry `e` at position `k` lies in the fort, then either a site of the fort has `(P, J)`
+The removal (the trichotomy): if the entry `e` at position `k` lies in the fort, then either a site of the fort has `(P, J)`
 componentwise lower with one strict inequality (contradicting the minimum of `K = P + J` over the fort), or an earlier entry of the row
 lies in the fort (contradicting the induction), or a fan start `v₀` in the open rectangle touches its own parabola `parabolaField v₀.2`;
 `fan_terminal_contradiction` then applies, its paid hypothesis being the earlier entries only.
@@ -37,13 +37,13 @@ def labelSite (vAt hAt : ℤ → Site) : FreeLabel → Site
   | .V j => vAt j
   | .H j => hAt j
 
-/-- **The minus row** (Q13's insertion): `V_r, …, V_1, H_0, V_0, H_{-1}, …, H_{1-d}, V_{-1}, …, V_{r+1-L}`. -/
+/-- **The minus row** (the insertion): `V_r, …, V_1, H_0, V_0, H_{-1}, …, H_{1-d}, V_{-1}, …, V_{r+1-L}`. -/
 def minusRow (r L d : ℤ) : List FreeLabel :=
   ((List.range r.toNat).map fun i : ℕ => FreeLabel.V (r - (i : ℤ))) ++ [FreeLabel.H 0, FreeLabel.V 0] ++
     ((List.range (d - 1).toNat).map fun i : ℕ => FreeLabel.H (-1 - (i : ℤ))) ++
     ((List.range (L - r - 1).toNat).map fun i : ℕ => FreeLabel.V (-1 - (i : ℤ)))
 
-/-- **The plus row** (Q1 l.21–30): `V_{-r-1}, …, V_{-1}, H_0, V_0, V_1, …, V_{L-r-2}, H_{-1}, …, H_{1-d}`. -/
+/-- **The plus row**: `V_{-r-1}, …, V_{-1}, H_0, V_0, V_1, …, V_{L-r-2}, H_{-1}, …, H_{1-d}`. -/
 def plusRow (r L d : ℤ) : List FreeLabel :=
   ((List.range (r + 1).toNat).map fun i : ℕ => FreeLabel.V (-r - 1 + (i : ℤ))) ++ [FreeLabel.H 0, FreeLabel.V 0] ++
     ((List.range (L - r - 2).toNat).map fun i : ℕ => FreeLabel.V (1 + (i : ℤ))) ++
@@ -83,13 +83,13 @@ theorem ordered_removal_list (S : Set Site) (row : List Site)
       exact hstep k e he hmem (fun j e' hj hje' => ih j hj e' hje')
   exact key
 
-/-- **The per-entry trichotomy removes a row** (restated over the two kinds of fan start, Q23 step 3).
+/-- **The per-entry trichotomy removes a row** (restated over the two kinds of fan start).
 
 A fan start is a pair `(v₀, b)` in the open rectangle with `F v₀ = parabolaField b.2 v₀`: the cap of the start is the parabola based
-at the height of `b` (the note works on `E − U` with `b = H_i − U`; since `F (z + U) = F z` (`coherentConstantU_eq_zero`), the translate
+at the height of `b` (on `E − U` with `b = H_i − U`; since `F (z + U) = F z` (`coherentConstantU_eq_zero`), the translate
 is the same statement on `E`, with `b = H_i`). Two kinds of start are given their exit:
 * `hcone` (cone kind: `t b ≥ N + 2` and `ConeRoot b K v₀`): the cone fan, `ConeTerminal.fan_terminal_cone`;
-* `hshort` (short kind, the rest): the short-route exit of step 3 (`d ≤ 3n` and the V starts), as a named hypothesis for now.
+* `hshort` (short kind, the rest): the short-route exit (`d ≤ 3n` and the V starts), as a named hypothesis for now.
 Each exit is a contact of `S` on the parabola of `b`, on the closed polygon, outside the open rectangle. The paid hypothesis `hpaid` is the
 same for every start: such a boundary contact is an earlier entry of the row.
 

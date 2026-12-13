@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.FreeVReflect
 import FLatticePaper.Plane.Induction.FreeClosure
 import FLatticePaper.Plane.Induction.NonfreeBridge
 
-/-! # The centre reflection carries the nonfree class (Q34, sign `−1`)
+/-! # The centre reflection carries the nonfree class (sign `−1`)
 
 If `ρ c = centre − c` has a free span translate, so does `c`: the `freeH` translate by `CollarTop.freeH_reflect` (with the transverse),
 the `freeV` translate by `FreeVReflect.freeV_reflect_word` (with the kernel). Since `centre = kernel + transverse + (1,−1)`, the two

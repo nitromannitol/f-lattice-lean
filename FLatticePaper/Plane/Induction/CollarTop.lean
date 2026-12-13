@@ -1,9 +1,9 @@
 import FLatticePaper.Plane.Induction.CollarBottomSquare
 import FLatticePaper.Plane.Induction.PolygonGeometry
 
-/-! Task 72 (hcollar, band (a), the top class). The centre reflection `z ↦ R − z`, with `R = centre = U + V + (1, −1) =
-(n + 1, 2n + d − 1)`, preserves the strict set, and it maps the free H witness `w + V` of a top centre to a free H point
-`R − (w + V)` (grades `t ↦ L − t`, `s ↦ T + 2n − s`). So the top square of `c` is the bottom square of `R − c`. -/
+/-! The collar squares (`hcollar`), the free-root band: the top class. The centre reflection `z ↦ R − z`, with
+`R = centre = U + V + (1, −1) = (n + 1, 2n + d − 1)`, preserves the strict set, and it maps the free H witness `w + V` of
+a top centre to a free H point `R − (w + V)` (grades `t ↦ L − t`, `s ↦ T + 2n − s`). So the top square of `c` is the bottom square of `R − c`. -/
 
 namespace FLatticePaper.CollarTop
 

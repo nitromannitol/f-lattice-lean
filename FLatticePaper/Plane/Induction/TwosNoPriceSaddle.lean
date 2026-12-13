@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosUnitPrice
 
-/-! Task 118, base inputs at `2^(k+1)`: `F1_noPriceSaddle` (no star of the primitive price has two opposite nonzero increments).
+/-! Base inputs at `2^(k+1)`: `F1_noPriceSaddle` (no star of the primitive price has two opposite nonzero increments).
 
 As for the unit step, a neighbour of a polygon point is reached by one of the lattice shifts `±U`, `±V` (`twos_cover_*`), and the
 price changes accordingly (`twos_price_U_step`, `twos_price_V_step`). For a horizontal star (even centre) the two neighbours are the

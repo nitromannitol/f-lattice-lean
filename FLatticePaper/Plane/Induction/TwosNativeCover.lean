@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.TwosPriceBand
 import FLatticePaper.Plane.Induction.TwosSlipForm
 import FLatticePaper.Plane.Induction.TwosPriceForm
 
-/-! Task Q25 / twos flatness, step (i): the cover lemmas on the native points.
+/-! Twos flatness: the cover lemmas on the native points.
 
 For a native point `p = (x, y)` with `TwosKey (x+1, y+1)`, one of the two closed forms of the slip (`slip_cover`) and one of the two
 closed forms of the price (`price_cover`) applies. These are the region splits used by the closed form of the chain potential. -/

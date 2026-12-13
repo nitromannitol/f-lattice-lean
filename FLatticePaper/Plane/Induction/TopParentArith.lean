@@ -1,6 +1,6 @@
 import Mathlib.Tactic
 
-/-! # The parent query bounds on the top collar (integer arithmetic, audit section 1)
+/-! # The parent query bounds on the top collar (integer arithmetic)
 
 Notation: `N/D` the odd parent (`N = odd.num`, `D = odd.den`), `n/d` the child, `L = d + n`, `c = d − n`,
 `T = d² + 2dn − n²`, `C = D L + N c`, and `ε = N d − D n = ±1`. The parent grade `P = N x₁ − D x₂` of a site `y` satisfies

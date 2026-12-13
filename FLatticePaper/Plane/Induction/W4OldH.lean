@@ -6,9 +6,9 @@ import FLatticePaper.Plane.Induction.FreePolicy
 import FLatticePaper.Plane.Induction.ForcedArrows
 import FLatticePaper.Plane.Induction.Q3Paragraph8
 
-/-! # W4 (Q35): the old H star of the odd parent, in the conjugate frame
+/-! # The old H star of the odd parent, in the conjugate frame
 
-Q35 classifies the 50 turned-V roots: `ζx = V'_j + c₁U' + c₂V'` in the conjugate frame, where `ζ = zTurn`, `U' = (D+N, D−N)`,
+The turned-V roots are classified as `ζx = V'_j + c₁U' + c₂V'` in the conjugate frame, where `ζ = zTurn`, `U' = (D+N, D−N)`,
 `V' = (−2N, 2D)`, and `p = N/D` is the odd parent. The native old H point is `H = ζ⁻¹ q` (`zTurnInv q`), with
 `t_p(H) = N + s'(q)/2` (the conjugate `s`-grade, `UnitBound.sGrade_conj_zTurn`). The star is `x = H + c₂U_p − c₁V_p`
 (`U_p = (2D, 2N)`, `V_p = (N−D, N+D)`), and the drifts of the jump are
@@ -23,7 +23,7 @@ Main results:
   `a(x') = a(x)`.
 
 The two hypotheses are explicit: `hRef` (the odd root grade `t_p(H) ≤ D`, numerically true, symbolic proof pending) and `hTop`
-(Q35's even line at `N = 1`, "the strengthened even strip when N = 1"). Neither is used for `N ≥ 2` except `hRef`. -/
+(the even line at `N = 1`, the strengthened even strip when `N = 1`). Neither is used for `N ≥ 2` except `hRef`. -/
 
 namespace FLatticePaper.W4OldH
 
@@ -281,9 +281,9 @@ theorem zero_at_inputs (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEsti
         unfold EvenSite at *; simp only; omega
       exact jumpA_zero_of_strip h hSE (z.1, z.2 + 1) (by omega) (by omega)
 
-/-- **The old H star (Q35, 50 turned-V roots).** For a conjugate free V point `q`, `ζ x = q + c₁U' + c₂V'`, the jump is `a(x) = −c₁`,
+/-- **The old H star (turned-V roots).** For a conjugate free V point `q`, `ζ x = q + c₁U' + c₂V'`, the jump is `a(x) = −c₁`,
 and the retained target `x'` (an input of `x`) has `a(x') = a(x)`. Hypotheses: `hRef` (the odd root grade bound `t_p(H) ≤ D`, numerically
-true, symbolic proof pending) and `hTop` (Q35's even line at `N = 1`, "the strengthened even strip when N = 1"). -/
+true, symbolic proof pending) and `hTop` (the even line at `N = 1`, the strengthened even strip when `N = 1`). -/
 theorem oldH_star_jumpA (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     (hRef : ∀ q : Site, q ∈ (frameAt (conjWord word)).freeV → ¬ EvenSite (W1Phase.zTurnInv q) →
       (frameAt word).parentTGrade (W1Phase.zTurnInv q) ≤ (frameAt word).parents.odd.den)
@@ -383,7 +383,7 @@ theorem quarterTurn_zero_top (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : Stro
   rw [← quarterTurn_I_sub (frameAt (conjWord word)) hSE.packet w]
   exact hz
 
-/-- **The old H star, unconditional (Q35, 50 turned-V roots).** The odd root grade bound `hRef` and the even top line `hTop` are proved
+/-- **The old H star, unconditional (turned-V roots).** The odd root grade bound `hRef` and the even top line `hTop` are proved
 here (`tp_le_den_of_freeV`, `quarterTurn_zero_top`). -/
 theorem oldH_star_jumpA' (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     {q : Site} (hq : q ∈ (frameAt (conjWord word)).freeV) (c1 c2 : ℤ) (x : Site)

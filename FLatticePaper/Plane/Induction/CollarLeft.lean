@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.CollarTop
 
-/-! Task 72 (hcollar, band (a), the left class). A strict left centre `c` (not a bottom centre, not a top centre, with a
-free V witness) has its upper-right square `squareCorners c1 c2` strict.
+/-! The collar squares (`hcollar`), the free-root band: the left class. A strict left centre `c` (not a bottom centre, not
+a top centre, with a free V witness) has its upper-right square `squareCorners c1 c2` strict.
 
 The bottom neighbour of a strict centre with the right `t` is a free H point (`bottomArc_of_odd`, `bottomArc_of_even`).
 The centre reflection `R − c` turns the top condition into a bottom condition on `R − c` (`topArc_of_bottom_centre`), so

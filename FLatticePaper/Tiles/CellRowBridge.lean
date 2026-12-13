@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.StandardClauseA
 
-/-! Task 55 (R1), bridge from point rows to cell rows, as a separate lemma. A cell `(x, b)` of `cellTileOf C` is a point of `C`
+/-! Bridge from point rows to cell rows, as a separate lemma. A cell `(x, b)` of `cellTileOf C` is a point of `C`
 whose four corners `(x,b), (x+1,b), (x,b+1), (x+1,b+1)` lie in `C`. If the rows of `C` are intervals `[lo c, hi c)`, the cell
 row `b` is the interval `[max (lo b) (lo (b+1)), min (hi b) (hi (b+1)) - 1)`. -/
 

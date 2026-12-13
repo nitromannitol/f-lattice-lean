@@ -2,15 +2,15 @@ import FLatticePaper.Plane.Induction.ChildFrame
 
 /-! # The zero-pitch rank as a Lean object
 
-The zero-pitch rank of `.work/fields/canonical/ZERO_PITCH_RANK_REPLACES_NOWRAP.md` is built from the drifts of the primitive price `P` and of
+The zero-pitch rank is built from the drifts of the primitive price `P` and of
 a second function `J_η` on the child lattice `U` (kernel), `V` (transverse):
 
 * `P(z + U) = P(z) − 1`, `P(z + V) = P(z)`; `J_η(z + U) = J_η(z)`, `J_η(z + V) = J_η(z) + η`;
 * `K = P + 2 J_η` then has `K(z + U) = K(z) − 1`, `K(z + V) = K(z) + 2η`, and `K(z + W) = K(z)` for `W = 2η U + V`;
 * the rank `R = H K + b` with `b` periodic under `U` and `V` satisfies `R(z + W) = R(z)` exactly (`H` is arbitrary).
 
-This is the periodicity identity of the note (`R(z+W) = R(z)`). The existence of a strict rank with these properties on the canonical
-graph, which the note's argument needs, is NOT proved here: it is the named hypothesis of the rank descent. -/
+This is the periodicity identity `R(z+W) = R(z)`. The existence of a strict rank with these properties on the canonical
+graph, which the rank descent needs, is NOT proved here: it is the named hypothesis of the rank descent. -/
 
 namespace FLatticePaper.W1ZeroPitch
 

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.VArcOffers
 import FLatticePaper.Plane.Induction.ParentStep
 import FLatticePaper.Plane.Induction.StrongEstimates
 
-/-! Task (Q4-strips, inequality (2)): the discharge of `ParentStepSign` from the earlier primitive price.
+/-! The discharge of `ParentStepSign` from the earlier primitive price.
 
 Let `(N, D)` be the odd parent of the current word, `(p, q, ε')` the odd parent and the sign of the earlier conjugate `conj`
 (so `conj.child = (D − N, D + N)`, with period `T_e = 2B`, `B = D² + 2DN − N²`). With `δ₀ = (−ε'(p + q), ε'(p − q))`:

@@ -15,7 +15,7 @@ def twArrow (a : ℤ) (c : Site) : Site :=
     (if (c.2 - c.1 ≤ a - 3 ∧ c.2 < a - 1) ∨ (a + 1 ≤ c.2 - c.1 ∧ c.2 < 2 * a - 1) then incomingNeg c
       else incomingPos c)
 
-/-- The grade of a white strict-interior site (the archive's grades). -/
+/-- The grade of a white strict-interior site. -/
 def twGrade (a : ℤ) (c : Site) : ℤ :=
   if (c.1 + c.2) % 2 = 0 then
     (if c.2 - c.1 = a - 2 then (c.1 - 1) + (if c.1 = a then 1 else 0)
@@ -1180,7 +1180,7 @@ theorem twos_sub_UN_a1 (k m : ℕ)
       · exact Or.inl h1
     · exact absurd rfl hne
 
-/-- **The grade induction.** Every F-white strict-interior centre of the twos field `2^(k+1)` has its archive witness arrow forced, by strong
+/-- **The grade induction.** Every F-white strict-interior centre of the twos field `2^(k+1)` has its witness arrow forced, by strong
 induction on the grade: the case split by the classes (`twos_lap_even_iff`, `twos_lap_odd_iff`) and the sub-cases of the witness rule. -/
 theorem twos_claim (k : ℕ) (m : ℕ) : ∀ c : Site, (twGrade (2 * (k : ℤ) + 4) c).toNat = m →
     StrictInterior (2 * (k : ℤ) + 3) (2 * (k : ℤ) + 5) c → laplacian (twF k) c = 0 →

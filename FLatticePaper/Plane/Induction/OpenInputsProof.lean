@@ -3,17 +3,17 @@ import FLatticePaper.Plane.Induction.LocalPremisesRestricted
 /-! The open inputs (I1), (I2), (I3) of the induction step, reduced to named local inputs.
 
 The written arguments give the following, and each named input below is one of them.
-* (I3a) unit increments of the chain potential `Ξ` on edges: the archive's STRONG_PRICE_AND_ALTERNATE_STEP §4, with
-  the two-rank lemma (TWO_RANK_RAW_PHI_AUDIT) and the both-free exclusion (BOTH_FREE_RAW_PHI_EXCLUSION). These are
-  conditional on the earlier monotone policies and the binary and raw-D prerequisites, which the archive lists.
+* (I3a) unit increments of the chain potential `Ξ` on edges: the strong price and alternate step argument, with
+  the two-rank lemma and the both-free exclusion. These are conditional on the earlier monotone policies and the binary
+  and raw-D prerequisites.
 * (I1) the star step: the sheet difference `Ψ = C − A` is nonnegative at each input of a root with `Ψ ≥ 1`, by unit
-  increments (H_SOURCE_ANCESTRAL_CLOSURE §3–4). The roots' values `Ψ ≥ 1` and the directly calibrated points are the
+  increments. The roots' values `Ψ ≥ 1` and the directly calibrated points are the
   named inputs `R`, `G`, and the covering of the zone by root stars is the named input `hcover`.
-* (I2) the same star step on the harmonic region, for `ε = 1` (the nontied-root argument of the sheet notes).
-* (I3) the binarity of `min(A, C)`: the admission lemma of TWO_RANK_RAW_PHI_AUDIT, in the form of
+* (I2) the same star step on the harmonic region, for `ε = 1` (the nontied-root argument).
+* (I3) the binarity of `min(A, C)`: the admission lemma of the two-rank argument, in the form of
   `sheetMin_binary_recurrent_of_chain`, fed by the restricted ranks of `constrainedRank_of_variant`.
 
-Nothing here is a new mathematical claim: each theorem is the archive's argument with its inputs made explicit. -/
+Nothing here is a new mathematical claim: each theorem is a written argument with its inputs made explicit. -/
 
 namespace FLatticePaper.Induction
 open Farey FLatticePaper
@@ -65,7 +65,7 @@ theorem sheetDiff_nonneg_of_stars {word : Word}
 
 /-- (I1), the zero region. Given unit increments (I3a), calibrated roots, directly calibrated points, and the covering
 of the zone `E ∩ {t ≥ 1 − d}` by root stars and calibrated points, the premise `0 ≤ C − A` holds there.
-The covering hypothesis `hcover` is the archive's gap: no archive statement covers the zone as one lemma. -/
+The covering hypothesis `hcover` is a named input: no single lemma covers the zone. -/
 theorem i1_of_root_stars {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hG : (frameAt (conjWord word)).Packet (standardField (conjWord word)))
     (hunit : ∀ c i : Site, FLatticePaper.Edge i c →
@@ -85,7 +85,7 @@ theorem i1_of_root_stars {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (fun z hz' => hcover z hz'.1 hz'.2) z ⟨hz, ht⟩
 
 /-- (I2), the harmonic region, for the branch `ε = 1`. The same star step gives `0 ≤ C − A` on the harmonic zone.
-The branch `ε = −1` is not covered: its mirror step is not written out in the archive. -/
+The branch `ε = −1` is not covered: its mirror step is not written out. -/
 theorem i2_pos_of_root_stars {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hG : (frameAt (conjWord word)).Packet (standardField (conjWord word)))
     (hunit : ∀ c i : Site, FLatticePaper.Edge i c →

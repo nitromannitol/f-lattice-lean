@@ -4,11 +4,11 @@ import FLatticePaper.Tiles.ZeroOneSlopes
 
 /-! # The alternate staircase: its two `RespectsTiles` instances, for every `k`
 
-For `d = 2k+3` (surgical `lemma:basecase_3k_even_alt`, lines 2262 and 2268-2269), the odometer `paperStairAltValue d`
-respects the forward horizontal string `hStringAt (stairH k) (0,0)` (word `q p^{k+1}`) and the reversed horizontal string
-`hRevStringAt (stairH k).reverse (4-2d, d-2)` (word `p^{k+1} q`), in the sense of the shared `RespectsTiles` of
-`PartialBoundary.lean`. This file proves both instances for every `k`. The anchored predicate that combines them with the
-containment `altStair_horizontal_contain` is stated once `PartialBoundary` takes point sets (w2).
+For `d = 2k+3` (`lemma:basecase_3k_even_alt`, the Moreover clause and the strings of its proof), the odometer
+`paperStairAltValue d` respects the forward horizontal string `hStringAt (stairH k) (0,0)` (word `q p^{k+1}`) and the
+reversed horizontal string `hRevStringAt (stairH k).reverse (4-2d, d-2)` (word `p^{k+1} q`), in the sense of the shared
+`RespectsTiles` of `PartialBoundary.lean`. This file proves both instances for every `k`. The anchored predicate that
+combines them with the containment `altStair_horizontal_contain` is stated once `PartialBoundary` takes point sets.
 
 Section 1 computes the placed lists explicitly, so that the tile of each index is known. -/
 
@@ -553,8 +553,9 @@ theorem altStair_inside (k : ℕ) :
     InsideTile (paperStairAltTile (2 * (k : ℤ) + 3)) (hPartialTiles (stairH k) (0, 0) (revC k)) :=
   fun x hx => altStair_horizontal_contain k x hx
 
-/-- `T̂_{1/d}` is a partial `w_h`-pseudo-square at the exceptional anchor `c(T̂_{1/d}) = (0,0)` (surgical
-`lemma:basecase_3k_even_alt`, Moreover, `w_h = q p^{k+1}`, line 2262). -/
+/-- `T̂_{1/d}` is a partial `w_h`-pseudo-square at the exceptional anchor `c(T̂_{1/d}) = (0,0)`
+(`lemma:basecase_3k_even_alt`, Moreover
+, `w_h = q p^{k+1}`). -/
 theorem altStair_isPartialHAt (k : ℕ) :
     IsPartialHAt (paperStairAltTile (2 * (k : ℤ) + 3)) (0, 0) (stairH k) :=
   ⟨revC k, altStair_inside k⟩

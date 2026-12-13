@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.PackRotate
 import FLatticePaper.Tiles.PackAssembly
 import FLatticePaper.Tiles.AlmostTilingAssembly
 
-/-! Task 50, part 2 (Q10): `NoFarAdjacency` for the tile of the almost square tiling.
+/-! `NoFarAdjacency` for the tile of the almost square tiling.
 
 A gap cell `d = c + e` (with `c ∈ T`, `e` a unit vector, `d ∉ T`) lying in a translate `T + u` of a non-surround lattice vector
 `u` gives `Overlap T (u − e)`. So the gap clause follows from the non-overlap of `T` with the translates by `u − e`, `u` non-surround.

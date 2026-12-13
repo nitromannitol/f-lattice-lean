@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.SheetPieces
 import FLatticePaper.Plane.Induction.HFVTip
 
-/-! Task 72, the `hFV` hypothesis of `PriceDeck`/`price_W0`: the tip image of a free H site is a point where the field equals the sheet
+/-! The `hFV` hypothesis of `PriceDeck`/`price_W0`: the tip image of a free H site is a point where the field equals the sheet
 minimum. For `z ∈ freeH`, `z + tipVertex` lies in the closed polygon (`HFVTip`), and `standardField = sheetMin` on the closed polygon
 (`standardField_eq_sheetMin_of_strong`). -/
 

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CollarTop
 
-/-! Task 72 / Q20, the V-arc grade ranges (BOTH_FREE §3), derived from the explicit lattice parametrization.
+/-! The V-arc grade ranges, derived from the explicit lattice parametrization.
 
 For a child `(n, d)` with `c = d − n`, `T = d² + 2dn − n²`, `L = d + n`: a free V point `z = (x, y)` has
 * even `y − x = 2l`: `A = dx + cl` (so `s = 2A`), `B = cx + 2dl` (so `t = −B`), and `T l = dB − cA`;

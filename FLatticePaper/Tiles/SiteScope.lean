@@ -2,10 +2,10 @@ import FLatticePaper.Tiles.SiteBase
 
 /-! The parent pairs of the non-base words are proper and oriented by the phase.
 
-The source (Part III §3(B), the ordinary propagation note) states the six-source inclusions and the cover conclusion for proper
+The ordinary propagation argument gives the six-source inclusions and the cover conclusion for proper
 parity-compatible determinant-one parents `P, Q` (`0 < num < den` for both). The induction only uses them at the parents of
 non-base words. This module proves that those parents are proper and that their determinant is `2 · phase − 1`, so the word-indexed
-hypotheses of `SiteInduction.SourceHyps` are instances of the source's statement with the phase as the orientation.
+hypotheses of `SiteInduction.SourceHyps` are instances of that statement with the phase as the orientation.
 
 * `det_parentsAt`: `(parentsAt w).odd.det (parentsAt w).even = 2 · phase w − 1` (a letter `1` flips both, `2` and `3` keep both).
 * `parents_bounds`: for every word, `0 ≤ odd.num`, `1 ≤ odd.den − odd.num`, `1 ≤ even.num`, `0 ≤ even.den − even.num`.

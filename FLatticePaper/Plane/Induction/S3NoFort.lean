@@ -1,9 +1,9 @@
 import FLatticePaper.Plane.Induction.Potentials
 import FLatticePaper.Plane.RestrictedBellmanRank
 
-/-! The restricted no-fort premise of S3, from the local inputs of the archive's exit argument.
+/-! The restricted no-fort premise of S3, from the local inputs of the exit argument.
 
-The archive excludes a fort bounded below in `{K ≥ h}`, `K = A P + C J`, by a minimal-level descent. Let `k0` be the
+The exit argument excludes a fort bounded below in `{K ≥ h}`, `K = A P + C J`, by a minimal-level descent. Let `k0` be the
 minimum of `K` on the fort. A minimal site that is not free has, in the fort, a continuing input: at a black site
 (Laplacian `-1`) an input of the fort (both inputs are permitted), at a white site (Laplacian `0`) every permitted input
 (both are in the fort). Such an input is weakly lower in `P` and `J` (bulk nonincrease), so it has the same level, and
@@ -85,7 +85,7 @@ theorem isRestrictedFort_translate {field : Field} {permits : Site → Site → 
   exact key
 
 /-- The descent: a nonempty restricted fort cannot lie in a half-space of a positive weighting of the two grades. The
-inputs are the archive's: at a non-free black site, both permitted inputs are weakly lower in the two grades (bulk
+inputs are: at a non-free black site, both permitted inputs are weakly lower in the two grades (bulk
 nonincrease) and the bulk order decreases along the inputs of the same level; at a non-free white site some permitted
 input is weakly lower in the same sense; at a free site the fort is translated to the endpoint levels (`hnormalize`),
 where the endpoint gate (`hgate`) gives a strictly lower target or an earlier free site. -/
@@ -186,7 +186,7 @@ namespace FLatticePaper.Induction
 
 open Farey FLatticePaper
 
-/-- The local inputs of the archive's exit argument for S3, for the frame of a word and the field `F`. The first and
+/-- The local inputs of the exit argument for S3, for the frame of a word and the field `F`. The first and
 second grades are the price `P = cutGrade F 1 0 1` and the rounded slip `J = cutGrade F 0 1 1`. The free sites form a
 deck-invariant set with a bulk order and a free order. `bulkBlack` and `bulkWhite` are the bulk inputs at the non-free
 sites: nonincrease of `P` and `J` along the permitted inputs, and a bulk order decreasing along the inputs of the same
@@ -220,7 +220,7 @@ structure S3NoFortInputs (frame : ChildFrame) (F : Field) where
         (free target ∧ frame.cutGrade F 1 0 1 target = firstLevel ∧
           frame.cutGrade F 0 1 1 target = secondLevel ∧ freeOrder target < freeOrder site)
 
-/-- The restricted no-fort premise of S3 for the grade `cutGrade F 1 1 1`, from the local inputs of the archive's exit
+/-- The restricted no-fort premise of S3 for the grade `cutGrade F 1 1 1`, from the local inputs of the exit
 argument. The normalization of a free site to the endpoint levels is derived from the deck increments of `P` and `J`
 (`P` shifts by `-i`, `J` by `j` along `i U + j V`), not assumed. -/
 theorem restrictedNoFort_S3_of_inputs (frame : ChildFrame) {F : Field} {cU cV : ℤ}

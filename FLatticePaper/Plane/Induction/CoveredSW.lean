@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.W1Strips
 import FLatticePaper.Plane.Induction.ShapeOneGeom
 import FLatticePaper.Plane.Induction.ShortRoute
 
-/-! # Coverage of the west arrow `z+S → z+SW` at every covered odd H root (Q32 he1, coverage lemma)
+/-! # Coverage of the west arrow `z+S → z+SW` at every covered odd H root (`he1`, coverage lemma)
 
 If `d < 3n − 2` the south neighbour `y = z+SW+(0,−1)` of `z+SW` has `t(y) ≤ 2(d+n) − 2`, so it lies in the even zero window
 (`W1Strips.even_zero_full`), and `z+SW`, `z+W` lie in the ordinary zero strip: `z+SW` is white. Contrapositively, a black `z+SW`

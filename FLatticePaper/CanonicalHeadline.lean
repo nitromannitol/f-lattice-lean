@@ -71,7 +71,7 @@ theorem exists_ne_three_of_not_replicate_three (w : Word) (h : ¬ ∃ k : ℕ, w
 
 /-- **The odometers theorem from the canonical signed games.** The per-word inputs are `hgames` (the games with a deck rank at
 each proper non-two-power word, which give the policy `hpol` and the canonical games of the conjugate `hcan`) and `hbd` (the boundary
-bound, Q22). The tied rising pair `hResP` and the tied negative rising pair `hResN` are derived from the conjugate H-cut case of the negative tie (`H_cut_hQ21`, the target allowed to tie: `0 ≤ Ψ i`), whose corner bound `sheetDiffW_corner_ge_one` (Q27, the sheet difference at `V_p + I` is at least `1` for `ε = +1`) and the conjugate `W1Forced` input `hW1` (at the conjugates that are not pure threes words).
+bound). The tied rising pair `hResP` and the tied negative rising pair `hResN` are derived from the conjugate H-cut case of the negative tie (`H_cut_hQ21`, the target allowed to tie: `0 ≤ Ψ i`), whose corner bound `sheetDiffW_corner_ge_one` (the sheet difference at `V_p + I` is at least `1` for `ε = +1`) and the conjugate `W1Forced` input `hW1` (at the conjugates that are not pure threes words).
 
 `hW1` is named for now: it is the W1 statement itself at the conjugate word, with no producer yet. It is to be produced by the W1
 induction (`W1(conj)` and the table at the conjugate give `W1(u)`, `W1Forced_of_tables_rk`), with the base at the pure words. -/
@@ -124,7 +124,7 @@ theorem odometersTheorem_of_canonical
     · by_cases hq : ∃ k : ℕ, conjWord word = List.replicate (k + 1) Digit.two
       · exact w1Forced_at_twos word hq
       · exact hW1 word hw hn hp hq
-  -- the V-block input hQ21: the conjugate H-cut case (`H_cut_hQ21`), with the corner bound `sheetDiffW_corner_ge_one` (Q27)
+  -- the V-block input hQ21: the conjugate H-cut case (`H_cut_hQ21`), with the corner bound `sheetDiffW_corner_ge_one`
   have hQ21 : ∀ word : Word, (∃ x ∈ word, x ≠ .three) → ¬ Induction.IsTwoPow word →
       ∀ c i, RisingBlackPair (standardField word) (-(frameAt word).shortShift) c i →
         c ∈ (frameAt word).closedPolygon → i ∈ (frameAt word).closedPolygon →
@@ -183,7 +183,7 @@ theorem odometersTheorem_of_canonical
 
 /-- **The odometers theorem with the pure threes inputs discharged.** The pure threes inputs `BaseSlip` and `StrongResidual`
 come from `pure_threes_final`. The named inputs are `htwoGames` (the twos games with a deck rank; the twos base slip and the twos residual
-follow from it), `hgames` (the proper non-two-power words), `hbd` (Q22), `hW1` (the conjugate `W1Forced`), The S3 no-fort inputs are derived from the sign-one games. -/
+follow from it), `hgames` (the proper non-two-power words), `hbd` (the boundary bound) and `hW1` (the conjugate `W1Forced`). The S3 no-fort inputs are derived from the sign-one games. -/
 theorem odometersTheorem_of_canonical_pure
     (hflatP : ∀ k : ℕ, ∀ c i : Site, TwosEPolicy.TwosSel (2 * (k : ℤ) + 4) 1 (standardField (List.replicate (k + 1) Digit.two)) c i →
       (frameAt (List.replicate (k + 1) Digit.two)).chainPotential (standardField (List.replicate (k + 1) Digit.two)) 1 i =

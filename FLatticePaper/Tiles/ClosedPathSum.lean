@@ -5,10 +5,9 @@ import FLatticePaper.Tiles.ClosedPathCycle
 The closed path of each standard child runs through its six copies: the two copies of the plain parent and the four copies of
 the doubled one (odd child), or the four copies of the doubled parent and the two of the plain one (even child). Each of the
 six interfaces is read at one point: the four mixed interfaces at a point of a corner tile of both copies, the two doubled ones
-at the translate of a point of the overlap of the parent with its translate. This follows the closed-path computation of
-`notes/C/C_other_proof_all_cases.md` (section "Standard decomposition with plain copies", tables (1) and (2)). The text's proof
-(Step 1 of `lemma:weak_standard_odometer_properties`, lines 3536-3545 at 274ad18) reaches the same conclusion through the boundary
-odometer `o_∂` and eq:boundary_path_difference; the computation here reads the constants at one point of each interface, and it
+at the translate of a point of the overlap of the parent with its translate. The text's proof (Step 1 of
+`lemma:weak_standard_odometer_properties`) reaches the same conclusion through the boundary odometer
+`o_∂` and eq:boundary_path_difference; the computation here reads the constants at one point of each interface, and it
 is organised by the text's four cases: the odd and the even child, each with `W_1` even (even-first) or odd (odd-first).
 
 Notation: `A = v_{p,1}`, `B = v_{p,2}`, `U = v_{q,1}`, `V = v_{q,2}` for the odd parent `p` and the even parent `q`,

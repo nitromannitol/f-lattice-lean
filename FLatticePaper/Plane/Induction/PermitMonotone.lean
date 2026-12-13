@@ -2,10 +2,9 @@ import FLatticePaper.Plane.AlternateMidpoint
 
 /-! A rank for a smaller permit relation is a rank for a larger one.
 
-The archive's strict-rank policy keeps both inputs at a black site and one input at a white site, the chosen one being
-a lower input whose slip increment is nonpositive ("D is nonincreasing on every kept edge", STRONG_PRICE section 1/
-MIDPOINT_LEMMA line 8). Such a policy relation lies inside `slipPermits`, and the monotonicity below transfers the
-constrained rank from the policy to `slipPermits`. -/
+The strict-rank policy keeps both inputs at a black site and one input at a white site, the chosen one being
+a lower input whose slip increment is nonpositive (so `D` is nonincreasing on every kept edge). Such a policy
+relation lies inside `slipPermits`, and the monotonicity below transfers the constrained rank from the policy to `slipPermits`. -/
 
 namespace FLatticePaper
 

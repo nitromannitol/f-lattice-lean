@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.S3FreeBoundary
 import FLatticePaper.Plane.Induction.OldPolicy
 import FLatticePaper.Plane.Induction.ReflectionI
 
-/-! The canonical signed policies, one for each sign `η = ±1` (Q1: the auxiliary game of sign `η` prescribes the
+/-! The canonical signed policies, one for each sign `η = ±1` (the auxiliary game of sign `η` prescribes the
 horizontal sign `−1` and the vertical sign `η`), and their producing direction to `OldPolicyData` of the same sign.
 
 `CanonicalSignedPolicy frame F η` extends the S3 `CanonicalPolicy frame F η` (quota, `P` and `J` nonincreasing along the policy, the
@@ -15,7 +15,7 @@ strict rank, the free-white uniqueness, the raw-slip permit of sign `η`) with:
 * `policyEdge`, `westAtException`.
 
 `CanonicalSignedGames frame F` is the family of the two signs: `game η` for `η = ±1`, and the chain claim `chainNonincreasing` of
-`Φ_η` along `game η` (the open §4 claim, not derived here). `chainPairs_of_games` gives the `ChainPairData` of `game η`, whose opposite
+`Φ_η` along `game η` (an open claim, not derived here). `chainPairs_of_games` gives the `ChainPairData` of `game η`, whose opposite
 policy is `game (−η)`: its raw slip, quota and price monotonicity are those of the sign `−η` policy.
 
 `oldPolicyData_of_canonical hF G η hη` produces `OldPolicyData frame F (fun _ _ => False) η` from the sign-`η` component. -/
@@ -24,7 +24,7 @@ namespace FLatticePaper.Induction
 
 open Farey FLatticePaper FLatticePaper.SquareClauses
 
-/-- The sign-`η` prescription of the free directions (Q1): at a free H (V) white centre the policy selects exactly the prescribed
+/-- The sign-`η` prescription of the free directions: at a free H (V) white centre the policy selects exactly the prescribed
 input. -/
 def PrescribedAt (frame : ChildFrame) (F : Field) (η : ℤ) (P : Site → Site → Prop) : Prop :=
   (∀ c, c ∈ frame.freeH → laplacian F c = 0 → ∀ j, P c j ↔ j = c + frame.prescribedH η c) ∧
@@ -38,14 +38,14 @@ structure ChainPairData (frame : ChildFrame) (F : Field) (η : ℤ) (P : Site �
   opp : Site → Site → Prop
   oppRawSlip : NonincreasingAlong (fun y => F y - F (y + (-η) • frame.shortShift)) opp
   /-- The opposite policy is a genuine quota policy of `F` (black keeps both inputs, white keeps one): the translated g-policy has its
-  quota (`TWO_RANK` local step, `hoppQuota`). -/
+  quota (the local step of the two-rank reduction, `hoppQuota`). -/
   oppQuota : RetainQuota F opp
   /-- The price does not increase along the opposite policy: the translated g-policy has `P_shift` nonincreasing (`hoppPrice`). -/
   oppPrice : NonincreasingAlong (frame.price F) opp
-  /-- The chain potential `Φ_η = D_η + P(· + ησ)` does not increase along the F-policy `P` (§4). -/
+  /-- The chain potential `Φ_η = D_η + P(· + ησ)` does not increase along the F-policy `P`. -/
   chainNonincreasing : NonincreasingAlong (frame.chainPotential F η) P
 
-/-- The canonical signed policy of the sign `η` of a frame (Q1: one auxiliary game per sign): the S3 canonical policy of sign `η`, the W1
+/-- The canonical signed policy of the sign `η` of a frame (one auxiliary game per sign): the S3 canonical policy of sign `η`, the W1
 selection, the sign-`η` prescription, the exceptional west input. -/
 structure CanonicalSignedPolicy (frame : ChildFrame) (F : Field) (η : ℤ) extends CanonicalPolicy frame F η where
   /-- The W1 selection at the whites. -/
@@ -56,7 +56,7 @@ structure CanonicalSignedPolicy (frame : ChildFrame) (F : Field) (η : ℤ) exte
   white_policy : ∀ c, laplacian F c = 0 → ∀ i, policy c i ↔ i = sel c
   /-- The selection satisfies every unit square clause. -/
   squares : ∀ a b : ℤ, SquareClauseSat F sel a b
-  /-- The sign-`η` prescription at the free centres (Q1): the horizontal sign `−1`, the vertical sign `η`. -/
+  /-- The sign-`η` prescription at the free centres: the horizontal sign `−1`, the vertical sign `η`. -/
   prescribed : PrescribedAt frame F η policy
   /-- A retained edge is an edge of the graph: the retained input is an input of its centre. -/
   policyEdge : ∀ c i, policy c i → Edge i c
@@ -69,8 +69,8 @@ structure CanonicalSignedPolicy (frame : ChildFrame) (F : Field) (η : ℤ) exte
 structure CanonicalSignedGames (frame : ChildFrame) (F : Field) where
   /-- The canonical signed policy of the sign `η = ±1`. -/
   game : ∀ η : ℤ, (η = 1 ∨ η = -1) → CanonicalSignedPolicy frame F η
-  /-- The chain potential `Φ_η` does not increase along `game η`: the W1 chain theorem `ChainW1.chain_nonincreasing_of_pair`
-  (Q24/Q28); for the free policies it is `FreeChain.chain_free`, with the deck equivariance from `FreePolicy.freePolicy_deck`. -/
+  /-- The chain potential `Φ_η` does not increase along `game η`: the W1 chain theorem `ChainW1.chain_nonincreasing_of_pair`;
+  for the free policies it is `FreeChain.chain_free`, with the deck equivariance from `FreePolicy.freePolicy_deck`. -/
   chainNonincreasing : ∀ η : ℤ, (hη : η = 1 ∨ η = -1) →
     NonincreasingAlong (frame.chainPotential F η) (game η hη).policy
   /-- The deck equivariance of each sign: the policy is invariant under every deck vector `s` of the child, `policy x u ↔
@@ -131,7 +131,7 @@ def chainPairs_of_games {frame : ChildFrame} {F : Field} (G : CanonicalSignedGam
   oppPrice := price_nonincreasing_of_canonical (G.game (-η) (neg_unit hη))
   chainNonincreasing := G.chainNonincreasing η hη
 
-/-- The translated g-policy `c ↦ opp (c + ησ)` has `D_η` nondecreasing along it: `D_η(c) = −D_{−η}(c + ησ)` (§4 of the note). -/
+/-- The translated g-policy `c ↦ opp (c + ησ)` has `D_η` nondecreasing along it: `D_η(c) = −D_{−η}(c + ησ)`. -/
 theorem translated_rawSlip {frame : ChildFrame} {F : Field} {η : ℤ} {P : Site → Site → Prop}
     (Q : ChainPairData frame F η P) :
     ∀ c i, Q.opp (c + η • frame.shortShift) (i + η • frame.shortShift) →

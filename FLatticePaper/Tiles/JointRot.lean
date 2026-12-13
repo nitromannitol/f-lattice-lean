@@ -5,7 +5,7 @@ import FLatticePaper.Tiles.WeakStepPaper
 
 /-! # The rotation step of the joint induction ((c) of `lemma:tile-odometer-existence`)
 
-Surgical edition 274ad18, proof of `lemma:tile-odometer-existence`, paragraph "Rotations" (and (c) of
+Proof of `lemma:tile-odometer-existence`, paragraph "Rotations" (and (c) of
 `lemma:weak_standard_odometer_properties`). The text defines the rotated odometers by rotating the decomposition. Here every tile
 odometer is given by its own decomposition (`RespectsPieces`), so the rotation is proved by comparing the two decompositions piece
 by piece. This file holds the generic part.
@@ -3925,11 +3925,10 @@ theorem oddL_special_rawRot (S : WeakData) (pO pE aO aE : Word → PartialOdomet
 def OnSides (wh wv : BinaryWord) (sides : List Side) (x : Site) : Prop :=
   ∃ sd ∈ sides, x ∈ placedSites (sideString wh wv 0 sd)
 
-/-- **The cells of the special prefixes** (a named input, numerically `tmp-w5/special_sides2.py`, `special_bad.py`,
-`special_exc.py`). For a word of length `n` whose prefix is `2^j` (even L) or `3^j` (odd L): every point of a middle piece of the
-rotated L-correction lies on its kept sides and its image under `z` on the kept sides of the L-correction of `w`, or (a tip in the
-short odd case) lies in a head of the rotated L-correction that has such a point; and the exceptional points of the first heads
-correspond. -/
+/-- **The cells of the special prefixes** (a named input, checked numerically). For a word of length `n` whose prefix is `2^j`
+(even L) or `3^j` (odd L): every point of a middle piece of the rotated L-correction lies on its kept sides and its image under
+`z` on the kept sides of the L-correction of `w`, or (a tip in the short odd case) lies in a head of the rotated L-correction
+that has such a point; and the exceptional points of the first heads correspond. -/
 def SpecialCells (D : JointData) (f : Word → JSlice) (n : ℕ) : Prop :=
   ∀ w : Word, w.length = n →
     (EvenLDefined w → (stripTrailing Digit.three w ≠ [] ∧ ∀ d ∈ stripTrailing Digit.three w, d = Digit.two) →

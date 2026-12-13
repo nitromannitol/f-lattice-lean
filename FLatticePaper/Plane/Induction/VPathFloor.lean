@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.ConjFreeRoot
 import FLatticePaper.Plane.Induction.Q3Para10
 
-/-! Task 72 (the V-block converse, steps 1–3).
+/-! The V-block converse, steps 1–3.
 
 Step 1 (`even_spectrum_floor`): an even site whose `t` lies in the even H spectrum is the floor point `z₂ = ⌊2 n l / L⌋` with
 `l = (z₁ + z₂)/2` and `L = d + n`; this is the identity `2 n l = t + L z₂` with `0 ≤ t < L`.

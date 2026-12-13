@@ -2,7 +2,7 @@ import FLatticePaper.Plane.GlobalOdometers
 import FLatticePaper.Plane.OddPhaseAlternate
 import FLatticePaper.Tiles.StandardAll
 
-/-! Task Q25, the odometer statements with the boundary-word inputs discharged. `global_odometers` and
+/-! The odometer statements with the boundary-word inputs discharged. `global_odometers` and
 `global_odometers_pair` take `bdOdd`, `bdEven` (and the simplicity fields of `global_odometers`), which are now
 `StandardAll.standardBoundaryWord_all`, `StandardAll.simpleOdd_all` and `StandardAll.simpleEven_all`. Their other named inputs
 remain as they are. -/

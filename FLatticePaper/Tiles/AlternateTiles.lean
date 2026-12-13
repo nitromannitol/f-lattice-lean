@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.StandardTiles
 
-/-! # Alternate tiles (`def:alternate_tiles`), PROVISIONAL reading
+/-! # Alternate tiles (`def:alternate_tiles`), literal reading
 
 `def:alternate_tiles` of the paper attaches an alternate tile pair `(T̂(p_0), T̂(q_0))` to each word, by the decomposition
 `eq:alt_decomp` into standard tiles of the parents `(p_1, q_1)` and the alternate tiles of the parents, with the placements of
@@ -10,13 +10,13 @@ The doubling vectors are `eq:alt_doubled`.
 The reading below follows the TeX as printed, in the registers of `StandardTiles.lean` (the alternate registers hold the
 alternate tiles of the parents, starting from `(T_{0/1}, T_{1/1})`).
 
-PROVISIONAL points (numerically tested, `scripts/alt_checks.py`, `scripts/alt_report.txt`):
+Points of the reading (numerically tested, `scripts/alt_checks.py`, `scripts/alt_report.txt`):
 * The alternate piece `T̂(q_1)` (resp. `T̂(p_1)`) is omitted where the TeX writes `-`: for the odd child of an odd-first word
   of type 2, of an even-first word of type 2; for the even child, of type 3. The constructor's `seventhAlternateJet` places
   it in some of these cases too (not followed here).
 * The base alternate tiles of `prop:base_cases` are translated to their lowest cell at the origin (`altStairN`, `altLadderN`,
   `altNearStairN`, `altNearLadderN`); the normalising vectors are the ones that make the lowest cell the origin. The stair and
-  ladder families are not normalised by the same rule in the paper's chart (see the report).
+  ladder families are not normalised by the same rule in the paper's chart (see `scripts/alt_report.txt`).
 * The origin of an alternate tile is the origin of its listed offsets (the TeX's `c(T̂)` exception is the piece at offset `0`).
 
 Results (words up to length 4): the standard tiles satisfy the checks of `StandardTiles.lean`; the alternate tiles are
@@ -62,16 +62,16 @@ def altNearLadderRaw (d : ℤ) : Tile :=
       (-2 ≤ x.1 ∧ x.1 ≤ d + 1 ∧ 1 ≤ x.2 ∧ x.2 ≤ 3 * d - 2 ∧ -1 ≤ x.2 - x.1 ∧ x.2 - x.1 ≤ 2 * d + 1)) ∧
     ¬ ((x.1 ≤ -1 ∧ x.2 ≤ d - 1) ∨ (d ≤ x.1 ∧ 2 * d ≤ x.2))
 
-/-- The base alternate stair `T̂_{1/d}` of `prop:base_cases`, translated to lowest cell at the origin (PROVISIONAL). -/
+/-- The base alternate stair `T̂_{1/d}` of `prop:base_cases`, translated to lowest cell at the origin. -/
 def altStairN (d : ℤ) : Tile := shift (altStairRaw d) (d - 1, 1)
 
-/-- The base alternate ladder `T̂_{1/d}`, translated to lowest cell at the origin (PROVISIONAL). -/
+/-- The base alternate ladder `T̂_{1/d}`, translated to lowest cell at the origin. -/
 def altLadderN (d : ℤ) : Tile := shift (altLadderRaw d) (1, 1)
 
-/-- The base alternate near-one stair, translated to lowest cell at the origin (PROVISIONAL). -/
+/-- The base alternate near-one stair, translated to lowest cell at the origin. -/
 def altNearStairN (d : ℤ) : Tile := shift (altNearStairRaw d) (0, -1)
 
-/-- The base alternate near-one ladder, translated to lowest cell at the origin (PROVISIONAL). -/
+/-- The base alternate near-one ladder, translated to lowest cell at the origin. -/
 def altNearLadderN (d : ℤ) : Tile := shift (altNearLadderRaw d) (0, -1)
 
 /-- The alternate tiles of the children of a base word (`prop:base_cases`): the empty word, `3^k` and `2^k`
@@ -90,7 +90,7 @@ def lastDigit (w : Word) : Digit := w.getLast?.getD Digit.one
 
 /-- The alternate tiles of the children of a non-base word `w`, with `p = p_1` the odd parent, `q = q_1` the even parent,
 `tO = T(p_1)`, `tE = T(q_1)`, `aO = T̂(p_1)`, `aE = T̂(q_1)`, and `flag` the parity of the number of `1`s of `w`
-(`flag = true` is `W_1` odd). The doubling vectors are `eq:alt_doubled`. PROVISIONAL, see the module note. -/
+(`flag = true` is `W_1` odd). The doubling vectors are `eq:alt_doubled`. A literal reading, see the module note. -/
 def altPair (flag : Bool) (typ : Digit) (tO tE aO aE : Tile) (p q : Fraction) : Tile × Tile :=
   let V1o := texV1Odd p
   let V2p := texV2 p

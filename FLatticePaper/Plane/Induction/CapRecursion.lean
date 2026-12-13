@@ -2,7 +2,7 @@ import FLatticePaper.Graph
 import FLatticePaper.Plane.Induction.QuadraticCap
 import FLatticePaper.Plane.Induction.ChildFrame
 
-/-! The binary-centre step of the all-slope cap (ALL_SLOPE_STEP, the recursion `A_k ≥ 2A_(k−1) − 1 − B_(k−2)`).
+/-! The binary-centre step of the all-slope cap (the recursion `A_k ≥ 2A_(k−1) − 1 − B_(k−2)`).
 
 A binary centre has laplacian `−1` or `0`, so `2F(c) ≤ F(incomingNeg c) + F(incomingPos c) + 1`: the centre is the ceiling of the mean of
 its two inputs. At an even input `N` of an odd centre `c` (with `S = incomingNeg c` and `N = incomingPos c`), the eastern input `E` of `N`
@@ -97,7 +97,7 @@ theorem diag_hrec (F : Field) (p q : ℤ) (hpq : (p + q) % 2 = 1)
   rw [hB]
   linarith [key]
 
-/-- **The local cap on the diagonal ray** (ALL_SLOPE_STEP, the uniform quadratic cap): with the zero-strip bounds `A_0, A_1 ≥ 0`, the
+/-- **The local cap on the diagonal ray** (the uniform quadratic cap): with the zero-strip bounds `A_0, A_1 ≥ 0`, the
 even harmonic anchors `B_j ≤ m(j)` for `j ≤ J`, and the odd anchors `m(k) ≤ A_k` for `J + 2 < k ≤ K`, the ray satisfies `m(k) ≤ A_k`
 for all `k ≤ K`. The recursion is `diag_hrec`; the strips and anchors are the named inputs. -/
 theorem diag_cap (F : Field) (p q : ℤ) (hpq : (p + q) % 2 = 1)
@@ -118,7 +118,7 @@ theorem diag_cap (F : Field) (p q : ℤ) (hpq : (p + q) % 2 = 1)
     (fun k hk hkJ => diag_hrec F p q hpq hbin J hmono k hk hkJ) hanchor
 
 /-- **The even harmonic anchor.** The harmonic grid at `(1−j, j−1)` is the parabola `m(j) = capMin j`: its parity term vanishes, and the
-numerator is `−2j(j−1)`. This is the anchor value `h0 = m(j)` of ALL_SLOPE_STEP, with no hypothesis. -/
+numerator is `−2j(j−1)`. This is the anchor value `h0 = m(j)` of the cap, with no hypothesis. -/
 theorem harmonicGrid_anchor (j : ℤ) :
     FLatticePaper.Induction.harmonicGrid (1 - j, j - 1) = QuadraticCap.capMin j := by
   unfold FLatticePaper.Induction.harmonicGrid QuadraticCap.capMin

@@ -1,14 +1,14 @@
 import FLatticePaper.Construction.PropBaseCasesFG
 
-/-! # The odometer equalities of `prop:base_cases` (f) and (g) (surgical 7c65f09, lines 1976-1998)
+/-! # The odometer equalities of `prop:base_cases` (f) and (g)
 
 On each copy of the base tile inside the child tile, the child odometer equals the base odometer at the translated point, up to
-an affine function. The operator's rule (as for eq:periodicity): a translation by `Σ cᵢ v_{r,i}` carries the affine factor
+an affine function. The rule (as for eq:periodicity): a translation by `Σ cᵢ v_{r,i}` carries the affine factor
 `Σ cᵢ a_{r,i}`, with `a_{r,1} = 0` and `a_{n/d,2} = (n, −d)`. The rule applies to the offset of the copy and to `v` in `T(·, v)`
 (copy 2 relative to copy 1). The constants are not printed in the text and are existential.
 
 Copy 1 has the offset of its column; copy 2 has offset plus `v`. The (g) items use the truncated copies `T^{sm}` (the tile minus
-its two special points, lines 1997-2003). -/
+its two special points, `eq:truncated_even_staircase` and `eq:truncated_odd_staircase`). -/
 
 namespace FLatticePaper.Construction
 

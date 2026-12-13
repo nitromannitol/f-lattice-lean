@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.I3Application
 import FLatticePaper.Plane.Induction.SheetMinRank
 import FLatticePaper.Plane.Induction.Q3VStar
 
-/-! Task 64: `Ψ = C − A` at word level, the first and adjacent charts, and `hT`.
+/-! `Ψ = C − A` at word level, the first and adjacent charts, and `hT`.
 
 * (a) `sheetDiff_eq_neg_chain`: `Ψ(z) = −Ξ(z − l_v) + K` for a constant `K`, where `Ξ` is the sheet chain potential of
   the word (`i3_sheet_eq_chainPotential`). From `i3_chainSheet_identity`, `chainPotential = G − chainSheet` and
@@ -19,7 +19,7 @@ import FLatticePaper.Plane.Induction.Q3VStar
 * (d) `exceptional_hT_proved`: `a(v − (1,0)) = p(1,0) + 1` from `v − (1,0) = (0,−1) + V_p`, `aVal_translate_V` and the
   reflection `a(x) = p(I − x)`.
 
-Named (cover): the cover of a rising black pair by the cases, and the exit leaf. The chart formulas are the paper's
+Named (cover): the cover of a rising black pair by the cases, and the exit leaf. The chart formulas are the
 computations of the shifted value in each chart; they are part of the cover's witnesses (`FirstChartEdge`,
 `AdjacentChartEdge`). -/
 
@@ -32,7 +32,7 @@ noncomputable def sheetDiffW (word : Word) (z : Site) : ℤ :=
   (frameAt word).sheetC (quarterTurnField (standardField (conjWord word))) z -
     (frameAt word).sheetA (quarterTurnField (standardField (conjWord word))) z
 
-/-- The paragraph-5 price `p(x) = c₀ − P'(Zx)` of the conjugate, as a function of the sheet coordinate. -/
+/-- The price `p(x) = c₀ − P'(Zx)` of the conjugate, as a function of the sheet coordinate. -/
 noncomputable def pW (word : Word) (x : Site) : ℤ :=
   (frameAt (conjWord word)).cutPrice -
     (frameAt (conjWord word)).price (standardField (conjWord word)) (zTurn x)
@@ -84,7 +84,7 @@ theorem sheetDiff_mono_A {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) 
   rw [hK c, hK i]
   linarith
 
-/-- Paragraph 3, strict root: `Ψ(c) ≥ 1` selects the `A` sheet at each input `i` of `c`. -/
+/-- Strict root: `Ψ(c) ≥ 1` selects the `A` sheet at each input `i` of `c`. -/
 theorem sheetMin_A_of_strict_root {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) {c i : Site} (hEdge : Edge i c) (hc : 1 ≤ sheetDiffW word c) :
     (frameAt word).sheetMin (quarterTurnField (standardField (conjWord word))) i =
@@ -93,8 +93,8 @@ theorem sheetMin_A_of_strict_root {word : Word} (hw : ∃ x ∈ word, x ≠ Digi
   unfold sheetDiffW at hc hu
   exact sheetMin_A_at_input (frameAt word) _ hc (by linarith)
 
-/-- The first common chart (paragraph 4, `η = 1`): both ends in the active sheet `A`, the shifted value minus `A` equal to
-`min(0, Ψ − 2)` at both ends (the paper's chart formula, part of the cover's witness), and the edge retained by the
+/-- The first common chart (`η = 1`): both ends in the active sheet `A`, the shifted value minus `A` equal to
+`min(0, Ψ − 2)` at both ends (the chart formula, part of the cover's witness), and the edge retained by the
 A-policy. -/
 def FirstChartEdge {word : Word} {seed : Site → Site → Prop}
     (P : OldPolicyData (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps) (c i : Site) : Prop :=
@@ -123,8 +123,8 @@ theorem first_chart_excluded {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.thr
   simp only [slipIncrement] at hone
   linarith
 
-/-- The adjacent chart (paragraph 5, `η = 1`): a strict `A` target (`Ψ(i) ≥ 1`), both ends in `A`, the shifted value minus
-`A` equal to `min{p(x), Ψ + p(x − e)}` at `x = z − l_v` (the paper's chart formula, part of the cover's witness), and the edge
+/-- The adjacent chart (`η = 1`): a strict `A` target (`Ψ(i) ≥ 1`), both ends in `A`, the shifted value minus
+`A` equal to `min{p(x), Ψ + p(x − e)}` at `x = z − l_v` (the chart formula, part of the cover's witness), and the edge
 retained by the A-policy. -/
 def AdjacentChartEdge {word : Word} {seed : Site → Site → Prop}
     (P : OldPolicyData (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps) (c i : Site) : Prop :=
@@ -167,7 +167,7 @@ theorem adjacent_chart_excluded {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.
   simp only [slipIncrement] at hone
   linarith
 
-/-- Paragraph 7 in the form used for `hT`: the jump `a(x) = f(x + εU_q) − f(x)` is the paragraph-5 price `p(I − x)`. -/
+/-- The reflection of the jump, in the form used for `hT`: the jump `a(x) = f(x + εU_q) − f(x)` is the price `p(I − x)`. -/
 theorem jumpA_eq_pJump {word : Word} (hSE : StrongEstimates (conjWord word)) (x : Site) :
     jumpA (frameAt word) (quarterTurnField (standardField (conjWord word))) x =
       pJump (frameAt word) (quarterTurnField (standardField (conjWord word))) ((1, -1) - x) := by
@@ -181,7 +181,7 @@ theorem jumpA_eq_pJump {word : Word} (hSE : StrongEstimates (conjWord word)) (x 
   rw [e]
 
 /-- (d) The exceptional drop value: `a(v − (1,0)) = p(1,0) + 1`, from `v − (1,0) = (0,−1) + V_p`, `aVal_translate_V` and the
-reflection `a(x) = p(I − x)` (paragraph 7). -/
+reflection `a(x) = p(I − x)`. -/
 theorem exceptional_hT_proved {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) :
     jumpA (frameAt word) (quarterTurnField (standardField (conjWord word)))

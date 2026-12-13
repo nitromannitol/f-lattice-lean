@@ -9,7 +9,7 @@ Grades: `t = n x − d y`, `s = L x + c y` (`L = d + n`, `c = d − n`), `T = d�
 * window lemmas: the windows of the middles give that avoidance (`avoid_*`).
 * `nonfree_V_even_left`, `nonfree_V_even_neg`: the two even V middles, whose `i = 0` translates fail the bottom/left or `E` tests.
 * the four route theorems: the middles of the H-E-N, H-N-E-S, V-N-W and V-W-N-E routes, from the root hypotheses
-  (`FIXED_FREE` §3, §4; checked on the actual routes by `scripts/passage_root_hypotheses.py`). -/
+  (checked on the actual routes by `scripts/passage_root_hypotheses.py`). -/
 
 namespace FLatticePaper.Induction
 
@@ -375,7 +375,7 @@ theorem nonfree_V_even_neg (frame : ChildFrame) (u : Site) (hu : EvenSite u)
 
 /-! ### The four route theorems (the middles of the short passages). -/
 
-/-- **H E-N (FIXED_FREE §3).** The odd middle `z + (1, 0)` of the E-N route from an even H root `z`, with the next endpoint
+/-- **H E-N.** The odd middle `z + (1, 0)` of the E-N route from an even H root `z`, with the next endpoint
 `z + (1, 1)` in the even H spectrum (`c + 2 ≤ t(z)`) and the root box `s(z) < T + 2 − 2d`, is nonfree. -/
 theorem H_EN_middle_nonfree (frame : ChildFrame) (z : Site) (hz : EvenSite z)
     (hzE : z ∈ frame.closedPolygon) (hT : frame.child.den - frame.child.num + 2 ≤ frame.tGrade z)
@@ -401,7 +401,7 @@ theorem H_EN_middle_nonfree (frame : ChildFrame) (z : Site) (hz : EvenSite z)
     · rw [sGrade_add_pair]
       linarith
 
-/-- **H N-E-S, first middle (FIXED_FREE §3).** The even middle `z + (0, 1)` of the N-E-S route from an odd H root `z` with
+/-- **H N-E-S, first middle.** The even middle `z + (0, 1)` of the N-E-S route from an odd H root `z` with
 `n + 2 ≤ t(z) ≤ d − 2` and `2n − 2 < s(z) < T + 2 − 3d + n` is nonfree. -/
 theorem H_NES_middle1_nonfree (frame : ChildFrame) (z : Site) (hz : ¬ EvenSite z)
     (hT1 : frame.child.num + 2 ≤ frame.tGrade z) (hT2 : frame.tGrade z ≤ frame.child.den - 2)
@@ -426,7 +426,7 @@ theorem H_NES_middle1_nonfree (frame : ChildFrame) (z : Site) (hz : ¬ EvenSite 
     · rw [sGrade_add_pair]
       linarith
 
-/-- **H N-E-S, second middle (FIXED_FREE §3).** The odd middle `z + (1, 1)` of the N-E-S route from the same odd H root. -/
+/-- **H N-E-S, second middle.** The odd middle `z + (1, 1)` of the N-E-S route from the same odd H root. -/
 theorem H_NES_middle2_nonfree (frame : ChildFrame) (z : Site) (hz : ¬ EvenSite z)
     (hT1 : frame.child.num + 2 ≤ frame.tGrade z) (hT2 : frame.tGrade z ≤ frame.child.den - 2)
     (hS1 : 2 * frame.child.num - 2 < frame.sGrade z)
@@ -450,7 +450,7 @@ theorem H_NES_middle2_nonfree (frame : ChildFrame) (z : Site) (hz : ¬ EvenSite 
     · rw [sGrade_add_pair]
       linarith
 
-/-- **V N-W (FIXED_FREE §4).** The even middle `z + (0, 1)` of the N-W route from an odd V root `z` with
+/-- **V N-W.** The even middle `z + (0, 1)` of the N-W route from an odd V root `z` with
 `2n + 2 − c ≤ s(z) ≤ L − 2` and `L − 1 − T + d < t(z) < d` is nonfree. -/
 theorem V_NW_middle_nonfree (frame : ChildFrame) (z : Site) (hz : ¬ EvenSite z)
     (hS1 : 2 * frame.child.num + 2 - (frame.child.den - frame.child.num) ≤ frame.sGrade z)
@@ -473,7 +473,7 @@ theorem V_NW_middle_nonfree (frame : ChildFrame) (z : Site) (hz : ¬ EvenSite z)
   · rw [sGrade_add_pair]
     linarith
 
-/-- **V W-N-E, first middle (FIXED_FREE §4).** The odd middle `z + (−1, 0)` of the W-N-E route from an even V root `z` with
+/-- **V W-N-E, first middle.** The odd middle `z + (−1, 0)` of the W-N-E route from an even V root `z` with
 `2 ≤ s(z) ≤ 2n − 2` and `2L − 1 − T < t(z) < n` is nonfree. -/
 theorem V_WNE_middle0_nonfree (frame : ChildFrame) (z : Site) (hz : EvenSite z)
     (hS1 : 2 ≤ frame.sGrade z) (hS2 : frame.sGrade z ≤ 2 * frame.child.num - 2)
@@ -498,7 +498,7 @@ theorem V_WNE_middle0_nonfree (frame : ChildFrame) (z : Site) (hz : EvenSite z)
     · rw [sGrade_add_pair]
       linarith
 
-/-- **V W-N-E, second middle (FIXED_FREE §4).** The even middle `z + (−1, 1)` of the W-N-E route from the same even V root. -/
+/-- **V W-N-E, second middle.** The even middle `z + (−1, 1)` of the W-N-E route from the same even V root. -/
 theorem V_WNE_middle1_nonfree (frame : ChildFrame) (z : Site) (hz : EvenSite z)
     (hS1 : 2 ≤ frame.sGrade z) (hS2 : frame.sGrade z ≤ 2 * frame.child.num - 2)
     (ht1 : 2 * (frame.child.num + frame.child.den) - 1 - frame.child.periodDenominator < frame.tGrade z)

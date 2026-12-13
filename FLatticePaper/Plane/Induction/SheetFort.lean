@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.StrongPriceValues
 import FLatticePaper.Plane.Induction.BaseRecurrent
 import FLatticePaper.Plane.Induction.W1MSheet
 
-/-! # The field of the fort is the recurrent comparison chart `M = MW word` (ALL_SLOPE_STEP, "true fort")
+/-! # The field of the fort is the recurrent comparison chart `M = MW word`
 
 The true fort `S` is an incoming fort of the sheet minimum `M = MW word`, the recurrent comparison chart (`sheetMin_recurrent_of_strong`,
 `sheetMin_binary_recurrent_of_strong`). `RecurrentField M` (no nonempty finite incoming fort, `recurrentField_of_recurrent`) excludes the
@@ -13,7 +13,7 @@ finite forts.
   incoming fort (the inputs of an interior point are on the closed polygon, `rectInputs`, so they are interior).
 * `sheet_fort_no_interior`: for the recurrent `M` such a fort has no interior point (the interior part is finite and recurrence excludes it).
 * `sheet_fan_contradiction`, `sheet_fan_north_contradiction`: the fan contradiction of the fort for `M` against the parabola of an interior
-  contact, with the north start (`MW v₀ = 0 = m(0)`, `MW (north) = 0 = m(1)`, the height-zero midpoint of ALL_SLOPE_STEP), under the window
+  contact, with the north start (`MW v₀ = 0 = m(0)`, `MW (north) = 0 = m(1)`, the height-zero midpoint), under the window
   `m ≤ M` on the closed polygon and the paid exclusion of boundary contacts. -/
 
 namespace FLatticePaper.SheetFort
@@ -67,7 +67,7 @@ theorem sheet_fort_no_interior {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.t
   rw [hempty] at hmem
   exact hmem
 
-/-- **The fan contradiction for the sheet fort** (ALL_SLOPE_STEP): a fort of the sheet minimum with an interior contact of the parabola
+/-- **The fan contradiction for the sheet fort**: a fort of the sheet minimum with an interior contact of the parabola
 `m(z) = capMin(z.2 − b)` is impossible, under the window `m ≤ M` on the closed polygon and the paid exclusion of boundary contacts. -/
 theorem sheet_fan_contradiction {word : Word} {S : Set Site} (hfort : IsIncomingFort (MW word) S) (b : ℤ)
     (hwin : ∀ i ∈ (frameAt word).closedPolygon, parabolaField b i ≤ MW word i)
@@ -77,7 +77,7 @@ theorem sheet_fan_contradiction {word : Word} {S : Set Site} (hfort : IsIncoming
   fan_terminal_contradiction (frameAt word) hfort (parabola_binary b) (fun z hz => parabola_lap_even b z hz) hwin v0 hv0S
     hv0c hv0 hpaid
 
-/-- **The north-start fan contradiction at height zero** (ALL_SLOPE_STEP, the H midpoint `b` with `F = 0 = m(0)` and north input
+/-- **The north-start fan contradiction at height zero** (the H midpoint `b` with `F = 0 = m(0)` and north input
 `F = 0 = m(1)`): the parabola is `m(z) = capMin(z.2 − b.2)`, so `m(b) = 0` and `m(north) = 0`. -/
 theorem sheet_fan_north_contradiction {word : Word} {S : Set Site} (hfort : IsIncomingFort (MW word) S)
     (v0 : Site) (hv0S : v0 ∈ S) (hv0 : (frameAt word).openRect v0) (hodd : ¬ EvenSite v0)

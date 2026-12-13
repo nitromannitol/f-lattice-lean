@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.NonfreeBridge
 import FLatticePaper.Plane.Induction.W1Constructor
 import FLatticePaper.Plane.Induction.SquareClauses
 
-/-! hgames: the rank-independent policy graph (the lead's design point).
+/-! hgames: the rank-independent policy graph.
 
 * blacks keep both inputs;
 * a white in the deck closure `freeClosure` keeps its prescribed input (the signed H/V direction at its free representative, `FreePresc`);

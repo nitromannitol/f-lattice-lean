@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosPriceE
 
-/-! Checks for task 72 (the price range of the twos base: the explicit price and the closed-polygon key): the axioms are standard. -/
+/-! Checks for the price range of the twos base (the explicit price and the closed-polygon key): the axioms are standard. -/
 /--
 info: 'FLatticePaper.Induction.sq_div4_add' depends on axioms: [propext]
 -/

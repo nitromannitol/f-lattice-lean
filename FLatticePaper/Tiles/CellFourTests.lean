@@ -1,9 +1,9 @@
 import FLatticePaper.Tiles.SiteInduction
 
-/-! Task Q25 (b): the four-corner cell test.
+/-! The four-corner cell test.
 
 For an odd fraction `f = (N, D)` (`N + D` odd) and the unit cell with lower-left corner `z`, the four corners of the cell lie
-in `H_f` (`SiteInduction.InH`) exactly when the reduced bounds of Q25 (1) hold at `z`:
+in `H_f` (`SiteInduction.InH`) exactly when the reduced bounds hold at `z`:
 `2D − T − k ≤ t(z) ≤ k` and `λ ≤ s(z) ≤ 2T − 2(D − N) − λ`, where `T = tOf f`, `t = tCo f`, `s = sCo f`, the cell offset
 `k = D − N` on even cells and `k = max (D − 2N) N` on odd cells, and `λ = lOf f` (`0` on even cells, `min (D − N) (3N − D)`
 on odd cells). The parity is that of `z`. -/
@@ -12,7 +12,7 @@ namespace FLatticePaper.Tiles.CellFourTests
 
 open FLatticePaper FLatticePaper.Farey FLatticePaper.Tiles.SiteInduction
 
-/-- The cell offset `k_i` of Q25 (1): `D − N` on even cells, `max (D − 2N) N` on odd cells. -/
+/-- The cell offset `k_i` of the reduced bounds: `D − N` on even cells, `max (D − 2N) N` on odd cells. -/
 def cellK (f : Fraction) (ev : Bool) : ℤ :=
   if ev then f.den - f.num else max (f.den - 2 * f.num) f.num
 
@@ -29,7 +29,7 @@ theorem inH_odd_iff (f : Fraction) (z : ℤ × ℤ) (h : (z.1 + z.2) % 2 = 1) :
   have h' : ¬ ((z.1 + z.2) % 2 = 0) := by omega
   simp [InH, h', and_assoc]
 
-/-- **The four-corner cell test (Q25 (1)).** For an odd fraction and a cell with lower-left corner `z`, the four corners are
+/-- **The four-corner cell test.** For an odd fraction and a cell with lower-left corner `z`, the four corners are
 in `H_f` exactly when the reduced bounds hold, with the parity of `z`. -/
 theorem cell_four_tests_iff (f : Fraction) (hodd : (f.num + f.den) % 2 = 1) (hpos : 0 < f.num)
     (hlt : f.num < f.den) (z : ℤ × ℤ) :

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.NoBlackPair
 
-/-! Task 72 (fixer's queue, Q16, the algebraic core of the retention at one input of a tied black minimum).
+/-! The algebraic core of the retention at one input of a tied black minimum.
 
 `M = min(A, C)` and `Ψ = C − A`. At a black centre `c` of `M` (`laplacian M c = −1`) with `M c = A c` and an input `i` with
 `M i = A i`: if `A` is white at `c` (`laplacian A c = 0`), the other input `j` has `A j − M j = 1`, hence `Ψ j = −1` (`C j = A j − 1`).

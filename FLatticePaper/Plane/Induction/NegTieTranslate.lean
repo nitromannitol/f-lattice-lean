@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.ConjFreeRoot
 import FLatticePaper.Plane.Induction.EvenWindow
 
-/-! Task 72 (hNegTie, the translate case of the free V root).
+/-! `hNegTie`: the translate case of the free V root.
 
 A free conjugate V translate `zTurn x + combine i j` of a jump-one site `x` is impossible when `x` has a parity input `y` with jump `0`.
 

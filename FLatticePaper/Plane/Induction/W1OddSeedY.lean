@@ -3,8 +3,8 @@ import FLatticePaper.Plane.Induction.VArcLongitudinal
 
 /-! # The seed `z` and its point `Y = Z z + U` lie in the closed polygon
 
-For a child frame with odd parent `(N, D)` (`num = N`, `den = D`) and even sibling `(r, e)` (`num = r`, `den = e`), the odd-seed point of
-the fixer's Q14 is `z = (D + N − 1, D − N + 1) + (1 − W)(e + r, e − r)`, `W = phaseW`. Its image `Y = Z z + U` with `Z(x, y) = (−y, x − 1)` and
+For a child frame with odd parent `(N, D)` (`num = N`, `den = D`) and even sibling `(r, e)` (`num = r`, `den = e`), the odd-seed point is
+`z = (D + N − 1, D − N + 1) + (1 − W)(e + r, e − r)`, `W = phaseW`. Its image `Y = Z z + U` with `Z(x, y) = (−y, x − 1)` and
 `U = (den, num)` (the kernel of the child) is odd, and lies in the closed polygon. The grades of `Y` are
 `t(Y) = −K_p − (1−W) K_q + 2d − n` and `s(Y) = T + 2 − 3d + n` (using `Nd − Dn = ε`), with `K_h = (d+n) h₁ + (d−n) h₂`, `T = 2K_p + K_q`.
 The inequalities follow from `K_p ≥ 0`, `K_q ≥ 0`, `T ≥ 2d`, and `d ≥ n + 2`. -/

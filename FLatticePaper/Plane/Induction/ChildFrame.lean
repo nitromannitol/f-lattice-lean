@@ -5,7 +5,7 @@ import Mathlib.Tactic.LinearCombination
 namespace FLatticePaper.Induction
 open Farey
 
-/-- A proper even child with its odd parent `N/D` and even sibling, as in supplement Part I. -/
+/-- A proper even child with its odd parent `N/D` and even sibling. -/
 structure ChildFrame where
   parents : Parents
   valid : parents.ValidFrame

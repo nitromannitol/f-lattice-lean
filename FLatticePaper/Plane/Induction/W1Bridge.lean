@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W1Step
 import FLatticePaper.Plane.Induction.W1Exit
 import FLatticePaper.Plane.Induction.SheetPieces
 
-/-! # Task 90 (bridge): `W1Forced` transfers between fields that agree on the closed polygon
+/-! # Bridge: `W1Forced` transfers between fields that agree on the closed polygon
 
 The forced clauses of a derivation in the strict interior `R = StrictInterior n d` involve only the laplacians of the corners of unit squares
 in `R`, and a laplacian uses the centre and its two inputs (`laplacian`). A strict-interior site and both its inputs lie in the closed

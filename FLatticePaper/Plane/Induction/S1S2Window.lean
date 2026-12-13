@@ -15,7 +15,7 @@ recurrence in the fort form (`stripInputs_sheetMin`, `sheetMin_binary_recurrent_
 The signature shows what remains open:
 * `hLP` — the local premises of the word, used for the open inputs `I1, I2` and the ranks `I3` only; their S1 and S2
   clauses are not used (they are now derived);
-* `arcs` — the range `D ∈ {0, 1, 2}` on the V arcs, the one step not formalized (archive: ANCESTRAL_PSI_V_CUT_PROOF). -/
+* `arcs` — the range `D ∈ {0, 1, 2}` on the V arcs, the one step not formalized. -/
 
 namespace FLatticePaper.Induction
 

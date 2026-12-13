@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.AuxRankQ1
 import FLatticePaper.Plane.Induction.NonfreeBridge
 import FLatticePaper.Plane.Induction.FreeClosure
 
-/-! The restricted fort (RankFromForts, the Q1 game `permitsQ1`) gives the fort condition at nonfree sites (`FortAt`, FortAt.lean). -/
+/-! The restricted fort (RankFromForts, the game `permitsQ1`) gives the fort condition at nonfree sites (`FortAt`, FortAt.lean). -/
 
 namespace FLatticePaper
 

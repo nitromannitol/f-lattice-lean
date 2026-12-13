@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W1NonfreeHsqNonneg
 import FLatticePaper.Plane.Induction.CollarSquares
 import FLatticePaper.Plane.Induction.CollarOneOne
 
-/-! Task 72 (hcollar, the glue to `HsqAt`).
+/-! The collar squares (`hcollar`): the glue to `HsqAt`.
 
 The collar square of a strict collar centre `c` is fixed by the arc of `c` alone (`collarBase`): bottom arc → upper-left square
 `squareCorners (c.1 − 1) c.2`; otherwise left arc → upper-right square `squareCorners c.1 c.2`; otherwise right arc → lower-left
@@ -57,7 +57,7 @@ theorem centre_mem_collarSquare (frame : ChildFrame) (c : Site) : c ∈ collarSq
   · exact vPlus_centre_mem c
   · exact vMinus_centre_mem c
 
-/-- **The inherited collar return chains** (the parent's collar data, `W1_CONSTRUCTOR` §2–§5, stated as fields like
+/-- **The inherited collar return chains** (the parent's collar data, stated as fields like
 `OldPolicyWitness`): at a collar centre with laplacian `0`, the rejected pointer is outside the collar square, the other corners
 are black or forced white with the output inside the square, and the phase chains reach the centre. -/
 structure CollarChains (word : Word) {seed : Site → Site → Prop}

@@ -5,8 +5,8 @@ import FLatticePaper.Tiles.HBottom
 /-! # The positions of the strings of a pseudo-square, for every word
 
 For a horizontal word `w_h` that ends in `p` and a vertical word `w_v` that begins with `p` and ends in `q` (the conventions of
-the strings, line 1281 and line 1348), the positions of the last tiles of the anchored strings are determined by the vectors
-`(v_1, v_2) = (Σ G(w_h) + i, Σ G(w_v) - 1)` of `lemma:common-extension-pseudo-square`:
+the strings, lines 1283 and 1351 of `paper/farey_recursion.tex`), the positions of the last tiles of the anchored
+strings are determined by the vectors `(v_1, v_2) = (Σ G(w_h) + i, Σ G(w_v) - 1)` of `lemma:common-extension-pseudo-square`:
 
 * `lastPos_hString`: the last tile of the forward horizontal string at `0` is at `v_1 - 1 - i`;
 * `almostV2_gV`: `v_2 = (#_q w_v - |w_v|, #_q w_v + |w_v|)`;

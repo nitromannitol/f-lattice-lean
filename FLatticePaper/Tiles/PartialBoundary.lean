@@ -2,18 +2,18 @@ import FLatticePaper.Tiles.PseudoSquareSites
 import FLatticePaper.Tiles.ZeroOneOdometers
 import FLatticePaper.Tiles.SurgicalSlopes
 
-/-! # Partial tile boundary strings (`def:partial_tile_boundary_strings`, surgical lines 1754-1766, 2540aed)
+/-! # Partial tile boundary strings (`def:partial_tile_boundary_strings`)
 
 A `w_h`- or `w_v`-pseudo-square is a tile `T` which can be decomposed along part of its boundary into the subtiles
 `T_{h,*} = {T_{i,h}^+} ∪ {T_{i,h}^-}` or `T_{*,v} = {T_{i,v}^+} ∪ {T_{i,v}^-}`, where `T` is as in
-`def:tile_boundary_strings` and either `c(T) = c(T_{1,h}^+)` or `c(T) = c(T_{1,v}^-)` (operator, 2540aed: the full definition
+`def:tile_boundary_strings` and either `c(T) = c(T_{1,h}^+)` or `c(T) = c(T_{1,v}^-)` (the full definition
 minus its covering condition). So the subtiles lie in `T`, they form the stated zero-one strings, one string is anchored at
 `c(T)`, and the other string's first position is free. The strings run along the inner boundary but need not cover it.
 
 A partial odometer `S` respects `w_h` (resp. `w_v`) when, on each tile `T_i` of the family, `S` equals a zero- or one-odometer
 `o_i` (the enlarged one-odometer on an enlarged tile), and the family `{o_i}` respects the string: the slope changes of
 `eq:zero-one-odometer_slopes-horizontal` and `-vert` (exchanged for a reversed horizontal string), and the condition across
-consecutive non-overlapping tiles. Respect is as for full tiles (operator), except that a single function `S` on `T` makes the
+consecutive non-overlapping tiles. Respect is as for full tiles, except that a single function `S` on `T` makes the
 common-extension check automatic, so it is not stated again.
 
 The definitions are statements only; no lemma about them is claimed here. -/
@@ -83,8 +83,7 @@ def ptDot (v x : GInt) : ℤ := v.1 * x.1 + v.2 * x.2
 change is the table value, and for consecutive non-overlapping tiles the boundary condition holds after a shared translation
 by the affine factor `a_i` of the first tile of the pair (the constants `b` absorb the rest): horizontally
 `o_i(x) - a_i·x = o_{i+1}(y) - a_i·y` for unit-apart `x, y`; vertically `(o_{i+1}(y) - a_i·y) - (o_i(x) - a_i·x) = -1`.
-(The shared translation is the one that the operator's model uses, and it is needed: without it the cross system of the
-vertical Moreover is inconsistent, scratchpad `vert_debug.py`.) -/
+(The shared translation is needed: without it the cross system of the vertical Moreover is inconsistent.) -/
 def PTFamily.Respects (o : Orientation) (rev : Bool) (F : PTFamily) : Prop :=
   ∀ k, k + 1 < F.n →
     slopeOf (F.odo (k + 1)) (F.dom (k + 1)) - slopeOf (F.odo k) (F.dom k) =
@@ -105,7 +104,7 @@ def RespectsTiles (o : Orientation) (rev : Bool) (ts : List (ZTile × GInt)) (S 
 def lowerLexLe (p q : GInt) : Prop := p.2 < q.2 ∨ (p.2 = q.2 ∧ p.1 ≤ q.1)
 
 /-- `c` is the lower-left point of the point set `T`: it lies in `T` and is least for `lowerLexLe` among the points of `T`
-(the text's `c(T)`, line 1099). -/
+(the text's `c(T)`, Section 5.2). -/
 def IsLowerLeftPt (T : Set GInt) (c : GInt) : Prop :=
   c ∈ T ∧ ∀ x ∈ T, lowerLexLe c x
 

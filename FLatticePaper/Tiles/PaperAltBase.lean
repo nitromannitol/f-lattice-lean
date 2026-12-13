@@ -2,9 +2,10 @@ import FLatticePaper.Tiles.StandardTiles
 
 /-! # The base alternate tiles of `prop:base_cases` as finite sets, with `c(T̂) = 0`
 
-Surgical edition 274ad18. The base alternates of the base words (`lemma:basecase_3k_even_alt`, `lemma:basecase_3k_odd_alt`,
+The base alternates of the base words (`lemma:basecase_3k_even_alt`, `lemma:basecase_3k_odd_alt`,
 `lemma:basecase_2k_odd_alt`, `lemma:basecase_2k_even_alt`) as finite sets of points, placed with `c(T̂) = 0`: `c` of a base
-alternate is its lower-left vertex (line 3694), except `c(T̂_{1/d}) = (0, 0)` for the even alternate of `3^k` (line 2262). So
+alternate is its lower-left vertex (`def:alternate_tiles`), except `c(T̂_{1/d}) = (0, 0)` for the even alternate of `3^k`
+(`lemma:basecase_3k_even_alt`). So
 the near-one alternates are translated by `(0, -1)` and the odd alternate of `3^k` by `(1, 1)` (its lower-left vertex is
 `(-1, -1)` in the paper's chart). These are the frames of `SurgicalAlt.PaperAltBaseCond`. The boxes `boxF d` contain the paper's
 sets for `d ≥ 3`. -/

@@ -3,18 +3,18 @@ import FLatticePaper.Plane.Induction.FreeChain
 import FLatticePaper.Plane.Induction.GamesPolicy
 import FLatticePaper.Plane.Induction.StrongCore
 
-/-! # The games with a deck rank from the Q1 rank (fixes/Q1.md)
+/-! # The games with a deck rank from the rank of the auxiliary game `permitsQ1`
 
-Q1 builds the rank of the auxiliary game `permitsQ1` (black: both inputs; free white: the prescribed input; other white: either
-input) by the Bellman construction, given that the game has no restricted fort. This file assembles the games of a word from it.
+`AuxRankQ1` builds the rank of the auxiliary game `permitsQ1` (black: both inputs; free white: the prescribed input; other white:
+either input) by the Bellman construction, given that the game has no restricted fort. This file assembles the games of a word from it.
 
 * `permitsQ1_rank_deck`: the Bellman rank `R = m K + r` (`K = P + J_η`, `r` deck-periodic) has the deck increments
   `(−m, m η)` on the kernel and the transverse vector.
 * `freePolicy_strict_of_Q1`: the rank strictly decreases along every edge of the rank-independent policy `freePolicy`. At a black
   site both inputs decrease, at a free white the only permitted input is the prescribed one, and at a nonfree white the selection of a
   decreasing permitted input satisfies every square clause (`squares_gen_sel`), so unit propagation makes the W1-forced input the
-  selected one (`forced_sound`): "Unit propagation is sound for all satisfying assignments, so every W1-forced white selects its forced
-  edge."
+  selected one (`forced_sound`): unit propagation is sound for all satisfying assignments, so every W1-forced white selects its forced
+  edge.
 * `gamesWithRank_of_free`: the canonical signed games of the free policy (`canonicalSigned_of_free`, `FreeChain.chain_free`, the deck
   equivariance `freePolicy_add_span`) with the ranks of the two signs give `GamesWithRank`. -/
 
@@ -23,7 +23,7 @@ namespace FLatticePaper.GamesAssembly
 open Farey FLatticePaper FLatticePaper.Induction FLatticePaper.FreePolicy FLatticePaper.FreeClosure FLatticePaper.SquareClauses
   FLatticePaper.AuxRankQ1
 
-/-- **The Q1 rank with its deck increments.** -/
+/-- **The `permitsQ1` rank with its deck increments.** -/
 theorem permitsQ1_rank_deck (frame : ChildFrame) (F : Field) (hP : frame.Packet F) (η : ℤ) (hη : η = 1 ∨ η = -1)
     (hPD : ∀ z, frame.price F (z + frame.child.modifiedDeck.kernel) = frame.price F z + -1 ∧
       frame.price F (z + frame.child.modifiedDeck.transverse) = frame.price F z + 0)
@@ -78,7 +78,7 @@ theorem permitsQ1_rank_deck (frame : ChildFrame) (F : Field) (hP : frame.Packet 
     rw [hk.1, hk.2, hr]
     ring
 
-/-- **The Q1 rank is strict along the free policy.** -/
+/-- **The `permitsQ1` rank is strict along the free policy.** -/
 theorem freePolicy_strict_of_Q1 (frame : ChildFrame) {F : Field} {η : ℤ}
     (hbin : ∀ c, laplacian F c = -1 ∨ laplacian F c = 0) (hex : ForcedExists frame F)
     {R : Site → ℤ} (hR : IsConstrainedBurningRank F R (permitsQ1 frame F η)) :
@@ -157,10 +157,10 @@ theorem gamesWithRank_of_free {w : Word}
           ⟨i, j, rfl⟩ x u).symm }
   exact ⟨G, fun η hη => ⟨R η, aU η, aV η, hRU η hη, hRV η hη, fun x i h => (N η hη).strictRank x i h⟩⟩
 
-/-- **The games of a word from the Q1 game.** At a proper word that is not a two-power, with the core of its strong estimates and its
-W1 forcing: if the Q1 game of each sign has no restricted fort (`hno`), and every strict rank of the free policy that is a burning rank
-of the Q1 game completes to the named inputs of the free policy (`hN`: the permits, the monotonicity of `P` and `J`, the exceptional
-west input), then the word has games with a deck rank. -/
+/-- **The games of a word from the `permitsQ1` game.** At a proper word that is not a two-power, with the core of its strong estimates
+and its W1 forcing: if the `permitsQ1` game of each sign has no restricted fort (`hno`), and every strict rank of the free policy that
+is a burning rank of the `permitsQ1` game completes to the named inputs of the free policy (`hN`: the permits, the monotonicity of `P`
+and `J`, the exceptional west input), then the word has games with a deck rank. -/
 theorem gamesWithRank_of_Q1 {word : Word} (h2 : ∃ x ∈ word, x ≠ Digit.two)
     (hcore : StrongCore word)
     (hW1 : FLatticePaper.W1.W1Forced (frameAt word).child.num (frameAt word).child.den (standardField word))

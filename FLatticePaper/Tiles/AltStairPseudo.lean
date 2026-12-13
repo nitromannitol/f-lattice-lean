@@ -1,11 +1,11 @@
 import FLatticePaper.Tiles.BaseCasePseudoSquares
 
-/-! # The alternate staircase as a partial `w_h`-pseudo-square (surgical `lemma:basecase_3k_even_alt`, E15)
+/-! # The alternate staircase as a partial `w_h`-pseudo-square (`lemma:basecase_3k_even_alt`)
 
-Surgical lines 2262 (Moreover) and 2268-2269 (the strings): for `d = 2k + 3`, `T̂_{1/d}` has a `w_h = q p^{k+1}` horizontal
-boundary string starting at `c(T̂_{1/d}) = (0,0)` (the exception to the lower-left vertex, `c` at line 3566) and a `rev(w_h)`
-reversed horizontal string starting at `(4 − 2d, d − 2)`. Only the horizontal pair is claimed (the vertical entry of the table
-is `-`).
+The Moreover clause of the lemma and the strings of its proof: for `d = 2k + 3`, `T̂_{1/d}` has a `w_h = q p^{k+1}`
+horizontal boundary string starting at `c(T̂_{1/d}) = (0,0)` (the exception to the lower-left vertex, `c` at line 3730
+of `paper/farey_recursion.tex`) and a `rev(w_h)` reversed horizontal string starting at `(4 − 2d, d − 2)`. Only the
+horizontal pair is claimed (the vertical entry of the table is `-`).
 
 This file proves the containment clause for these two strings, for every `k`: every placed tile site lies in
 `paperStairAltTile (2k+3)`, and the exceptional corner `(0,0)` lies in the tile. The respect clause (the odometer on each

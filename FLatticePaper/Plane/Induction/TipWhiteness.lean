@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.Q3White
 import FLatticePaper.Plane.Induction.ShortPassages
 
-/-! Task 72 (TIP_THEOREM, the whiteness hypotheses of the cut-tip escape).
+/-! The whiteness hypotheses of the cut-tip escape.
 
 Derived from the strips `ChildFrame.HasStrips F` and the tip grades `t(v) = −B`, `s(v) = 2ε` (the tip values are hypotheses here,
 see `CanonicalDirections`):
@@ -12,7 +12,7 @@ see `CanonicalDirections`):
   `ChildFrame.laplacian_eq_zero_of_freeV`.
 
 Not derived here: the whiteness of the W0 middle `v + (1,1)`. Its east input has `s = 3d + n − 2`, outside the harmonic s-strip
-`[1 − 2d, 2L − 1]`, so it needs the two-sheet identity of TIP_THEOREM (the `fA`, `fC` evaluation). -/
+`[1 − 2d, 2L − 1]`, so it needs a two-sheet identity (the `fA`, `fC` evaluation). -/
 
 namespace FLatticePaper.Induction
 
@@ -130,7 +130,7 @@ theorem W1_tip_white (frame : ChildFrame) {F : Field} (hS : frame.HasStrips F) {
   ⟨ChildFrame.laplacian_eq_zero_of_freeV frame hS (W1_root_freeV frame hv ht hs hB0 hB2),
     W1_middle_white frame hS hv hs⟩
 
-/-- **The W0 root is white.** The W0 middle `v + (1,1)` is not covered here (see the module note). -/
+/-- **The W0 root is white.** The W0 middle `v + (1,1)` is not covered here (see the module docstring). -/
 theorem W0_tip_root_white (frame : ChildFrame) {F : Field} (hS : frame.HasStrips F) {x y B : ℤ} (hv : EvenSite (x, y))
     (ht : frame.tGrade (x, y) = -B) (hs : frame.sGrade (x, y) = -2)
     (hB0 : 0 ≤ B) (hB2 : 5 * (frame.child.den + frame.child.num) ≤ frame.child.periodDenominator - B) :

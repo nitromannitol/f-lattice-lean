@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CollarBottomBand
 
-/-! Task 72 (hcollar, band (a), the H-arc upper bounds).
+/-! The collar squares (`hcollar`), the free-root band: the H-arc upper bounds.
 
 The identity `L · s(x) = (x₁ + x₂) · T + 2 n · t(x)` (with `L = d + n`, `T = d² + 2dn − n²`) holds for every site. It turns the
 `s`-bounds of the bottom corners into bounds on the diagonal index `k = x₁ + x₂`.

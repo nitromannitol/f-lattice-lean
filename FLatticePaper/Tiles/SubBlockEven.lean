@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.CellFourEven
 import FLatticePaper.Tiles.SubBlockOdd
 import FLatticePaper.Tiles.SubCriteria
 
-/-! Task Q25 (sub), the even bottom: the four-test bounds and the block criteria of an even fraction `(N, D)`, `N + D` even.
+/-! The even bottom: the four-test bounds and the block criteria of an even fraction `(N, D)`, `N + D` even.
 
 The bounds of the lower-left corner `(x, y)` are `pBE`: the grade `t = N x − D y` and the slope `s = (D + N) x + (D − N) y` lie in the
 even strip (for even corners: `2D − T − (D−N) ≤ t ≤ D − N`, `0 ≤ s ≤ T − 2(D − N)`) or the odd strip (`2D − T − K1 ≤ t ≤ K1`,

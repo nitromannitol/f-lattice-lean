@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.PointNonNeighbour
 
 /-! # Item (4) of `lemma:alternate_tile_properties`: the statement and the tools of the pair analysis
 
-Surgical edition 3243bef, `lemma:alternate_tile_properties` (4), restated at 3243bef: for a tile `T' = T̂(n/d) + v`, `v ≠ 0`,
+`lemma:alternate_tile_properties` (4): for a tile `T' = T̂(n/d) + v`, `v ≠ 0`,
 of the surrounding of `T̂(n/d)` with respect to `(v_{n/d,1}, v_{n/d,2})`, every `x ∈ T̂(n/d) ∩ T'` lies in a stacked zero-one
 boundary string of the surrounding, or the two translates overlap completely on a subtile `T` with `x ∈ T`.
 

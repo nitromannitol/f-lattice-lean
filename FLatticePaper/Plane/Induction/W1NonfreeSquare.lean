@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W1PrivateSquare
 import FLatticePaper.Plane.Induction.W1MSheet
 import FLatticePaper.Plane.Induction.DeckForced
 
-/-! # The parent square data at nonfree roots (the lead's nonfree hpar)
+/-! # The parent square data at nonfree roots
 
 At a nonfree white parent point `z` (with `W1Forced`), the policy keeps an input `i` of `z` (quota), and `nonfree_root_forced_nonfree` makes
 that retained edge a forced edge of the unseeded derivation. The top unit of that derivation is the three-step private square

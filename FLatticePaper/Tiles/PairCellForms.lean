@@ -6,7 +6,7 @@ A fraction `(n, d)` (num, den) has the window functionals `t(v) = n v₁ − d v
 `tCo`, `sCo` of the window). For a parent `P = (d_P, n_P)` and `Q = (d_Q, n_Q)` the child vector is `X = mP + Q`, and the
 grouped periods are `U_X = μ X` and `V_X = V(X) = mV_P + V_Q`, with `V(d,n) = (n − d, d + n)`.
 
-The identities below are the ones used in the cell reduction (the note's `t_P(U_X) = −gδ`, `t_P(V_X) = −(mS + K)`,
+The identities below are the ones used in the cell reduction (`t_P(U_X) = −gδ`, `t_P(V_X) = −(mS + K)`,
 `S = T_P`, `K = s_P(Q)`). -/
 
 namespace FLatticePaper.Tiles.PairCellForms
@@ -49,7 +49,7 @@ theorem tq_VX (m dP nP dQ nQ : ℚ) :
   simp only [tq, Vv, Xv, Tq, sq]
   ring
 
-/-- **The `s` of the period `V_X`:** `s_P(V_X)` in terms of `δ` (the note's `s_X(V_P) = −2δ`, `s_X(V_Q) = 4δ` at `m = 1`). -/
+/-- **The `s` of the period `V_X`:** `s_P(V_X)` in terms of `δ` (`s_X(V_P) = −2δ`, `s_X(V_Q) = 4δ` at `m = 1`). -/
 theorem sq_VX (m dP nP dQ nQ : ℚ) :
     sq nP dP (Vv (Xv m dP nP dQ nQ)) = m * sq nP dP (Vv (dP, nP)) + sq nP dP (Vv (dQ, nQ)) := by
   simp only [sq, Vv, Xv]

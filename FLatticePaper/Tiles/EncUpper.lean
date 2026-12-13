@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.SitePairScope
 
 /-! The six natural standard sources of an ordinary child lie in `H` of the child.
 
-Proof structure (ALL_ORDINARY_A3_NATIVE_H_ENCLOSURES_BY_FOUR_MARGINS §§3-8): the formal reflection
+Proof structure: the formal reflection
 `z ↦ R_X − z` of `H_X` removes the upper facets, so only the two lower facets of each source remain. Each lower facet
 follows from a linear identity in the parent's `(t, s)` coordinates, the minimising corner of the parent's rectangle, and
 a real margin that is `> −1` (odd child, `t`) or `> −2` with parity (all `s`, and even child `t`). -/

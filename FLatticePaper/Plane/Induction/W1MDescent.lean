@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1FreeDescent
 
-/-! # The M-level descent (the common arrow by forcing, Q15 §5)
+/-! # The M-level descent (the common arrow by forcing)
 
 The earlier minimum `M` is the field of the unseeded unit clauses. Let `T` be the tie predicate (the two sheets agree at the site), `Rel`
 the retained relation of the A policy, and `rankA` its strictly decreasing rank. For a tie `c` with `M` white, the private square gives a unit

@@ -3,10 +3,10 @@ import FLatticePaper.Plane.Induction.ComparisonTransfer
 import FLatticePaper.Plane.Induction.ComparisonEmpty
 import FLatticePaper.Plane.Induction.PassagePR
 
-/-! # The K-minimum bridge (fixes/Q1.md, the potentials `P`, `J_η`, `K = P + J_η`)
+/-! # The K-minimum bridge (the potentials `P`, `J_η`, `K = P + J_η`)
 
 With `D₊ z = F z − F(z + σ)`, `D₋ z = F z − F(z − σ)`, `J_η = ⌈D_η/2⌉` (`(D + 1)/2` with the floor division) and `P = frame.price F`, the potentials
-are `K_η = P + J_η` for the standard field `F = standardField word`. The comparison fields of Q1 are `cmpLowW` (realising `P = c₀ − 1`),
+are `K_η = P + J_η` for the standard field `F = standardField word`. The comparison fields are `cmpLowW` (realising `P = c₀ − 1`),
 `cmpUpW = F(· + σ)` (realising `D₊ = 0`) and `cmpDownW = F(· − σ) − 2` (realising `D₋ = −2`), each below `F` on the closed polygon.
 
 * `minK_black_input_plus`, `minK_black_input_minus`: at a black minimum of `K_η` on a fort `S` of `F` inside the polygon, some input in `S`
@@ -15,8 +15,8 @@ are `K_η = P + J_η` for the standard field `F = standardField word`. The compa
 * `contact_cmpDown_of_Jm1`: with `J₋ = −1`, `D₋ = −2`, so `F` meets `cmpDownW`.
 * `contact_cmpLow_of_P`: with `P = c₀ − 1`, `F` meets `cmpLowW` (`price_eq_low_iff`).
 
-What is not here: the note's passage from a `K`-minimum to a free site at the pair `(c₀, 0)` (Q1 l.13, "this passage must therefore hit a
-free site at the same pair"). The lemmas above give the contacts at such a site; the fan lemmas of `FanPropagation` need a parabolic
+What is not here: the passage from a `K`-minimum to a free site at the pair `(c₀, 0)` (the passage must hit a
+free site at the same pair). The lemmas above give the contacts at such a site; the fan lemmas of `FanPropagation` need a parabolic
 comparison field (even laplacian `0`), and `cmpUpW`, `cmpDownW` are shifts of `F` without that pattern, so the fan from these contacts is a
 separate argument. -/
 

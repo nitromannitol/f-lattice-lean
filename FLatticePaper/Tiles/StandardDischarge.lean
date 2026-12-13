@@ -1,10 +1,9 @@
 import FLatticePaper.Tiles.StandardSimple
 import FLatticePaper.Tiles.DeckCoverage
 
-/-! Task 53, discharge. The simplicity inputs `simpleOdd`, `simpleEven` of clause (a) and of deck coverage are no longer
-inputs: they follow from the boundary-word statement `StandardBoundaryWord` (`StandardSimple`). The remaining inputs are
-the boundary-word statement and the packing hypotheses (`NoFirstCrossing`, `NoFarAdjacency`), which are not part of this
-task. -/
+/-! The simplicity inputs `simpleOdd`, `simpleEven` of clause (a) and of deck coverage are no longer inputs: they follow
+from the boundary-word statement `StandardBoundaryWord` (`StandardSimple`). The remaining inputs are the boundary-word
+statement and the packing hypotheses (`NoFirstCrossing`, `NoFarAdjacency`), which are not discharged here. -/
 
 namespace FLatticePaper.Tiles.StandardDischarge
 

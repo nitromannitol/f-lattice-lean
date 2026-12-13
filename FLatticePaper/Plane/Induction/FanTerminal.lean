@@ -2,13 +2,13 @@ import FLatticePaper.Plane.Induction.FanPropagation
 import FLatticePaper.Plane.Induction.W1Exit
 import FLatticePaper.Plane.Induction.W1Finite
 
-/-! # The fan's first exit lies on the closed polygon (FIXED_FREE §9's terminals), with the window on the closed polygon only
+/-! # The fan's first exit lies on the closed polygon (the terminals), with the window on the closed polygon only
 
-The window hypothesis is `m ≤ F` on the closed polygon (the note's hypothesis), used only at the inputs of open-rectangle points, where
+The window hypothesis is `m ≤ F` on the closed polygon, used only at the inputs of open-rectangle points, where
 `W1Exit.rectInputs` places them in the closed polygon. The interior predicate is `frame.openRect`, whose finiteness is `strictInterior_finite`.
 A fan from an open-rectangle contact leaves the open rectangle at a first point `w`; `w` is an input of the last interior point, so it lies
-on the closed polygon. The paid exclusion of boundary contacts (FIXED_FREE §9) is the hypothesis `hpaid`. The north-start variant is the
-fan of the high-slope H midpoint (FIXED_FREE §9: the first step is the canonical north input). -/
+on the closed polygon. The paid exclusion of boundary contacts is the hypothesis `hpaid`. The north-start variant is the
+fan of the high-slope H midpoint (the first step is the canonical north input). -/
 
 namespace FLatticePaper.FanTerminal
 
@@ -67,7 +67,7 @@ theorem fan_terminal_closed (frame : ChildFrame) {F m : Field} {S : Set Site} (h
   fan_terminal_closed_fortAt frame (N := fun _ => True) (fortAt_of_incoming hfort) (fun _ _ => trivial) hm hme hwin v0 hv0S
     hv0c hv0
 
-/-- **The north-start fan** (FIXED_FREE §9, the high-slope H midpoint): an odd interior contact whose north input is a contact of `S`
+/-- **The north-start fan** (the high-slope H midpoint): an odd interior contact whose north input is a contact of `S`
 starts with the north step; its first exit is a boundary contact on the closed polygon. -/
 theorem fan_terminal_north_fortAt (frame : ChildFrame) {N : Site → Prop} {F m : Field} {S : Set Site} (hfort : FortAt N F S)
     (hPN : ∀ x, frame.openRect x → N x)
@@ -89,7 +89,7 @@ theorem fan_terminal_north (frame : ChildFrame) {F m : Field} {S : Set Site} (hf
   fan_terminal_north_fortAt frame (N := fun _ => True) (fortAt_of_incoming hfort) (fun _ _ => trivial) hm hme hwin v0 hv0S
     hv0c hv0 hodd hnS hnc
 
-/-- **The fan contradiction on the polygon** (FIXED_FREE §9): a true fort of `F` with an interior contact is impossible, once every
+/-- **The fan contradiction on the polygon**: a true fort of `F` with an interior contact is impossible, once every
 boundary contact of the fort on the closed polygon is paid (removed, or strictly smaller in `K`, by the earlier schedule). -/
 theorem fan_terminal_contradiction_fortAt (frame : ChildFrame) {N : Site → Prop} {F m : Field} {S : Set Site} (hfort : FortAt N F S)
     (hPN : ∀ x, frame.openRect x → N x)
@@ -109,7 +109,7 @@ theorem fan_terminal_contradiction (frame : ChildFrame) {F m : Field} {S : Set S
   fan_terminal_contradiction_fortAt frame (N := fun _ => True) (fortAt_of_incoming hfort) (fun _ _ => trivial) hm hme hwin v0
     hv0S hv0c hv0 hpaid
 
-/-- **The north-start fan contradiction** (FIXED_FREE §9): the north-start fan from an interior odd contact is impossible under the paid
+/-- **The north-start fan contradiction**: the north-start fan from an interior odd contact is impossible under the paid
 exclusion of the boundary contacts. -/
 theorem fan_terminal_north_contradiction_fortAt (frame : ChildFrame) {N : Site → Prop} {F m : Field} {S : Set Site} (hfort : FortAt N F S)
     (hPN : ∀ x, frame.openRect x → N x)

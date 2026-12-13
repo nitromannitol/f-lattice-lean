@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.VLinVertical
 import FLatticePaper.Tiles.CornerPositions
 
-/-! The vertical instance identities: the Moreover strings are the surgical vertical strings.
+/-! The vertical instance identities: the Moreover strings are the vertical strings of the paper.
 
 * `zoForwardV_eq`: the forward vertical zero-one string of `w` is `vStringAt w 0`.
 * `zoReversedStackedV_eq`: the reversed stacked vertical string of `w` is `vRevStringAt w.reverse (1,1)`

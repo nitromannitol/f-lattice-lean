@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W1NonfreeOut
 import FLatticePaper.Plane.Induction.FanCompat
 import FLatticePaper.Plane.Induction.CanonicalSigned
 
-/-! # The three-edge return of an odd root is `ParentSquareOut` (Q32, structural form)
+/-! # The three-edge return of an odd root is `ParentSquareOut` (structural form)
 
 For an odd root `z` (white in `G`), the unit square `{z, z+S, z+SW, z+W}` carries the return `q0 = z+S → q1 = z+SW → q2 = z+W → z`: the
 rejected input `q0` of `z` is not retained by `z`, and the root retains only its outside input `o = z+N`. Each corner is black (keeps both

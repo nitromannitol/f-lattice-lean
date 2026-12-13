@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.Q3VPath
 import FLatticePaper.Plane.Induction.Q3Arithmetic
 import FLatticePaper.Plane.Induction.S3FreeBoundary
 
-/-! Task 60, the first V block at `l ≤ D` and paragraph 10 (fix Q3.md paragraphs 9–10).
+/-! The first V block at `l ≤ D` and the index window of the V block.
 
 Notation: `N, D` the odd parent, `d = 2D + d_q`, `n = 2N + n_q` the child, `L = d + n`, `ε = N d − D n`,
 `U = (d, n)` the child's modified kernel, `U_p = (2D, 2N)`, `U_q = (d_q, n_q)`, so `U = U_p + U_q`, and

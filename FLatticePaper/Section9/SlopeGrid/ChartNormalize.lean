@@ -654,7 +654,7 @@ theorem stdReflect {r : ℕ} (hr : r = 1 ∨ r = 2) {u w μ : ℤ} (hu : u ≠ 0
 
 /-! ### The links of a chart word -/
 
-/-- The links of card B1a at a chart word: normalization of the four tiles, and at every
+/-- The links at a chart word: normalization of the four tiles, and at every
 decomposition `w = v δ 3^N` the child of `P` and of `H` and the strip. -/
 theorem normLinks_of_chartWord {r : ℕ} {w : Word} (hw : IsChartWord r w) :
     NormLinkP r w ∧ NormLinkQ r w ∧ NormLinkH r w ∧ NormLinkJ r w ∧
@@ -665,7 +665,7 @@ theorem normLinks_of_chartWord {r : ℕ} {w : Word} (hw : IsChartWord r w) :
     fun v one N _ => ⟨childLinkP v one N hr, childLinkH v one N r,
       fun eps _ => argsLink v one N hr eps⟩⟩
 
-/-- The links of card B1a in both charts at every physical word, in the quantifiers of
+/-- The links in both charts at every physical word, in the quantifiers of
 `LinksStatement`. -/
 theorem normLinks_physical {w : Word} (hw : IsChartWord 1 w) :
     (NormLinkP 1 w ∧ NormLinkQ 1 w ∧ NormLinkH 1 w ∧ NormLinkJ 1 w ∧

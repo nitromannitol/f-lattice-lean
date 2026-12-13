@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.RowAlignedAssembly
 The face row hypothesis `CollarChain.RowFaceStrictHyp` is discharged by the bottom and aligned face lemmas, given the three root-class
 facts for the centres of each face and the two side facts (`c ≠ (1,1)` for the bottom centres, and that no aligned centre with `Ψ ≥ 0`
 carries a top witness). The root-class facts are the endpoint-coset statements `zTurn (c - lv) - x ∈ span`; they are numerically
-exact (words of length at most four) and are the remaining Q33 content. -/
+exact (words of length at most four) and remain named inputs. -/
 
 namespace FLatticePaper.RowFaceAssembly
 

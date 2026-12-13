@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.WalkRows
 import FLatticePaper.Tiles.SubCeilOdd
 import FLatticePaper.Tiles.CeilWords
 
-/-! Task Q25 (sub), the odd bottom walk: the blocks of the pseudo-square word.
+/-! The odd bottom walk: the blocks of the pseudo-square word.
 
 For a binary word `x`, the tile of its letter `j` depends on the letter and its predecessor (`tileNew`). The tile sequence of
 the prefix `x.take (m + 1)` is that of `x.take m` followed by the tile of letter `m` (`tileSeq_take_succ`), and the pair map

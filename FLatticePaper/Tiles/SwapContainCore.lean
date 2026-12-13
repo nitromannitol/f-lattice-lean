@@ -4,10 +4,11 @@ import FLatticePaper.Tiles.ClosedPathExcluded
 /-! # The overlap of a meeting swapped pair: the separation of the other copies (tools)
 
 At a word `w = u d` whose swapped pair of copies of a register tile meets, the overlap lies in one copy `G` of a grandparent tile
-of the register's decomposition (text, lines 4545-4561). Here the overlap is reduced to the pairs of copies `A`, `B` of the two
-frames other than `G`, which are separated by the strip functionals at the mediant of the parents of `u`
-(`SameParentCopies`). This file has the shared intervals of both parent tiles (`stripPQ`), the separation of two copies of
-different tiles, and the vectors of the parents of `u d` in terms of those of `u`. -/
+of the register's decomposition (proof of `lemma:tile-odometer-existence`, line 4558 of `paper/farey_recursion.tex`).
+Here the overlap is reduced to the pairs of copies `A`, `B` of the two frames other than `G`, which are separated by the
+strip functionals at the mediant of the parents of `u` (`SameParentCopies`). This file has the shared intervals of both
+parent tiles (`stripPQ`), the separation of two copies of different tiles, and the vectors of the parents of `u d` in
+terms of those of `u`. -/
 
 namespace FLatticePaper.Tiles.SwapContainCore
 

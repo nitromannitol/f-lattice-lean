@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.PseudoSquareAlong
 
-/-! The near-one base tiles of `prop:base_cases` (d) with the words of its table (lines 1912-1920), decided against the
+/-! The near-one base tiles of `prop:base_cases` (d) with the words of its table, decided against the
 walk placement of `Tiles/PseudoSquareAlong.lean`. The tiles are the TeX tiles `paperNearStairTile d` and
 `paperNearLadderTile d` (`Construction/NearOneBaseCases.lean`) as finite site lists; the predicate is translation
 invariant, so the TeX chart (an odd shift of the physical one) does not change the outcome.

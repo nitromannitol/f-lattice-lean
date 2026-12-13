@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosBaseSlip
 
-/-! Task 118, the sign `η = −1` of the twos slip at `2^(k+1)`.
+/-! The sign `η = −1` of the twos slip at `2^(k+1)`.
 
 Since `σ = (1,1) − U` and the slip is kernel-invariant, the sign `−1` slip is the `+1` slip at the translate `z − (1,1)`,
 with the opposite sign: `slip (−1) z = −twosSlip k (z − (1,1))` (`twos_slip_minus_eq`). Its band on the polygon is the band of

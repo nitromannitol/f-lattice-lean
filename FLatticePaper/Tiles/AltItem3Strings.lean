@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.ReflectedCoverConverse
 
 /-! # Item (3) of `lemma:alternate_tile_properties`: the two strings given by the half-turn, and the pseudo-squares
 
-Surgical edition 3243bef, Step 2 of the proof of `lemma:alternate_tile_properties`, the table of (3): with
+Step 2 of the proof of `lemma:alternate_tile_properties`, the table of (3): with
 `(A, B, U, V) = (v_{p₁,1}, v_{p₁,2}, v_{q₁,1}, v_{q₁,2})` and `c(T̂) = 0`, the reversed horizontal string of `T̂(q₀)` starts at
 `2B + V - U + 1 - 2i` (even-first) or `2B + V + U + 1 - 2i` (odd-first), and the forward vertical string of `T̂(p₀)` at
 `A + B + 2U - 1 - i` (even-first) or `A + U - 1 - i` (odd-first). The even-first orientation is `W₁` even

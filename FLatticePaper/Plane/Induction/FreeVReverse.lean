@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.NegTieHCut
 import FLatticePaper.Plane.Induction.Q3Para10
 import FLatticePaper.Plane.Induction.OddFreeH
 
-/-! Task Q21 (D): the reversed root lies in the free V cut of the word.
+/-! The reversed root lies in the free V cut of the word.
 
 For a conjugate free H point `w` (not the corner `(1, 0)`) the reversed root is `v = (N − D + 1 + w₂, N + D − w₁)`, and
 `v ∈ freeV(word)`. With `p = w₁ + w₂`, `t = (D − N) w₁ − (D + N) w₂` (the conjugate t-grade) and the determinant

@@ -6,7 +6,7 @@ import FLatticePaper.Tiles.SiteScope
 the six-source inclusions and the cover conclusions hold, with the orientation flag `decide (det p q = 1)`. At a non-base word the parent
 pair is such a pair (`SiteScope.proper_of_not_base`, `det_parentsAt`), and its orientation flag is the phase `phase w == 1`
 (`det = 2·phase − 1`). So each word-indexed field of `SourceHyps` is an instance of the pair-indexed statement. The numerical check of
-these pair statements (denominators ≤ 25, 231 proper pairs, `scratchpad/prop_proper.py`) is the evidence for them; they are not proved here. -/
+these pair statements (denominators ≤ 25, 231 proper pairs) is the evidence for them; they are not proved here. -/
 
 namespace FLatticePaper.Tiles.SitePairScope
 

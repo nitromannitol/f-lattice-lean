@@ -27,9 +27,9 @@ open FLatticePaper.Construction
 open FLatticePaper.PureRank
 open FLatticePaper.Farey
 
-/-- The value inequalities of the signed policy e(-1, eta) on the reciprocal field `reciprocalField k` (the items 4 and the
-strict rank of the note): the raw slip and the price do not increase along the policy, the chain potential does not increase
-along the policy. The strict rank is derived from these values in `RankWithValues`. -/
+/-- The value inequalities of the signed policy e(-1, eta) on the reciprocal field `reciprocalField k`: the raw slip and
+the price do not increase along the policy, the chain potential does not increase along the policy. The strict rank is
+derived from these values in `RankWithValues`. -/
 structure ReciprocalValues (k : ℕ) : Prop where
   slip : ∀ η : ℤ, (η = 1 ∨ η = -1) → ∀ c i,
     ePolicy (2 * (k : ℤ) + 3) η (laplacian (reciprocalField k)) c i →

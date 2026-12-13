@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.CanonicalSigned
 import FLatticePaper.Plane.Induction.BothFreeGrades
 
-/-! The two-rank raw-Φ reduction, the local step (`TWO_RANK_RAW_PHI_AUDIT.md`, "Raw rise reduction").
+/-! The two-rank raw-Φ reduction, the local step (the raw rise reduction).
 
 Fields: `F` the standard field, `g = F(· + ησ)`, `D = F − g` (the raw slip `D_η`, `ChildFrame.slip`), `Ps = P(· + ησ)`
 (the shifted price). The chain potential is `Φ = D + Ps` (`ChildFrame.chainPotential`).
@@ -56,7 +56,7 @@ theorem laplacian_translate (F : Field) (s : Site) (hs : (s.1 + s.2) % 2 = 0) (c
   rw [incomingNeg_add c s hs, incomingPos_add c s hs]
 
 /-- The local two-rank step at a retained edge `z → u` of the F-policy `P`, with the translated opposite policy `G` of `g`.
-The hypotheses are those of the audit: quotas (black keeps both inputs, white keeps one), the monotonicities of `D` and `Ps`, the
+The hypotheses are: quotas (black keeps both inputs, white keeps one), the monotonicities of `D` and `Ps`, the
 unit bound `Ps u ≤ Ps z + 1` on the edge, and `Laplacian ∈ {−1, 0}` for `F` and `g`. -/
 theorem local_two_rank (F g D Ps : Site → ℤ) (P G : Site → Site → Prop)
     (hD : ∀ x, D x = F x - g x)
@@ -137,7 +137,7 @@ opposite policy `G c i := opp (c + ησ) (i + ησ)`, where `opp` has quota `Ret
 along it (`oppRawSlip`, the `ChainPairData` input), a rise `Φ_η(z) < Φ_η(u)` along a retained edge `z → u` forces: `F` white at `z` and at
 `z + ησ`, both inputs of `z` tied for `D_η`, and `P(u + ησ) = P(z + ησ) + 1`.
 
-Named inputs (the audit's stated monotonicities and unit bound, not derived here): `hoppPrice` (the price does not increase along
+Named inputs (stated monotonicities and unit bound, not derived here): `hoppPrice` (the price does not increase along
 the opposite policy) and `hunit` (the shifted price moves by at most one along an F-policy edge). -/
 theorem rise_local_frame (frame : ChildFrame) {F : Field} {η : ℤ} (C : CanonicalSignedPolicy frame F η)
     (hη : η = 1 ∨ η = -1) (opp : Site → Site → Prop)

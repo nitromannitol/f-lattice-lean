@@ -7,8 +7,8 @@ noncomputable section
 
 /-! The signed policy `e(-1,η)` of the twos words, as definitions on the twos tile.
 
-The selection is the archive's pure-2 policy (`.work/fields/canonical/pure2_initialization/uniform_bulk.py`: `native`,
-`candidate`; `rawall.py`: `free`; `check_flat_rank_formula.py`: the H/V classes), with the parameter `a = 2k+4`, so the word is
+The selection is the pure-2 policy (a native fundamental domain, a candidate input at each non-free class, and the free
+H/V classes), with the parameter `a = 2k+4`, so the word is
 `2^(k+1)`, the tile is `paperNearLadderTile (2k+4)`, and the period vectors are `U = (a+1, a-1)` (`= (d, n)`, `d = 2k+5`,
 `n = 2k+3`) and `V = (-2, 2a)`. The native domain uses the coordinates `(x, Y)` with `Y = y + 1`.
 
@@ -21,18 +21,18 @@ namespace FLatticePaper.TwosEPolicy
 open FLatticePaper
 open scoped Classical
 
-/-- The archive's native fundamental domain (`uniform_bulk.py` `native`) in the coordinates `(x, y + 1)`: a box with the
+/-- The native fundamental domain in the coordinates `(x, y + 1)`: a box with the
 strips `x = -1, Y ≤ a+1` and `x = a+1, Y ≥ 2a-1` removed, and the corners `(-1, 2a+1)` and `(a+1, a-1)` added. -/
 def NativeT (a x y : ℤ) : Prop :=
   ((-1 ≤ x ∧ x ≤ a + 1 ∧ 1 ≤ y + 1 ∧ y + 1 ≤ 3 * a - 1 ∧ -1 ≤ y + 1 - x ∧ y + 1 - x ≤ 2 * a + 1) ∧
       ¬((x = -1 ∧ y + 1 ≤ a + 1) ∨ (x = a + 1 ∧ 2 * a - 1 ≤ y + 1))) ∨
     (x = -1 ∧ y + 1 = 2 * a + 1) ∨ (x = a + 1 ∧ y + 1 = a - 1)
 
-/-- The low band of the candidate guard (`uniform_bulk.py` `candidate`, `low`). -/
+/-- The low band of the candidate guard. -/
 def CandLow (a x y : ℤ) : Prop :=
   (y - x) % 2 = 1 ∧ -1 ≤ y - x ∧ y - x ≤ a - 3 ∧ 1 ≤ x ∧ x ≤ a ∧ y ≠ a - 1 ∧ ¬(y - x = -1 ∧ x = 1)
 
-/-- The high band of the candidate guard (`uniform_bulk.py` `candidate`, `high`). -/
+/-- The high band of the candidate guard. -/
 def CandHigh (a x y : ℤ) : Prop :=
   (y - x) % 2 = 1 ∧ a + 1 ≤ y - x ∧ y - x ≤ 2 * a - 1 ∧ 0 ≤ x ∧ x ≤ a - 1 ∧ y ≠ 2 * a - 1 ∧
     ¬(y - x = 2 * a - 1 ∧ x = a - 1)
@@ -46,7 +46,7 @@ def CandW (a x y : ℤ) : Prop := y - x = a ∧ 0 ≤ x ∧ x ≤ a - 2
 /-- The candidate guard: the white classes that the candidate displacement covers. -/
 def CandGuard (a x y : ℤ) : Prop := CandLow a x y ∨ CandHigh a x y ∨ CandE a x y ∨ CandW a x y
 
-/-- The candidate displacement (`uniform_bulk.py` `candidate`): east on `E`, west on `W`; on the bands, vertical `-1` below the
+/-- The candidate displacement: east on `E`, west on `W`; on the bands, vertical `-1` below the
 band's middle row and `+1` above it. -/
 def candDisp (a x y : ℤ) : Site :=
   ((if CandE a x y then 1 else if CandW a x y then -1 else 0),
@@ -54,18 +54,18 @@ def candDisp (a x y : ℤ) : Site :=
       (if y < (if CandLow a x y then a - 1 else 2 * a - 1) then -1 else 1)
     else 0))
 
-/-- The H classes (`globalrank.py` `HV`): `(1,0)`, `(i, i-2)` for `2 ≤ i ≤ a`, and `(a+1, a-2)`. -/
+/-- The H classes: `(1,0)`, `(i, i-2)` for `2 ≤ i ≤ a`, and `(a+1, a-2)`. -/
 def FreeHSite (a x y : ℤ) : Prop :=
   (x = 1 ∧ y = 0) ∨ (2 ≤ x ∧ x ≤ a ∧ y = x - 2) ∨ (x = a + 1 ∧ y = a - 2)
 
-/-- The V classes (`globalrank.py` `HV`): `(0, j)` for `0 ≤ j < a` and `(-1, j)` for `a ≤ j < 2a`. -/
+/-- The V classes: `(0, j)` for `0 ≤ j < a` and `(-1, j)` for `a ≤ j < 2a`. -/
 def FreeVSite (a x y : ℤ) : Prop :=
   (x = 0 ∧ 0 ≤ y ∧ y < a) ∨ (x = -1 ∧ a ≤ y ∧ y < 2 * a)
 
 /-- The free classes: the H and V classes. -/
 def FreeSite (a x y : ℤ) : Prop := FreeHSite a x y ∨ FreeVSite a x y
 
-/-- The free tables (`check_flat_rank_formula.py`): on `H_0 = (1,0)` the input `(0,-η)`; on the other H classes east on even
+/-- The free tables: on `H_0 = (1,0)` the input `(0,-η)`; on the other H classes east on even
 sites and north on odd sites; on `V_0 = (0,0)` east; on the other V classes `(η,0)` on even sites and `(0,-η)` on odd sites. -/
 def freeDisp (a η x y : ℤ) : Site :=
   if FreeHSite a x y then
@@ -74,7 +74,7 @@ def freeDisp (a η x y : ℤ) : Site :=
   else if EvenSite (x, y) then (η, 0) else (0, -η)
 
 /-- The lattice translates of a site: `u = c - (i U + l V)` with `i, l ∈ ℤ` (the whole period lattice, so that the policy
-is defined at every site; the window of the archive's `addresses` misses copies far from the native box). -/
+is defined at every site; a finite window of addresses would miss copies far from the native box). -/
 def AliasOf (a : ℤ) (c u : Site) : Prop :=
   ∃ i l : ℤ, u = (c.1 - i * (a + 1) + 2 * l, c.2 - i * (a - 1) - 2 * a * l)
 
@@ -103,13 +103,13 @@ def TwosTile (a : ℤ) (p : Site) : Prop :=
     ¬ ((∃ v : Site, FreeSite a v.1 v.2 ∧ NativeT a v.1 v.2 ∧
           (p = (v.1 + (a + 1), v.2 + (a - 1)) ∨ p = (v.1 - 2, v.2 + 2 * a))) ∧ ¬ FreeSite a p.1 p.2)
 
-/-- The H-table value of the archive's `freer` (`globalrank.py`). -/
+/-- The H-table value of the free rank. -/
 def freeH (a η x _y : ℤ) : ℤ :=
   let j := if x = 1 then 0 else x - 1
   if η = 1 then (if j = 0 then 2 * a + 1 else if j = a then 1 else 2 * (a + 1 - x))
   else (if j = 0 then 4 else if j = 1 then 1 else if j = a then 6 else 2 * a + 7 - 2 * x)
 
-/-- The V-table value of the archive's `freer` (`globalrank.py`). -/
+/-- The V-table value of the free rank. -/
 def freeV (a η _x y : ℤ) : ℤ :=
   let r := y - a
   if η = 1 then (if y < a then 2 * y - y % 2 else 2 * r + 1 + r % 2)
@@ -119,7 +119,7 @@ def freeV (a η _x y : ℤ) : ℤ :=
     else if y = a + 1 then 1
     else 2 * a + 4 - 2 * r + r % 2
 
-/-- The bulk value of the archive (`globalrank.py` `bulkr`). -/
+/-- The bulk value of the rank. -/
 def bulkR (a η x y : ℤ) : ℤ :=
   let h := y - x
   let o := (x + y) % 2
@@ -133,17 +133,17 @@ def bulkR (a η x y : ℤ) : ℤ :=
   let mid := if η = 1 then 2 * x + 3 else (if x = 1 then 2 * a else 2 * x + 4)
   if h = -1 then first else if h = a - 1 then mid else r
 
-/-- The nine alias addresses of `(X, Y)` in the archive's order (`globalrank.py` `addresses`). -/
+/-- The nine alias addresses of `(X, Y)`, in order. -/
 def aliasAddrs (a X Y : ℤ) : List Site :=
   [(0, 0), (0, -1), (0, 1), (-1, 0), (-1, -1), (-1, 1), (1, 0), (1, -1), (1, 1)].map
     (fun il => (X - il.1 * (a + 1) + 2 * il.2, Y - il.1 * (a - 1) - 2 * a * il.2))
 
-/-- The first true guard's value, else the default (the archive's nested `If`). -/
+/-- The first true guard's value, else the default (a nested conditional). -/
 def pickFirst : List (Prop × ℤ) → ℤ → ℤ
   | [], d => d
   | (g, v) :: rest, d => if g then v else pickFirst rest d
 
-/-- The archive's `deckrank` at `(X, Y)`: the free offers of the nine addresses (in order), then the bulk offers. -/
+/-- The deck rank at `(X, Y)`: the free offers of the nine addresses (in order), then the bulk offers. -/
 def deckAt (a η X Y : ℤ) : ℤ :=
   let addrs := aliasAddrs a X Y
   pickFirst
@@ -154,7 +154,7 @@ def deckAt (a η X Y : ℤ) : ℤ :=
 /-- A tile point of the class `k`. The tile has one point per class, so this is that point (`Classical.epsilon`). -/
 def tilePoint (a k : ℤ) : Site := Classical.epsilon (fun p => TwosTile a p ∧ classKey a p = k)
 
-/-- The deck-periodic rank: the archive's `deckrank` at the tile point of the class of `c`. It depends only on `classKey`, so it
+/-- The deck-periodic rank: the deck rank `deckAt` at the tile point of the class of `c`. It depends only on `classKey`, so it
 is periodic under the period lattice. -/
 def rhoTwos (a η : ℤ) (c : Site) : ℤ :=
   deckAt a η (tilePoint a (classKey a c)).1 (tilePoint a (classKey a c)).2

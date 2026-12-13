@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.BottomSeam
 import FLatticePaper.Tiles.OriginCell
 import FLatticePaper.Tiles.SeamSymm
 
-/-! The fields `low` and `symm` of the seam structures `BottomSeamOdd` and `BottomSeamEven` (Q25), for every word.
+/-! The fields `low` and `symm` of the seam structures `BottomSeamOdd` and `BottomSeamEven`, for every word.
 
 `low`: the lower-left vertex of the cell tile of the child is the origin (`OriginCell.lowerLeft_origin`).
 `symm`: the half-turn symmetry of the boundary of the cell tile about the sum of its bottom and right words

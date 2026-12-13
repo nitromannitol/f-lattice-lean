@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.Packet
 import FLatticePaper.Plane.Induction.Potentials
 import FLatticePaper.Plane.Induction.RepInputs
 
-/-! Task 72 / Q28, the chain-level deck facts from the packet `hpk : frame.Packet F`: the grade and parity of the deck vectors
+/-! The chain-level deck facts from the packet `hpk : frame.Packet F`: the grade and parity of the deck vectors
 `combine i j`, the vector form of the modified deck, and the price drift `P(x + combine i j) = P x − i` (`price_kernel`, `price_transverse`).
 The Laplacian is invariant under deck vectors (`ChildFrame.laplacian_add_lattice`). -/
 

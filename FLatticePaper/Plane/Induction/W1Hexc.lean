@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.ChildNumerator
 import FLatticePaper.Plane.Induction.W1Hc
 
 /-! The base value of the W0 exception. The reciprocal field `reciprocalField k` (the standard field of `3^k`,
-child `1/(2k+3)`) takes the value `−1` at the canonical point `(1, −2)` (PAIR_INDUCTION, W0 exception: `G_(1/D)(2D+1) = −1`).
+child `1/(2k+3)`) takes the value `−1` at the canonical point `(1, −2)` (the W0 exception: `G_(1/D)(2D+1) = −1`).
 Proof: the deck reduction `(1, −2) = (2−m, m−1) + combine 0 (−1)` with `m = 2k+3` (`reciprocalField_reduction`), the literal
 staircase value `stairEvenValue m (2−m, m−1) = −(k+1)(2k+1) + 1 − m` (no corner, the minimum is `1 − m`), and
 `stairEvenConstantV m = −m(m+3)/2`, `transverseGrade (1/m) y = m y₂ − y₁`, `periodDenominator (1/m) = m² + 2m − 1`. -/
@@ -74,7 +74,7 @@ theorem current_odd_injective {a b : Word} (h : (parentsAt a).current .odd = (pa
   exact congrArg Prod.fst (Birth.fraction_injective hodd)
 
 /-- **The W0 exception word.** If the odd parent of a proper word `w` is `(D−1)/D` with `D − 2 = k`, its odd birth prefix is
-`2^k`, so its conjugate is the pure-3 word `3^k` (the base case of PAIR_INDUCTION's W0 exception). -/
+`2^k`, so its conjugate is the pure-3 word `3^k` (the base case of the W0 exception). -/
 theorem oddBirthPrefix_exception {w : Word} (hw : ∃ x ∈ w, x ≠ Digit.three) (k : ℕ)
     (hk : (frameAt w).parents.odd.den = (k : ℤ) + 2) (hN : (frameAt w).parents.odd.num = (k : ℤ) + 1) :
     oddBirthPrefix w = List.replicate k Digit.two := by

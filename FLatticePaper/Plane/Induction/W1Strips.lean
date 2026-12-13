@@ -6,7 +6,6 @@ import FLatticePaper.Plane.Induction.StrongCoreDef
 
 /-! The lower extension of the even zero interval, `F = 0` on even `t ∈ [2 − L, 1 − d]`.
 
-Source: `.work/fields/escape/newzeros/PARITY_ZERO_INTERVAL_EXTENSION.md` ("Even role") and `escape/ALL_SLOPE_STEP.md` lines 25–34.
 Inputs (all named as hypotheses): the mutual seed (`hseed`: `F = 0` on the even sites with `t = 2 − L`), the slip inequality on the
 closed polygon (`hslip`: `0 ≤ slip 1 z`, the StrongEstimates slip range), periodicity under the kernel (`hper`), and the ordinary
 zero strip (`hstrip`, `hagree`, from `ChildFrame.zero_strip`). The even chain `t = 2 − L + 2k` is climbed by induction from the seed
@@ -89,9 +88,8 @@ theorem child_T_ge_L (frame : ChildFrame) : frame.child.den + frame.child.num �
 nonnegative-slip on the closed polygon (`hslip`), and let `F` vanish at the even sites of the mutual seed level `t = 2 − L`
 (`hseed`). Then `F = 0` at every even site with `2 − L ≤ t ≤ 1 − d`.
 
-Source of `hseed`: the even-role chain `escape/newzeros/PARITY_ZERO_INTERVAL_EXTENSION.md`
-(seed `G(2−L) = 0`); its propagation `escape/newzeros/PAIR_INDUCTION.md` (even child branches, using the parent's odd seed);
-the pure initialization `escape/newzeros/BASE_TWO_PIXEL_ZEROS.md` §1, §3 and `escape/newzeros/NO_ODD_SLIP_AUDIT.md` §4.
+Source of `hseed`: the even-role chain (seed `G(2−L) = 0`); its propagation through the even child branches, using the parent's
+odd seed; and the initialization at the pure words.
 Not in `StrongEstimates`: `t = 2 − L` lies below the ordinary zero strip `[1 − d, n + 2d − 1]`. Numerically on the exact line for
 the proper words of length ≤ 4 (`scripts/w1_seed_check.py`, 0 failures). -/
 theorem even_zero_lower (frame : ChildFrame) {F : Field}
@@ -256,7 +254,7 @@ theorem even_zero_full (frame : ChildFrame) {F : Field}
   · exact hstrips.1 z (by omega) h2
   exact even_zero_upper frame hper hstrips hslip hseed hIsym z hz (by omega) hhi
 
-/-- **Top collar (archive section 2, `F(y) = 0`).** -/
+/-- **Top collar (`F(y) = 0`).** -/
 theorem top_collar_zero_full (frame : ChildFrame) {F : Field}
     (hper : HasGeneratorPeriods frame.child F 0 frame.coherentConstantV)
     (hstrips : frame.HasStrips F)
@@ -288,7 +286,7 @@ theorem odd_h0_upper (frame : ChildFrame) {F : Field}
     exact h
   rw [h1, hlow (iRefl w) hz (by omega) (by omega), harmonicGrid_iRefl]
 
-/-- **V side (archive section 2, `F = h0` on odd `s ∈ (L − 2, 3d + n − 2]`)**. -/
+/-- **V side (`F = h0` on odd `s ∈ (L − 2, 3d + n − 2]`)**. -/
 theorem V_side_full (frame : ChildFrame) {F : Field}
     (hstrips : frame.HasStrips F)
     (hIsym : ∀ z : Site, F (iRefl z) = F z)

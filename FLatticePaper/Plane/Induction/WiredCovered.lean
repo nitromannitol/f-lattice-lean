@@ -7,7 +7,7 @@ import FLatticePaper.Plane.Induction.W1Strips
 import FLatticePaper.CanonicalHeadline
 import FLatticePaper.Construction.OddShear
 
-/-! # Wiring the covered H-root bridge to the strong estimates (Q32 (iv), named inputs)
+/-! # Wiring the covered H-root bridge to the strong estimates (named inputs)
 
 The named inputs of `WestBridge.parentSquareOut_covered_H` are discharged from the StrongEstimates fields of the conjugate word:
 `hP` (packet), `hslip` (short-slip range), `hsig` (`SheetMonoChild.hsig_of_slip`), `hsym` (the reflection `I − z` and the kernel period

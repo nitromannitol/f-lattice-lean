@@ -3,7 +3,7 @@ import Mathlib.Tactic.ByContra
 
 /-! # The zero region of I1
 
-The zero region of the fix Q4-strips: for an even child `n/d` with `0 < n < d` (the child of a proper word, with `n + d` even),
+The zero region: for an even child `n/d` with `0 < n < d` (the child of a proper word, with `n + d` even),
 the points `z` of the closed polygon with `t(z) ≥ 1 − d` have coordinates `0 ≤ x ≤ d` and `0 ≤ y ≤ n`. The lemma below states this
 for the grades `t = n x − d y`, `s = (d + n) x + (d − n) y`, with the common bounds that the two parities of the closed polygon
 imply: `1 − d ≤ t ≤ d + n − 1` and `2 − d + n ≤ s ≤ T + d + n − 2`, where `T = d² + 2dn − n²`. The later steps of the zero region

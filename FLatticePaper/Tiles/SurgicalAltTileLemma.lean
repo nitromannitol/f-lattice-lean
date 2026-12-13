@@ -1,13 +1,13 @@
 import FLatticePaper.Tiles.SurgicalAltOdometers
 import FLatticePaper.Tiles.SiteStrings
 
-/-! # Items (3a) and (3b) of `lemma:alternate_tile_properties` (surgical 571253f, lines 3600-3606)
+/-! # Items (3a) and (3b) of `lemma:alternate_tile_properties`
 
 Item (3) places the first tile of the boundary words of an alternate tile at the lower-left vertex `c(T̂)` (even case, the
 word `w_h`) or at `c(T̂) + s` (odd case, the reversed word `rev(w_v)`), with `s` the offset of the odd-first orientation. The two
 facts below are the positions of the first tiles of the anchored strings (`hStringAt`, `vRevStringAt`), which is what item (3)
-asserts about them. Whether the odd-case anchor of the text is `c(T̂) + s` or the anchor of `def:tile_boundary_strings` is the
-question sent to the lead; the lemmas are stated for an arbitrary anchor. -/
+asserts about them. The lemmas are stated for an arbitrary anchor, so they apply both to the odd-case anchor `c(T̂) + s`
+and to the anchor of `def:tile_boundary_strings`. -/
 
 namespace FLatticePaper.Tiles
 

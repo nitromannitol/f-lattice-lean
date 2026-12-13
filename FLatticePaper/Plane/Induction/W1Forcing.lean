@@ -1,17 +1,17 @@
 import FLatticePaper.Plane.Induction.W1Constructor
 
-/-! The forcing assembly of `W1Forced` from a return structure (W1_CONSTRUCTOR §5–§6).
+/-! The forcing assembly of `W1Forced` from a return structure.
 
 `W1Forced n d F` asks that every strict-interior white is forced by a derivation `ForcedEdgeIn` whose unit squares lie in the
 strict interior. A unit step at a white `c` needs one square `Q ∋ c` in `R`, one rejected input `o = out c` outside `Q`, and, for every
-other white corner `c'` of `Q`, the derivation of `c'` at its own pointer `out c'` lying in `Q`. The archive's descending induction
-(§5: "descend through the finitely many rank values"; §6: "the quotient bulk DAG has no cycle") supplies exactly these data. This
+other white corner `c'` of `Q`, the derivation of `c'` at its own pointer `out c'` lying in `Q`. A descending induction through the
+finitely many rank values, with a quotient bulk DAG that has no cycle, is to supply exactly these data. This
 module proves that the data give the forcing by well-founded induction on the return relation `r c' c` (a white corner `c'` of the
 square of `c` is handled before `c`). Nothing here is geometric: the square, the pointer and the return relation are the inputs
-that §§3–6 must produce.
+that the geometric part must produce.
 
 `forcing_of_measure` is the case `r c' c = μ c' < μ c` for a natural-valued rank `μ`, and is the form in which the rank of the
-§5 descent enters. -/
+descent enters. -/
 
 namespace FLatticePaper.W1Forcing
 
@@ -49,7 +49,7 @@ theorem forcing_of_measure (n d : ℤ) (F : Field) (out : Site → Site) (μ : S
       ForcedEdgeIn F (StrictInterior n d) (fun _ _ => False) c (out c) :=
   forcing_of_wf n d F out (InvImage (· < ·) μ) (InvImage.wf μ wellFounded_lt) hout hsq
 
-/-- The lexicographic form (§5): the rank of a site is a pair `(leading, rank)`, with the leading component the tie indicator
+/-- The lexicographic form: the rank of a site is a pair `(leading, rank)`, with the leading component the tie indicator
 `1_{Ψ = 0}` and the second component the parent rank of the sheet that is active (A on `Ψ ≥ 0`, C on `Ψ < 0`). A return edge that
 drops the leading component (tie to strict) or keeps it and drops the rank decreases the pair lexicographically; the pair order
 is well-founded, so the descent gives the forcing. -/
@@ -65,7 +65,7 @@ theorem forcing_of_lex (n d : ℤ) (F : Field) (out : Site → Site) (μ : Site 
   forcing_of_wf n d F out (InvImage (Prod.Lex (· < ·) (· < ·)) μ)
     (InvImage.wf μ (WellFounded.prod_lex wellFounded_lt wellFounded_lt)) hout hsq
 
-/-- §6, the finite step: a relation supported on a finite set with no transitive cycle is well-founded (the lift of a cycle of the
+/-- The finite step: a relation supported on a finite set with no transitive cycle is well-founded (the lift of a cycle of the
 bulk graph into the finite strict interior, then acyclicity). -/
 theorem wellFounded_of_finite_acyclic {α : Type} (S : Set α) (hS : S.Finite) (r : α → α → Prop)
     (hz : ∀ x y, r x y → x ∈ S ∧ y ∈ S) (hacyc : ∀ x, ¬ Relation.TransGen r x x) : WellFounded r := by
@@ -88,7 +88,7 @@ theorem wellFounded_of_finite_acyclic {α : Type} (S : Set α) (hS : S.Finite) (
   · exact Acc.intro x (fun y hy => absurd (hz y x hy).2 hx)
 
 /-- The forcing assembly with acyclicity in place of a rank: on the finite strict interior, an acyclic return relation gives the
-forcing (§6's conclusion, that the bulk DAG has no cycle, is exactly the acyclicity hypothesis). -/
+forcing (that the bulk DAG has no cycle is exactly the acyclicity hypothesis). -/
 theorem forcing_of_finite_acyclic (n d : ℤ) (F : Field) (out : Site → Site) (r : Site → Site → Prop)
     (hfin : {c : Site | StrictInterior n d c}.Finite)
     (hsupp : ∀ x y, r x y → StrictInterior n d x ∧ StrictInterior n d y)

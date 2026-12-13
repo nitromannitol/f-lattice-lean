@@ -5,19 +5,19 @@ import FLatticePaper.Plane.Induction.W1Exit
 import FLatticePaper.Plane.Induction.Packet
 import FLatticePaper.Plane.Induction.H0Core
 
-/-! # Game forts of the fixed free directions (FIXED_FREE_GAME_AUDIT §1, §3–§4)
+/-! # Game forts of the fixed free directions
 
 A game fort for the field `F` and the sign `η` is a set `S` obstructing an acyclic policy whose free directions are fixed:
 * black (Laplacian `−1`): at least one actual input is in `S`;
 * nonfree white (Laplacian `0`, `Nonfree`): BOTH actual inputs are in `S`;
 * free white (Laplacian `0`, a free site): its ONE canonical input `z + prescribed` is in `S`;
-* white translate-free (neither nonfree nor free): at least one input. This is a RELAXATION of the audit (it states no rule for these
-  sites). It only enlarges the class of forts, so emptiness of this class is stronger than emptiness of the audit's forts, and an
-  argument that uses only the other three rules applies to the audit's forts (accepted by the lead).
+* white translate-free (neither nonfree nor free): at least one input. This rule is a relaxation (the other three rules say nothing
+  about these sites). It only enlarges the class of forts, so emptiness of this class is stronger than emptiness of the forts of the
+  other three rules alone, and an argument that uses only those three rules applies to those forts as well.
 
 The route lemmas below use only the free-white rule at the root, the nonfree-white rule at the middles, and the whiteness of the middles.
 The whiteness of a middle is a hypothesis unless it follows from zero values (the even H middle does, from the zero strip and the even zero
-extension `[1 − d, 2L − 2]`). The audit's claim that the middles are white is quoted at each hypothesis. -/
+extension `[1 − d, 2L − 2]`). Otherwise the whiteness of the middles is a named hypothesis at each place it is used. -/
 
 open scoped Classical
 
@@ -65,7 +65,7 @@ theorem canonicalInput_H_even (frame : ChildFrame) (η : ℤ) {z : Site} (hz : z
   rw [if_pos hz, prescribedH_even frame η hz he]
   ext <;> simp
 
-/-- **The H route, east then north** (FIXED_FREE §3, the E–N route of an even free H root `z`). If `z` is a white free contact of the
+/-- **The H route, east then north** (the E–N route of an even free H root `z`). If `z` is a white free contact of the
 game fort, then its east middle `u = z + (1,0)` is in `S`; if `u` is white, its north input `z + (1,1)` is in `S`. The middle `u` is nonfree
 (`H_EN_middle_nonfree`), and its whiteness follows from the zero values of its three neighbours: `F u = 0` (strip), `F (north u) = 0` and
 `F (south u) = 0` (even zero extension, `t(south u) = t z + n + d ≤ 2L − 2` since `t z ≤ L − 2`). -/
@@ -160,10 +160,10 @@ theorem prescribedV_even (frame : ChildFrame) (η : ℤ) {z : Site} (he : EvenSi
   unfold ChildFrame.prescribedV
   rw [if_neg hF, if_neg hL, if_pos he]
 
-/-- **The V route, north then west** (FIXED_FREE §4, ascending V with `η = −1`): an odd free V root `z` that is a white free
+/-- **The V route, north then west** (ascending V with `η = −1`): an odd free V root `z` that is a white free
 contact of the game fort has its north middle `u = z + (0,1)` in `S`; if `u` is white, its west input `z + (−1,1)` is in `S`.
-The middle `u` is nonfree (`V_NW_middle_nonfree`); its whiteness is the named input `hu_white` (the audit's §1 and §6 remark
-that the whiteness of the middles is essential; for the V middles it is not derived here). -/
+The middle `u` is nonfree (`V_NW_middle_nonfree`); its whiteness is the named input `hu_white` (the whiteness of the middles is
+essential to the argument; for the V middles it is not derived here). -/
 theorem game_NW {F : Field} {S : Set Site} (frame : ChildFrame) (hG : IsGameFort frame (-1) F S)
     {z : Site} (hzS : z ∈ S) (hzV : z ∈ frame.freeV) (hzH : z ∉ frame.freeH) (ho : ¬ EvenSite z)
     (hzW : laplacian F z = 0)
@@ -199,7 +199,7 @@ theorem game_NW {F : Field} {S : Set Site} (frame : ChildFrame) (hG : IsGameFort
   rw [hin] at hu_both
   exact hu_both.1
 
-/-- **The V route, west then north then east** (FIXED_FREE §4, the W,N,E route of an even internal V root `z` with `η = −1`): the west
+/-- **The V route, west then north then east** (the W,N,E route of an even internal V root `z` with `η = −1`): the west
 middle `u = z + (−1,0)` (odd, nonfree by `V_WNE_middle0_nonfree`) is in `S`; if white, its north input `m = z + (−1,1)` (even, nonfree by
 `V_WNE_middle1_nonfree`) is in `S`; if `m` is white, its east input `z + (0,1)` is in `S`. The whiteness of `u` and `m` is the named inputs
 `hu_white`, `hm_white`. -/
@@ -317,7 +317,7 @@ theorem free_white_forced_input {F : Field} {S : Set Site} (frame : ChildFrame) 
   · exact hc
   · exact absurd hzf hnfree
 
-/-- **Q2, the E–N middle range** (FIXED_FREE §3, `L − 2 < s < T + 2 − c` for the middle `z + (1,0)` of an even H root): the middle's `s` is
+/-- **The E–N middle range** (`L − 2 < s < T + 2 − c` for the middle `z + (1,0)` of an even H root): the middle's `s` is
 `s z + L`; the lower bound is `s z ≥ 0` (the closed polygon) and the upper bound is the root bound `s z < T + 2 − 2d` of
 `H_EN_middle_nonfree`, since `2d − L = c`. -/
 theorem H_EN_middle_s_range (frame : ChildFrame) {z : Site} (hzE : z ∈ frame.closedPolygon) (hev : EvenSite z)
@@ -332,7 +332,7 @@ theorem H_EN_middle_s_range (frame : ChildFrame) {z : Site} (hzE : z ∈ frame.c
   have hn := (frame.child_facts).1
   constructor <;> omega
 
-/-- **Q2, the N–E–S middle ranges** (FIXED_FREE §3, `L − 2 < s < T + 2 − c` for the first and second middles `z + (0,1)`, `z + (1,1)` of an
+/-- **The N–E–S middle ranges** (`L − 2 < s < T + 2 − c` for the first and second middles `z + (0,1)`, `z + (1,1)` of an
 odd H root): the first is `s z + c`, the second `s z + c + L = s z + 2d`; the root bounds `2n − 2 < s z` (`H_NES_middle1_nonfree`) and
 `s z < T + 2 − 3d + n` (`H_NES_middle2_nonfree`) and the closed polygon's `s z ≥ 2 − d + n` give both bounds. -/
 theorem H_NES_middle_s_range (frame : ChildFrame) {z : Site} (hzE : z ∈ frame.closedPolygon) (hodd : ¬ EvenSite z)

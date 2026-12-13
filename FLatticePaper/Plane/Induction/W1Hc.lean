@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.ParentStepDischarge
 import FLatticePaper.Plane.Induction.SheetRegions
 import FLatticePaper.Plane.Induction.VArcOffers
 
-/-! The discharge of hC, the second-branch sign at the seed point (PAIR_INDUCTION, even child, `fC = 1`).
+/-! The discharge of hC, the second-branch sign at the seed point (even child, `fC = 1`).
 
 The reduced parent point is `y* = w0` (ε = 1) and `y* = w0 − U_p` (ε = −1), `U_p = 2(D, N)`. Its parent coordinate is
 `s_p(y*) = (D+N) y₁ + (D−N) y₂ = 2ε − 2N` (exact, from `N d − D n = ε`). The parent field `Fp = quarterTurnField G` equals
@@ -281,7 +281,7 @@ theorem hC_neg_one {frame conj : ChildFrame} {G : Field} {M : ℤ}
 
 
 /-- **hC, ε = −1, exceptional (`D − N = 1`), given the base value.** The reduced point is `y*` with `s_p(y*) = −2D`, one row
-below the conjugate's strip; its value `Fp(y*) = h0(y*) − 1` is the pure-run value `G = −1` (PAIR_INDUCTION, W0 exception;
+below the conjugate's strip; its value `Fp(y*) = h0(y*) − 1` is the pure-run value `G = −1` (the W0 exception;
 the conjugate is `replicate (D − 2) three`, base value named as `hExc`). Then `C(z0) = 0`. -/
 theorem hC_neg_exc {frame conj : ChildFrame} {G : Field} {M : ℤ}
     (hconj : conj.child = frame.parents.odd.rotate)

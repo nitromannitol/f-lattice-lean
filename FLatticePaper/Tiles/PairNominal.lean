@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.PairMargins
 /-! The nominal parents.
 
 For proper parents `P = (dP, nP)` (odd) and `Q = (dQ, nQ)` (even), with `X = mP + Q` (`m = 1` odd child, `m = 2` even child),
-`D = m dP + dQ` and `δ = dP nQ − nP dQ` (the determinant `dr − ne` of the note), the nominal parents `P̄ = (dP/D) X` and
+`D = m dP + dQ` and `δ = dP nQ − nP dQ` (the determinant `dr − ne`), the nominal parents `P̄ = (dP/D) X` and
 `Q̄ = (dQ/D) X` differ from the actual parents by `P − P̄ = (0, −δ/D)` and `Q − Q̄ = (0, mδ/D)`. The period operation
 `V(d,n) = (n − d, d + n)` maps these differences to multiples of `(1,1)`: `V(0,c) = (c, c)`. -/
 

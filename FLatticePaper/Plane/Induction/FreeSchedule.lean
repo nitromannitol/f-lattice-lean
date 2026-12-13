@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.S3FreeBoundary
 /-! # The free-site steps of the schedule: the passage stops at a free site, and the ordered removals
 
 * `ordered_removal`: a row `ent 0, …, ent (N−1)` of sites in which each entry lying in a fort forces an earlier entry in the fort (or
-  is excluded by its own step) has no entry in the fort. This is the ordering argument of the free removals (Q1, the two lists).
+  is excluded by its own step) has no entry in the fort. This is the ordering argument of the free removals (the two rows).
 * `reach_nonfree`: along a successor relation whose rank strictly decreases between nonfree valid points, a valid nonfree point reaches a
   valid point that is not nonfree (the passage stops at the first free site).
 * `plus_passage_free`, `minus_passage_free`: for a fort `S` of `standardField word`, a minimum `z₀` of `K₊` (resp. `K₋`) over `S` in the
@@ -13,7 +13,7 @@ import FLatticePaper.Plane.Induction.S3FreeBoundary
   successor is an input (the forced input of a white, the black input of a black), from `minK_white_forced_plus/minus` and
   `minK_black_input_plus/minus`; the rank is the acyclicity of the finite bulk quotient, named as the hypothesis `hrank`.
 * `hMidpoints`, `vMidpoints` and their parity parts: the internal free sites (the free traces without their two endpoints), the fan starts of
-  ALL_SLOPE_STEP.
+  the all-slope cap.
 
 Not here: the per-entry fan step (an entry in the fort gives an earlier entry or a lower value), the deck covariance that transports a free
 site `f + v` of the orbit to the row, and the coverage of the free sites by the row. These are named inputs of the row instance. -/
@@ -25,7 +25,7 @@ open FLatticePaper.KMinBridge FLatticePaper.MinPassage FLatticePaper.TransferW1
 
 /-- **A passage step.** From a nonfree site `z` the bulk passage moves to `o` either by a black edge (`laplacian = −1`, `o` an input)
 or by a W1-forced edge of a white site inside the strict interior (`laplacian = 0`, `ForcedEdgeIn` on `E°`, as supplied by `W1At`).
-This is the step of the acyclic passage (Q36). -/
+This is the step of the acyclic passage. -/
 abbrev PassageStep (n d : ℤ) (F : Field) (z o : Site) : Prop :=
   (laplacian F z = -1 ∧ (o = incomingNeg z ∨ o = incomingPos z)) ∨
     (laplacian F z = 0 ∧ FLatticePaper.W1.ForcedEdgeIn F (FLatticePaper.W1.StrictInterior n d) (fun _ _ => False) z o)
@@ -172,11 +172,11 @@ def hMidpoints (frame : ChildFrame) : Set Site :=
 def vMidpoints (frame : ChildFrame) : Set Site :=
   {z | z ∈ frame.freeV ∧ z ≠ vFirst ∧ z ≠ frame.vLast}
 
-/-- The odd internal H midpoints: the fan starts with a north input (ALL_SLOPE_STEP). -/
+/-- The odd internal H midpoints: the fan starts with a north input. -/
 def hMidOdd (frame : ChildFrame) : Set Site :=
   {z | z ∈ hMidpoints frame ∧ ¬ EvenSite z}
 
-/-- The even internal V midpoints: the low-slope fan starts (ALL_SLOPE_STEP). -/
+/-- The even internal V midpoints: the low-slope fan starts. -/
 def vMidEven (frame : ChildFrame) : Set Site :=
   {z | z ∈ vMidpoints frame ∧ EvenSite z}
 

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.Q3Field
 import FLatticePaper.Plane.Induction.ChainDeck
 import FLatticePaper.Plane.Induction.ZoneI1
 
-/-! Task 72 / Q31 step 2, the algebraic core of the clipped identity.
+/-! The algebraic core of the clipped identity.
 
 With `σ = ε U_p` (`ChildFrame.shortShift`), `U_p = (2D, 2N)` and `U_q = (d_q, n_q)`:
 * `F(z − σ) = F(z + U_p)` when `ε = −1` (exact rewriting);

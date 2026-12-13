@@ -5,8 +5,8 @@ import FLatticePaper.Tiles.ReversedTopShift
 
 The closed-path computation of condition (C) reads each offset constant at one point of two corner tiles. It uses, for each
 parent odometer `S` on a standard tile with vectors `X = v_{n/d,1}`, `Y = v_{n/d,2}` and second affine factor
-`e = a_{n/d,2} = (n, -d)`, four differences of values on the corner tiles (table (1) of
-`notes/C/C_other_proof_all_cases.md`): with `D_T = X + Y + 1 - i` and `σ` the affine factor of the first bottom tile,
+`e = a_{n/d,2} = (n, -d)`, four differences of values on the corner tiles: with
+`D_T = X + Y + 1 - i` and `σ` the affine factor of the first bottom tile,
 
 `S(1) - S(0) = σ_x`, `S(X) - S(X - i) = σ_y`, `S(Y + 1) - S(Y + 1 - i) = σ_y + e_y`, `S(D_T) - S(D_T - 1) = σ_x + e_x`.
 

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.S3NoFort
 import FLatticePaper.Plane.Induction.SignedPolicy
 import FLatticePaper.Plane.Induction.ParentStepDischarge
 
-/-! The S3 orders and the endpoint gate from the canonical signed policy (fix Q1, last part).
+/-! The S3 orders and the endpoint gate from the canonical signed policy.
 
 The canonical policy is the selected graph of the raw-slip game: `policy c i` retains the input `i` of the centre `c`.
 With `P = cutGrade F 1 0 1` (the primitive price) and `J = cutGrade F 0 1 1` (the rounded slip), the selected graph satisfies:
@@ -21,7 +21,7 @@ namespace FLatticePaper.Induction
 
 open Farey FLatticePaper
 
-/-- The canonical signed policy of the raw-slip game of S3 (Q1): the selected inputs, the free set, and the strict rank. -/
+/-- The canonical signed policy of the raw-slip game of S3: the selected inputs, the free set, and the strict rank. -/
 structure CanonicalPolicy (frame : ChildFrame) (F : Field) (η : ℤ) where
   /-- `policy c i`: the input `i` of the centre `c` is selected. -/
   policy : Site → Site → Prop
@@ -401,7 +401,7 @@ theorem permitLocal_of_canonical {η : ℤ} (C : CanonicalPolicy frame F η) :
   · exact Or.inl (C.permitted c _ h)
   · exact Or.inr (C.permitted c _ h)
 
-/-- **The restricted no-fort premise of S3 from the canonical signed policy** (the S3 orders and gate of fix Q1). -/
+/-- **The restricted no-fort premise of S3 from the canonical signed policy** (the S3 orders and gate). -/
 theorem restrictedNoFort_of_canonical (C : CanonicalPolicy frame F 1) {cU cV : ℤ}
     (hper : HasGeneratorPeriods frame.child F cU cV)
     (hbinary : ∀ site, laplacian F site = -1 ∨ laplacian F site = 0) :

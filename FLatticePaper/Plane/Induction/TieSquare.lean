@@ -1,6 +1,6 @@
 import Mathlib.Tactic
 
-/-! # The square step of the Q15 pointer argument (pure combinatorics)
+/-! # The square step of the pointer argument (pure combinatorics)
 
 At a root `z` of a unit square with corners `z, q0, q1, q2` (`Sq w` means `w` is one of the four corners), let `R` be the retention
 relation of the reflected policy and `ρ` the reflection of the square. The square clause says that some corner of the reflected

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ParentWeb
 
-/-! Task 60, the native V path of the odd parent (fix Q3.md paragraphs 8–9).
+/-! The native V path of the odd parent.
 
 With `N, D` the odd parent, `r = D + N`, `B = D² + 2DN − N²`, `t_p(x) = N x₁ − D x₂`, and `v_l = (−b'_l, 2l − 1 − b'_l)`,
 `b'_l = ⌊(D − N) l / D⌋`:

@@ -6,7 +6,7 @@ import FLatticePaper.Tiles.SiteMaskNear4
 import FLatticePaper.Tiles.SiteCovers
 import FLatticePaper.Tiles.SiteCoversNear
 
-/-! Task 53, item 1: `baseEq` and `baseCov` of `SiteInduction.SourceHyps` for every base word, unconditionally.
+/-! `baseEq` and `baseCov` of `SiteInduction.SourceHyps` for every base word, unconditionally.
 
 The four pure masks are `H_X` (`stair_eq` for `stairF`, `ladder_eq` for `ladderF`, `nstair_eq3` for `nstairN`, `nladder_eq4` for
 `nladderN`), and the four quotient covers of the `H` sets are `cover_stair`, `cover_ladder`, `cover_nstair3` and

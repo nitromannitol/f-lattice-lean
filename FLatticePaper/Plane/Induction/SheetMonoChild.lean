@@ -5,16 +5,16 @@ import FLatticePaper.Plane.Induction.W1Strips
 import FLatticePaper.Plane.Induction.PriceDeck
 import Mathlib.RingTheory.Coprime.Basic
 
-/-! # The sheet monotonicities of the cap, from the signed comparison (ALL_SLOPE_STEP; Q26)
+/-! # The sheet monotonicities of the cap, from the signed comparison
 
 The single named input is the signed comparison on the closed polygon with `σ = shortShift` (`t(σ) = −2`):
-`F w − F (w − σ) ≤ 0` for `w ∈ closedPolygon` (Q26 (1), `D_−`). Everything else is proved here:
+`F w − F (w − σ) ≤ 0` for `w ∈ closedPolygon` (`D_−`). Everything else is proved here:
 
-* `−T < t` on the closed polygon (`tGrade_gt_of_mem`), from its explicit inequalities (Q26 (2), first bound);
+* `−T < t` on the closed polygon (`tGrade_gt_of_mem`), from its explicit inequalities;
 * the generator periods: `F (x + U) = F x` (the constant `c_U` vanishes), `F (x + V) = F x + t x + c_V`;
 * the coverage `z = y + iU + jV` with `y ∈ E` (`closedPolygon_covers`) gives `D_− z ≤ 0` for all `z` with `t z ≤ 0`
-  (Q26 (3), step two: `D_−` is fixed by `U`, drops by `2` under `V`, and `j ≥ 0` when `t z ≤ 0`);
-* the chain `F u ≤ F (u − σ)` along a parity class gives the monotonicity on each sheet (Q26, `SheetMono`, `SheetMonoOdd`). -/
+  (step two: `D_−` is fixed by `U`, drops by `2` under `V`, and `j ≥ 0` when `t z ≤ 0`);
+* the chain `F u ≤ F (u − σ)` along a parity class gives the monotonicity on each sheet (`SheetMono`, `SheetMonoOdd`). -/
 
 namespace FLatticePaper.SheetMonoChild
 
@@ -73,7 +73,7 @@ theorem sm_tG_smul (frame : ChildFrame) (n : ℤ) (a : Site) :
   unfold ChildFrame.tGrade
   ring
 
-/-- The strict lower bound `−T < t` on the closed polygon (Q26 (2), first bound). -/
+/-- The strict lower bound `−T < t` on the closed polygon. -/
 theorem tGrade_gt_of_mem (frame : ChildFrame) {y : Site} (hy : y ∈ frame.closedPolygon) :
     -frame.child.periodDenominator < frame.tGrade y := by
   obtain ⟨h1, -, -⟩ := frame.child_facts
@@ -162,7 +162,7 @@ theorem D_shift_nat {F : Field} (frame : ChildFrame) (hP : frame.Packet F) :
     push_cast
     ring
 
-/-- **Step two** (Q26 (3)): `D_− z ≤ 0` for every `z` with `t z ≤ 0`, from the signed comparison on the polygon. -/
+/-- **Step two**: `D_− z ≤ 0` for every `z` with `t z ≤ 0`, from the signed comparison on the polygon. -/
 theorem D_nonpos_of_tGrade_le {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
     (hsig : ∀ w ∈ frame.closedPolygon, F w - F (w - frame.shortShift) ≤ 0)
     (z : Site) (hz : frame.tGrade z ≤ 0) :
@@ -248,7 +248,7 @@ theorem chain_step {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
     rw [e] at h2
     exact hstep.trans h2
 
-/-- **The monotonicity on one parity class** (Q26): `t u ≤ t v ≤ 0` and `u, v` of the same parity give `F u ≤ F v`. -/
+/-- **The monotonicity on one parity class**: `t u ≤ t v ≤ 0` and `u, v` of the same parity give `F u ≤ F v`. -/
 theorem sheet_mono_signed {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
     (hsig : ∀ w ∈ frame.closedPolygon, F w - F (w - frame.shortShift) ≤ 0)
     (u v : Site) (hpar : (u.1 + u.2) % 2 = (v.1 + v.2) % 2)
@@ -274,7 +274,7 @@ theorem sheet_mono_signed {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
     exact F_Kpt frame hP k w
   exact h1.trans (le_of_eq hFv.symm)
 
-/-- **`SheetMono`, the even sheet** (Q26): derived from the signed comparison. -/
+/-- **`SheetMono`, the even sheet**: derived from the signed comparison. -/
 theorem sheetMono_even_of_signed {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
     (hsig : ∀ w ∈ frame.closedPolygon, F w - F (w - frame.shortShift) ≤ 0) :
     ∀ u v : Site, EvenSite u → EvenSite v → frame.tGrade u ≤ frame.tGrade v →
@@ -282,7 +282,7 @@ theorem sheetMono_even_of_signed {F : Field} (frame : ChildFrame) (hP : frame.Pa
   intro u v hu hv h1 h2
   exact sheet_mono_signed frame hP hsig u v (by unfold EvenSite at hu hv; omega) h1 h2
 
-/-- **`SheetMonoOdd`, the odd sheet** (Q26): derived from the signed comparison. -/
+/-- **`SheetMonoOdd`, the odd sheet**: derived from the signed comparison. -/
 theorem sheetMono_odd_of_signed {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
     (hsig : ∀ w ∈ frame.closedPolygon, F w - F (w - frame.shortShift) ≤ 0) :
     ∀ u v : Site, ¬ EvenSite u → ¬ EvenSite v → frame.tGrade u ≤ frame.tGrade v →
@@ -322,7 +322,7 @@ theorem slip1_nat {F : Field} (frame : ChildFrame) (hP : frame.Packet F) :
     push_cast
     ring
 
-/-- **Step two for the slip** (Q26 (3), the other sign): `F z − F (z + σ) ≥ 0` for every `z` with `t z ≤ 0`, from the slip range on
+/-- **Step two for the slip** (the other sign): `F z − F (z + σ) ≥ 0` for every `z` with `t z ≤ 0`, from the slip range on
 the closed polygon. The slip range is `StrongEstimates.slipRange` of the word (`slipRange_of_strong`). -/
 theorem slip1_nonneg_of_tGrade_le {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
     (hslip : ∀ w ∈ frame.closedPolygon, 0 ≤ F w - F (w + frame.shortShift) ∧ F w - F (w + frame.shortShift) ≤ 2)
@@ -358,7 +358,7 @@ theorem slip1_nonneg_of_tGrade_le {F : Field} (frame : ChildFrame) (hP : frame.P
   have hn0 : (0 : ℤ) ≤ (n : ℤ) := Nat.cast_nonneg n
   linarith [hw.1]
 
-/-- **The signed comparison from the slip range** (Q26 (1)): `F w − F (w − σ) ≤ 0` on the closed polygon. Two cases: on the zero
+/-- **The signed comparison from the slip range**: `F w − F (w − σ) ≤ 0` on the closed polygon. Two cases: on the zero
 strip (`t w ≥ 1 − D`), both `F w` and `F (w − σ)` vanish; below it (`t w ≤ −D`), `t (w − σ) ≤ 0` and the slip step applies to `w − σ`. -/
 theorem hsig_of_slip {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
     (hslip : ∀ w ∈ frame.closedPolygon, 0 ≤ F w - F (w + frame.shortShift) ∧ F w - F (w + frame.shortShift) ≤ 2) :

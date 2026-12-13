@@ -1,19 +1,18 @@
 import FLatticePaper.Construction.OrdinaryOddAltSources
 
-/-! Part III: the equivalence between covering a native standard's deck and occupying its inner hull.
+/-! The equivalence between covering a native standard's deck and occupying its inner hull.
 
-The note `STANDARD_NATIVE_COVER_CORE_AND_INNER_HULL_EQUIVALENCE` (19 November 2026) states, for an actual standard
-`D` with outer hull `H`, unique core `J` and inner hull `I`:
+For an actual standard `D` with outer hull `H`, unique core `J` and inner hull `I`:
 
     D + Λ = Z²   iff   J ⊆ D   iff   I ⊆ D.
 
-Its definitions of `H`, `J` and `I` are in a document that is not in the archive, so they are not in Lean. This file
-proves the equivalence from the four properties the note uses, each stated as a hypothesis:
+The sets `H`, `J` and `I` are not defined in Lean. This file proves the equivalence from four properties, each stated
+as a hypothesis:
 
 * (I) `I` covers the deck (`CoversBy Λ I`): the covering subset of the sufficiency argument;
 * (J) each `j ∈ J` is the only point of `H` in its class (`hJ`): the necessity of `J`, using `D ⊆ H`;
 * (H) the standard's support lies in its outer hull (`D ⊆ H`);
-* (R) retention: every point of `I` outside `J` lies in the actual standard `D` (`hret`). The note derives this from
+* (R) retention: every point of `I` outside `J` lies in the actual standard `D` (`hret`). By hand this follows from
   the ambiguity strips and the basic atoms of the constructor; that derivation is not formalized here.
 
 The period set `Λ` is only assumed symmetric. For a `PeriodDeck` it is `deck.span`, which is symmetric. -/
@@ -35,7 +34,7 @@ theorem coversBy_iff_covers (deck : PeriodDeck) (D : Finset Site) :
   unfold CoversBy PeriodDeck.Covers
   simp
 
-/-- The equivalence of the note: for an actual standard `D ⊆ H`, covering the deck, the core `J ⊆ D` and the inner
+/-- The equivalence: for an actual standard `D ⊆ H`, covering the deck, the core `J ⊆ D` and the inner
 hull `I ⊆ D` are equivalent. -/
 theorem inner_hull_equivalence {Λ : Set Site} (hneg : ∀ x ∈ Λ, -x ∈ Λ)
     {H I J D : Set Site} (hI : CoversBy Λ I) (hJ : ∀ j ∈ J, ∀ h ∈ H, h - j ∈ Λ → h = j)

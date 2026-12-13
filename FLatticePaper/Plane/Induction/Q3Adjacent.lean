@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.ParentCoordinates
 With the even parent `n_q/d_q`, its kernel `U_q = (d_q, n_q)`, its transverse `V_q = (n_q − d_q, n_q + d_q)`, and
 `e = V_q + ε U_q`, the odd parent's H grade satisfies
   `t_p(−e) = D (d_q + n_q) + N (d_q − n_q) − 1`
-(fix Q3.md paragraph 5; checked numerically on words of length ≤ 4). The identity uses `ε = N d_q − n_q D` and `ε² = 1`.
+(checked numerically on words of length ≤ 4). The identity uses `ε = N d_q − n_q D` and `ε² = 1`.
 
 The shift identity `p(x) = c₀ − P′(Zx)` with the shift `ε U_q` is in `Q3Bound.lean` (`paragraph5_field_identity_proved`),
 proved from the codebase's `quarterTurnField_sub_shift` and the `U_p`-periodicity, with the lattice bridge as a hypothesis. -/

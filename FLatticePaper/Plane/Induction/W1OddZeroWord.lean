@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.W1OddSeedZero
 import FLatticePaper.Plane.Induction.W1OddSeedY
 import FLatticePaper.Plane.Induction.TieReduce
 
-/-! # Task 75 (odd_zero): `SeedFields.odd_zero` at a proper word, from the conjugate's even seed
+/-! # `SeedFields.odd_zero` at a proper word, from the conjugate's even seed
 
 For a proper word `w` with conjugate `conjWord w`, the odd-zero claim of `SeedFields w` (the quarter turn of `standardField w` vanishes on the
 even line `parentN x₁ − parentD x₂ = 1 − d`) follows from:

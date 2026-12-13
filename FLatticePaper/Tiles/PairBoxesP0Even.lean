@@ -8,7 +8,7 @@ At even sites (`ev = true`, `μ = 2` since `d + n` is odd) the window of `P` has
 `a − T ≤ t ≤ d + n − a` and `0 ≤ s ≤ 2T + 2n`. The four lemmas are these real bounds with the integer mesh slack `1`.
 
 The upper `t` bound reduces to `4d < (d + n − 2m + 2)(d + e)`, `m = min(2n, d − n)`. This can fail only for `(e, r) = (3, 1)`
-(then `d = 3n − 1`, and the bound fails once `n ≥ 4`); that is the note's exceptional family, which needs another source cell.
+(then `d = 3n − 1`, and the bound fails once `n ≥ 4`); that is an exceptional family, which needs another source cell.
 `t_upper_even` therefore assumes `¬ (e = 3 ∧ r = 1)`. -/
 
 namespace FLatticePaper.Tiles.PairBoxesP0Even

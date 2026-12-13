@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.ChainWire
 import FLatticePaper.Plane.Induction.StripColours
 
-/-! # ALL_WHITE section C (internal canonical returns) as `ParentSquareOut` witnesses
+/-! # Internal canonical returns as `ParentSquareOut` witnesses
 
 A free white root `z` has a `ParentSquareOut` witness when its rejected input `q0` starts a three-edge retained route
 `q0 → q1 → q2 → z` around a unit square, and `z` keeps its prescribed input `o`. Each case below is one such square, with the
@@ -446,7 +446,7 @@ theorem row_eta_pos_Vprev (hL : LocalRetention G R) (frame : ChildFrame) (hS : f
 /-! ### The internal cases from the canonical policy
 
 The kept input of a free root is its prescription (`CanonicalSignedPolicy.prescribed`), and the retention facts are those of the
-canonical policy (`LocalRetention.of_canonical`). The three internal cases of section C, for the horizontal and the vertical
+canonical policy (`LocalRetention.of_canonical`). The three internal cases, for the horizontal and the vertical
 arcs, follow. The genuine arrows of the route are the named hypotheses `hR…`. -/
 
 theorem prescribedH_even (frame : ChildFrame) (η : ℤ) {z : Site} (hz : EvenSite z) :

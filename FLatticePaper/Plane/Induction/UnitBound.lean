@@ -11,7 +11,7 @@ import FLatticePaper.Tiles.SiteScope
 import FLatticePaper.Farey.Rotation
 import FLatticePaper.Farey.Recursion
 
-/-! # The unit bound of the sign `+1` permit (Q34, W3): `ψ₊(x) ≤ ψ₊(x − e) + 1`
+/-! # The unit bound of the sign `+1` permit: `ψ₊(x) ≤ ψ₊(x − e) + 1`
 
 Write `c` for the cut price of the conjugate, `P'` for its price, and `ψ₊(x) = c − P'(zTurn x)`
 (`pJump_eq_cutPrice`). The conjugate's kernel `U'` has `s`-grade `T'` and moves `P'` by `−1`; the
@@ -145,7 +145,7 @@ theorem tp_negE_nonneg {word : Word} :
   rcases hε with h1 | h1 <;> rw [h1] <;>
     nlinarith [mul_nonneg hD0 heD', mul_nonneg heN hND, mul_nonneg hD0 heN, mul_nonneg hN0 hEDn]
 
-/-- **The unit bound (W3, `hunit`):** `ψ₊(x) ≤ ψ₊(x − e) + 1`, for every `x`. -/
+/-- **The unit bound (`hunit`):** `ψ₊(x) ≤ ψ₊(x − e) + 1`, for every `x`. -/
 theorem unit_bound {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     (x : Site) :
     pJump (frameAt word) (quarterTurnField (standardField (conjWord word))) x ≤

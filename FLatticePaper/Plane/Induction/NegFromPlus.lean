@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ForcedCentre
 import FLatticePaper.Plane.Induction.SecondarySeamEq
 import FLatticePaper.Plane.Induction.NonfreeReflect
 
-/-! # Sign `−1` of the raw-slip permit on forced edges, from sign `+1` by the centre reflection (Q34, the direct route)
+/-! # Sign `−1` of the raw-slip permit on forced edges, from sign `+1` by the centre reflection
 
 For a forced edge `z → u` of the standard field, the reflection `ρ x = centre − x` carries it to a forced edge `ρ z → ρ u`
 (`ForcedCentre.forced_reflect_centre`), and `D₋(x) = D₊(ρ x) − 2` (`SecondarySeamEq.slipPlus_centre_eq`). So the sign `−1` claim at

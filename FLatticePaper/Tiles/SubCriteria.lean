@@ -2,13 +2,13 @@ import FLatticePaper.Tiles.CheckerFree
 import FLatticePaper.Tiles.CellFourTests
 import FLatticePaper.Tiles.StandardClauseA
 
-/-! Task Q25 (sub), the boundary criteria of a cell tile.
+/-! The boundary criteria of a cell tile.
 
 An east edge `p → p + 1` of the bottom walk is a boundary edge of a cell tile `T` exactly when the cell with lower-left
 corner `p` is in `T` and the cell below it, with lower-left corner `p − i`, is not. A north edge `p → p + i` is a boundary
 edge exactly when the cell with lower-left corner `p − 1` is in `T` and the cell with lower-left corner `p` is not
 (`east_mem_boundaryEdges_iff`, `north_mem_boundaryEdges_iff`). For the cell tile of a fraction, the membership of a cell
-is the four-test bound of Q25 (1) (`cellCorners_subset_iff_bounds`). -/
+is the four-test bound (`cellCorners_subset_iff_bounds`). -/
 
 namespace FLatticePaper.Tiles.SubCriteria
 
@@ -93,7 +93,7 @@ theorem mem_cellTileOf_iff (P : Finset GInt) (c : GInt) : c ∈ cellTileOf P ↔
     exact ⟨h (by simp [cellCorners]), h⟩
 
 /-- For a finite set `P` whose membership is the fraction `f`, a cell is in `P` (all corners) iff the four-test bounds
-of Q25 (1) hold at its lower-left corner. -/
+hold at its lower-left corner. -/
 theorem cellCorners_subset_iff_bounds (f : Fraction) (hodd : (f.num + f.den) % 2 = 1) (hpos : 0 < f.num)
     (hlt : f.num < f.den) (P : Finset GInt) (hP : ∀ x : GInt, x ∈ P ↔ InH f x) (z : GInt) :
     cellCorners z ⊆ P ↔

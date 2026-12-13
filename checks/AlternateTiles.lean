@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.AlternateTiles
 
-/-! The PROVISIONAL alternate tiles of `FLatticePaper/Tiles/AlternateTiles.lean` fail the finite
+/-! The alternate tiles of `FLatticePaper/Tiles/AlternateTiles.lean` fail the finite
 properties of `lemma:alternate_tile_properties` at the words below (the numerics of `scripts/alt_report.txt`, up to length 4,
 give the same counts). Each failure is a decided statement about explicit cells. -/
 

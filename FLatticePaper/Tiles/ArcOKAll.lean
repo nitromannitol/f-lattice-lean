@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.RegisterInduction
 import FLatticePaper.Tiles.SeamCoverFinal
 import FLatticePaper.Tiles.WalkLines
 
-/-! Task Q25, the arc data `ArcOK` of the odd and even four-arc loops, for every word.
+/-! The arc data `ArcOK` of the odd and even four-arc loops, for every word.
 
 `ArcOK (oddBottom s) (oddRight s)` and `ArcOK (evenBottom s) (evenRight s)` hold for every word `s`. The first walk is `gH` of a ceiling word:
 its letters are `one` and `i`, and it starts and ends with `one`. The second walk is the `mulI` image of such a walk: its letters are `i` and

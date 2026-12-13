@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SubWalkOdd
 
-/-! Task Q25 (sub), the odd bottom walk: the blocks of a ceiling word.
+/-! The odd bottom walk: the blocks of a ceiling word.
 
 For a word `x` of length `L ≥ 1`, the walk `gH x` is the concatenation of the blocks `blockWord x j` for `j < L − 1`, followed by
 the final east step `1` (`gH_walk`). The block `j` is `[1, i]` when `ε j = 0` and `ε (j + 1) = 1`, `[i, 1]` when `ε j = 1` and

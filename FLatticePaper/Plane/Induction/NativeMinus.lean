@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.NativeQ34
 
-/-! # The native chart at sign `−1` (Q34, the A-edge statement of the sign `−1` permit)
+/-! # The native chart at sign `−1` (the A-edge statement of the sign `−1` permit)
 
 With `z` and `z − σ` in the closed polygon, `F = sheetMin` at both points, `A(z − σ) = A z`, `C(z − σ) = C z + 2` give
 

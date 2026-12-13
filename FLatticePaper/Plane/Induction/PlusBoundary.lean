@@ -2,11 +2,11 @@ import FLatticePaper.Plane.Induction.ChartCommon
 import FLatticePaper.Plane.Induction.InputExit
 import FLatticePaper.Plane.Induction.ExitSlip
 
-/-! # The sign +1 dichotomy at a strictly interior centre (the lower-exit boundary, Q40)
+/-! # The sign +1 dichotomy at a strictly interior centre (the lower-exit boundary)
 
 At a strictly interior centre `c` the lower centre exit cannot occur (`centre_not_lower`). Hence, when the two sign +1 common charts both
 fail for an edge `o → c` with `c, o ∈ E`, the input exit `InputLowerExit` holds and the window lemmas give `D₊(c) = D₊(o) = 2`
-(`plus_chart_or_two`). This is the Q40 boundary claim with no colour hypothesis. -/
+(`plus_chart_or_two`). This is the lower-exit boundary claim, with no colour hypothesis. -/
 
 namespace FLatticePaper.PlusBoundary
 

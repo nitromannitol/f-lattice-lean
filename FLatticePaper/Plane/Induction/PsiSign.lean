@@ -11,7 +11,7 @@ import FLatticePaper.Plane.Induction.FaceWitness
 `Ψ = sheetPsi word` is the difference `C − A` of the sheets. The reflection `z ↦ R − z` (the centre of the child frame)
 exchanges bottom with top and aligned with opposite, keeps the collar, the strictness and the white colour, and
 negates `Ψ` (`psi_reflect`). So the bottom and aligned halves follow from the top and opposite halves, which are the
-named input `htop` (the audit's identity `C = F` on the top and opposite collars). -/
+named input `htop` (the identity `C = F` on the top and opposite collars). -/
 
 namespace FLatticePaper.PsiSign
 

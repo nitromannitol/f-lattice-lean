@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.SheetOffsets
 import FLatticePaper.Plane.Induction.ZoneI1
 import FLatticePaper.Plane.Induction.Binary
 
-/-! Task 72 / Q31 step 2, the arithmetic of the translations `X` used by the clipped identity and the child strip (P5).
+/-! The arithmetic of the translations `X` used by the clipped identity and the child strip.
 
 With `U_p = (2D, 2N)` and `U_q = (d_q, n_q)`:
 * `t(U_p) = −2ε` and `t(U_q) = 2ε` (so `t(X) = 2` in each phase);
@@ -63,7 +63,7 @@ theorem sGrade_Uq_ge (frame : ChildFrame) :
   simp only
   nlinarith
 
-/-- **The child strip (P5):** `F = h0` on the child's `s`-strip `1 − 2d ≤ s ≤ 2(d + n) − 1`. -/
+/-- **The child strip:** `F = h0` on the child's `s`-strip `1 − 2d ≤ s ≤ 2(d + n) − 1`. -/
 theorem child_strip {F : Field} (frame : ChildFrame) (hP : frame.Packet F) (z : Site)
     (hs0 : 1 - 2 * frame.child.den ≤ frame.sGrade z)
     (hs1 : frame.sGrade z ≤ 2 * (frame.child.den + frame.child.num) - 1) :

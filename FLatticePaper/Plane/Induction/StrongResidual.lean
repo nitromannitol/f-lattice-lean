@@ -35,14 +35,14 @@ structure StrongResidual (u : Word) : Prop where
       (frameAt u).slip (standardField u) η (z + (frameAt u).child.modifiedDeck.transverse) -
         (frameAt u).slip (standardField u) η z = 2 * η
   /-- The zero strip of the quarter-turned earlier field in the parent transverse coordinate `t_p = N x₁ − D x₂`:
-  `f = h₀ + F_u(Z ·) = quarterTurnField (standardField u)` vanishes for `1 − D ≤ t_p ≤ N + 2D − 1` (fix Q4-strips, the zero
+  `f = h₀ + F_u(Z ·) = quarterTurnField (standardField u)` vanishes for `1 − D ≤ t_p ≤ N + 2D − 1` (the zero
   region). Checked numerically on the proper words of length at most three. -/
   zeroStripInterval : ∀ x : Site,
     1 - parentD u ≤ parentN u * x.1 - parentD u * x.2 →
       parentN u * x.1 - parentD u * x.2 ≤ parentN u + 2 * parentD u - 1 →
         quarterTurnField (standardField u) x = 0
-  /-- The even-parity extension of the zero strip at `t_p = −D`: `f = 0` at the even sites with `t_p = −D` (fix Q4-strips,
-  `f_even(−D) = 0`). Checked numerically on the proper words of length at most three. -/
+  /-- The even-parity extension of the zero strip at `t_p = −D`: `f = 0` at the even sites with `t_p = −D`
+  (`f_even(−D) = 0`). Checked numerically on the proper words of length at most three. -/
   zeroEvenLine : ∀ x : Site, (x.1 + x.2) % 2 = 0 →
     parentN u * x.1 - parentD u * x.2 = -parentD u → quarterTurnField (standardField u) x = 0
   /-- F1, the primitive price: unit increments on every edge. -/

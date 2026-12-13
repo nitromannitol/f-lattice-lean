@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.StrongEstimates
 import FLatticePaper.Plane.Induction.StrongPriceRange
 import FLatticePaper.Plane.Induction.StrongHSpan
 
-/-! Task 67, STRONG_PRICE §§1–3 (the unit and no-saddle fields): `HasUnitPrice` and `NoPriceSaddle` of the primitive price.
+/-! The unit and no-saddle fields: `HasUnitPrice` and `NoPriceSaddle` of the primitive price.
 
 Both fields follow from one statement about each star: the three sites of the star of `c` (`c`, `incomingNeg c`, `incomingPos c`), each
 moved by one deck translate `deckVec i j` common to the star, have their primitive prices in one interval of length one. Under the
@@ -13,7 +13,7 @@ Each translated site of a star is of one of three kinds, and each kind gives `P 
 * an interior site of `E` (the closed polygon, `hPR`);
 * an H-band site (`StrongHSpan.price_mem_of_sRange`, the single two-level span);
 * a V site whose two sources are the harmonic grid (`StrongPriceValues.price_eq_cutPrice_of_harmonic`, the value `c₀`).
-The classification `StarClassified` is the named input (STRONG_PRICE_AND_ALTERNATE_STEP §3, as stated there: full stars up to one deck
+The classification `StarClassified` is the named input (full stars up to one deck
 translate). It was checked numerically on the proper words of length at most four: for every centre in a window of radius 8, some
 `(i, j)` with `|i|, |j| ≤ 3` classifies the star; the identity translate alone fails at most centres. -/
 
@@ -30,7 +30,7 @@ def deckVec (frame : ChildFrame) (i j : ℤ) : Site :=
   (i * frame.child.modifiedDeck.kernel.1 + j * frame.child.modifiedDeck.transverse.1,
     i * frame.child.modifiedDeck.kernel.2 + j * frame.child.modifiedDeck.transverse.2)
 
-/-- The full-star classification of STRONG_PRICE_AND_ALTERNATE_STEP §3: for every centre `c` there is one deck translate `deckVec i j`,
+/-- The full-star classification: for every centre `c` there is one deck translate `deckVec i j`,
 common to the star of `c`, such that each site `x` of that star, moved by the translate, lies in the closed polygon, in the H-star band,
 or is a V source.
 

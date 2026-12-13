@@ -2,9 +2,9 @@ import FLatticePaper.Tiles.MixedPiecesInMarks
 
 /-! The existence step of `lemma:tile-odometer-existence` (Step 1, the common extension), as a reduction.
 
-Operator's notes, Section 7.2 (manuscript dbd159d): Step 1 deletes, from one of two subodometers, the overlap of two copies of the
-same parent, other than the two copies of one doubled piece. The kept copy covers every deleted point. Writing `keptSet` for the
-kept part of a copy, the glue needs only three inputs:
+Step 1 deletes, from one of two subodometers, the overlap of two copies of the same parent, other than the two copies of
+one doubled piece. The kept copy covers every deleted point. Writing `keptSet` for the kept part of a copy, the glue
+needs only three inputs:
 
 * `H1`: copies of different parents meet only inside their marks. This is claim (d), `MixedPiecesInMarks`; its cell derivation
   from the cell facts is `CellDerivation.common_point_in_strings`.
@@ -225,7 +225,7 @@ def dblOdd (w : Word) (i j : ℕ) : Prop :=
 def dblEven (i j : ℕ) : Prop :=
   j = i + 1 ∧ (i = 0 ∨ i = 2)
 
-/-- **Condition (C)** of the existence step (operator's notes, S7_FIXES.md section 8), odd child: the offset constants sum to zero
+/-- **Condition (C)** of the existence step, odd child: the offset constants sum to zero
 around every closed path of overlapping subodometers. In the existential form used here: there are piece constants `κ` such
 that the subodometers `f0 i z + κ i` agree on the marks (`MarksAgreeOdd`) and the two copies of each doubled piece agree on their
 overlap (`DoubledAgreeOdd`, (c)). The constants exist after the Step 1 deletion (237/237 uncorrected and 116/116 corrected children,

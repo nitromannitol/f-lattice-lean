@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwoRank
 import FLatticePaper.Plane.Induction.BothFreeGrades
 
-/-! The both-free exclusion of a raw rise, with the per-sign prescription link (Q1: the auxiliary game of sign `η`
+/-! The both-free exclusion of a raw rise, with the per-sign prescription link (the auxiliary game of sign `η`
 prescribes `prescribedH η` / `prescribedV η` at free white centres; the F-policy has sign `η`, the translated opposite g-policy has
 sign `−η`, so its selection at `z + ησ` is the `(−η)`-prescription).
 
@@ -136,7 +136,7 @@ theorem both_free_rise_false (frame : ChildFrame) {F : Field} (hS : frame.HasStr
       rw [hu, hv, hag]
 
 /-- **A rise at free roots is impossible.** At a sign-`η` policy edge `z → u` of the canonical signed games with
-`Φ_η z < Φ_η u`, the roots `z` and `z + ησ` cannot both be free: the two selections differ (`both_free_rise_false`), and the audit's
+`Φ_η z < Φ_η u`, the roots `z` and `z + ησ` cannot both be free: the two selections differ (`both_free_rise_false`), and the
 forced transfer supplies the freeness (see `chain_nonincreasing_of_free_roots`). -/
 theorem rise_false_of_free (frame : ChildFrame) {F : Field} (G : CanonicalSignedGames frame F)
     (hS : frame.HasStrips F) {η : ℤ} (hη : η = 1 ∨ η = -1)
@@ -181,7 +181,7 @@ def FreeRiseRep (frame : ChildFrame) (η : ℤ) (z : Site) : Prop :=
       z - frame.child.modifiedDeck.combine i j + η • frame.shortShift ∈ frame.freeV)
 
 /-- **The chain monotonicity from the free roots at the representative.** `Φ_η` does not increase along the sign-`η` game
-`G.game η`, given: (`hfree`) every rise's root is free at its deck representative (`FreeRiseRep`, the audit's forced-transfer step,
+`G.game η`, given: (`hfree`) every rise's root is free at its deck representative (`FreeRiseRep`, the forced-transfer step,
 NOT yet formalized); (`hdeck`) the canonical game policy is deck-equivariant (it is chosen on representatives); (`hdrift`) the chain
 potential drifts by a constant along each deck vector (the packet's drifts of `P` and `D_η`). The rise test is on the plane lifts;
 the transported rise `(z − δ, u − δ)` is then a rise at the representative, and `rise_false_of_free` applies. -/

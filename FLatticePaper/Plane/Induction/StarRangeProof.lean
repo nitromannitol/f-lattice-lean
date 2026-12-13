@@ -1,11 +1,10 @@
 import FLatticePaper.Plane.Induction.StarFromSheets
 
-/-! The star estimates S1 and S2 of the sewn standard field, from the local inputs of the archive's range argument. With `D = F − F(· + σ)` (`σ = shortShift`):
+/-! The star estimates S1 and S2 of the sewn standard field, from the local inputs of the range argument. With `D = F − F(· + σ)` (`σ = shortShift`):
 
-* `rangeE`: `D ∈ {0,1,2}` on the closed polygon `E` (STRONG_PRICE section 2: `D+(E) ⊂ {0,1,2}`);
-* `rangeIn`: `D ∈ {0,1,2}` at the inputs of the sites of `E` (the same range on the physical inputs, section 3:
-  "All these statements concern both physical inputs");
-* `unitJump`: on every edge `u → e` with `e ∈ E`, `|D u − D e| ≤ 1` (section 3: "an edge jump of two impossible").
+* `rangeE`: `D ∈ {0,1,2}` on the closed polygon `E` (`D+(E) ⊂ {0,1,2}`);
+* `rangeIn`: `D ∈ {0,1,2}` at the inputs of the sites of `E` (the same range on both physical inputs);
+* `unitJump`: on every edge `u → e` with `e ∈ E`, `|D u − D e| ≤ 1` (an edge jump of two is impossible).
 
 The unit jump excludes the edge `0 — 2`, which is the hypothesis `hJ` of `star_of_closedPolygon`; the cover of the
 plane by translates of `E` and the deck invariance of `D` then give `HasUnitSlip` (S1) and `NoEvenSlipSaddle` (S2). -/
@@ -29,8 +28,8 @@ theorem not_zero_two_of_unit_jump {x y : ℤ} (h : -1 ≤ x - y ∧ x - y ≤ 1)
     ¬((y = 0 ∧ x = 2) ∨ (y = 2 ∧ x = 0)) := by
   omega
 
-/-- The star estimates S1 (unit slip) and S2 (no even slip saddle) of the sewn standard field, from the range inputs
-of the archive, with the deck covering of `E` (`star_of_closedPolygon`). -/
+/-- The star estimates S1 (unit slip) and S2 (no even slip saddle) of the sewn standard field, from the range inputs,
+with the deck covering of `E` (`star_of_closedPolygon`). -/
 theorem starRange_S1S2_of_inputs (frame : ChildFrame) {F : Field} {cU cV : ℤ}
     (hper : HasGeneratorPeriods frame.child F cU cV) (inputs : StarRangeInputs frame F) :
     HasUnitSlip F (fun z => F (z + frame.shortShift)) ∧

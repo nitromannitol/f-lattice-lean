@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.AuxRankQ1
 /-! # Refutation trees: the soundness of the forced-branch rules, and the ordered row removal
 
 For a field `F`, a sign `η = ±1`, a set `E` of earlier row entries and a set `C` of core sites, `Refuted E C x` is the least predicate
-closed under the four rules of the forced branches of a restricted fort for `permitsQ1 frame F η` (Q1 l.21–30):
+closed under the four rules of the forced branches of a restricted fort for `permitsQ1 frame F η`:
 
 * `earlier`: `x ∈ E` (an earlier entry of the displayed row, whose non-membership is the induction hypothesis);
 * `core`: `x ∈ C` (the open rectangle, excluded by the core argument);
@@ -15,8 +15,8 @@ closed under the four rules of the forced branches of a restricted fort for `per
 
 `refuted_not_mem`: a refuted site is not in a restricted fort whose sites have `K ≥ c₀` (the minimum), given `E` and `C` are outside it.
 `row_removed_of_refuted`: if every entry of a row has a refutation whose earlier entries are the entries before it, no entry is in the
-fort. The named inputs of a family are exactly the refutation trees of its entries (numerically verified, see `route_memo`/`lfp` in the
-scratch notes); this file proves the soundness, not the trees. -/
+fort. The named inputs of a family are exactly the refutation trees of its entries (numerically verified); this file proves the
+soundness, not the trees. -/
 
 namespace FLatticePaper.RefuteTree
 

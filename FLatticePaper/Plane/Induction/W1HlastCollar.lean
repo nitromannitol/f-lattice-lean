@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W1Phase
 
 /-! # The collar square of `H_last`
 
-The fixer's identification (Q15, "Endpoint squares in their actual charts"): in the parent's coordinates the root `H_last − U` is
+In the parent's coordinates the root `H_last − U` is
 `(0, −1)`, and its core square is the reflected upper-right `H`-origin square, the lower-left corner `(−1, −2)` of
 `squareCorners (−1) (−2)`. Its three-edge return from the rejected corner `(0, −2)` runs
 `(0, −2) → (−1, −2) → (−1, −1) → (0, −1)` (the minus route; the plus route gives the same square).

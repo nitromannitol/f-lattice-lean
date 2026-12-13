@@ -1,11 +1,11 @@
 import FLatticePaper.Plane.Induction.Q3VPath
 import FLatticePaper.Plane.Induction.Q3Paragraph8
 
-/-! Task 60, paragraph 8 (the V star): `a ∈ {0,1}` on the native old V vertices, the translation by `i U_p + j V_p`, and the
+/-! The V star: `a ∈ {0,1}` on the native old V vertices, the translation by `i U_p + j V_p`, and the
 drop lemma.
 
 With `f = quarterTurnField G` (`G = standardField (conjWord word)`) and `a(x) = f(x + ε U_q) − f(x)` (`aVal`):
-* `aVal_eq_price`: `a(x) = P(Z(x + ε U_q)) − c₀` (the paragraph-5 identity of the strong estimates);
+* `aVal_eq_price`: `a(x) = P(Z(x + ε U_q)) − c₀` (`paragraph5_field_identity_of_strong`);
 * `V_box_a_zero_or_one`: if `t_p(x) ∈ [N − B, D]` (in particular on the native V box, `t_p ∈ [r − B, 0]`), then `a(x) ∈ {0,1}`;
 * `aVal_translate_V`: `a(x + V_p) = a(x) + 1` (price drift along `U_c`); `aVal_translate_U`: `a(x + U_p) = a(x)` (zero period
   along `V_c`); `aVal_translate_UV_int`: `a(x + i U_p + j V_p) = a(x) + j`;
@@ -15,7 +15,7 @@ namespace FLatticePaper.Induction
 
 open Farey FLatticePaper
 
-/-- The paragraph-8 value `a(x) = f(x + ε U_q) − f(x)` of a frame, for the field `G`. -/
+/-- The V-star value `a(x) = f(x + ε U_q) − f(x)` of a frame, for the field `G`. -/
 def aVal (frame : ChildFrame) (G : Field) (x : Site) : ℤ :=
   quarterTurnField G (x + (frame.eps * frame.parents.even.den, frame.eps * frame.parents.even.num)) -
     quarterTurnField G x

@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.SheetCharts
 import FLatticePaper.Plane.Induction.MatchedPolicy
 
-/-! # The first positive offer is nondecreasing along the sheet-`A` edges (Q34, W3)
+/-! # The first positive offer is nondecreasing along the sheet-`A` edges
 
 `ψ₊(y) = pJump(y) = Fp(y − ε U_q) − Fp(y)` is the positive adjacent offer (`MatchedPolicy.pJump`). By `jumpA_eq_pJump` and
 `jumpA_eq_cutPrice` it equals `c'₀ − P'(zTurn y)`, where `P'` is the conjugate's price. The conjugate's price is nonincreasing along

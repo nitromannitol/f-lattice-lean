@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.W1TieInputs
 import FLatticePaper.Plane.Induction.W1Inherited
 import FLatticePaper.Plane.Induction.W1FreeDescent
 
-/-! # The rank bound on the sheet parent set, and the free table with the bound from the drift (the lead's (1))
+/-! # The rank bound on the sheet parent set, and the free table with the bound from the drift
 
 The rank bound. The chain potential `Φ` drifts by `−1` along the kernel and `2η` along the transverse vector (`chainPotential_drift`), and
 the rank `R` of the policy with increments `(−1, 2η)` (`rankIncr_two_of_ranked`) drifts by `−λ`, `2ηλ`. The quantity `R − λ(Φ − K)` is
@@ -275,7 +275,7 @@ theorem parentSquareOut_of_table_rk {η : ℤ} {frame : ChildFrame} {G : Field} 
   subst hs
   exact parentSquareOut_of_forced P.quota P.forcedRetained P.forcedWhiteUnique hF
 
-/-- **The lead's `hfree` on the sheet, with the rank bound from the drift**: the table is the only named input. -/
+/-- **The `hfree` input on the sheet, with the rank bound from the drift**: the table is the only named input. -/
 theorem hfree_sheet_rk {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     {seed : Site → Site → Prop} (P : OldPolicyRanked (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps)
     (hs : seed = fun _ _ => False)

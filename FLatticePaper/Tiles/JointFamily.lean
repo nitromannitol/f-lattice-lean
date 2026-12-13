@@ -8,7 +8,7 @@ import FLatticePaper.Construction.QuarterTurnCorrection
 
 /-! # The joint weak/tile odometer family (Sections 7-8)
 
-Surgical edition 274ad18. The parents of every node are the TILE odometers of the parent words (`def:weak_standard_odometers`
+The parents of every node are the TILE odometers of the parent words (`def:weak_standard_odometers`
 with the proof of `lemma:weak_standard_odometer_properties`, and the unlabelled definition of tile odometers in
 `subsec:full_recursion`), so the weak family, the tile family and the L-corrected odometers form one induction over the word.
 
@@ -29,7 +29,7 @@ with the proof of `lemma:weak_standard_odometer_properties`, and the unlabelled 
   `A` of its base lemma inside the last stem (`lemma:basecase_3k_even_alt`, `lemma:basecase_2k_odd_alt`), and only when
   `w_1 s = 3^j` (resp. `2^j`). It agrees with the tile odometer of the child on the sides of `lemma:l_correc_properties` (2).
 
-Affine factors of the placed pieces follow the operator's rule (`pairAffine`, `coeffAffine`); the offsets of the L pieces are
+Affine factors of the placed pieces follow `pairAffine` and `coeffAffine`; the offsets of the L pieces are
 the K-tables of `LCorrections` as coefficient vectors (`oddKCoeff_spec`, `evenKCoeff_spec`). Readings, flagged: the shifted
 bridge of the `3^j` rule and the copy of `T^d_{1/1}` carry the affine factor of the unshifted bridge; the sides of the short
 and of the odd L-corrections are a field (`JointData.lSides`), the printed ones being `printedEvenSides` for the elongated even
@@ -235,7 +235,7 @@ def tileAltOddPieces (S : WeakData) (pOdd pEven aOdd aEven : Word → PartialOdo
 /-- The decomposition of the even alternate tile odometer of `w` (`eq:alt_odometer_decomposition`, second line): the odd
 register twice, two copies of the even register for each shifted doubling (shift `S_q`, affine factor plus `a_{p_1,2}`), and the
 alternate parent `ô(p_1)` when the type of `w` keeps it. After a `3` the first copy of `+` is `o^{L,+}_{q_1}` and the second copy
-of `-` is `o^{L,-}_{q_1}` (`T(q_1)^{+,1}`, `T(q_1)^{-,2}` in both orientations, line 3995), elongated. -/
+of `-` is `o^{L,-}_{q_1}` (`T(q_1)^{+,1}`, `T(q_1)^{-,2}` in both orientations, `def:tile_odometer`), elongated. -/
 def tileAltEvenPieces (S : WeakData) (pOdd pEven aOdd aEven : Word → PartialOdometer)
     (lEven : Word → Bool → Bool → PartialOdometer) (w : Word) : List Piece :=
   let P := regOdo S pOdd pEven (regsAt w).1 true
@@ -319,7 +319,7 @@ def evenLInitOff (w : Word) (plus : Bool) : Site :=
 def evenLInitAff (w : Word) (plus : Bool) : Site :=
   if plus then q0Aff w .p1DPlus else q0Aff w .p1DMinus + aP2 w
 
-/-- The enlarged one-odometer `o^d_{1/1}` on `T^d_{1/1}` (line 1558). -/
+/-- The enlarged one-odometer `o^d_{1/1}` on `T^d_{1/1}` (line 1556 of `paper/farey_recursion.tex`). -/
 def enlOdo : PartialOdometer := ⟨(tileShape ZTile.oneD).toFinset, zTileOdo ZTile.oneD⟩
 
 /-- The pieces of the odd L-corrected odometer `o^{L,±}_{p_0}` of the odd child of `w = w_1 s 2^k` (`pre = w_1 s`, `p_2, q_2` the
@@ -408,7 +408,7 @@ correction has the printed sides of `lemma:l_correc_properties` (2) (`printedEve
 partial tile (`T^{h±}(q_0)`, and `T^{v±}(p_0)` with `+` and `-` flipped when `W_1` is even, `def:odd_l_correction`,
 `def:even_l_correction`); the elongated odd correction has that `v` side and the `h` side opposite to its sign. The containment of
 these strings in the cells of the L-correction holds for every word of length at most 5 and no other side is contained for every
-word (numerics, `tmp-w6/chk3.py`); it is not proved here. -/
+word (checked numerically); it is not proved here. -/
 def paperLSides (oddChild odd plus elong : Bool) : List Side :=
   if oddChild then
     (if elong then [if plus then .hMinus else .hPlus] else []) ++ [if odd == plus then .vPlus else .vMinus]
@@ -750,7 +750,7 @@ def JointProps (f : Word → JSlice) (w : Word) : Prop :=
 def IsJointFamily (D : JointData) (f : Word → JSlice) : Prop :=
   ∀ w : Word, IsJointSlice D f w ∧ JointProps f w
 
-/-! ### The cells of the even L-correction (w2), kept for the comparison with `LCorrections` -/
+/-! ### The cells of the even L-correction, kept for the comparison with `LCorrections` -/
 
 /-- The L-corrected domain of the even child `T(q_0)` of `w = w_1 s 3^k` from the cell sets of `LCorrections`, with the alternate
 base `altBase`, translated by the initial offset `off w plus`. -/

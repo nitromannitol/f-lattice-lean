@@ -3,13 +3,13 @@ import FLatticePaper.Tiles.VerticalZeroOne
 
 /-! # The boundary-string formula of Step 1 for vertical strings
 
-Surgical edition 274ad18, Step 1 of `lemma:weak_standard_odometer_properties`, the formula for vertical zero-one boundary strings:
+Step 1 of `lemma:weak_standard_odometer_properties`, the formula for vertical zero-one boundary strings:
 if partial odometers respect a vertical (resp. reversed vertical) string, then there are one affine factor `a_0` and one constant
 `K` with `o_i(x) + h_0(x) - a_0^T x = v_i^±(x - c(T_i)) + K` on every tile `T_i` (here with `h_0` read at `x` itself; the parity
 hypothesis on the position of the first tile is the text's condition that the positions relative to `c_0` have even coordinate
 sum).
 
-The tile identities are those of `VerticalZeroOne` (w1): the canonical identity of each tile (`tile_identity`), the step of the
+The tile identities are those of `VerticalZeroOne`: the canonical identity of each tile (`tile_identity`), the step of the
 affine factor (`a_step_eq`), and the step of the constant at an overlap point (`b_overlap`) or across a `q q` step (`b_adj`). This
 file carries them along the string by induction (`vertical_invariant`) and states the formula for the forward and the reversed
 vertical strings (`vertical_formula`, `reversed_vertical_formula`). -/

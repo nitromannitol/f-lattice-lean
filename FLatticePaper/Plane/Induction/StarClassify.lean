@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.PriceDeck
 import FLatticePaper.Plane.Induction.BothFreeGrades
 
 /-!
-# The full-star classification `StarClassified` from the grade covering (STRONG_PRICE §3)
+# The full-star classification `StarClassified` from the grade covering
 
 `starClassified_of_grades`: for a child frame with odd numerator and denominator, `3 ≤ num` and `num + 4 ≤ den`, and a strip
 `HasStrips F`, every star is classified after one deck translate (`StarClassified`). The proof transports the grade covering

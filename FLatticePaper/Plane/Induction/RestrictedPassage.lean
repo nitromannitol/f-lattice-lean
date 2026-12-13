@@ -4,14 +4,14 @@ import FLatticePaper.Plane.Induction.RankFromForts
 /-! # hno step 1: the restricted passage stays in the fort, along inputs where K does not increase
 
 For a restricted fort `S` for `permitsQ1` (`IsRestrictedFort`), every site `z ∈ S` has an input `u ∈ S` such that `K u ≤ K z`, under
-the monotonicity of `K = P + J_η` on the passage edges (Q1 para 9 and 13):
+the monotonicity of `K = P + J_η` on the passage edges:
 * black sites (`laplacian = −1`): both inputs are permitted, and `K` does not increase to either input (numerically 17624/17624);
 * free white sites (`freeClosure`): the prescribed input `FreePresc` is the only permitted input, and `K` does not increase to it
   (numerically 956/956 on free V white sites);
 * nonfree white sites: both inputs are in `S`, and only the unit-forced input is monotone (numerically 13768/13768 on the forced
   edges; both inputs are not monotone in general).
 
-The three monotonicity facts are named inputs (Part I's lower-contact transfer for `P` and `J_η`, Q1 para 13). The statement below
+The three monotonicity facts are named inputs (the lower-contact transfer for `P` and `J_η`). The statement below
 packages the restricted clauses of `IsRestrictedFort` with them. -/
 
 namespace FLatticePaper.RestrictedPassage
@@ -68,7 +68,7 @@ theorem K_le_of_reach {S : Set Site} {K : Site → ℤ} {r e : Site}
   | refl => exact le_refl _
   | tail _ hbc ih => exact le_trans hbc.2.2 ih
 
-/-- **hmin from a passage (hno step 3, the Q1 minimum argument).** If `K r` is minimal over the fort `S` and the row entry `e` is
+/-- **hmin from a passage (hno step 3, the minimum argument).** If `K r` is minimal over the fort `S` and the row entry `e` is
 reached from `r` by a `K`-nonincreasing passage inside `S`, then `e` is `K`-minimal over `S`. This is the `hmin` input of
 `FreeRows.free_row_empty_inS`. -/
 theorem hmin_of_reach {S : Set Site} {K : Site → ℤ} {r : Site} (hrmin : ∀ w ∈ S, K r ≤ K w)

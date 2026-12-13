@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.SubWalkOddBlocks
 import FLatticePaper.Tiles.SubWalkOddCrit
 
-/-! Task Q25 (sub), the odd bottom walk: every edge of the walk is a boundary edge of the cell tile.
+/-! The odd bottom walk: every edge of the walk is a boundary edge of the cell tile.
 
 For a ceiling word `x` of slope `(2N, D + N)` with `1 ≤ N` and `N < D`, the walk `gH x` from `0` has all its edges in the boundary
 of a cell tile `T` whose membership is the four-test bound `pB` (`walk_bd`). Each block `j` is classified by the regime:

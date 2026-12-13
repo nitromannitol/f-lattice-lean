@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.StarClassify
 import FLatticePaper.Plane.Induction.PriceDeck
 
 /-!
-# The odd seed line by the transverse reduction (STRONG_PRICE / NO_ODD_SLIP §2)
+# The odd seed line by the transverse reduction
 
 For a standard field `F` with a packet, the difference `D = F − harmonicGrid` is invariant under the transverse vector
 `V = (n − d, n + d)` of the child deck: the packet gives `F(z + V) = F z + tGrade z + coherentConstantV`, and

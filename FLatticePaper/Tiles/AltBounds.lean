@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.AltItem5
 
 /-! # Bounds on the alternate tiles (the claim in the proof of item (4) of `lemma:alternate_tile_properties`)
 
-Surgical edition 3243bef, `lemma:alternate_tile_properties`, Step 2: for `c(T̂(t)) = 0`,
+`lemma:alternate_tile_properties`, Step 2 of the proof: for `c(T̂(t)) = 0`,
 `min_{T̂(t)} L_t ≥ -2 d_t` and `max_{T̂(t)} |z₁| ≤ m_t d_t`, with `L_t(z) = d_t z₂ - n_t z₁`, `m_t = 2` for an even and `m_t = 3`
 for an odd fraction `t`.
 

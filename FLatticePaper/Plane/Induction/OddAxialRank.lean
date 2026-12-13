@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.StrictNonfree
 import FLatticePaper.Plane.Induction.PassageRank
 import FLatticePaper.Plane.Induction.RowPairWord
 
-/-! # Rank 3 of the easy H entries: the odd axial N-E-S passage (Q1 short passage)
+/-! # Rank 3 of the easy H entries: the odd axial N-E-S passage (a short passage)
 
 For an odd free H entry `z = hpath m` (`1 ≤ m`, `m + 1 < d`) with axial successor `z + (1,0)` (`east_freeH_of_odd`), the label
 `ℓ = H_{m−d} = z − U` is odd. Its prescribed input is north, `p' = ℓ + (0,1)` (even), whose horizontal input is `q' = ℓ + (1,1)`

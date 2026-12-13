@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.SheetFort
 
 /-! # The `H₀` core for restricted forts of `permitsQ1` (minus sign), from recurrence
 
-Let `S` be a restricted fort of `permitsQ1 frame F (−1)` (the auxiliary game of Q1), and `M` a recurrent field with `F = M` on the closed
+Let `S` be a restricted fort of `permitsQ1 frame F (−1)` (the auxiliary game), and `M` a recurrent field with `F = M` on the closed
 polygon. The steps (the restricted analogue of `H0CoreRecurrent.h0_core_minus_recurrent`):
 
 1. An open site of `S` is nonfree (`StrictNonfree`), so both of its inputs are permitted; its restricted condition is then the

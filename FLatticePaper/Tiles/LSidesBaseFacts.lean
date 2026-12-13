@@ -6,7 +6,7 @@ Statements only, proved elsewhere (base cases).
 
 * `BaseAltBottomInput`: at a base word `u` the forward horizontal string of `w_h(q₀)` at the origin lies in the even alternate
   tile of `u` (the base analogue of `lemma:alternate_tile_properties` (3), which `AltItem3.alt_item3_even` gives at the other
-  words). Numerically true for `u = ()`, `3^j`, `2^j`, `j ≤ 6` (`tmp-w5/lsides/basefacts.py`).
+  words). Numerically true for `u = ()`, `3^j`, `2^j`, `j ≤ 6`.
 * `TripleBottomBaseInput`: at `3^j` (`j ≥ 1`) the bottom string of the odd base tile is covered by the bottom strings of two
   copies of the even base tile of `3^{j-1}`, at `0` and at `v_{q,1}`, and by the copy of `T_{0/1}` at the shifted bridge of the
   `-` odd L-correction; the odd base odometer agrees with the even base odometer of `3^{j-1}` up to a constant on the bottom
@@ -15,13 +15,13 @@ Statements only, proved elsewhere (base cases).
 * `BaseAltLeftInput`: at a base word `u` the reversed vertical string of `w_v(p₀)` at the origin lies in the odd alternate tile
   of `u` (the base analogue of `lemma:alternate_tile_properties` (3) for the left string, which `AltItem3.alt_item3_odd` gives at
   the other words; the alternate shift `altOffsetS u` is `0` at a base word). Numerically true for `u = ()`, `3^j`, `2^j`,
-  `j ≤ 7` (`tmp-w5/lsides/baseleft.py`).
+  `j ≤ 7`.
 * `DoubleLeftBaseInput`: at `2^j` (`j ≥ 1`) the left string of the even base tile is covered by the left strings of two copies
   of the odd base tile of `2^{j-1}`, at `v_{q,2}` and `v_{q,2} + v_{p,2}` (affine factors `a_{q,2}` and `a_{q,2} + a_{p,2}`), and by
   `T_{1/1}` at `0`; the even base odometer agrees with each copy up to a constant there; the left string of `2^{j-1}` moved by
   `(0, 1)` avoids the stair `A` of the exceptional points of the first head of the `+` even L-correction; and the even base
   odometer at `(1, 2)` and `(1, 1)` differs from the odd base odometer of `2^{j-1}` at `(0, 1)` and `(0, 0)` by the same amount
-  (the last stem of the L-correction sits at `(1, 1)`). Numerically true for `j ≤ 7` (`tmp-w5/lsides/doubleleft.py`). -/
+  (the last stem of the L-correction sits at `(1, 1)`). Numerically true for `j ≤ 7`. -/
 
 namespace FLatticePaper.Tiles.LSidesBaseFacts
 

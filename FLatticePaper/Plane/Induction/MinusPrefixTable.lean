@@ -8,7 +8,7 @@ import FLatticePaper.Plane.Induction.PriceDeck
 import FLatticePaper.Plane.Induction.VChain
 import FLatticePaper.Plane.Induction.RowAt
 
-/-! # The exit table of the minus-prefix block (Q41 section 4, block 1)
+/-! # The exit table of the minus-prefix block (block 1)
 
 For an even hard V entry `w = V_j` of the minus prefix (`1 ≤ j ≤ r`), every exit `u` of the rotated fan at `w` (a contacting input
 outside the fan) is refuted from the earlier entries of the minus row or by a `lowPair`:

@@ -6,7 +6,7 @@ import FLatticePaper.Tiles.StackedEntry
 import FLatticePaper.Tiles.CellExtremes
 import FLatticePaper.Tiles.StackedWalks
 
-/-! The bounds of the top side of the translate `T - v` against the bottom walk `B` of the odd tile (the lead's target, on every
+/-! The bounds of the top side of the translate `T - v` against the bottom walk `B` of the odd tile (on every
 common column `t` with `1 ≤ t` and `t + 1 ≤ sum (oddBottom w).1`).
 
 The top side of `T - v` is the bottom walk reflected through `C - v`: its points over a column `t` are `(t, E2 - y)` for the

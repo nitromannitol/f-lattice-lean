@@ -2,20 +2,20 @@ import FLatticePaper.Graph
 import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Group.Action.Defs
 
-/-! # The two adjacent-chart offer identities of Q34 (W3, W4), as algebra on the sheet formulas
+/-! # The two adjacent-chart offer identities, as algebra on the sheet formulas
 
 With `A z = Fp (z − lv)`, `C z = Fp (z − lv − e) + S (z − lv) + c` where `S x = n_q x_1 − d_q x_2`, `U_q = (d_q, n_q)`, `e = V_q + ε U_q`,
 `V_q = (n_q − d_q, n_q + d_q)`:
 
 * `S U_q = n_q d_q − d_q n_q = 0`, so `S` is invariant under `· − ε U_q`;
-* `C (z − ε U_q) − A z = Ψ z + ψ₊ (x − e)` with `ψ₊ x = Fp (x − ε U_q) − Fp x` (the positive adjacent offer, W3);
-* `C (z + ε U_q) − A z = B x` with `B x = Fp (x − V_q) − Fp x + S x + c` (the negative adjacent offer, W4), since `x + ε U_q − e = x − V_q`.
+* `C (z − ε U_q) − A z = Ψ z + ψ₊ (x − e)` with `ψ₊ x = Fp (x − ε U_q) − Fp x` (the positive adjacent offer);
+* `C (z + ε U_q) − A z = B x` with `B x = Fp (x − V_q) − Fp x + S x + c` (the negative adjacent offer), since `x + ε U_q − e = x − V_q`.
 
-These are the exact identities checked numerically (T4). The sheets are abstract here; `FLatticePaper.Induction` instantiates them. -/
+These are the exact identities checked numerically. The sheets are abstract here; `FLatticePaper.Induction` instantiates them. -/
 
 namespace FLatticePaper.AdjacentOffers
 
-/-- The offer identity of the positive adjacent chart (W3). -/
+/-- The offer identity of the positive adjacent chart. -/
 theorem offer_plus (Fp : Site → ℤ) (eN eD c ε : ℤ) (lv e z : Site) :
     (Fp (z - ε • ((eD, eN) : Site) - lv - e) +
         (eN * (z - ε • ((eD, eN) : Site) - lv).1 - eD * (z - ε • ((eD, eN) : Site) - lv).2) + c) - Fp (z - lv) =
@@ -30,7 +30,7 @@ theorem offer_plus (Fp : Site → ℤ) (eN eD c ε : ℤ) (lv e z : Site) :
   rw [h1, h2]
   ring
 
-/-- The offer identity of the negative adjacent chart (W4). -/
+/-- The offer identity of the negative adjacent chart. -/
 theorem offer_minus (Fp : Site → ℤ) (eN eD c ε : ℤ) (lv e Vq z : Site)
     (hVq : Vq = e - ε • ((eD, eN) : Site)) :
     (Fp (z + ε • ((eD, eN) : Site) - lv - e) +

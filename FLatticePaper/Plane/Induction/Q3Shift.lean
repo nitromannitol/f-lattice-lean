@@ -1,8 +1,8 @@
 import FLatticePaper.Plane.Induction.Q3Inputs
 
-/-! The short shift `σ = shortShift = (2εD, 2εN)` of fix Q3.md, paragraph 4.
+/-! The short shift `σ = shortShift = (2εD, 2εN)`.
 
-* `tGrade σ = −2`: the shift `η σ` moves the transverse grade `t` by `−2η`, as the paragraph says.
+* `tGrade σ = −2`: the shift `η σ` moves the transverse grade `t` by `−2η`.
 * `sGrade σ = 2ε C` with `C = parentC`, and `s_p σ = 2ε T_p`: the parent's `s`-period `T_p` is the shift.
 * `t_p σ = 0`: the shift keeps the parent's `t_p`.
 * The shifted grades: `t(z + ησ) = t z − 2η`, `t_p(z + ησ) = t_p z`, `s_p(z + ησ) = s_p z + 2 η ε T_p`. -/

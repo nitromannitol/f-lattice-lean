@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.RegisterStep
 import FLatticePaper.Tiles.StandardAll
 import FLatticePaper.Tiles.ArcOKAll
 
-/-! Task Q25, S2 for every word. `RegisterStep.S2_of_named` takes the standard boundary statement of the odd and even
+/-! S2 for every word. `RegisterStep.S2_of_named` takes the standard boundary statement of the odd and even
 tiles and the arc data `ArcOK` of the bottom and right words as named inputs; both are now proved for every word
 (`StandardAll.standardBoundaryWord_all`, `ArcOKAll.arcOK_odd_all`, `ArcOKAll.arcOK_even_all`). -/
 

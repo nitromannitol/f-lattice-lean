@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.FreeRows
 
 /-! # Row coverage up to the deck
 
-The V labels of the minus row (Q13) have indices `r, r−1, …, 1, 0, −1, …, r+1−L`, and those of the plus row (Q1 l.21–30) have indices
+The V labels of the minus row have indices `r, r−1, …, 1, 0, −1, …, r+1−L`, and those of the plus row have indices
 `−r−1, …, −1, 0, 1, …, L−r−2`. Each is a block of `L` consecutive integers, so each contains exactly one representative of every residue
 class mod `L` (`minusVIdx_residue`, `plusVIdx_residue`). With the period law of `FreeEnum.vAt`, every free V site of the period is a deck
 translate of a row entry: `minus_row_covers`. The H labels are the same with `d` in place of `L` and the H deck `U`, which has no Lean

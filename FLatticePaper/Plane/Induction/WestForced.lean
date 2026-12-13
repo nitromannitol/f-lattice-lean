@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.DeckForced
 import FLatticePaper.Plane.Induction.NonfreeBridge
 import FLatticePaper.Plane.Induction.StrictNonfree
 
-/-! # The forced existence at the west corner `z+SW` (Q32 part (a), hFsw)
+/-! # The forced existence at the west corner `z+SW` (hFsw)
 
 At an odd free H root `z` (`n + 2 ≤ t(z)`, `z ≠ hLast`), the corner `z+SW` is not strict-interior, but it is non-free: its deck translate
 `z + SW + V` (with `V = (n−d, n+d)`, which fixes `s` and shifts `t` by `−T`) is strict-interior (`s(z) > 3d+n−2`, from the H box and

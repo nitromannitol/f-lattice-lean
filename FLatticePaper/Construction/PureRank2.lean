@@ -4,7 +4,7 @@ import FLatticePaper.Construction.PureRank1
 namespace FLatticePaper.PureRank
 open Classical
 
-/-- **The finite window (the note's complete alias window).** Two native points differ by an alias: `|i| ≤ 2`, `|j| ≤ 1`.
+/-- **The finite window (the complete alias window).** Two native points differ by an alias: `|i| ≤ 2`, `|j| ≤ 1`.
 Proof by the deck coordinates: `i·T = (d+1)Δx + (d−1)Δy` and `j·T = dΔy − Δx` with `T = d² + 2d − 1`. -/
 theorem window_alias (d : ℤ) (hd : 3 ≤ d) (p q : Pt) (hp : NativeP d p) (hq : NativeP d q) (i j : ℤ)
     (h : q = shiftP d p i j) : -2 ≤ i ∧ i ≤ 2 ∧ -1 ≤ j ∧ j ≤ 1 := by

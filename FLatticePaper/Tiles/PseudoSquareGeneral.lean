@@ -10,7 +10,7 @@ import FLatticePaper.Tiles.CellExtremes
 `lemma:pseudo-square-boundary-word`), with admissible `G(w_h)` and `-i G(w_v)` (the conditions of
 `lemma:almost_square_tiling`), lattice vectors `(v_1, v_2) = (v_{n/d,1}, v_{n/d,2})`, and `g` respecting `(w_h, w_v)` on `T`,
 the translates of `g` by `i v_1 + j v_2` with affine factors `i a_{n/d,1} + j a_{n/d,2}` have offsets that are constant on the
-unit steps and sum to zero around every closed walk of the overlap graph (E12). The statement also takes:
+unit steps and sum to zero around every closed walk of the overlap graph. The statement also takes:
 
 * that `w_h` and `w_v` are almost palindromes: the hypothesis of the Moreover of `lemma:stacked_zero_one_string`, which the
   proof applies and the statement of the lemma does not include;
@@ -161,7 +161,7 @@ theorem edge_in (T : Finset GInt) (w : F2Word) (hB : IsBoundaryWordAt (cellTileO
 
 /-! ### Item (ii) -/
 
-/-- **Item (ii) of `lemma:common-extension-pseudo-square` for a general pseudo-square** (E12): the translates of `g` by
+/-- **Item (ii) of `lemma:common-extension-pseudo-square` for a general pseudo-square**: the translates of `g` by
 `i v_1 + j v_2`, with the affine factors `i a_{n/d,1} + j a_{n/d,2}` (`a_{n/d,1} = 0`, `a_{n/d,2} = (n, -d)`), have offsets
 that are constant on the unit steps of the overlap graph and sum to zero around each of its closed walks. -/
 theorem pseudoSquare_closed_walks (T : Finset GInt) (wh wv : BinaryWord) (n d : ℤ)

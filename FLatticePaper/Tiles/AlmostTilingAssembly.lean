@@ -3,11 +3,11 @@ import FLatticePaper.Tiles.AlmostTilingCover
 import FLatticePaper.Tiles.CoveringRows
 import FLatticePaper.Tiles.SuccessorProof
 
-/-! Assembly of `lemma:almost_square_tiling`. The almost tiling condition has two parts: uniqueness of the cell-translates
-(proved from the neighbour disjointness and the first-crossing input `NoFirstCrossing`), and the covering clause, which
-is proved from the successor condition `SuccCover` (proved from the edge-connectivity of the tile, which is part of
-`IsSimpleTile`, Sec. 4 line 724). The edge clause is proved from `NoFarAdjacency`. The two named global inputs of the
-paper are the explicit hypotheses of the theorem. -/
+/-! Assembly of `lemma:almost_square_tiling`. The almost tiling condition has two parts: uniqueness of the
+cell-translates (proved from the neighbour disjointness and the first-crossing input `NoFirstCrossing`), and the
+covering clause, which is proved from the successor condition `SuccCover` (proved from the edge-connectivity of the
+tile, which is part of `IsSimpleTile`, Sec. 4, line 727 of `paper/farey_recursion.tex`). The edge clause is proved from
+`NoFarAdjacency`. The two named global inputs of the paper are the explicit hypotheses of the theorem. -/
 
 namespace FLatticePaper.Tiles
 

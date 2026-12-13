@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosSlipForm
 
-/-! Task 118, the transverse and lattice steps of the twos slip `D(z) = F(z) − F(z + σ)` at `2^(k+1)`.
+/-! The transverse and lattice steps of the twos slip `D(z) = F(z) − F(z + σ)` at `2^(k+1)`.
 
 `D(z + V) = D(z) + 2` for the transverse period `V = (−2, 4k+8)` (`twosSlip_add_V`), and `D(z + U) = D(z)` for the
 kernel (`twosSlip_add_U`, in `TwosSlipForm`). Along the lattice `D(a + iU + jV) = D(a) + 2j` (`twosSlip_lattice`). -/

@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.AndOrRank
 import FLatticePaper.Plane.Induction.ChildFrame
 import FLatticePaper.Plane.AlternateSlip
 
-/-! # The Protected Web Lemma (Q39, §4), with the unit square containing a unique free corner
+/-! # The Protected Web Lemma, with the unit square containing a unique free corner
 
 The hypotheses are the packet strips of the field, the deck invariance of its Laplacian, and the two extended strips (the even zero
 strip on `[2 - L, 2L - 2]` and the odd `h_0` band on `[2 - 3d + n, 3d + n - 2]`). The web lemma: a unit square with a free corner `y`

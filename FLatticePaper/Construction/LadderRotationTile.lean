@@ -3,7 +3,7 @@ import FLatticePaper.Construction.LadderRotation
 
 /-! # The rotated doubled standard staircase equals the translated near-one doubled height on its tile
 
-Surgical manuscript, `lemma:doubled_staircase_laplacian` (E18, doubled identity): for even `d ≥ 4`, the rotated standard
+`lemma:doubled_staircase_laplacian` (doubled identity): for even `d ≥ 4`, the rotated standard
 doubled height `rotateLadderField d F` (with `F` the standard height on `paperLadderTile d`) agrees with
 `paperNearLadderValue d (x + e₂)` at every `x` such that `x + e₂` lies in `paperNearLadderTile d`. The quarter turn
 `x ↦ (2d − x₂, x₁ + 1)` sends that set into `paperLadderTile d`. -/
@@ -52,7 +52,7 @@ theorem rotateLadderField_eq_nearLadder_tile {d : ℤ} (hd : 4 ≤ d ∧ d % 2 =
   generalize chooseTwo x1 = c
   split_ifs <;> omega
 
-/-- **The global identity, doubled (surgical `lemma:doubled_staircase_laplacian`, E18).** For the near-one doubled odometer
+/-- **The global identity, doubled (`lemma:doubled_staircase_laplacian`).** For the near-one doubled odometer
 `field` (tile values, periods of `Fraction.rotate ⟨1,d⟩`, uniqueness), `field (x + e₂) = rotateLadderField d F x` for all `x`.
 Overlap pairs `(0,1) ↦ (d+1,d)` (kernel `(d+1,d−1)`) and `(1,1) ↦ (−1,2d+1)` (transverse `(−2,2d)`) force the constants. -/
 theorem nearLadder_plus_eq_rotate {d : ℤ} (hd : 4 ≤ d ∧ d % 2 = 0) (F : Field)
@@ -171,7 +171,7 @@ theorem laplacian_rotateLadderField {d : ℤ} (hd : d % 2 = 0) (F : Field) (x : 
   unfold rotateLadderField
   rw [h, rotateLadder_mapSite_pointwise]
 
-/-- **The Laplacian identity of surgical `lemma:doubled_staircase_laplacian` (E18), the doubled pair.** For the near-one
+/-- **The Laplacian identity of `lemma:doubled_staircase_laplacian`, the doubled pair.** For the near-one
 doubled odometer `field` and the standard doubled odometer `F` of `1/d`, the Laplacian of `z ↦ field (z + e₂)` at `x` is the
 Laplacian of `F` at `(2d − x₂, x₁ + 1)`, for every `x ∈ Z²`. -/
 theorem doubled_staircase_laplacian_rotation {d : ℤ} (hd : 4 ≤ d ∧ d % 2 = 0) (F : Field)

@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.FanTerminal
 import FLatticePaper.Plane.Induction.EasyHRank
 import FLatticePaper.Plane.Induction.W1Exit
 
-/-! # The minus-prefix block of the hard V fan (Q41 sections 3 and 4, block 1)
+/-! # The minus-prefix block of the hard V fan (block 1)
 
 The physical map of the minus prefix is the identity on the block, so the fan node `q` sits at the physical site `Zs q`. This module
 proves the three facts `HardVFanRefute.fan_refuted` needs for this block: the parity correspondence of the two inputs (`Zs_exact`),

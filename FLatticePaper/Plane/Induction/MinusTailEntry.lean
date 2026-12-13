@@ -14,7 +14,7 @@ import FLatticePaper.Plane.Induction.RowVEasy
 import FLatticePaper.Plane.Induction.HChain
 import FLatticePaper.Plane.Induction.EasyHRank
 
-/-! # The minus tail of the hard V block (Q41 section 4, block 2): the fan, the exit table and the entries
+/-! # The minus tail of the hard V block (block 2): the fan, the exit table and the entries
 
 The entry `V_j` (`r + 1 − L ≤ j ≤ −2`) of the minus tail has the rotated apex `vAt (j + L) = V_j + V`. Its fan is taken in the physical map
 `Y q = Zs q − V`. Its exits are earlier entries only: a V-exit `V_{k−L}` (with `j < k − L ≤ −1`) and an H-exit `H_{i−d}` (in the H block). -/

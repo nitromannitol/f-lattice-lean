@@ -5,7 +5,7 @@ import FLatticePaper.Construction.OrdinaryAgreement
 
 An ordinary alternate schedule has seven copies: the first copy is the placed standard donor in slot `0`; the rest are the
 restored alternate piece (`oldAlternate`, placed at `seventhAlternateJet`) and the five further placed standard donors of
-`afterSeventhAlternate`. The numerical check (scripts/alt_plane_check.py) finds that the ordinary even output agrees with
+`afterSeventhAlternate`. A numerical check finds that the ordinary even output agrees with
 the alternate midpoint `H` of its word at zero translation, and the ordinary odd output agrees with the quarter turn of `H`
 of the swapped word only for words of even phase. The statements below are the reduction, for any target field: if every
 copy agrees with the target up to one constant and the copies meet their contacts, then the output agrees with the target

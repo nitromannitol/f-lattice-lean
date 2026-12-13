@@ -110,7 +110,7 @@ theorem HeightTile.Agrees.alternateOddRawTarget_of_branch {word : Word} {tile : 
 /-! ## The standard odd copies in their own chart -/
 
 /-- The chart of the standard odd copy zero: `−kernel` of the even parent in phase one, zero in phase zero. Numerically the first
-copy of every ordinary odd alternate is `planeTarget w .odd` read at `x − oddStdChart w` (scripts/odd_copy_gap.py). -/
+copy of every ordinary odd alternate is `planeTarget w .odd` read at `x − oddStdChart w`. -/
 def oddStdChart (word : Word) : Site :=
   if phase word = 1 then -(kernelJet (parentsAt word).even).1 else 0
 

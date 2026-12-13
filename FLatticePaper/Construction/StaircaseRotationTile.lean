@@ -3,7 +3,7 @@ import FLatticePaper.Construction.StaircaseRotation
 
 /-! # The rotated standard staircase equals the translated near-one height on its tile
 
-Surgical manuscript, `lemma:staircase_laplacian` (E18): the odometer `g_{R(1/d)}` of the near-one tile is the
+`lemma:staircase_laplacian`: the odometer `g_{R(1/d)}` of the near-one tile is the
 translate `x ↦ g_{p_1}(x + e₂)`. For odd `d ≥ 3`, the rotated standard height `rotateStaircaseField d F` (with
 `F` the standard height on `paperStairTile d`) agrees with `paperNearStairValue d (x + e₂)` at every `x` such that
 `x + e₂` lies in `paperNearStairTile d`. The quarter turn `x ↦ (d − x₂, x₁)` sends that set into `paperStairTile d`. -/
@@ -55,7 +55,7 @@ theorem rotateStaircaseField_eq_nearOne_tile {d : ℤ} (hd : 3 ≤ d) (F : Field
   omega
 
 /-- **Laplacian of the rotated standard staircase.** For odd `d`, `Δ(rotateStaircaseField d F)(x) = ΔF(d − x₂, x₁)`, the
-identity of `lemma:staircase_laplacian` (surgical E18) once `g_{R(1/d)}` is the rotated standard height. -/
+identity of `lemma:staircase_laplacian` once `g_{R(1/d)}` is the rotated standard height. -/
 theorem laplacian_rotateStaircaseField {d : ℤ} (hd : d % 2 = 1) (F : Field) (x : Site) :
     laplacian (rotateStaircaseField d F) x = laplacian F (d - x.2, x.1) := by
   have hodd : ¬ EvenSite (d, 0) := by
@@ -67,9 +67,10 @@ theorem laplacian_rotateStaircaseField {d : ℤ} (hd : d % 2 = 1) (F : Field) (x
   unfold rotateStaircaseField
   rw [h, rotateStaircase_mapSite_pointwise]
 
-/-- **The near-one staircase odometer in the surgical form.** `near_staircase_base` with its recurrence stated for the
-translate `z ↦ field (z + e₂)` (the R-odometer of surgical `lemma:staircase_laplacian`). The two translates differ by the
-even vector `2e₂`, so superharmonicity and recurrence transfer (`superharmonic_translate_even`, `recurrent_translate_even`). -/
+/-- **The near-one staircase odometer in the form of `lemma:staircase_laplacian`.** `near_staircase_base` with its
+recurrence stated for the translate `z ↦ field (z + e₂)` (the R-odometer of `lemma:staircase_laplacian`). The two
+translates differ by the even vector `2e₂`, so superharmonicity and recurrence transfer (`superharmonic_translate_even`,
+`recurrent_translate_even`). -/
 theorem near_staircase_base_plus {d : ℤ} (hd : 3 ≤ d ∧ d % 2 = 1) :
     ∃ constantU constantV : ℤ, ∃ field : Field,
       (∀ x ∈ paperNearStairTile d, field x = paperNearStairValue d x) ∧
@@ -95,7 +96,7 @@ theorem near_staircase_base_plus {d : ℤ} (hd : 3 ≤ d ∧ d % 2 = 1) :
     exact recurrent_translate_even (field := fun z => field (z - (0, 1))) (w := (0, -2))
       (by unfold EvenSite; norm_num) hr
 
-/-- **The global identity (surgical `lemma:staircase_laplacian`, E18).** Let `field` be the near-one odometer (tile values,
+/-- **The global identity (`lemma:staircase_laplacian`).** Let `field` be the near-one odometer (tile values,
 periods, uniqueness among fields with the same constants). Then `field (x + e₂) = rotateStaircaseField d F x` for every `x`.
 Proof: `V y = rotateStaircaseField d F (y − e₂)` has the tile values and the periods of `rotate ⟨1,d⟩` with the constants
 `(A, den + B)` (from `rotateStaircaseField_periods`, `nearOneDeck_eq`, and the shift of `transverseGrade` by `−e₂`).
@@ -202,7 +203,7 @@ theorem nearOne_plus_eq_rotate {d : ℤ} (hd : 3 ≤ d ∧ d % 2 = 1) (F : Field
   show rotateStaircaseField d F (x + (0, 1) - (0, 1)) = rotateStaircaseField d F x
   rw [add_sub_cancel_right]
 
-/-- **The Laplacian identity of surgical `lemma:staircase_laplacian` (E18), the staircase pair.** For any near-one odometer
+/-- **The Laplacian identity of `lemma:staircase_laplacian`, the staircase pair.** For any near-one odometer
 `field` (its tile values, periods, uniqueness) and any standard odometer `F` of `1/d`, the Laplacian of the translate
 `z ↦ field (z + e₂)` at `x` is the Laplacian of `F` at `(d − x₂, x₁)`, for every `x ∈ Z²`. -/
 theorem staircase_laplacian_rotation {d : ℤ} (hd : 3 ≤ d ∧ d % 2 = 1) (F : Field)
@@ -360,7 +361,7 @@ theorem nearAlt_plus_eq_rotate {d : ℤ} (hd : 3 ≤ d ∧ d % 2 = 1) (F : Field
   show rotateStaircaseField d F (x + (0, 1) - (0, 1)) = rotateStaircaseField d F x
   rw [add_sub_cancel_right]
 
-/-- **The Laplacian identity of surgical `lemma:staircase_laplacian` (E18), alternate pair.** For the near-one alternate
+/-- **The Laplacian identity of `lemma:staircase_laplacian`, alternate pair.** For the near-one alternate
 odometer `field` and the standard alternate odometer `F` of `1/d`, `Δ (z ↦ field (z + e₂)) (x) = Δ F (d − x₂, x₁)`. -/
 theorem staircase_alt_laplacian_rotation {d : ℤ} (hd : 3 ≤ d ∧ d % 2 = 1) (F : Field)
     (hFtile : ∀ z ∈ paperStairAltTile d, F z = paperStairAltValue d z)

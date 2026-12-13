@@ -439,7 +439,7 @@ theorem admissible_physProfile_of (w : Word) (t : TileType) :
         (by have := evenParent_parity w; omega)
   · exact admissible_H hn hc
 
-/-- The card's form: every physical profile is admissible. -/
+/-- The physical form: every physical profile is admissible. -/
 theorem admissible_physProfile (_hw : Physical w) (t : TileType) :
     Admissible 1 2 (physProfile w t) :=
   admissible_physProfile_of w t

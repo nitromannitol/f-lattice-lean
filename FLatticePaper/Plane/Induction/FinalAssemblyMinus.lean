@@ -23,7 +23,7 @@ import FLatticePaper.Plane.Induction.ComparisonEmpty
 /-! # `RestrictedNoFort` for `permitsQ1` at sign `-1` on the easy words
 
 Given a nonempty restricted fort in `{K ≥ level}`, the translate of `FortPairMin.exists_fort_translate_c0` has a minimum
-point `r'` (price `cutPrice`, rounded slip `0`). The Q36 passage gives a point `f` of the translate in the closed polygon with
+point `r'` (price `cutPrice`, rounded slip `0`). The passage gives a point `f` of the translate in the closed polygon with
 `kMinusW f = kMinusW r'` and `¬Nonfree f`: a free site `g = f + v` of the class of `f` with `v` in the deck span. The free site `g`
 is a label of the minus row up to a period translate (`FinalCoverMinus`), so `f` is a row label `ℓ` up to the span; both have the
 pair `(cutPrice, 0)`, so `lift_pair_unique` gives `f = ℓ`, which is outside the translate by the row results (`WordMinusRow`).
@@ -184,7 +184,7 @@ theorem fort_point_is_label {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.thre
     · rw [hfeq, hm, hn]
       simp
 
-/-- **`RestrictedNoFort` for `permitsQ1` at sign `-1`, at an easy word.** The named inputs are the Q36 passage inputs `hW`
+/-- **`RestrictedNoFort` for `permitsQ1` at sign `-1`, at an easy word.** The named inputs are the passage inputs `hW`
 (satisfiability) and `hW1` (the W1 forcing), and `hcond`, the constant-pair claim of the passage: the minimum point of a
 restricted fort's translate lies in the closed polygon, and the closed-polygon sites of minimal `kMinusW` have the pair
 `(cutPrice, 0)`. -/

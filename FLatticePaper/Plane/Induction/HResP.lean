@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.ChartWitness
 import FLatticePaper.Plane.Induction.SheetCharts
 import FLatticePaper.Plane.Induction.TieReduce
 
-/-! Task 72 (hResP, the case reduction of the positive rising pair with a tied centre).
+/-! `hResP`: the case reduction of the positive rising pair with a tied centre.
 
 Setting: a rising `σ` pair `(c, i)` with `Ψ c = 0` and an input `j` of `c` with `Ψ j ≤ −1`; the centre and the endpoints are in the
 polygon, with `c − εU_q, i − εU_q ∈ E`. Cases:

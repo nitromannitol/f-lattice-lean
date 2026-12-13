@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.S3NoFort
 
 open FLatticePaper
 
-/-! The restricted no-fort premise of S3 from the local inputs of the archive's exit argument. -/
+/-! The restricted no-fort premise of S3 from the local inputs of the exit argument. -/
 
 #print axioms FLatticePaper.exists_permitted_input_mem
 #print axioms FLatticePaper.mem_of_permits_of_zero

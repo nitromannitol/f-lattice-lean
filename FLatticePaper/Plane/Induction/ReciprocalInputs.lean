@@ -7,7 +7,7 @@ import FLatticePaper.Construction.PeriodExtension
 import FLatticePaper.Farey.EarlierChain
 
 /-! The reciprocal standard field `1/(2k+3)` satisfies the three height inputs of the coherence step on its own
-polygon (supplement Part I, base case). -/
+polygon (the base case). -/
 
 namespace FLatticePaper.Induction
 

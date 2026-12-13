@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.H0Core
 import FLatticePaper.Plane.Induction.SheetFort
 
-/-! # The `H_0` core by the recurrence of the sheet minimum (Q23 paragraph 25)
+/-! # The `H_0` core by the recurrence of the sheet minimum
 
 For a fort `S` of a recurrent field `M`, the part `S ∩ openRect` is again a fort of `M` (an input of an interior site that lies in `S`
 is interior, since the boundary candidates `H_0`, `V_0` are not called from the open rectangle: `minus_not_called`), and it is finite.

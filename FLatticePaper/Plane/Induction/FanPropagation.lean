@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.ContactCone
 import FLatticePaper.Plane.Induction.W1Finite
 
-/-! # The fan propagation of contacts and its first boundary exit (ALL_SLOPE_STEP, the low- and high-slope fans; FIXED_FREE §9)
+/-! # The fan propagation of contacts and its first boundary exit (the low- and high-slope fans)
 
 Let `S` be a true fort of `F` (`IsIncomingFort F S`), and `m` a comparison field: binary, even sites with laplacian `0` (horizontal inputs,
 the parabola's zero deficit), and `m ≤ F` everywhere (the window bound). A contact is a point of `S` with `F = m`.
@@ -12,7 +12,7 @@ the parabola's zero deficit), and `m ≤ F` everywhere (the window bound). A con
 Iterating these steps from a contact `v₀` gives a fan path `p n` of contacts in `S`. Its `x`-coordinate advances by one every two steps
 (an even step is east, an odd step is vertical), so the path cannot stay in the finite strict interior forever. Hence it has a first exit
 `p k ∉ StrictInterior`, a contact of `S` on the boundary, reached through strict-interior contacts (`fan_first_exit`). The boundary terminal
-is then excluded by its paid removal (the hypothesis of `fan_paid_contradiction`), which is FIXED_FREE §9's terminal step. -/
+is then excluded by its paid removal (the hypothesis of `fan_paid_contradiction`), the terminal step. -/
 
 namespace FLatticePaper.FanPropagation
 
@@ -222,7 +222,7 @@ theorem fan_x_two_steps {F m : Field} {S : Set Site} {next : FanT F m S → FanT
     have hx2 := step_x_even (hr (n + 1)) hev
     rw [e2, hx2, hx1]
 
-/-- **The first exit of a fan** (ALL_SLOPE_STEP, the fan stops at its first boundary terminal), for any step function obeying the rules at
+/-- **The first exit of a fan** (the fan stops at its first boundary terminal), for any step function obeying the rules at
 the interior points `P`, when the interior is finite: a contact of `S` outside `P`, reached through interior contacts. -/
 theorem fan_first_exit_of {F m : Field} {S : Set Site} {P : Site → Prop} (next : FanT F m S → FanT F m S)
     (hr : ∀ v : FanT F m S, P v.1 → FanRules next v) (hfinP : {c | P c}.Finite) (start : FanT F m S) :

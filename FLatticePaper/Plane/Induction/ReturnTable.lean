@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.W1Witness
 import FLatticePaper.Plane.Induction.StrictNonfree
 import FLatticePaper.Plane.Induction.FanCompat
 
-/-! # The return table, reduced to the policy's quota and forced edges (AUDIT_FREE_THREE_STEP_RETURNS §2)
+/-! # The return table, reduced to the policy's quota and forced edges
 
 The table's three-edge returns (`TableShape`) are stated for the policy's retained relation `P.retained`. Its two sources of retained
 edges are: a black centre retains both inputs (the quota `RetainQuota`), and every forced edge is retained (`forcedRetained`). So a

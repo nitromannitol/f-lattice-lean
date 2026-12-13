@@ -2,9 +2,9 @@ import FLatticePaper.Plane.Induction.SquareClauses
 import FLatticePaper.Plane.Induction.PolygonGeometry
 import FLatticePaper.Plane.Induction.ParentCoordinates
 
-/-! The W1 constructor (archive `W1_CONSTRUCTOR.md`, §1 and the statement of W1Forced).
+/-! The W1 constructor: the frame data and the statement of W1Forced.
 
-For a child with `n < d`, `L = d + n`, `T = d² + 2dn − n²` (the period denominator), the archive's §1 gives:
+For a child with `n < d`, `L = d + n`, `T = d² + 2dn − n²` (the period denominator), the data are:
 * the H spectrum `[a, b]`: `[2, L−2]` at even sites and `[n, d]` at odd sites;
 * the V spectrum `[c, h]`: `[0, 2n]` at even sites and `[2−d+n, L−2]` at odd sites;
 * the strict interior `E°`: `b − T < t < a` and `h < s < T + c`, with `t = n x − d y` and `s = L x + (d − n) y`.
@@ -36,7 +36,7 @@ def w1c (n d : ℤ) (z : Site) : ℤ := if EvenSite z then 0 else 2 - d + n
 /-- The high V spectrum `h`: `2n` at even sites, `L − 2` at odd sites. -/
 def w1h (n d : ℤ) (z : Site) : ℤ := if EvenSite z then 2 * n else d + n - 2
 
-/-- **The strict interior `E°` of §1**: the open parity-resolved rectangle `b − T < t < a`, `h < s < T + c`. -/
+/-- **The strict interior `E°`**: the open parity-resolved rectangle `b − T < t < a`, `h < s < T + c`. -/
 def StrictInterior (n d : ℤ) (z : Site) : Prop :=
   w1b n d z - w1T n d < w1t n d z ∧ w1t n d z < w1a n z ∧
     w1h n d z < w1s n d z ∧ w1s n d z < w1T n d + w1c n d z
@@ -92,7 +92,7 @@ theorem closedPolygon_eq_closedRect (frame : ChildFrame) :
   simp only [ChildFrame.closedPolygon, closedRect, ChildFrame.tGrade, ChildFrame.sGrade, w1t, w1s, w1T, Set.mem_setOf_eq,
     hT]
 
-/-! Bridge to the child frame. The parent coordinate transform of §1 is w3's `ChildFrame` identities in
+/-! Bridge to the child frame. The parent coordinate transform is given by the `ChildFrame` identities in
 `Plane/Induction/ParentCoordinates.lean` (`periodDenominator_parentTGrade`, `periodDenominator_parentSGrade`, `parentC_mul_num`,
 `parentC_mul_den`, `parentC_mul_L`); here they are restated in the integer grades `w1t`, `w1s`, `w1T` of this file. -/
 
@@ -106,7 +106,7 @@ theorem frame_periodDenominator_eq (frame : ChildFrame) :
     frame.child.periodDenominator = w1T frame.child.num frame.child.den :=
   (frame.child_facts).2.2.2.2
 
-/-- **The parent H grade in the child grades (archive §1):** `T · t_p = C t + ε s`, with `t_p = N x − D y`. -/
+/-- **The parent H grade in the child grades:** `T · t_p = C t + ε s`, with `t_p = N x − D y`. -/
 theorem parent_transform_t (frame : ChildFrame) (z : Site) :
     w1T frame.child.num frame.child.den * frame.parentTGrade z =
       frame.parentC * w1t frame.child.num frame.child.den z + frame.eps * w1s frame.child.num frame.child.den z := by
@@ -114,7 +114,7 @@ theorem parent_transform_t (frame : ChildFrame) (z : Site) :
   rw [frame_periodDenominator_eq, frame_tGrade_eq, frame_sGrade_eq] at h
   exact h
 
-/-- **The parent V grade in the child grades (archive §1):** `T · s_p = C s + 2 ε t`, with `s_p = (D + N) x + (D − N) y`. -/
+/-- **The parent V grade in the child grades:** `T · s_p = C s + 2 ε t`, with `s_p = (D + N) x + (D − N) y`. -/
 theorem parent_transform_s (frame : ChildFrame) (z : Site) :
     w1T frame.child.num frame.child.den * frame.parentSGrade z =
       frame.parentC * w1s frame.child.num frame.child.den z + 2 * frame.eps * w1t frame.child.num frame.child.den z := by

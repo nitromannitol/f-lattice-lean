@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.Q3VStar
 import FLatticePaper.Plane.Induction.VArcOffers
 import FLatticePaper.Plane.Induction.Packet
 
-/-! Task Q21 (steps 2 and 3): the conjugate H arc in the native V box, the star of the translated root, and the
+/-! The conjugate H-cut step of the V block: the conjugate H arc in the native V box, the star of the translated root, and the
 offers. For a conjugate free H point `w = zTurn x + C.child.modifiedDeck.combine a b` (`C` the conjugate frame) the
 reversed root is `v = x + b U_p + (1 − a) V_p` (`vStar_eq`). The child box of `C` (`conj_freeH_box`) puts `v` in the
 t-grade window `N + D − B ≤ t_p(v) ≤ 0`; a unit neighbour moves `t_p` by at most `D`, so the star lies in

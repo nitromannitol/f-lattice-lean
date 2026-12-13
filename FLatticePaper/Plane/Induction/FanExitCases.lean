@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.VChain
 import FLatticePaper.Plane.Induction.RowPair
 import FLatticePaper.Plane.Induction.FreeVWindow
 
-/-! # The exit classification of the rotated fan (Q41 section 3, steps 1 to 4)
+/-! # The exit classification of the rotated fan
 
 Let `x` be a rotated exit point with `x + U` in the closed polygon, outside the open rectangle, and with `x_2 ≥ 0` and
 `x_1 + x_2 ≥ 1` (these come from the cone bounds of the fan). Then `x` is a V-exit (a free V site with `x_2 ≤ L − 1`) or an H-exit

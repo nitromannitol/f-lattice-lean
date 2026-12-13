@@ -3,9 +3,9 @@ import FLatticePaper.Plane.Induction.Coherence
 import FLatticePaper.Plane.Induction.Packet
 import FLatticePaper.Plane.Induction.WordInduction
 
-/-! Task 25, the eps = -1 branch of (I2) by the reflection.
+/-! The eps = -1 branch of (I2) by the reflection.
 
-The archive treats the branch eps = -1 (C = h0 on the harmonic band, A >= h0) "by reflection". The reflection is the
+The branch eps = -1 (C = h0 on the harmonic band, A >= h0) is treated by reflection. The reflection is the
 centre `c` of the closed polygon (`ChildFrame.centre`, Bands.lean). It exchanges the two sheets, with the t-correction
 and the symmetry constant (`ChildFrame.symmetryConstant`):
 
@@ -16,7 +16,7 @@ This exchange is the stated reflection (the input `SheetExchange`); it is verifi
 From the exchange the difference is antisymmetric, `Psi(c - z) = -Psi(z)`, which is proved below. The transfer of the
 eps = -1 claim `Psi <= 0` on the harmonic band to the reflected band `Psi >= 0` is then exact. What remains open is the
 exchange itself (not in Lean: only the minimum reflection `hrefl` of `packet_of_sheets` is) and the positivity on the
-reflected band, which is not a written statement of the archive. -/
+reflected band, which is a separate claim. -/
 
 namespace FLatticePaper.Induction
 open Farey FLatticePaper
@@ -43,8 +43,8 @@ on the harmonic band.
 
 Uncovered region: `hpos` is not established. The reflected band `c - H` is inside `E` (E is invariant), but it meets
 `{t < 1 - d}`, which is outside the I1 zone `E cap {t >= 1 - d}`, the only region where `Psi >= 0` is a premise
-(numerically 6088 of the 6262 reflected points, over the 58 eps = -1 words). On that part `Psi >= 0` is not written in
-the archive. -/
+(numerically 6088 of the 6262 reflected points, over the 58 eps = -1 words). On that part `Psi >= 0` is a separate
+claim. -/
 theorem i2_neg_of_reflection (frame : ChildFrame) (Fp : Field) (hX : frame.SheetExchange Fp)
     (hpos : ∀ z ∈ frame.closedPolygon,
       frame.sGrade z ≤ 2 * (frame.child.den + frame.child.num) - 1 →

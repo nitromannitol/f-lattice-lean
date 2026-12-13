@@ -1,6 +1,6 @@
 import Mathlib.Tactic.Ring
 
-/-! Task 72 / Q29, the exact integer identities of the H-arc transport. The receiver is `n/d`, its odd parent `N/D`, and
+/-! The exact integer identities of the H-arc transport. The receiver is `n/d`, its odd parent `N/D`, and
 `r = D + N`, `L = d + n`, `η = N d − D n`. The identities are pure ring identities; they are the algebra behind the transport
 `k = j − d_q` (phase 0) and `k = d − 1 − j` (phase 1), and the shift `t_p(x) = t_p(w) − (1 − W) η`. -/
 

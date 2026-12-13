@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.FaceRows
 import FLatticePaper.Plane.Induction.NonfreeHelpers
 import FLatticePaper.Plane.Induction.ForcedArrows
 
-/-! # The three face rows with a forced corner (Q33 (1), the rows with a helper corner)
+/-! # The three face rows with a forced corner (the rows with a helper corner)
 
 The rows `(0,0)` left, `(0,−1)` bottom and `(1,−1)` right contain one corner that is black or white and nonfree (a helper of
 `NonfreeHelpers`). Its arrow is the forced input (`ForcedArrows.forced_to_free_input`: a nonfree white whose input is not nonfree is

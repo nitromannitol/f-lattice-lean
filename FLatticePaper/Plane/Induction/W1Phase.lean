@@ -2,13 +2,13 @@ import FLatticePaper.Plane.Induction.W1Forcing
 import FLatticePaper.Plane.Induction.W1Witness
 import FLatticePaper.Plane.Induction.MatchedPolicy
 
-/-! The phase ranks of §5–§6 transported from the conjugate's rank, the square-level phase
+/-! The phase ranks transported from the conjugate's rank, the square-level phase
 conditions, and the private squares transported by the sheet map.
 
-The earlier canonical policy carries an integer rank that strictly decreases along its retained edges (the archive's F2F3 rank). The A
+The earlier canonical policy carries an integer rank that strictly decreases along its retained edges (the F2F3 rank). The A
 sheet carries `c ↦ rank (zTurn (c − lv))`, the C sheet the rank of the reflected point `centre − c`.
 
-Orientation (archive ALL_WHITE_THREE_STEP_RETURNS §A, AUDIT §1, ZERO_PITCH_RANK §2): the rejected input `u` of a forced white `c` is a
+Orientation: the rejected input `u` of a forced white `c` is a
 square corner with the three-edge directed return `u → v → w → c`: every corner keeps the next one, the last keeps the root. So every
 corner `c'` of the square reaches `c` along retained edges, and the ranks satisfy `R c < R c'`: the corners lie ABOVE the root. The
 forcing therefore runs in DECREASING rank: a corner is forced before its root. The forcing measure is `lexV` on the negated ranks.
@@ -23,7 +23,7 @@ open Farey FLatticePaper FLatticePaper.SquareClauses FLatticePaper.AndOrRank FLa
 open FLatticePaper.W1Forcing
 open FLatticePaper.W1Witness
 
-/-- The earlier canonical policy with its rank and its private squares: the archive's F2F3 rank, an integer function strictly decreasing
+/-- The earlier canonical policy with its rank and its private squares: the F2F3 rank, an integer function strictly decreasing
 along the retained edges. -/
 structure OldPolicyRanked (frame : ChildFrame) (G : Field) (seed : Site → Site → Prop) (η : ℤ)
     extends OldPolicyWitness frame G seed η where
@@ -32,7 +32,7 @@ structure OldPolicyRanked (frame : ChildFrame) (G : Field) (seed : Site → Site
   /-- The rank strictly decreases along every retained edge. -/
   rank_decr : ∀ c i, retained c i → rank i < rank c
   /-- The rank has the increments `(−1, η)` on the child's generators for the policy's own sign `η` (the matching sign of the
-  archive's cycle characters `−A i + C η j`; the opposite sign fails on the pure words, where the policy has a quotient cycle of
+  cycle characters `−A i + C η j`; the opposite sign fails on the pure words, where the policy has a quotient cycle of
   winding `U + V` or `U − V`). The increments `(−1, 2η)` of the same policy follow (`rankIncr_two_of_ranked`, `W1Inherited`). -/
   rankIncr : RankWithIncrements retained frame.child.modifiedDeck.kernel frame.child.modifiedDeck.transverse (-1) η
 
@@ -336,13 +336,13 @@ theorem sheet_private_of_forced {η : ℤ} {frame : ChildFrame} {G : Field} {see
   obtain ⟨hcmem, hch⟩ := sheet_private_square P lv a b hp hc hchain
   exact ⟨a, b, hp, hcmem, hch⟩
 
-/-! The core squares of §3 of the archive, in the parent's coordinates, with the three-edge returns of AUDIT §3 and ALL_WHITE §D. The
+/-! The core squares of the collars, in the parent's coordinates, with their three-edge returns. The
 roots: `H0 = (1,0)` (grades `(N, Lp)`), `V0 = (0,0)` (`tp = 0`), `Vlast = (1,−1)` (the period `I`, `sp = 2N`). Each collar lemma takes the
-parent's core claim as a hypothesis (the parent's three-edge chain from each corner to the root along the parent policy); it is the
-archive's claim, not a field. `Hlast` is not identified in Lean. Note: the archive gives H0's square with a sign dependence (ALL_WHITE §D
-η+: `squareCorners 0 0`; AUDIT §3 both signs: `squareCorners 1 0`), and V0's η+ square as `squareCorners 0 (−1)`, not `squareCorners (−1) (−1)`. -/
+parent's core claim as a hypothesis (the parent's three-edge chain from each corner to the root along the parent policy); it is a
+hypothesis, not a field. `Hlast` is not identified in Lean. Note: H0 has the square `squareCorners 1 0` for both signs and, for η+, also
+`squareCorners 0 0`; V0's η+ square is `squareCorners 0 (−1)`, not `squareCorners (−1) (−1)`. -/
 
-/-- The bottom H0 core square (archive AUDIT §3, both signs): the parent square `squareCorners 1 0` of the rejected input `(1,1)`. -/
+/-- The bottom H0 core square (both signs): the parent square `squareCorners 1 0` of the rejected input `(1,1)`. -/
 theorem collar_H0_upperRight {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop} (P : OldPolicyRanked frame G seed η)
     (lv : Site) {c : Site} (hc : zTurn (c - lv) = (1, 0))
     (hchain : ∀ q ∈ squareCorners 1 0, q ≠ (1, 0) →
@@ -352,7 +352,7 @@ theorem collar_H0_upperRight {η : ℤ} {frame : ChildFrame} {G : Field} {seed :
         Relation.TransGen (sheetPolicyA P.toOldPolicyWitness.toOldPolicyData lv) c' c :=
   sheet_private_square P lv 1 0 (by simp [squareCorners]) hc hchain
 
-/-- The H0 η+ core square of ALL_WHITE §D: the parent square `squareCorners 0 0`, whose rejected input `(1,1)` returns through `(0,1)`,
+/-- The H0 η+ core square: the parent square `squareCorners 0 0`, whose rejected input `(1,1)` returns through `(0,1)`,
 `(0,0)`. -/
 theorem collar_H0_upperLeft {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop} (P : OldPolicyRanked frame G seed η)
     (lv : Site) {c : Site} (hc : zTurn (c - lv) = (1, 0))
@@ -363,7 +363,7 @@ theorem collar_H0_upperLeft {η : ℤ} {frame : ChildFrame} {G : Field} {seed : 
         Relation.TransGen (sheetPolicyA P.toOldPolicyWitness.toOldPolicyData lv) c' c :=
   sheet_private_square P lv 0 0 (by simp [squareCorners]) hc hchain
 
-/-- The bottom V0 η− core square (AUDIT §3): the parent square `squareCorners (−1) 0`, rejected input `(−1,0)`. -/
+/-- The bottom V0 η− core square: the parent square `squareCorners (−1) 0`, rejected input `(−1,0)`. -/
 theorem collar_V0_upperLeft {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop} (P : OldPolicyRanked frame G seed η)
     (lv : Site) {c : Site} (hc : zTurn (c - lv) = (0, 0))
     (hchain : ∀ q ∈ squareCorners (-1) 0, q ≠ (0, 0) →
@@ -373,7 +373,7 @@ theorem collar_V0_upperLeft {η : ℤ} {frame : ChildFrame} {G : Field} {seed : 
         Relation.TransGen (sheetPolicyA P.toOldPolicyWitness.toOldPolicyData lv) c' c :=
   sheet_private_square P lv (-1) 0 (by simp [squareCorners]) hc hchain
 
-/-- The bottom V0 η+ core square (AUDIT §3, ALL_WHITE §D): the parent square `squareCorners 0 (−1)`, rejected input `(1,0)`. -/
+/-- The bottom V0 η+ core square: the parent square `squareCorners 0 (−1)`, rejected input `(1,0)`. -/
 theorem collar_V0_etaPlus {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop} (P : OldPolicyRanked frame G seed η)
     (lv : Site) {c : Site} (hc : zTurn (c - lv) = (0, 0))
     (hchain : ∀ q ∈ squareCorners 0 (-1), q ≠ (0, 0) →
@@ -383,7 +383,7 @@ theorem collar_V0_etaPlus {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Si
         Relation.TransGen (sheetPolicyA P.toOldPolicyWitness.toOldPolicyData lv) c' c :=
   sheet_private_square P lv 0 (-1) (by simp [squareCorners]) hc hchain
 
-/-- The W1 left Vlast core square (AUDIT §3, both signs): the parent square `squareCorners 1 (−1)`, rejected input `(2,−1)` relative to the
+/-- The W1 left Vlast core square (both signs): the parent square `squareCorners 1 (−1)`, rejected input `(2,−1)` relative to the
 root `(1,−1)` of the child square. -/
 theorem collar_Vlast_upperRight {η : ℤ} {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop} (P : OldPolicyRanked frame G seed η)
     (lv : Site) {c : Site} (hc : zTurn (c - lv) = (1, -1))

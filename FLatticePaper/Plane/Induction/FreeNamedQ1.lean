@@ -10,18 +10,18 @@ import FLatticePaper.Plane.Induction.ForcedPermitAll
 import FLatticePaper.Plane.Induction.CornerN1
 import FLatticePaper.Plane.Induction.RiseInput
 
-/-! # The free-policy named inputs of the games step, from the Q1 rank (`hN` of `gamesWithRank_of_Q1`)
+/-! # The free-policy named inputs of the games step, from the rank of `permitsQ1` (`hN` of `gamesWithRank_of_Q1`)
 
 For a sign `η` and a rank `R` that is constrained for `permitsQ1` and strict along `freePolicy`, the four fields of
 `FreeNamedInputs` come from:
 
 * `permitted`: `permitted_Q1` (black: `OddBlackNoRise`, free H and V: the proved permits, as in `FreePermittedS.permitted_S`). The
   nonfree white case is the forced permit `hforced`: the slip permit of the forced edge, for both signs. `permitted_S` derived it from the
-  aux rank; here it is the named input `hforced` (the Q34 theorem, not yet assembled).
-* `nonincreasingP`: `ForcedPriceSI.word_price_nonincreasing_SI` with `hsat` from the Q1 rank (`AuxRankQ1.hasSat_of_constrained`) and
+  aux rank; here it is the named input `hforced` (the forced-permit theorem, not yet assembled).
+* `nonincreasingP`: `ForcedPriceSI.word_price_nonincreasing_SI` with `hsat` from the rank (`AuxRankQ1.hasSat_of_constrained`) and
   `hfreeP` from `HfreePhase1.hfreeP_of_phases`, whose corner input is `hcorner`.
 * `nonincreasingJ`: `WordPolicy.word_J_nonincreasing` from the slip inequality of the permit.
-* `strictRank`: the hypothesis `hstrict` of the Q1 rank.
+* `strictRank`: the hypothesis `hstrict` of the rank.
 * `westAtException`: the named input `hwest`.
 
 `gamesStep_of_noFort` is `gamesWithRank_of_Q1` with `hN := freeNamedInputs_of_Q1`; the explicit inputs are `hno` and the three
@@ -34,8 +34,8 @@ open Farey FLatticePaper FLatticePaper.Induction FLatticePaper.FreePolicy FLatti
   FLatticePaper.AuxRank FLatticePaper.SquareClauses FLatticePaper.FreePermittedS FLatticePaper.AuxRankQ1
   FLatticePaper.GamesAssembly
 
-/-- **The `permitted` field from the Q1 rank.** As `FreePermittedS.permitted_S`, with the nonfree white case given by the forced
-permit `hforced`. -/
+/-- **The `permitted` field from the rank of `permitsQ1`.** As `FreePermittedS.permitted_S`, with the nonfree white case given
+by the forced permit `hforced`. -/
 theorem permitted_Q1 {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three) (hW : StrongCore word)
     (hSE : StrongEstimates (conjWord word))
     (G : CanonicalSignedGames (frameAt (conjWord word)) (standardField (conjWord word)))
@@ -82,8 +82,8 @@ theorem permitted_Q1 {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three) (hW :
     have key := hforced c (forcedSel (standardField word) c) hn hl (forcedSel_spec (hex c hn hl))
     exact (FreePermitted.slipPermits_iff_slip η c (forcedSel (standardField word) c)).mp key
 
-/-- **The free-policy named inputs of sign `η` from the Q1 rank.** The only inputs beyond the games data are `hforced`, `hcorner` and
-`hwest` (see the module header). -/
+/-- **The free-policy named inputs of sign `η` from the rank of `permitsQ1`.** The only inputs beyond the games data are
+`hforced`, `hcorner` and `hwest` (see the module header). -/
 theorem freeNamedInputs_of_Q1 {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three) (hWord : StrongCore word)
     (hSE : StrongEstimates (conjWord word)) (hG : GamesWithRank (conjWord word))
     (hpar : FLatticePaper.W1Seeds.SeedFields (conjWord word))
@@ -131,8 +131,8 @@ theorem freeNamedInputs_of_Q1 {word : Word} (h : ∃ x ∈ word, x ≠ Digit.thr
       strictRank := hstrict
       westAtException := hwest }
 
-/-- **The games step with the Q1 rank.** `gamesWithRank_of_Q1` with `hN := freeNamedInputs_of_Q1`: the explicit inputs are `hno` and
-the named forced, corner and west inputs, for both signs. -/
+/-- **The games step with the rank of `permitsQ1`.** `gamesWithRank_of_Q1` with `hN := freeNamedInputs_of_Q1`: the explicit
+inputs are `hno` and the named forced, corner and west inputs, for both signs. -/
 theorem gamesStep_of_noFort {word : Word} (h2 : ∃ x ∈ word, x ≠ Digit.two) (h : ∃ x ∈ word, x ≠ Digit.three)
     (hcore : StrongCore word) (hseed : FLatticePaper.W1Seeds.SeedFields word)
     (hSE : StrongEstimates (conjWord word)) (hG : GamesWithRank (conjWord word))

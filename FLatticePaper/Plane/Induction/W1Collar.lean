@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ParentCoordinates
 
-/-! W1_CONSTRUCTOR §3 and §4, the arithmetic of the aligned collars.
+/-! The arithmetic of the aligned collars.
 
 A child `n/d` (`0 < n < d`) with odd parent `N/D` (`0 < N`, `0 < D`), `ε = N d − D n = ±1`, `L = d + n`, `Lp = D + N`,
 `T = d² + 2dn − n²`, `C = D L + N (d − n)`. A site `(x, y)` has physical grades `t = n x − d y`, `s = L x + (d − n) y` and
@@ -31,10 +31,10 @@ theorem Cd_identity (n d N D : ℤ) :
     (D * (d + n) + N * (d - n)) * d = D * (d ^ 2 + 2 * d * n - n ^ 2) + (N * d - D * n) * (d - n) := by
   ring
 
-/-! ## §3: the bottom collar, `t* = tp(z − lv)`, with `tp(lv) = (1 − W) ε`.
+/-! ## The bottom collar, `t* = tp(z − lv)`, with `tp(lv) = (1 − W) ε`.
 
 For `ε = +1` (so `W = 1`) `t* = tp`; for `ε = −1` (so `W = 0`) `t* = tp + 1`. The hypotheses are the strict-interior
-bounds of §1 together with the one-pixel bound `t ≥ 2 − L` (even) or `t ≥ −d` (odd) from the H-arc. -/
+bounds together with the one-pixel bound `t ≥ 2 − L` (even) or `t ≥ −d` (odd) from the H-arc. -/
 
 theorem bottom_even_pos (n d N D : ℤ) (hn : 0 < n) (hnd : n < d) (hN : 0 < N) (hD : 0 < D)
     (hε : N * d - D * n = 1) (x y : ℤ)
@@ -144,7 +144,7 @@ theorem bottom_odd_neg (n d N D : ℤ) (hn : 0 < n) (hnd : n + 2 ≤ d) (hN : 0 
     have := lt_of_mul_lt_mul_left hlt hT.le
     linarith
 
-/-! ## §3: the left collar, `s* = sp(z − (1 − W) Vq)`, with `sp(Vq) = −2 ε`.
+/-! ## The left collar, `s* = sp(z − (1 − W) Vq)`, with `sp(Vq) = −2 ε`.
 
 For `ε = +1` (`W = 1`) `s* = sp`; for `ε = −1` (`W = 0`) `s* = sp − 2`. Writing `x + y = 2k` (even sites) or `2k + 1`
 (odd sites) gives `sp = Lp (x + y) − 2 N y`, so `sp` is even at even sites and `≡ Lp` at odd sites. `s` is even at every
@@ -293,7 +293,7 @@ theorem left_odd_neg (n d N D x y k p q : ℤ) (hn : 0 < n) (hnd : n + 2 ≤ d) 
     have := lt_of_mul_lt_mul_left hlt hT.le
     linarith
 
-/-! ## §4: the residue lemmas. An integer `v = m − M b` in the range of one period is the residue `m mod M`,
+/-! ## The residue lemmas. An integer `v = m − M b` in the range of one period is the residue `m mod M`,
 with the single named exception at the upper end. -/
 
 theorem residue_nonneg (M v m b : ℤ) (hM : 0 < M) (hv : v = m - M * b) (h0 : 0 ≤ v) (h1 : v < M) :
@@ -345,7 +345,7 @@ theorem residue_pos (M v m b : ℤ) (hM : 0 < M) (hv : v = m - M * b) (h0 : 1 �
     have : M * 2 ≤ M * e := mul_le_mul_of_nonneg_left h hM.le
     linarith
 
-/-! ## §4: the even native H endpoints `(2l − b, b)`, `b = ⌊2nl / L⌋`, `1 ≤ l`, `2l < L`.
+/-! ## The even native H endpoints `(2l − b, b)`, `b = ⌊2nl / L⌋`, `1 ≤ l`, `2l < L`.
 
 Their parent grade `tp = N(2l − b) − D b = 2Nl − Lp b` is the residue of `2Nl mod Lp`, except that the residue `0` at
 `ε = +1` gives `tp = Lp`. -/
@@ -402,7 +402,7 @@ theorem H_endpoint (n d N D l b : ℤ) (hn : 0 < n) (hnd : n < d) (hN : 0 < N) (
     have hv : tp = (2 * N * l) - (D + N) * b := by linarith
     exact residue_nonneg (D + N) tp (2 * N * l) b hLp hv lo hi
 
-/-! ## §4: the odd native V endpoints `(−b, 2l − 1 − b)`, `b = ⌊(d − n) l / d⌋`, `1 ≤ l ≤ d − 1`.
+/-! ## The odd native V endpoints `(−b, 2l − 1 − b)`, `b = ⌊(d − n) l / d⌋`, `1 ≤ l ≤ d − 1`.
 
 Their parent coordinate `f = (D − N) l − D b` is the residue of `(D − N) l mod D`, except that the residue `0` at
 `ε = −1` gives `f = D`. Their parent sp grade is `2f − (D − N)`. -/
@@ -463,7 +463,7 @@ theorem V_endpoint_neg (n d N D l b : ℤ) (hn : 0 < n) (hnd : n + 1 ≤ d) (hD 
     (by rw [← hf]; exact hi)
   exact hgen
 
-/-! ## §3–§4: the web identification. The parent H web is `tp ∈ [1, Lp]` at even sites and `tp ∈ [N, D + ε]` at odd
+/-! ## The web identification. The parent H web is `tp ∈ [1, Lp]` at even sites and `tp ∈ [N, D + ε]` at odd
 sites; the bottom collar has `t* ∈ [1 − Lp, 0]` (even) and `t* ∈ [1 − D, N]` (odd). Their intersection is `{N}` at odd
 sites and empty at even sites, so the only free bottom root from the H web is `H_0` (odd `tp = N`). -/
 

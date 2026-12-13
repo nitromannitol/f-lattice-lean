@@ -4,15 +4,15 @@ import FLatticePaper.Construction.NominalAgreement
 import FLatticePaper.Plane.Induction.StrongInduction
 import FLatticePaper.Plane.Induction.SheetFacts
 
-/-! The two zero seeds of the paired induction as inherited data (archive `.work/fields/escape/newzeros/`).
+/-! The two zero seeds of the paired induction as inherited data.
 
 `SeedFields u` (a proper word `u`) collects the two inherited zero seeds:
-* `even_zero`: `G(2 − L) = 0` on the even sites of the line `t = 2 − L` (PAIR_INDUCTION, even role; BASE_TWO_PIXEL_ZEROS §1, §3);
+* `even_zero`: `G(2 − L) = 0` on the even sites of the line `t = 2 − L` (even role);
 * `odd_zero`: the odd conjugate's zero on the even sites of the line `t_p = 1 − d`, `t_p = n_p x − d_p y` with
-  `(d_p, n_p) = (parentD u, parentN u)` (NO_ODD_SLIP_AUDIT §2, §4; PAIR_INDUCTION, odd role).
+  `(d_p, n_p) = (parentD u, parentN u)` (odd role).
 The odd bottom `h0` seed `F = h0` on `s = 2 − 3d + n` is DERIVED from `odd_zero` (`odd_bottom_of_odd_zero`, by the quarter-turn).
 `even_zero_of_parent` derives `even_zero` of a word from its parent's `odd_zero`, the sheet minimum on `E` and the sign of the
-second branch (`C(z0) ≥ 0`, named: PAIR_INDUCTION, even child branches, `fC = 1`, exception `0`). -/
+second branch (`C(z0) ≥ 0`, named: even child branches, `fC = 1`, exception `0`). -/
 
 namespace FLatticePaper.W1Seeds
 
@@ -287,10 +287,10 @@ theorem level_shift (frame : ChildFrame) (z : Site)
   · simp only [Prod.snd_add, Prod.smul_mk, smul_eq_mul]
     linarith
 
-/-- **The even seed of a word from its parent's odd seed (PAIR_INDUCTION, even child).** Inputs: the inherited seeds of the
+/-- **The even seed of a word from its parent's odd seed (even child).** Inputs: the inherited seeds of the
 conjugate word (`hpar`, the odd parent's zero, the parent's `t_p = 1 − (D+N)` line), the child's period `U` with zero
 character (`hG`), the sheet minimum on `E` (`hM`, `standardField_eq_sheetMin`) and the sign of the second branch
-at the seed point (`hC`, PAIR_INDUCTION `fC = 1`, exception `0`). The seed point is in `E` (`seed_mem`), so
+at the seed point (`hC`, `fC = 1`, exception `0`). The seed point is in `E` (`seed_mem`), so
 `F(z0) = min(A(z0), C(z0)) = min(0, C(z0)) = 0`, and the level is one `U`-orbit. -/
 theorem even_zero_of_parent {w : Word} (hproper : ∃ x ∈ w, x ≠ Digit.three)
     (hpar : SeedFields (conjWord w))

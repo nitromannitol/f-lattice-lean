@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ShortRoute
 import FLatticePaper.Plane.Induction.W1OffCollarCases
 import FLatticePaper.Plane.Induction.SlipPermitH
 
-/-! # The grade bounds of the top witness (step 2 of the top price; audit section 1, "Inputs on actual collars")
+/-! # The grade bounds of the top witness (step 2 of the top price, the inputs on actual collars)
 
 For a strict centre `c` and a top witness `v` (`|v − c|_∞ ≤ 1`, `u = v − V ∈ freeH`, `V` the transverse vector), put `y = c − V`.
 Then `t(y) = t(c) + T`, `s(y) = s(c)`, and

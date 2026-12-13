@@ -3,13 +3,13 @@ import FLatticePaper.Plane.Induction.S3FreeBoundary
 
 /-! The canonical first directions, and the nonfree middles of the two cut-tip routes.
 
-§5 (`FIXED_FREE_GAME_AUDIT` §5): the first edges of the canonical free table, read from `ChildFrame.prescribedH` and
+The first edges of the canonical free table, read from `ChildFrame.prescribedH` and
 `ChildFrame.prescribedV` (`S3FreeBoundary`): internal H east if even, north if odd; internal V `η` east if even, `−η` north if odd;
 `H_0`: `−η` north; `V_0`: east; `H_last − U = (0, −1)`: north; `V_last − V = (1, −1)`: `η` east. For `η = −1` the ascending V
 start is north at odd sites and west at even sites.
 
-§6 (`TIP_THEOREM` and FIXED_FREE §6): with `t(v) = −B` and `s(v) = 2ε`, the W0 middle `v + (1, 1)` (`ε = −1`) and the W1 middle
-`v + (−1, 0)` (`ε = +1`) are nonfree, under `0 ≤ B` and `5L ≤ T − B` (the licensed bounds of the note; `2L ≤ B` is not needed). -/
+The cut-tip middles: with `t(v) = −B` and `s(v) = 2ε`, the W0 middle `v + (1, 1)` (`ε = −1`) and the W1 middle
+`v + (−1, 0)` (`ε = +1`) are nonfree, under `0 ≤ B` and `5L ≤ T − B` (`2L ≤ B` is not needed). -/
 
 namespace FLatticePaper.Induction
 
@@ -99,9 +99,9 @@ theorem prescribedV_even_minus_one (frame : ChildFrame) {z : Site} (h1 : z ≠ v
     (he : EvenSite z) : frame.prescribedV (-1) z = (-1, 0) :=
   prescribedV_internal_even frame (-1) h1 h2 he
 
-/-! ### §6: the two cut-tip middles. -/
+/-! ### The two cut-tip middles. -/
 
-/-- **Tip W0 (FIXED_FREE §6).** The middle `v + (1, 1)` of the W0 tip (`ε = −1`, `t(v) = −B`, `s(v) = 2ε`) is nonfree, under
+/-- **Tip W0.** The middle `v + (1, 1)` of the W0 tip (`ε = −1`, `t(v) = −B`, `s(v) = 2ε`) is nonfree, under
 `0 ≤ B` and `5L ≤ T − B`. -/
 theorem tip_W0_middle_nonfree (frame : ChildFrame) (v : Site) (ε B : ℤ) (hv : EvenSite v) (hε : ε = -1)
     (ht : frame.tGrade v = -B) (hs : frame.sGrade v = 2 * ε)
@@ -123,7 +123,7 @@ theorem tip_W0_middle_nonfree (frame : ChildFrame) (v : Site) (ε B : ℤ) (hv :
   · rw [sGrade_add_pair, hs]
     linarith
 
-/-- **Tip W1 (FIXED_FREE §6).** The middle `v + (−1, 0)` of the W1 tip (`ε = +1`, `t(v) = −B`, `s(v) = 2ε`) is nonfree, under
+/-- **Tip W1.** The middle `v + (−1, 0)` of the W1 tip (`ε = +1`, `t(v) = −B`, `s(v) = 2ε`) is nonfree, under
 `0 ≤ B` and `5L ≤ T − B`. -/
 theorem tip_W1_middle_nonfree (frame : ChildFrame) (v : Site) (ε B : ℤ) (hv : EvenSite v) (hε : ε = 1)
     (ht : frame.tGrade v = -B) (hs : frame.sGrade v = 2 * ε)

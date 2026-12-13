@@ -1,12 +1,12 @@
 import FLatticePaper.Plane.Induction.W1Constructor
 import FLatticePaper.Plane.Induction.S3FreeBoundary
 
-/-! # W4 (Q35): a free V site of the child is not strictly interior
+/-! # A free V site of the child is not strictly interior
 
 The left V arc `freeV` of a child frame consists of closed-polygon sites whose left neighbour lies outside the polygon, with the V
 spectrum (in particular `s` even). `StrictInterior` (W1Constructor) is the open region in the grades `t = n x₁ − d x₂` and
 `s = (d + n) x₁ + (d − n) x₂`. A left V site is a boundary site, so it is not strictly interior. This is the boundary contradiction of
-Q35's `j > 0` paragraph (`c = v_j` on the left boundary, against `hSI`). -/
+the case `j > 0` (`c = v_j` on the left boundary, against `hSI`). -/
 
 namespace FLatticePaper.W4Boundary
 

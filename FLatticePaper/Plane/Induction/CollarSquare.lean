@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.W1NonfreeHsqNonneg
 import FLatticePaper.Plane.Induction.GenericSquare
 
-/-! # The collar `HsqAt` from an explicit parent square with strict child corners (Q33 (3))
+/-! # The collar `HsqAt` from an explicit parent square with strict child corners
 
 `PSquare G R z q0 q1 q2 o a b` is the body of `ParentSquareOut` with its witnesses explicit. `sheet_of_psquare` is the transport of
 `sheet_squareOut_of_parent` with the sheet corners exposed as `lv + zTurnInv q_i`. `hsq_collar_of_psquare` gives the `HsqAt` at a strict
@@ -137,7 +137,7 @@ theorem sheet_of_psquare {G : Field} {Q : Site → Site → Prop} {lv : Site} (h
 
 
 
-/-- **The collar `HsqAt` from an explicit parent square with strict child corners** (Q33 (3)). The sign, tie and phase conditions are
+/-- **The collar `HsqAt` from an explicit parent square with strict child corners.** The sign, tie and phase conditions are
 those of `square_nonneg` and `hsq_offcollar`. -/
 theorem hsq_collar_of_psquare {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     {seed : Site → Site → Prop}

@@ -10,7 +10,7 @@ import FLatticePaper.Tiles.SiteHullEven
 import FLatticePaper.Tiles.WordCounts
 import FLatticePaper.Tiles.StandardHalfTurn
 
-/-! Task Q25 (completeness of the seam): the fields `CoverNodupOdd` and `CoverNodupEven` for every word, from `cover_of_walk`.
+/-! Completeness of the seam: the fields `CoverNodupOdd` and `CoverNodupEven` for every word, from `cover_of_walk`.
 
 The bottom walk of the odd child is `gH` of its `childP` (ceiling of slope `2n/(d+n)`), and its right walk is `mulI` of `gH` of the `childQ` of
 the swapped word (ceiling of slope `(d−n)/d`). The even child is treated the same way with `childQ` (slope `n/((d+n)/2)`) and the `childP`

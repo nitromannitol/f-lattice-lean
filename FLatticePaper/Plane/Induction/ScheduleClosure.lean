@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.FanPropagation
 
 /-! # The fort of the recurrent sheet minimum with only `H_0`, `V_0` left on the boundary
 
-ALL_SLOPE_STEP, "Physical cut order and core": after the arcs are paid, the only boundary points of `E` not yet excluded are `H_0 = (1,0)` and
+After the arcs are paid, the only boundary points of `E` not yet excluded are `H_0 = (1,0)` and
 `V_0 = (0,0)`. Neither is an input of a strict-interior point: the points having `H_0` as an input are `V_0` and `H_1 = (2,0)`, and the
 points having `V_0` as an input are `(0,1)` and `(0,−1)`, all outside the open rectangle. So the interior part of the fort is a finite fort
 of the recurrent `M`, hence empty. Then the fort inside `E` lies in `{H_0, V_0}`, and the fort property at `H_0` and `V_0` forces their

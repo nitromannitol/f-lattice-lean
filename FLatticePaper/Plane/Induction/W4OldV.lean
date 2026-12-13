@@ -6,9 +6,9 @@ import FLatticePaper.Plane.Induction.MatchedPolicy
 import FLatticePaper.Plane.Induction.TraceFromPsi
 import FLatticePaper.Plane.Induction.ReflectedFan
 
-/-! # W4 (Q35): the old V star, the bottom case `j = 0`, in the conjugate frame
+/-! # The old V star, the bottom case `j = 0`, in the conjugate frame
 
-Q35 classifies the 18 turned-H roots: `ζx = H'_{r−1−j} + c₁U' + c₂V'` in the conjugate frame. The index `j` is the old V label
+The turned-H roots are classified as `ζx = H'_{r−1−j} + c₁U' + c₂V'` in the conjugate frame. The index `j` is the old V label
 (`Y V^p_j = H'_j`), and `j = 0` is the bottom case `ζx = hLast + c₁U' + c₂V'` with `hLast = H'_{r−1} = (d', n' − 1)`.
 Here `(d', n') = (D+N, D−N)` is the conjugate child, `U' = (D+N, D−N)`, `V' = (−2N, 2D)`.
 
@@ -22,7 +22,7 @@ The jump is `a(x) = c₀' − P'(I − ζx)` (`jumpA_eq_cutPrice`, `zTurn_reflec
 `I − ζx = H'_0 − (c₁+1)U' − c₂V'` and `a(x) = −c₁ − 1`. The target `x' = x + (1,0)` (the east prescription at the bottom free
 point, `zTurn` shifts by `(0,1)`) has `I − ζx' = I − (c₁+1)U' − c₂V'`, with the same price. So `a(x') = a(x)`.
 
-The cases `j > 0` (the floating geometry of Q35) are not here. -/
+The cases `j > 0` (the floating geometry) are not here. -/
 
 namespace FLatticePaper.W4OldV
 
@@ -134,7 +134,7 @@ theorem priceV_add_smul (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEst
     rw [e] at hd
     linarith [ih]
 
-/-- **The bottom case `j = 0` of the old V star (Q35).** If `ζx = hLast + c₁U' + c₂V'` (`hLast = (D+N, D−N−1)`) and the target is the
+/-- **The bottom case `j = 0` of the old V star.** If `ζx = hLast + c₁U' + c₂V'` (`hLast = (D+N, D−N−1)`) and the target is the
 east input `x' = x + (1, 0)`, then `a(x) = a(x') = −c₁ − 1`. -/
 theorem oldV_bottom_jumpA (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     (c1 c2 : ℤ) (x : Site)
@@ -240,7 +240,7 @@ theorem prescribedH_hLast (frame : ChildFrame) (η : ℤ) : frame.prescribedH η
   unfold ChildFrame.prescribedH
   rw [if_neg hne, if_pos rfl]
 
-/-- **The east target from the free policy's prescription (Q35 bottom case).** If the retained inputs at free-closure whites are the
+/-- **The east target from the free policy's prescription (bottom case).** If the retained inputs at free-closure whites are the
 prescribed ones (`FreePresc`, the canonical policy), and `ζx` is a conjugate free-closure white with `ζx = hLast + c₁U' + c₂V'`, then
 the retained target `x'` is the east input `x + (1,0)`: `ζx' = ζx + (0,1)`, the prescription at `hLast`. The uniqueness of the
 prescribed input is `FreePolicy.freePresc_single`. -/
@@ -315,7 +315,7 @@ theorem oldV_bottom_jumpA_policy (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : 
   rw [hE]
   exact oldV_bottom_jumpA h hSE c1 c2 x hx
 
-/-! ### Q35, every H label: the trace price, the reflection identity, and the shift bounds -/
+/-! ### Every H label: the trace price, the reflection identity, and the shift bounds -/
 
 /-- **The H-trace price on the conjugate (the trace input, `TraceAt (conjWord word)`).** `P'(z) = c'₀` at `z = (1,0) = H'_0` and
 `P'(z) = c'₀ − 1` at every other conjugate free H point. For `j > 0` the label `H'_j` has first coordinate `j + 1 ≠ 1`. -/
@@ -335,9 +335,9 @@ theorem reflectionI_sub_reflH (h : ∃ x ∈ word, x ≠ Digit.three) (g : Site)
   rw [h1, h2]
   refine Prod.ext ?_ ?_ <;> simp <;> ring
 
-/-- **The old V star at every H label (Q35, `a = [g ≠ H'_0] − c₁ − 1`).** Let `g` be a conjugate free H point and let the root be
+/-- **The old V star at every H label (`a = [g ≠ H'_0] − c₁ − 1`).** Let `g` be a conjugate free H point and let the root be
 `ζx = reflH g + c₁U' + c₂V'`; the reflection `reflH g = U' + I − g` is the label `H'_{r−1−j}` of the old V root. Then
-`a(x) = [g ≠ (1,0)] − c₁ − 1`, which is Q35's `a = m + [j > 0]` with `m = −c₁ − 1`. The trace `TraceAt (conjWord word)` supplies
+`a(x) = [g ≠ (1,0)] − c₁ − 1`, which is `a = m + [j > 0]` with `m = −c₁ − 1`. The trace `TraceAt (conjWord word)` supplies
 `P'(g)`. -/
 theorem oldV_jumpA_of_trace (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     (hTr : TraceFromPsi.TraceAt (conjWord word)) (c1 c2 : ℤ) (x : Site) {g : Site}
@@ -384,7 +384,7 @@ theorem oldV_jumpA_zero (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEst
   rw [oldV_jumpA_of_trace h hSE hTr c1 c2 x hg hx, if_pos hg0]
   ring
 
-/-- The `j > 0` case (`g.1 ≠ 1`, so `g = H'_j ≠ H'_0`): `a = −c₁`, which is `m + 1` with `m = −c₁ − 1` (Q35). -/
+/-- The `j > 0` case (`g.1 ≠ 1`, so `g = H'_j ≠ H'_0`): `a = −c₁`, which is `m + 1` with `m = −c₁ − 1`. -/
 theorem oldV_jumpA_pos (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     (hTr : TraceFromPsi.TraceAt (conjWord word)) (c1 c2 : ℤ) (x : Site) {g : Site}
     (hg : g ∈ (frameAt (conjWord word)).freeH) (hg1 : g.1 ≠ 1)
@@ -401,7 +401,7 @@ theorem oldV_jumpA_pos (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEsti
   rw [oldV_jumpA_of_trace h hSE hTr c1 c2 x hg hx, if_neg hne]
   ring
 
-/-- **The old V shift bounds (Q35: `k ∈ {0, 1}`).** With `s ∈ [α, β]`, `β − α < K`, and the two polygon inequalities
+/-- **The old V shift bounds (`k ∈ {0, 1}`).** With `s ∈ [α, β]`, `β − α < K`, and the two polygon inequalities
 `α − s ≤ kK ≤ K + β − s` (at `x = v + kU_p` and `x + U_q`), the shift `k` is `0` or `1`. -/
 theorem k_mem_zero_one (k K α β s : ℤ) (hK : 0 < K) (hαβ : β - α < K) (hs1 : α ≤ s) (hs2 : s ≤ β)
     (hlo : α - s ≤ k * K) (hhi : k * K ≤ K + β - s) : 0 ≤ k ∧ k ≤ 1 := by
@@ -415,7 +415,7 @@ theorem k_mem_zero_one (k K α β s : ℤ) (hK : 0 < K) (hαβ : β - α < K) (h
     have : 2 * K ≤ k * K := by nlinarith
     linarith
 
-/-- **The offer `B` fixes the shift (Q35, display (1)).** With `ε = 2W − 1` (so `W = 1 ↔ ε = 1`), `k ∈ {0,1}` and `B = 2W − 2εk ≥ 1`:
+/-- **The offer `B` fixes the shift.** With `ε = 2W − 1` (so `W = 1 ↔ ε = 1`), `k ∈ {0,1}` and `B = 2W − 2εk ≥ 1`:
 `W = 1` forces `k = 0` and `W = 0` forces `k = 1`. -/
 theorem B_forces_k (W ε k : ℤ) (hW : W = 0 ∨ W = 1) (hε : ε = 2 * W - 1) (hk : 0 ≤ k ∧ k ≤ 1)
     (hB : 1 ≤ 2 * W - 2 * ε * k) : (W = 1 → k = 0) ∧ (W = 0 → k = 1) := by

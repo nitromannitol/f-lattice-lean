@@ -7,13 +7,13 @@ import FLatticePaper.Plane.Induction.Q3White
 import FLatticePaper.Plane.Induction.Q3Para10
 import FLatticePaper.Plane.Induction.CornerPositive
 
-/-! Task Q21 (G) and (I): the negative tied target is impossible in the conjugate H cut.
+/-! The negative tied target is impossible in the conjugate H cut.
 
 The hypothesis `hQ21` of `negTie_false_of_V_block` is the statement `H_cut_hQ21` below. Its proof: the offers force
 `a = 1` (`H_cut_a_eq_one`); the reversed root is then `x = v + (−b) U_p` with `v` a point of the word's free V cut
 (`freeV_of_conj_freeH` off the corner, `freeV_corner_of_eps_neg` on the corner for `ε = −1`), and the two black centres
 of the rising pair contradict the free V cut (`black_centres_contradiction`). On the corner for `ε = +1` the index is
-`0` (`exceptional_i_zero`), so the root is `V_p + I` itself, and the tie `sheetDiffW c = 0` is excluded by `sheetDiffW_corner_ge_one` (the sheet difference at `V_p + I` is at least `1` for `ε = +1`, Q27). -/
+`0` (`exceptional_i_zero`), so the root is `V_p + I` itself, and the tie `sheetDiffW c = 0` is excluded by `sheetDiffW_corner_ge_one` (the sheet difference at `V_p + I` is at least `1` for `ε = +1`). -/
 
 namespace FLatticePaper.Induction
 
@@ -106,7 +106,7 @@ theorem H_cut_black_contra {word : Word} (_h : ∃ x ∈ word, x ≠ Digit.three
   obtain ⟨hxE, hxuE⟩ := root_mem_of_rising hcE hcu
   exact (frameAt word).black_centres_contradiction hpk hv hxv hxE hxuE hb hbu
 
-/-- **The conjugate H-cut translate case (Q21), the input of `negTie_false_of_V_block`.** With the corner bound `sheetDiffW_corner_ge_one` (Q27), no conjugate free H translate of the negative tied root exists. -/
+/-- **The conjugate H-cut translate case, the input of `negTie_false_of_V_block`.** With the corner bound `sheetDiffW_corner_ge_one`, no conjugate free H translate of the negative tied root exists. -/
 theorem H_cut_hQ21 {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hpk : (frameAt word).Packet (standardField word))
     {seed : Site → Site → Prop}

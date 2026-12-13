@@ -4,11 +4,11 @@ import FLatticePaper.Plane.Induction.DeckForced
 import FLatticePaper.Plane.Induction.NonfreeBridge
 import FLatticePaper.Plane.Induction.StrictNonfree
 
-/-! # Forced arrows at nonfree whites (Q32 even H and V steps, the generic forcing lemmas)
+/-! # Forced arrows at nonfree whites (the even H and V steps, the generic forcing lemmas)
 
-* `forced_to_free_input` (source §A, "a nonfree white adjacent along its input edge to a free white cannot be forced to reject that
-  input"): a white nonfree `x` whose input `u` is not nonfree is forced to `u`.
-* `forced_two_chain` (the two-site region, source §C.2 with the exit): a white nonfree `x` whose white input `y` has a non-nonfree
+* `forced_to_free_input` (a nonfree white adjacent along its input edge to a free white cannot be forced to reject that
+  input): a white nonfree `x` whose input `u` is not nonfree is forced to `u`.
+* `forced_two_chain` (the two-site region with the exit): a white nonfree `x` whose white input `y` has a non-nonfree
   input `w ≠ x` is forced to `y`.
 
 Both are instances of `RegionalCompat.regional_forced` at a strict-interior translate, transported back by the deck. -/
@@ -84,7 +84,7 @@ theorem nonfree_of_add_span {frame : ChildFrame} {u v : Site} (hv : v ∈ frame.
   rw [show u + v + (w + -v) = u + w by abel]
   exact hmem
 
-/-- **A nonfree white forced to a non-nonfree input** (source §A). -/
+/-- **A nonfree white forced to a non-nonfree input.** -/
 theorem forced_to_free_input {frame : ChildFrame} {G : Field} (hP : frame.Packet G)
     (hW1 : FLatticePaper.W1.W1Forced frame.child.num frame.child.den G)
     {x u : Site} (hxn : Nonfree frame x) (hw : laplacian G x = 0)
@@ -137,7 +137,7 @@ theorem forced_to_free_input {frame : ChildFrame} {G : Field} (hP : frame.Packet
   exact hback
 
 /-- **A nonfree white forced to its white input whose other input is not nonfree** (the two-site region `{x+v, y+v}` with the exit
-`w+v`, source §C.2). -/
+`w+v`). -/
 theorem forced_two_chain {frame : ChildFrame} {G : Field} (hP : frame.Packet G)
     (hW1 : FLatticePaper.W1.W1Forced frame.child.num frame.child.den G)
     {x y w : Site} (hxn : Nonfree frame x) (hxw : laplacian G x = 0) (hy : laplacian G y = 0)

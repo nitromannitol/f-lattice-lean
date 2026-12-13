@@ -12,7 +12,7 @@ inputs `OpenInputs` and the packet follow from the three structures below, the S
 range, the halo and the V arcs, and the S3 rank follows from the S3 no-fort inputs and the slip permits.
 
 * `StarZoneInputs word`: the named inputs I1 and I2 of the star step (witnesses of the zone covering by roots and
-  calibrated points, and the mirror branch `ε = −1` of I2, which the archive does not write out).
+  calibrated points, and the mirror branch `ε = −1` of I2, which is not written out).
 * `SheetLocalInputs word`: the named inputs I3 of the two sheets `A`, `C` of the conjugate (unit increments of the chain
   potential, and the variant local permits and restricted no-fort conditions). -/
 

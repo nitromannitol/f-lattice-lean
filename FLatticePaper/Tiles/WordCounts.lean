@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.SubWalkOddBlocks
 import FLatticePaper.Tiles.CeilWords
 
-/-! Task Q25 (completeness of the seam), the letter counts of the bottom walk `gH x` of a ceiling word `x`.
+/-! The letter counts of the bottom walk `gH x` of a ceiling word `x`.
 
 For a 0/1 sequence `ε` with `ε 0 = 1` the north count `Yc ε m` satisfies `Yc ε (m + 1) = Q (m + 2) − 1 − ε m · ε (m + 1)`, where `Q` counts
 the letters `1`. So a ceiling word `x` of slope `k / l` with `1 ≤ k < l` (so `x_0 = q` and `x_{l−1} = p`) has `k − 1` north letters and

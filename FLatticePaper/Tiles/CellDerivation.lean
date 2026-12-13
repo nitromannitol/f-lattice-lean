@@ -1,7 +1,7 @@
 import Mathlib.Data.Set.Basic
 import Mathlib.Algebra.Group.Prod
 
-/-! (d) of `lemma:standard_tile_properties` through cells (operator's notes, Section 7.1).
+/-! (d) of `lemma:standard_tile_properties` through cells (Section 7.1 of the paper).
 
 A unit square (cell) is identified with its lower-left site `s`; its corners are `s`, `s + (1,0)`, `s + (0,1)`, `s + (1,1)`.
 For a tile whose cells form the set `C`, a site `z` is an interior vertex when the four unit squares having `z` as a corner

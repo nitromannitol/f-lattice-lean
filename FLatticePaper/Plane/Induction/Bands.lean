@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.Sheets
 
 /-! The two boundary bands of the closed polygon, its centre of symmetry, and the three height inputs of the
-coherence step (supplement Part I; `canonical/stage1_audit/FOUR_MEMBERSHIPS_CLOSED.md`). -/
+coherence step. -/
 
 namespace FLatticePaper.Induction
 

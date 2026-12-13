@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.SubWalkOdd
 import FLatticePaper.Tiles.SubBlockOdd
 import FLatticePaper.Tiles.SubCriteria
 
-/-! Task Q25 (sub), the odd bottom walk: the boundary of one block.
+/-! The odd bottom walk: the boundary of one block.
 
 A block of the walk starting at the corner `p` is one of the two-letter words `[1,1]` (east, east), `[1,i]` (east, north),
 `[i,1]` (north, east). Its edges are boundary edges of a cell tile `T` exactly under the cell criteria of `SubCriteria`

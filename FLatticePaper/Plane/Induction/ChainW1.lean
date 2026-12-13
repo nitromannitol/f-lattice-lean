@@ -18,7 +18,7 @@ namespace FLatticePaper.ChainW1
 open FLatticePaper FLatticePaper.Induction FLatticePaper.BothFreeRise FLatticePaper.Q24Instances FLatticePaper.ChainDeck
   FLatticePaper.BothFreeNative
 
-/-- **The chain monotonicity from the W1 classification (Q28, with the packet), for two canonical signed policies.** `Φ_η` does not
+/-- **The chain monotonicity from the W1 classification (with the packet), for two canonical signed policies.** `Φ_η` does not
 increase along the sign-`η` policy `C`, given the packet of the field, the W1 forcing of the word's frame, and the deck equivariance of
 both policies (`hdeck` for `C`, `hdeckOpp` for the opposite `O`) and the chain drift `hdrift`. The body uses the policies only through their
 fields (`policy`, `policyEdge`, `prescribed`, `quota`, and the raw slip and price of `O`). -/

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ArcTransport
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
-/-! Task 72 / Q31, root classification of the native parent V spectrum (step 1 of the raw-cut chain).
+/-! Root classification of the native parent V spectrum.
 
 Notation: the child `n/d` with odd parent `N/D` and `r = D + N`, `c_p = D − N`, `L = d + n`, `c = d − n`, `ε = N d − D n`,
 `s(x, y) = L x + c y`, `s_p(x, y) = r x + c_p y`. For a native V site `z = (x, j)` of ordinate `j`:

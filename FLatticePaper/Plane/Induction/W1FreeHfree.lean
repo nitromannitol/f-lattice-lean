@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.W1FreeDescent
 import FLatticePaper.Plane.Induction.W1NonfreeOut
 import FLatticePaper.Plane.Induction.W1NonfreeHsqC
 
-/-! # The free parent roots' `ParentSquareOut` from the free-root table (the lead's `hfree`)
+/-! # The free parent roots' `ParentSquareOut` from the free-root table (`hfree`)
 
 `RowSq R S z` is the row of the free table: a unit square `Q ∋ z` whose other corners `p0, p1, p2` form the retained chain
 `p0 → p1 → p2 → z` with `p0` the rejected input, all three in `S` (the hypotheses of `free_forced_of_descent`). The seven shapes of
@@ -186,7 +186,7 @@ The descent needs the chain points in this set, and the rank bound on it (`sheet
 def sheetPsiSet (word : Word) : Set Site :=
   {z | ∃ c : Site, 0 ≤ sheetPsi word c ∧ z = zTurn (c - (frameAt word).sheetShift)}
 
-/-- **The lead's `hfree` from the table**: at the sheet's nonnegative `M`-white sites with nonfree-free parents, the parent square
+/-- **The `hfree` input from the table**: at the sheet's nonnegative `M`-white sites with nonfree-free parents, the parent square
 with output holds. -/
 theorem hfree_sheet {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     {seed : Site → Site → Prop} (P : FLatticePaper.W1Phase.OldPolicyRanked (frameAt (conjWord word))

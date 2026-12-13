@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TieOpt2
 import FLatticePaper.Plane.Induction.OddRise
 
-/-! Task 69 (c): `OddBlackNoRise` from `NoBlackPairRise` (`oddBlackNoRise_standard`), with `NoBlackPairRise` assembled from
+/-! `OddBlackNoRise` from `NoBlackPairRise` (`oddBlackNoRise_standard`), with `NoBlackPairRise` assembled from
 the conjugate's strong estimates and the old policy (`noBlackPairRise_of_leaves`). The named leaves are the word's slip
 range `hslip`, the word's unit slip `hU` (the `F1_unitSlip` field of the word's slip fields), and the tie leaf `hTie`. -/
 

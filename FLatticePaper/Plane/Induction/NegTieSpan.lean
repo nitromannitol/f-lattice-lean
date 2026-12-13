@@ -2,11 +2,11 @@ import FLatticePaper.Plane.Induction.NegTieTranslate
 import FLatticePaper.Plane.Induction.NegTieNonfree
 import FLatticePaper.Plane.Induction.NegTieFreeV
 
-/-! Task 72 (hNegTie, the reduction to the V block Q21).
+/-! `hNegTie`: the reduction to the V block.
 
 `negTie_false_of_V_block`: the negative tied target is impossible, given only the named V-block input `hQ21` (no deck translate of the
-root in the H cut of the conjugate frame, the old V star of Q3 paragraph 8). The cases of the root `zTurn (c − sheetShift)`:
-* no deck translate is free: `negTie_drop_of_nonfree` (committed);
+root in the H cut of the conjugate frame, the old V star). The cases of the root `zTurn (c − sheetShift)`:
+* no deck translate is free: `negTie_drop_of_nonfree`;
 * a deck translate is free in the V cut: `negTie_translate_V_false` (the translate case, with `jumpA` of the parity input `0`);
 * a deck translate is free in the H cut: the V-block step, the named input `hQ21`. -/
 
@@ -14,7 +14,7 @@ namespace FLatticePaper.Induction
 
 open Farey FLatticePaper
 
-/-- **The negative tied target reduced to the V block (Q21).** -/
+/-- **The negative tied target reduced to the V block.** -/
 theorem negTie_false_of_V_block {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hpk : (frameAt word).Packet (standardField word))
     (hpar : FLatticePaper.W1Seeds.SeedFields (conjWord word))

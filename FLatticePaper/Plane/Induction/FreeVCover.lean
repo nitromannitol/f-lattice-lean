@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.PriceDeck
 import FLatticePaper.Plane.Induction.StrongPriceValues
 import FLatticePaper.Plane.Induction.ChainDeck
 
-/-! hfreeP, the V case in full (the lead's order: V price first).
+/-! hfreeP, the V case in full (the V price first).
 
 For a free V site `c` the prescribed input `c + prescribedV η c` has `sGrade` in the harmonic window `[3 − 2d, 2L − 1]` (both signs), so the
 harmonic strip gives `F = harmonicGrid` at the input and at `input − parentShift` (`sGrade parentShift = 2`), and the price is `cutPrice`

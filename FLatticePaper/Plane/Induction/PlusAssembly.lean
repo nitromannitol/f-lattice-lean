@@ -77,7 +77,7 @@ theorem plusSites_not_mem {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three)
     exact hlen
   exact plus_row_word hw hS hpar hSE hTrC hTrW hnd hres hK k e hlen' hk
 
-/-- **`RestrictedNoFort` for `permitsQ1` at sign `+1`, at an easy word.** The named inputs: `hW` and `hW1` (the Q36 inputs),
+/-- **`RestrictedNoFort` for `permitsQ1` at sign `+1`, at an easy word.** The named inputs: `hW` and `hW1` (the inputs of the passage rank),
 `hz0` (the translate minimum lies in the closed polygon) and `hJpass` (the free endpoint of the passage has `J_+ ≤ 0`, the
 monotonicity of the passage from the minimum `J_+ = 0`). -/
 theorem restrictedNoFort_plus_word {word : Word} (hw : ∃ x ∈ word, x ≠ Digit.three) (hS : StrongCore word)

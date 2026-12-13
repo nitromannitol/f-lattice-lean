@@ -1,7 +1,7 @@
 import FLatticePaper.Construction.OrdinaryOddAltSources
 
-/-! Step 1 of the ordinary odd alternate cover (hand theorem of 20 November 2026): the seven placed sources of the odd
-alternate schedule reduce, modulo the native periods, to the displayed translates. -/
+/-! Step 1 of the ordinary odd alternate cover: the seven placed sources of the odd
+alternate schedule reduce, modulo the native periods, to the reduced translates. -/
 
 open FLatticePaper.Construction
 

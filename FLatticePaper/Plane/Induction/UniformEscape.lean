@@ -3,12 +3,12 @@ import FLatticePaper.Plane.RestrictedNoFortCriterion
 
 /-! The uniform escape horizon.
 
-Q1.md l.32: for each site the removal depth is finite (the restricted no-fort condition, `restrictedNoFort_iff_escape`, gives a finite
+For each site the removal depth is finite (the restricted no-fort condition, `restrictedNoFort_iff_escape`, gives a finite
 escape depth from the site's own grade level); deck covariance (`restrictedEscapesWithin_add`) makes the depth periodic, so over a
 finite cover of the deck there is one maximum horizon `m` for all sites. That horizon is the `hescape` hypothesis of
 `andOr_rank_of_escape`.
 
-The stopping bound `t + m K(z_t) ≤ m K(z_0) + m + m² d_0` of Q1 is the value bound `restrictedValue_le_of_uniform_escape`
+The stopping bound `t + m K(z_t) ≤ m K(z_0) + m + m² d_0` is the value bound `restrictedValue_le_of_uniform_escape`
 (`horizon · K + (horizon + horizon² · bound)`, with `bound = d_0`), already formal in `RestrictedBellmanRank`. -/
 
 namespace FLatticePaper.AndOrRank

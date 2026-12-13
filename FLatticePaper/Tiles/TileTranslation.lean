@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.JointFamily
 
 /-! # (a) of `lemma:tile-odometer-existence` from the corner values
 
-Surgical edition 274ad18, proof of `lemma:tile-odometer-existence`, first paragraph: a standard tile odometer is a weak standard
+The proof of `lemma:tile-odometer-existence`, first paragraph: a standard tile odometer is a weak standard
 odometer, so, normalised (`o = o_{1/1}` on the first tile `A` at `c(T) = 0`), the boundary-string formulas of Step 1 of
 `lemma:weak_standard_odometer_properties` give its values at the corners (`eq:std_corner_values`, with `X = v_{n/d,1}`,
 `Y = v_{n/d,2}`, `e = a_{n/d,2}`, `F = -h_0`): `o(0) = o(1) = o(X - i) = o(X) = 0` and `o(Y + 1) = F(Y) + e_1`,

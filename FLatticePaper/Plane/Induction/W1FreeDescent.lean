@@ -17,7 +17,7 @@ to an input of the previous point (`W1FreeSquare`). The other input `o` of `z` l
   `forcedWhiteUnique` identifies its target with the retained chain step).
 
 The table content (the rows and their retained chains) and the rank bound `B` on `S` are named inputs. The rank bound is the finiteness of
-the rank values on the zero band (the note's descent), not proved here. -/
+the rank values on the zero band (the descent), not proved here. -/
 
 namespace FLatticePaper.W1FreeDescent
 

@@ -1,11 +1,10 @@
 import FLatticePaper.Construction.NativeCoverage
 
-/-! Task 23, step 1 (ordinary standard cover propagation).
+/-! Ordinary standard cover propagation, first step.
 
 The output site set of the ordinary standard schedule is the union of its six placed copies, and
 covering of the output is equivalent to covering of that union. The covering of the union by the
-child's modified deck is the hand step (ALL_ORDINARY_STANDARD_NATIVE_COVER_PROPAGATES_HAND_THEOREM),
-which is not formalized in this file. -/
+child's modified deck is a step proved by hand, which is not formalized in this file. -/
 
 namespace FLatticePaper.Construction
 
@@ -121,9 +120,9 @@ theorem parents_cover_of_registers (registers : TileRegisters) (beforePush : Wor
   | two => exact ⟨hregs.standardOdd, hregs.standardRetainedEven⟩
   | three => exact ⟨hregs.standardRetainedOdd, hregs.standardEven⟩
 
-/-- Task 23, conditional form. The parent covers from the register state feed the union claim
+/-- Conditional form. The parent covers from the register state feed the union claim
 `core`, which gives covering of the successful ordinary standard output. The claim `core` is the
-open hand step: it is the statement that the six placed copies cover the child's modified deck. -/
+open step: it is the statement that the six placed copies cover the child's modified deck. -/
 theorem ordinaryStandard_output_covers_of_core (registers : TileRegisters) (beforePush : Word)
     (digit : Digit) (parity : Parity) (context : String) (out : NonemptyTile)
     (hregs : registers.llCenter.Covers (parentsAt beforePush))

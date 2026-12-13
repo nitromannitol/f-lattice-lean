@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.NegTieNonfree
 import FLatticePaper.Plane.Induction.ConjFreeRoot
 
-/-! Task 72 (hNegTie, case (a'): the free root of the V cut is impossible; the H cut is excluded by the web).
+/-! `hNegTie`, case (a'): the free root of the V cut is impossible; the H cut is excluded by the web.
 
 `negTie_jumps`: the negative tied-target configuration gives the jumps `a(c − l_v) = 1` and `a(i − l_v) = 0` (the first half of
 `negTie_drop_of_nonfree`, which does not use the nonfree hypothesis).
@@ -9,8 +9,8 @@ import FLatticePaper.Plane.Induction.ConjFreeRoot
 `jumpA_ne_one_of_freeV`: at a free conjugate V root `zTurn x` the jump is not `1`. The web `HRootWeb (t_p x)` is `conj_freeV_hweb` at
 translate `0` (the H-web of the conjugate V cut), and `H_drop_excluded` gives the contradiction.
 
-`negTie_drop_of_freeV`: the free root of the V cut at `zTurn (c − l_v)` is impossible. The remaining free-root cases of hNegTie are the
-free H cut (the V-block step Q21) and the free deck translates of the root (not yet reduced). -/
+`negTie_drop_of_freeV`: the free root of the V cut at `zTurn (c − l_v)` is impossible. The remaining free-root cases of `hNegTie` are the
+free H cut (the V-block step `hQ21`) and the free deck translates of the root (not yet reduced). -/
 
 namespace FLatticePaper.Induction
 

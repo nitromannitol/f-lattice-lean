@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.HorizontalStep
 import FLatticePaper.Tiles.StandardHalfTurn
 import FLatticePaper.Farey.Rotation
 
-/-! Task 53, marksIn (vertical induction, the non-base step).
+/-! `marksIn` (vertical induction, the non-base step).
 
 `VInv u` says that the vertical strings of the swapped quad of `u` lie in the tiles and registers of `u`: the vertical block of
 `childP (swapW u)` in `evenTile u`, of `childQ (swapW u)` in `oddTile u`, of `parentP (swapW u)` in the even register and of

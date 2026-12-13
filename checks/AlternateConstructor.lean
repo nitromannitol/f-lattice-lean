@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.AlternateConstructor
 
-/-! Axioms of the PROVISIONAL constructor reading of the alternate and standard tiles. -/
+/-! Axioms of the constructor reading of the alternate and standard tiles. -/
 
 #print axioms FLatticePaper.Tiles.AlternateConstructor.constructorStdOdd
 #print axioms FLatticePaper.Tiles.AlternateConstructor.constructorStdEven

@@ -5,8 +5,8 @@ import FLatticePaper.Plane.Induction.TwosPeriods
 
 `standardField (2^(k+1))` equals the near-one doubled-staircase height `paperNearLadderValue (2k+4) (z₁, z₂ + 1)` on the closed
 polygon `E` of `2^(k+1)` (`twos_standardField_eq_rotate` and `rotate_eq_on_E`, with the ladder extension `S` of
-`ladderOdd_exists_extension`; no hypothesis is left). The archive's native domain of the doubled ladder lies in `E`, and its chart is the
-identity (`F_arch(x, y) = paperNearLadderValue (2K+2) (x, y + 1)` with `K = k + 1`).
+`ladderOdd_exists_extension`; no hypothesis is left). The native domain of the doubled ladder lies in `E`, and its chart is the
+identity (`F_native(x, y) = paperNearLadderValue (2K+2) (x, y + 1)` with `K = k + 1`).
 
 `twos_standardField_reduction` gives every value from its representative in `E` and the generator period formula, with the period
 constants `(0, ladderEvenConstantV (2k+4))` of `twos_standardField_periods`. -/

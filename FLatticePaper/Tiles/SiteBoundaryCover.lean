@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.SiteFwdCover
 import FLatticePaper.Tiles.SiteHullEven
 import FLatticePaper.Tiles.SiteVertCover
 
-/-! Task 53, item 4 (the `t_hi` boundary sites are forward marks): a site of `H` with `−n < t` (odd) or `0 < t` (even), and the index
+/-! The `t_hi` boundary sites are forward marks: a site of `H` with `−n < t` (odd) or `0 < t` (even), and the index
 bound of `tband_hi_m_bounds`, is a site of the forward string of `q :: ℓ'`. The offsets are the same as in `tband_stringSites`:
 `(1, 0)` for an odd site (its error is `d − t`), and `(0,0)` or the tip `(1,−1)` for an even site (`t ≤ C` or `C < t`). -/
 

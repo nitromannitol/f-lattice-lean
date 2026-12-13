@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ReturnTable
 
-/-! # Shape 1 of the return table (AUDIT_FREE_THREE_STEP_RETURNS §2, "H odd midpoint": `z+N → z+E+N → z+E → z`)
+/-! # Shape 1 of the return table (the H odd midpoint: `z+N → z+E+N → z+E → z`)
 
 For an odd free root `z = (z1, z2)`, the chain is `x₁ = z+N` (even, fan rule: east to `z+E+N`), `x₂ = z+E+N` (odd, fan rule: south to
 `z+E`), `x₃ = z+E` (even, nonfree with free input `z`, selects `z`). Each chain edge is secured by `EdgeOK` (`ReturnTable`):

@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SubCriteria
 
-/-! Task Q25 (sub), the odd bottom walk: the arithmetic of one block.
+/-! The odd bottom walk: the arithmetic of one block.
 
 For the odd fraction with numerator `N` and denominator `D` (`C = D − N`, `L = D + N`, `T = D² + 2DN − N²`), the four-test
 bounds of the cell with lower-left corner `(x, y)` are `pB` (`cell_iff_pB`), written in the grade `t = N x − D y` and the

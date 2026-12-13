@@ -29,7 +29,7 @@ abbrev CellTile := Finset GInt
 def CellTile.vertices (T : CellTile) : Finset GInt := T.biUnion cellCorners
 
 /-- `c` is the lower-left vertex of `T`: the vertex with the smallest imaginary part, then the smallest real part
-(Sec. 5.2, line 1100). -/
+(Sec. 5.2, line 1101 of `paper/farey_recursion.tex`). -/
 def IsLowerLeft (T : CellTile) (c : GInt) : Prop :=
   c ∈ T.vertices ∧ ∀ v ∈ T.vertices, c.2 ≤ v.2 ∧ (v.2 = c.2 → c.1 ≤ v.1)
 
@@ -96,7 +96,7 @@ def CellTile.boundaryEdges (T : CellTile) : Finset (GInt × GInt) :=
     (((cellEdgesWithOther c).filter fun e => e.2.2 ∉ T).toFinset).image fun e => (e.1, e.2.1)
 
 /-- `w` traces the boundary of `T` counterclockwise from its lower-left vertex `c`: the closed walk traverses each
-directed boundary edge of `T` exactly once and no other edge (Sec. 4, line 729). -/
+directed boundary edge of `T` exactly once and no other edge (Sec. 4, line 730 of `paper/farey_recursion.tex`). -/
 def IsBoundaryWordAt (T : CellTile) (c : GInt) (w : F2Word) : Prop :=
   IsLowerLeft T c ∧ w.sum = 0 ∧
     ((F2Word.walk c w).zip (F2Word.walk c w).tail).Nodup ∧
@@ -109,11 +109,12 @@ def IsBoundaryWord (T : CellTile) (w : F2Word) : Prop := ∃ c, IsBoundaryWordAt
 def CellAdj (x y : GInt) : Prop := y = x + gOne ∨ y = x - gOne ∨ y = x + gI ∨ y = x - gI
 
 /-- Edge-connectivity of a tile: any two of its cells are joined by a chain of cells of the tile, consecutive cells
-sharing an edge. This is the paper's "simply connected union of cells" (Sec. 4, line 724). -/
+sharing an edge. This is the paper's "simply connected union of cells" (Sec. 4, line 727 of
+`paper/farey_recursion.tex`). -/
 def EdgeConnected (T : CellTile) : Prop :=
   ∀ x ∈ T, ∀ y ∈ T, Relation.ReflTransGen (fun a b => a ∈ T ∧ b ∈ T ∧ CellAdj a b) x y
 
-/-- A tile: a union of cells that is edge-connected (Sec. 4, line 724), whose boundary is a simple closed curve, i.e.
+/-- A tile: a union of cells that is edge-connected (Sec. 4, line 727), whose boundary is a simple closed curve, i.e.
 its boundary word visits no vertex twice (Sec. 4). -/
 def IsSimpleTile (T : CellTile) : Prop :=
   (∃ c w, IsBoundaryWordAt T c w ∧ ((F2Word.walk c w).dropLast).Nodup) ∧ EdgeConnected T
@@ -122,8 +123,8 @@ def IsSimpleTile (T : CellTile) : Prop :=
 def latticeOf (v₁ v₂ : GInt) : Set GInt :=
   {v | ∃ k k' : ℤ, v = (k * v₁.1 + k' * v₂.1, k * v₁.2 + k' * v₂.2)}
 
-/-- Almost tiling (Sec. 4, lines 754-756), for the family of translates `T + v`, `v ∈ L`: every cell lies in at most
-one translate, and every lattice point is a vertex of a cell of some translate. -/
+/-- Almost tiling (Sec. 4, lines 756-757 of `paper/farey_recursion.tex`), for the family of translates `T + v`, `v ∈ L`:
+every cell lies in at most one translate, and every lattice point is a vertex of a cell of some translate. -/
 def IsAlmostTiling (T : CellTile) (L : Set GInt) : Prop :=
   (∀ c : GInt, ∀ v ∈ L, ∀ v' ∈ L, c - v ∈ T → c - v' ∈ T → v = v') ∧
     (∀ x : GInt, ∃ v ∈ L, ∃ y ∈ T, x ∈ cellCorners (y + v))
@@ -168,7 +169,7 @@ instance (T : CellTile) (g₁ g₂ : GInt) (R : ℕ) : Decidable (WindowEdgeClau
   unfold WindowEdgeClause
   infer_instance
 
-/-- Every letter of `w` is `1` or `i`: the monotonicity clause, `{-1, -i} ∉ w` (line 782). -/
+/-- Every letter of `w` is `1` or `i`: the monotonicity clause, `{-1, -i} ∉ w` (`lemma:almost_square_tiling`). -/
 def Monotone (w : F2Word) : Prop := ∀ x ∈ w, x = .one ∨ x = .i
 
 /-- Every `i` of `w` is followed by at least `k` letters `1`. -/
@@ -204,7 +205,7 @@ instance (T : CellTile) (c : GInt) (w : F2Word) : Decidable (IsBoundaryWordAt T 
 instance (k : ℕ) (w : F2Word) : Decidable (IFollowedBy k w) :=
   decidable_of_iff _ (iFollowedBy_iff k w).symm
 
-/-- The admissible words of `lemma:almost_square_tiling` (lines 782-799): monotone, first and last letters `1`, and
+/-- The admissible words of `lemma:almost_square_tiling`: monotone, first and last letters `1`, and
 one of the cases (a) palindrome, (b) `w = (1*1*i) * w̃ * 1` with `w̃` a palindrome and every `i` followed by at least
 one `1`, (c) `w = 1 * w̃ * (1*1*1)` with `w̃` a palindrome and every `i` followed by at least three `1`s. -/
 def Admissible (w : F2Word) : Prop :=
@@ -213,22 +214,22 @@ def Admissible (w : F2Word) : Prop :=
       (∃ wt : F2Word, w = [.one, .one, .i] ++ wt ++ [.one] ∧ wt.reverse = wt ∧ IFollowedBy 1 w) ∨
       (∃ wt : F2Word, w = [.one] ++ wt ++ [.one, .one, .one] ∧ wt.reverse = wt ∧ IFollowedBy 3 w))
 
-/-- The boundary word `w' = w₁ * w₂ * \widehat{rev w₁} * \widehat{rev w₂}` of `lemma:almost_square_tiling` (line 786). -/
+/-- The boundary word `w' = w₁ * w₂ * \widehat{rev w₁} * \widehat{rev w₂}` of `lemma:almost_square_tiling`. -/
 def boundaryWordOf (w₁ w₂ : F2Word) : F2Word :=
   w₁ ++ w₂ ++ (F2Word.rev w₁).hat ++ (F2Word.rev w₂).hat
 
-/-- The first lattice vector `Σ w₁ + i` of `lemma:almost_square_tiling` (line 795). -/
+/-- The first lattice vector `Σ w₁ + i` of `lemma:almost_square_tiling`. -/
 def almostV₁ (w₁ : F2Word) : GInt := F2Word.sum w₁ + gI
 
-/-- The second lattice vector `Σ w₂ - 1` of `lemma:almost_square_tiling` (line 795). -/
+/-- The second lattice vector `Σ w₂ - 1` of `lemma:almost_square_tiling`. -/
 def almostV₂ (w₂ : F2Word) : GInt := F2Word.sum w₂ - gOne
 
-/-- The edge-sharing clause (lines 796-797): a nonzero translate of `T` in the lattice `latticeOf v₁ v₂` that shares an
-edge with `T` is `±v₁` or `±v₂`. -/
+/-- The edge-sharing clause of `lemma:almost_square_tiling`: a nonzero translate of `T` in the lattice `latticeOf v₁ v₂`
+that shares an edge with `T` is `±v₁` or `±v₂`. -/
 def EdgeSharingClause (T : CellTile) (v₁ v₂ : GInt) : Prop :=
   ∀ v ∈ latticeOf v₁ v₂, v ≠ 0 → SharesEdge T v → v = v₁ ∨ v = -v₁ ∨ v = v₂ ∨ v = -v₂
 
-/-- The statement of `lemma:almost_square_tiling` (lines 779-797). The conditions (1)-(2) are on `w ∈ {w₁, -i·w₂}`,
+/-- The statement of `lemma:almost_square_tiling`. The conditions (1)-(2) are on `w ∈ {w₁, -i·w₂}`,
 so both `w₁` and `-i·w₂` are admissible. The tile is simple (`IsSimpleTile`, the paper's notion of tile). -/
 def AlmostSquareTilingStatement : Prop :=
   ∀ (T : CellTile) (w₁ w₂ : F2Word), IsSimpleTile T → IsBoundaryWord T (boundaryWordOf w₁ w₂) →
@@ -239,7 +240,7 @@ def AlmostSquareTilingStatement : Prop :=
 def Overlap (T : CellTile) (u : GInt) : Prop := ∃ x ∈ T, x - u ∈ T
 
 /-- The surrounding vectors `k v₁ + k' v₂`, `|k|, |k'| ≤ 1`, other than `0` (the surrounding `S` of the proof of
-`lemma:almost_square_tiling`, lines 806-807). -/
+`lemma:almost_square_tiling`). -/
 def surroundVectors (v₁ v₂ : GInt) : Set GInt :=
   {n | ∃ k k' : ℤ, -1 ≤ k ∧ k ≤ 1 ∧ -1 ≤ k' ∧ k' ≤ 1 ∧ (k, k') ≠ (0, 0) ∧
     n = (k * v₁.1 + k' * v₂.1, k * v₁.2 + k' * v₂.2)}

@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.RowCovariance
 import FLatticePaper.Plane.Induction.RepInputs
 import FLatticePaper.Plane.Induction.NonfreeBridge
 
-/-! # Deck covariance of `ParentSquareOut` (Q32 part (c))
+/-! # Deck covariance of `ParentSquareOut`
 
 For an even vector `τ` (a deck lattice vector), if the policy `R` is deck-equivariant (`R x u ↔ R (x − τ) (u − τ)`) and the laplacian is
 deck-invariant (`laplacian G (w − τ) = laplacian G w`), then `ParentSquareOut G R z` implies `ParentSquareOut G R (z − τ)`: the witness is

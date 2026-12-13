@@ -9,7 +9,7 @@ import FLatticePaper.Tiles.PartialBoundary
 import FLatticePaper.Tiles.DoublingRespect
 import FLatticePaper.Tiles.SiteStrings
 
-/-! # The weak standard odometer family (surgical `def:weak_standard_odometers`, `def:standard_odometer_doubling`)
+/-! # The weak standard odometer family (`def:weak_standard_odometers`, `def:standard_odometer_doubling`)
 
 The recursion runs over the words of the Farey recursion, as the standard tiles do (`Tiles/StandardTiles.lean`). For a word
 `w`, the odd child `T(p_0)` and the even child `T(q_0)` have odometers `oddO w` and `evenO w`. Their parents are the two
@@ -79,7 +79,7 @@ def IsWeakDoublingOn (Tb Th : Finset Site) (v : Site) (o d ostar : PartialOdomet
   o.dom = Tb ∧ ostar.dom = Th.image (· + v) ∧ d.dom = Tb ∪ Th.image (· + v) ∧
     (∀ x ∈ o.dom, d.val x = o.val x) ∧ (∀ x ∈ ostar.dom, d.val x = ostar.val x)
 
-/-- The standard weak doubling (`def:standard_odometer_doubling`, manuscript f9cf1c2). The doubled odometer is `d = o ∪ o*`: the
+/-- The standard weak doubling (`def:standard_odometer_doubling`). The doubled odometer is `d = o ∪ o*`: the
 given odometer `o` (domain `T^b`) is on the full copy and the odometer `o*` on the partial copy. With the partial tile on the second
 copy (`firstPartial = false`), `d` is `IsWeakDoublingOn Tb Th v o d o*`: `o` at `0`, `o*` on `T^h + v`. With the partial tile on the
 first copy (`firstPartial = true`, the text's "the partial tile is the first tile instead", `T^{d,p} = T^h ∪ (T^b + v)`), `o*` is on
@@ -88,7 +88,7 @@ After restriction to the relevant side string of the partial tile (`DoublingResp
 tile translations, with the affine factor `a_{n/d,i}` (`i = false` for `v_{q,1}`, `i = true` for `v_{p,2}`). The side is
 `doublingSide oddChild sideSign`, where `sideSign` already carries the flips of the text.
 
-Correspondence (operator's measurements, S8_FIXES.md DS): the partial tile of `T^{d,p,±}(p_0)` is the L-correction `T^{L,∓}(p_0)`,
+Correspondence: the partial tile of `T^{d,p,±}(p_0)` is the L-correction `T^{L,∓}(p_0)`,
 and that of `T^{d,p,±}(q_0)` is `T^{L,±}(q_0)`; the L-sign is the `side` argument of `partialT`. -/
 def IsWeakDoublingStd (oddChild sideSign firstPartial : Bool) (n d : ℤ) (i : Bool) (wh wv : BinaryWord)
     (Tb Th : Finset Site) (v : Site) (o dd : PartialOdometer) : Prop :=
@@ -112,13 +112,13 @@ def IsStdStepQ0 (odd : Bool) (vp1 vp2 vq1 vq2 : Site)
   PlacedPiece opz q1p (offsetQ0 odd vp1 vp2 vq1 vq2 .q1Plus) aqp ∧
   PlacedPiece opz q1m (offsetQ0 odd vp1 vp2 vq1 vq2 .q1Minus) aqm
 
-/-- The even child with `W_1` odd: the affine factors by the operator's rule (`pairAffine`). -/
+/-- The even child with `W_1` odd: the affine factors by `pairAffine`. -/
 def IsStdStepQ0W1Odd (vp1 vp2 vq1 vq2 : Site) (np dp nq dq : ℤ)
     (opz dpp dpm q1p q1m : PartialOdometer) : Prop :=
   IsStdStepQ0 true vp1 vp2 vq1 vq2 opz dpp dpm q1p q1m
     (pairAffine np dp 0 0) (pairAffine nq dq 1 1) (pairAffine np dp 1 0) (pairAffine np dp 0 2)
 
-/-- The even child with `W_1` even: the affine factors by the operator's rule (`pairAffine`). -/
+/-- The even child with `W_1` even: the affine factors by `pairAffine`. -/
 def IsStdStepQ0W1Even (vp1 vp2 vq1 vq2 : Site) (np dp nq dq : ℤ)
     (opz dpp dpm q1p q1m : PartialOdometer) : Prop :=
   IsStdStepQ0 false vp1 vp2 vq1 vq2 opz dpp dpm q1p q1m
@@ -127,9 +127,9 @@ def IsStdStepQ0W1Even (vp1 vp2 vq1 vq2 : Site) (np dp nq dq : ℤ)
 /-! ### Step 1: the kept parts of the copies
 
 Step 1 of `lemma:weak_standard_odometer_properties` deletes, from one of two overlapping copies of the same parent, their
-overlap, except for the two copies of one doubled piece (surgical edition, notes S7_FIXES section 7). The nodes place each piece
+overlap, except for the two copies of one doubled piece. The nodes place each piece
 on the kept part of its copies only: at the children corrected by Section 8 the overlaps of copies of the doubled parent in
-different doubled pieces are not compatible (S7_FIXES 7.2, 0 of 216), so a placement on the whole copies cannot hold there. The
+different doubled pieces are not compatible, so a placement on the whole copies cannot hold there. The
 copies are those of `ChildGlue` (same order, same deletion rule, `keptPart` is `ChildGlue.keptSet`). -/
 
 /-- A piece placed on a region `K` of the decomposed odometer: it is defined on `K` and equals the placed piece there, with the
@@ -191,7 +191,7 @@ def evenCopies (w : Word) (Tb Thp Thm Q : Finset Site) : ℕ → Set Site := fun
 `(parentsAt w).odd` (register `P`, plain pieces) and `(parentsAt w).even` (register `Q`, doubled pieces). The doubled
 pieces `d(o)_{q_1}^±` are weak doublings of `Q` with shift `v_{q_1,1}` (`texV1Even`) on the partial tiles `T^{h±/v±}`.
 `child` is the odometer of the child; the register odometers come from `pOdd`, `pEven` (in the joint family of Sections 7-8,
-the tile odometers of the parent words, surgical 274ad18). Each piece is placed on the kept part of its copies (Step 1, `keptPart`):
+the tile odometers of the parent words). Each piece is placed on the kept part of its copies (Step 1, `keptPart`):
 the plain copy `T(p_1)^-` minus its overlap with `T(p_1)^+`, the doubled piece `d(o)_{q_1}^-` minus its overlaps with the copies
 of `d(o)_{q_1}^+`; the offsets are those of `offsetP0` and the affine factors those of `IsStdStepP0W1Odd/Even`. -/
 def OddNodeP (S : WeakData) (child : PartialOdometer) (pOdd pEven : Word → PartialOdometer) (w : Word) : Prop :=
@@ -256,7 +256,7 @@ def EvenNode (S : WeakData) (oddO evenO : Word → PartialOdometer) (w : Word) :
 /-- `o` respects `(w_h, w_v)` (`def:tile_boundary_strings`, with `c(T) = 0`, the normalisation of the standard tiles, and
 the anchors of `anchoredStrings`): the domain contains the four boundary strings, and the restrictions of `o` to the forward
 horizontal and reversed vertical strings at `c(T)`, and to the reversed horizontal and forward vertical strings at their
-anchors, respect them (`RespectsTiles`, the surgical table `surgicalSlopeDiff`). -/
+anchors, respect them (`RespectsTiles`, the table `surgicalSlopeDiff`). -/
 def RespectsAnchored (T : Finset Site) (wh wv : BinaryWord) (S : GInt → ℤ) : Prop :=
   InsideTile (↑T : Set GInt) (hStringAt wh 0 ++ hRevStringAt wh.reverse (lastPosOf (vRevStringAt wv.reverse 0)) ++
       vRevStringAt wv.reverse 0 ++ vStringAt wv (lastPosOf (hStringAt wh 0))) ∧
@@ -327,45 +327,45 @@ theorem paper_respects_statement (zeroO oneO : PartialOdometer) (bdry : Option W
 
 /-! ### Named hypotheses
 
-Each is a statement that another worker proves. They are used by name and are not proved here. -/
+Each is a statement proved elsewhere. They are used by name and are not proved here. -/
 
 /-- (a) of `lemma:weak_standard_odometer_properties`, through the Section 5 Moreover. Source: `HorizontalMoreover` and
-`VerticalMoreover` (Tiles/StackedMoreover.lean, w2; surgical Section 5). Stated as w2 states it, for all words. -/
+`VerticalMoreover` (Tiles/StackedMoreover.lean; Section 5). Stated as there, for all words. -/
 def SectionFiveMoreoverHyp : Prop :=
   ∀ w : BinaryWord, HorizontalMoreover w ∧ VerticalMoreover w
 
-/-- Base existence, reciprocal stair family. Source: `prop_base_cases_reciprocal_stair`, Construction/PropBaseCases.lean line
-115 (w1; the odometer item). -/
+/-- Base existence, reciprocal stair family. Source: `prop_base_cases_reciprocal_stair`,
+Construction/PropBaseCases.lean (the odometer item). -/
 def BaseReciprocalStairHyp (k : ℕ) : Prop :=
   UniqueRecurrentExtension (Fraction.mk 1 (2 * (k : ℤ) + 3)) (paperStairTile (2 * (k : ℤ) + 3))
     (paperStairValue (2 * (k : ℤ) + 3))
 
-/-- Base existence, doubled stair (ladder) family. Source: `prop_base_cases_doubled_stair`, PropBaseCases.lean line 133 (w1). -/
+/-- Base existence, doubled stair (ladder) family. Source: `prop_base_cases_doubled_stair`, PropBaseCases.lean. -/
 def BaseDoubledStairHyp (m : ℕ) : Prop :=
   UniqueRecurrentExtension (Fraction.mk 1 (2 * (m : ℤ) + 4)) (paperLadderTile (2 * (m : ℤ) + 4))
     (paperLadderValue (2 * (m : ℤ) + 4))
 
-/-- Base existence, near-one stair family. Source: `prop_base_cases_near_stair`, PropBaseCases.lean lines 158-160 (w1). -/
+/-- Base existence, near-one stair family. Source: `prop_base_cases_near_stair`, PropBaseCases.lean. -/
 def BaseNearStairHyp (k : ℕ) : Prop :=
   UniqueNearOneExtension (Fraction.rotate (⟨1, 2 * (k : ℤ) + 3⟩ : Fraction))
     (paperNearStairTile (2 * (k : ℤ) + 3)) (paperNearStairValue (2 * (k : ℤ) + 3))
 
-/-- Base existence, near-one doubled stair (near ladder) family. Source: `prop_base_cases_near_doubled_stair`, PropBaseCases.lean
-lines 185-186 (w1). -/
+/-- Base existence, near-one doubled stair (near ladder) family. Source: `prop_base_cases_near_doubled_stair`,
+PropBaseCases.lean. -/
 def BaseNearDoubledStairHyp (m : ℕ) : Prop :=
   UniqueNearOneExtension (Fraction.rotate (⟨1, 2 * (m : ℤ) + 4⟩ : Fraction))
     (paperNearLadderTile (2 * (m : ℤ) + 4)) (paperNearLadderValue (2 * (m : ℤ) + 4))
 
-/-- The base existence of all four families (`prop:base_cases`, w1). -/
+/-- The base existence of all four families (`prop:base_cases`). -/
 def BaseFamiliesHyp : Prop :=
   (∀ k : ℕ, BaseReciprocalStairHyp k) ∧ (∀ m : ℕ, BaseDoubledStairHyp m) ∧
     (∀ k : ℕ, BaseNearStairHyp k) ∧ (∀ m : ℕ, BaseNearDoubledStairHyp m)
 
-/-! ### The target of (c) (not proved; held until w2's stacked common extension is on main)
+/-! ### The target of (c) (not proved here)
 
 `lemma:weak_standard_odometer_properties` (c): lattice adjacent weak standard odometers are compatible. The proof in the text
 copies the proof of `lemma:standard_tile_properties` (c) and needs the common extension on the stacked boundary strings
-(`lemma:stacked_zero_one_string`, w2's `CrossCommon`). It is stated here as a target only. -/
+(`lemma:stacked_zero_one_string`, `CrossCommon`). It is stated here as a target only. -/
 
 /-- The target of (c): two lattice adjacent odometers (`LatticeAdjacent`) are compatible (`Compatible`). -/
 def LatticeCompatibleTarget (n d : ℤ) (i : Bool) (c c' vi : Site) (o o' : PartialOdometer) : Prop :=

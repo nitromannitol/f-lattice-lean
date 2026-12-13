@@ -6,7 +6,7 @@ import FLatticePaper.Tiles.SiteHullEven
 import FLatticePaper.Tiles.SiteSourcesAll
 import FLatticePaper.Tiles.MarksIn
 
-/-! Task Q25 (sub), the even bottom copy for every word.
+/-! The even bottom copy for every word.
 
 `BottomCopyEven v` (the bottom walk of the even child lies on the boundary of its cell tile) is proved for every word, with no named
 input: the even tile is the H set of the even current fraction for every word (`evenTile_eq_HSet_all`, from `good_all`), the even

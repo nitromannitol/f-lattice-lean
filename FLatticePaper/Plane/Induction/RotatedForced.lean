@@ -655,7 +655,7 @@ theorem resRegion_start_of_box (frame : ChildFrame) {z : Site} (hodd : ¬ EvenSi
   · linarith [hT', hT4, hE.2.2.1]
   · linarith [hsL, hT']
 
-/-- **The fan regime.** When `d < 2n` (the V NW-fan regime of Q23; for `d ≥ 2n` the non-fan squares cover every root), the depth
+/-- **The fan regime.** When `d < 2n` (the V NW-fan regime; for `d ≥ 2n` the non-fan squares cover every root), the depth
 hypothesis `3N − 1 ≤ D` of the fan holds: `d < 2n` is `3N < D`. -/
 theorem fan_regime_depth {N D n d : ℤ} (hn : n = D - N) (hd : d = D + N) (hlt : d < 2 * n) :
     3 * N - 1 ≤ D := by

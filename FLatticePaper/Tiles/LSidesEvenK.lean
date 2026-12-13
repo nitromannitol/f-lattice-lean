@@ -580,7 +580,7 @@ theorem tev_slope_zero (D : JointData) (hS : D.S = paperS) (f : Word → JSlice)
 (the odd tile of `2^{j-1}` at `(1, 1)`), its bridge (`T_{1/1}` at `0`) and its enlarged piece (`T^d_{1/1}` at `(1, 1)`) cover the
 bottom string, the base odometer of `2^j` equals each of them up to one constant there, and the corner `(1, 1) + v_{p,1}` where
 the previous stem ends lies on it. A statement about the base formulas of `prop:base_cases` (`PaperBaseCond`), not proved here
-(numerics `tmp-w6/chk20.py`, `j ≤ 5`). -/
+(checked numerically for `j ≤ 5`). -/
 def DoubleBottomBaseInput : Prop :=
   ∀ (j : ℕ), 1 ≤ j → ∀ (O E O' E' : PartialOdometer), SurgicalWeak.PaperBaseCond (List.replicate j Digit.two) O E →
     SurgicalWeak.PaperBaseCond (List.replicate (j - 1) Digit.two) O' E' →
@@ -1142,8 +1142,8 @@ bridge there): its last stem (the odd tile of `2^{j-1}` at `s_T = (-1, 2j+3)`, a
 piece (`T^d_{1/1}` at `s_E = (2j+1, 6j+3)`, affine factor `(2j, -(2j+2))`) cover the top string; `s_E` lies on it; the base
 odometer of `2^j` equals each of them, with its affine factor, up to one constant there; and at `J = (-1, 4j+1)`, where
 consecutive stems meet on the top string of `2^j 3^k` (in the base tile, not on its top string), the base odometer equals the
-stem as well. A statement about the base formulas of `prop:base_cases`, not proved here (numerics `tmp-w6/chk21.py`; w2,
-`j ≤ 6`). -/
+stem as well. A statement about the base formulas of `prop:base_cases`, not proved here (checked
+numerically for `j ≤ 6`). -/
 def DoubleTopBaseInput : Prop :=
   ∀ (j : ℕ), 1 ≤ j → ∀ (O E O' E' : PartialOdometer), SurgicalWeak.PaperBaseCond (List.replicate j Digit.two) O E →
     SurgicalWeak.PaperBaseCond (List.replicate (j - 1) Digit.two) O' E' →

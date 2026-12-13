@@ -5,10 +5,10 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.LinearCombination
 
-/-! # The quadratic cap arithmetic (ALL_SLOPE_STEP, "The uniform quadratic cap")
+/-! # The quadratic cap arithmetic (the uniform quadratic cap)
 
 `capMin k = −k(k−1)/2` is the parabola `m` of the cap. The recurrence of the cap, `2m(k−1) − 1 − m(k−2) = m(k)`, and the monotonicity
-`A_k ≥ 2A_(k−1) − 1 − B_(k−2)` give `A_k ≥ m(k)` by induction, as long as the `B`-bound `B_j ≤ m(j)` holds (ALL_SLOPE_STEP: `B_j ≤ m(j)` for
+`A_k ≥ 2A_(k−1) − 1 − B_(k−2)` give `A_k ≥ m(k)` by induction, as long as the `B`-bound `B_j ≤ m(j)` holds (it holds for
 `j ≤ floor(u)`, from the even harmonic anchors). Beyond that range the odd anchors give `A_k ≥ m(k)` directly (named as the anchor inequality).
 The strip, anchor and admission facts are the hypotheses; this file proves only the arithmetic. -/
 
@@ -40,7 +40,7 @@ theorem capMin_one : capMin 1 = 0 := by
   unfold capMin
   norm_num
 
-/-- **The cap induction** (ALL_SLOPE_STEP): if `B_j ≤ m(j)` for `j ≤ J` and `A_k ≥ 2A_(k−1) − 1 − B_(k−2)` for `2 ≤ k ≤ J + 2`, with
+/-- **The cap induction**: if `B_j ≤ m(j)` for `j ≤ J` and `A_k ≥ 2A_(k−1) − 1 − B_(k−2)` for `2 ≤ k ≤ J + 2`, with
 `A_0, A_1 ≥ 0`, then `A_k ≥ m(k)` for `k ≤ J + 2`. -/
 theorem cap_induction (A B : ℕ → ℤ) (J : ℕ) (hA0 : 0 ≤ A 0) (hA1 : 0 ≤ A 1)
     (hB : ∀ j : ℕ, j ≤ J → B j ≤ capMin j)
@@ -68,7 +68,7 @@ theorem cap_induction (A B : ℕ → ℤ) (J : ℕ) (hA0 : 0 ≤ A 0) (hA1 : 0 �
       rw [e3]
       linarith
 
-/-- **The cap, with the odd anchors beyond `J + 2`** (ALL_SLOPE_STEP, the anchor range up to `K*`): the `B`-bound and the recurrence on
+/-- **The cap, with the odd anchors beyond `J + 2`** (the anchor range up to `K*`): the `B`-bound and the recurrence on
 `[0, J + 2]`, and the odd anchor inequality `m(k) ≤ A_k` for `J + 2 < k ≤ K`, give `A_k ≥ m(k)` for every `k ≤ K`. -/
 theorem cap_with_anchors (A B : ℕ → ℤ) (J K : ℕ) (hA0 : 0 ≤ A 0) (hA1 : 0 ≤ A 1)
     (hB : ∀ j : ℕ, j ≤ J → B j ≤ capMin j)

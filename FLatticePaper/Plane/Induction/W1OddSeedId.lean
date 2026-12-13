@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ChildFrame
 
-/-! # The two offers of the odd seed (fixer Q14), as integer identities
+/-! # The two offers of the odd seed, as integer identities
 
 With the odd parent `p = (D, N)` (`D + N` odd), the even sibling `q = (e, r)` (`e + r` even), the seed parameter
 `ε = N e − D r ∈ {1, −1}`, `W = (1 + ε)/2`, `k = (−1, −2)`, `B = D² + 2DN − N²`, `H = (B + D + N)/2` and

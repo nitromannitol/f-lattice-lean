@@ -1,12 +1,13 @@
 import FLatticePaper.Tiles.VerticalMoreoverProof
 import FLatticePaper.Tiles.HorizontalEnlarged
 
-/-! # The first sentence of `lemma:stacked_zero_one_string`, with the surgical slope table
+/-! # The first sentence of `lemma:stacked_zero_one_string`, with the paper's slope table
 
-For every orientation `o`, every `rev`, and every word `w`, there is a zero-one family `P` on the zero-one string of `w` (reversed
-when `rev`), with the positions of that string, which respects it (`Respects o rev`, surgical table) and has common extensions
-(`WithinCommon`). The families are the explicit ones: `HP w` and `vtP w` on the unshifted strings; `HM w` and `vtM w` on the
-stacked strings, which are translated back to the unshifted positions (`PTFamily.translate`). -/
+For every orientation `o`, every `rev`, and every word `w`, there is a zero-one family `P` on the zero-one string of `w`
+(reversed when `rev`), with the positions of that string, which respects it (`Respects o rev`, slope table
+`surgicalSlopeDiff`) and has common extensions (`WithinCommon`). The families are the explicit ones: `HP w` and `vtP w`
+on the unshifted strings; `HM w` and `vtM w` on the stacked strings, which are translated back to the unshifted
+positions (`PTFamily.translate`). -/
 
 namespace FLatticePaper.Tiles
 
@@ -105,13 +106,14 @@ theorem PTFamily.translate_within (F : PTFamily) (s : GInt) (h : WithinCommon F)
     ((PTFamily.mem_translate_dom F s j hj x).1 hxj)
 
 /-- The tile type of a zero-one string of orientation `o` at position `k` of the letter sequence `ℓ`: the enlarged tile
-after `qq` in a horizontal string (surgical lines 1293-1300, every horizontal string), the letter's tile in a vertical one. -/
+after `qq` in a horizontal string (lines 1294-1301 of `paper/farey_recursion.tex`, every horizontal string), the letter's
+tile in a vertical one. -/
 def zoTileAt : Orientation → (ℕ → Letter) → ℕ → ZTile
   | .horizontal, ℓ, k => hTileAt ℓ k
   | .vertical, ℓ, k => letterZTile (ℓ k)
 
-/-- The first sentence of `lemma:stacked_zero_one_string` for every orientation, reversal and word, with the surgical table and
-the enlarged tiles of the horizontal strings. -/
+/-- The first sentence of `lemma:stacked_zero_one_string` for every orientation, reversal and word, with the slope table
+`surgicalSlopeDiff` and the enlarged tiles of the horizontal strings. -/
 theorem zeroOne_first_sentence_surgical (o : Orientation) (rev : Bool) (w : BinaryWord) :
     ∃ P : PTFamily, P.ts = (List.range w.length).map
         (fun k => (zoTileAt o (lettersOf w rev) k, posF o rev (lettersOf w rev) k)) ∧

@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.SubBlockEven
 import FLatticePaper.Tiles.SubCeilEven
 import FLatticePaper.Tiles.SubWalkOddBound
 
-/-! Task Q25 (sub), the even bottom walk: every edge of `gH x` from `0` lies in the boundary of the even cell tile.
+/-! The even bottom walk: every edge of `gH x` from `0` lies in the boundary of the even cell tile.
 
 For the even child word `x` (`CeilWord x N M`, `D + N = 2M`), the walk `gH x` has the blocks of `SubWalkOddBlocks`. The block `j` lies
 in regime A (`2N ≤ M`, `K1 = D − 2N`, the next letter decides the type) or regime B (`M < 2N`, `K1 = N`, `hasN_B_E` and the previous

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.HResP
 
-/-! Task 72 (hNegTie, case (a): the nonfree old root).
+/-! `hNegTie`, case (a): the nonfree old root.
 
 The negative tied-target configuration: a rising `−σ` pair `(c, i)`, the centre tied (`Ψ c = 0`), the target strict
 (`Ψ i ≥ 1`), an input `j` of `c` with `Ψ j ≤ −1`, and both endpoints shifted by `+uq` in `E`.

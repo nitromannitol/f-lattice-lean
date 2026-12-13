@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosField
 import FLatticePaper.Plane.Induction.SheetSwap
 
-/-! Task 29, scaffolding for the identification of the twos standard field.
+/-! Scaffolding for the identification of the twos standard field.
 
 The frame of the word `2^m` is explicit for every `m`: the odd parent is `m/(m+1)`, the even parent is `1/1`, the child is
 `(2m+1)/(2m+3)` and `eps = -1` (so `W = 0`). Hence the sheet data are fixed: shift `(1,1)`, offset `(-1,1)`, constant `0`,
@@ -11,7 +11,7 @@ and the two sheets are
 
 with `Fp = quarterTurnField (standardField (3^(m-1)))` = quarterTurnField (reciprocalField (m-1)) for `m >= 1`. The values
 of the reciprocal field are not used here; the piece-wise identification of the minimum with the near-one staircase is the
-next step (see the report). -/
+next step. -/
 
 namespace FLatticePaper.Induction
 open Farey Construction

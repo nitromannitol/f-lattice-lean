@@ -1,6 +1,6 @@
 import FLatticePaper.Construction.InnerHull
 
-/-! Checks for the inner-hull equivalence (Part III, the note STANDARD_NATIVE_COVER_CORE_AND_INNER_HULL_EQUIVALENCE). -/
+/-! Checks for the inner-hull equivalence. -/
 
 open FLatticePaper.Construction
 

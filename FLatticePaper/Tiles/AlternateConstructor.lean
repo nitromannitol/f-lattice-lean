@@ -6,7 +6,7 @@ import FLatticePaper.Tiles.AlternateTiles
 `evaluateNative w` (Construction/Native.lean) runs the delivered constructor on the word `w` and returns the four tiles of
 its current children, with the payloads normalised by `llCenter`. The definitions below read the cell sets of those payloads.
 They are the constructor's own output, so no convention is chosen here; the differences from the literal reading of the
-text (`AlternateTiles.lean`) are recorded in `scripts/native_compare.py` and the report of task 34:
+text (`AlternateTiles.lean`) are recorded in `scripts/native_compare.py`:
 
 * the standard children of the words `23`, `223`, `231`, `232`, `233` differ from `StandardTiles.lean` by exactly two cells
   (7 of 80 child tiles): the constructor's correction slots (`correctedStandardSchedule`, helpers aligned by upper-right
@@ -24,8 +24,8 @@ at most three that are not all-2 or all-3 (the length-four words are not compute
 * translation-only failures (equal up to a translation, but not by `tF(current)`): literal 46, smallest `1` odd; constructor
   40, smallest `1` odd; the failures at `1` (both parities) are identical in the two readings, so they are not a difference
   between the readings: the offset convention of the rotation identity is not matched by either.
-Both readings therefore fail clause 1 at the words above. The rotation clause is referred to the author; this reading is kept
-as PROVISIONAL and is not claimed to satisfy `lemma:alternate_tile_properties`.
+Both readings therefore fail clause 1 at the words above. This reading is not claimed to satisfy
+`lemma:alternate_tile_properties`.
 
 Nothing here is proved: the constructor is evaluated by its sparse schedules, and the claims of
 `lemma:alternate_tile_properties` are checked numerically for the words up to length three (scripts/native_compare.py,
@@ -35,25 +35,25 @@ namespace FLatticePaper.Tiles.AlternateConstructor
 
 open FLatticePaper FLatticePaper.Farey FLatticePaper.Construction
 
-/-- The cells of the constructor's standard odd child of `w` (PROVISIONAL reading, `standard.currentOdd`). -/
+/-- The cells of the constructor's standard odd child of `w` (`standard.currentOdd`). -/
 def constructorStdOdd (w : Word) : Option (Finset Site) :=
   match evaluateNative w with
   | .ok regs => some regs.standard.currentOdd.val.sites
   | .error _ => none
 
-/-- The cells of the constructor's standard even child of `w` (PROVISIONAL reading, `standard.currentEven`). -/
+/-- The cells of the constructor's standard even child of `w` (`standard.currentEven`). -/
 def constructorStdEven (w : Word) : Option (Finset Site) :=
   match evaluateNative w with
   | .ok regs => some regs.standard.currentEven.val.sites
   | .error _ => none
 
-/-- The cells of the constructor's alternate odd child `T̂(p_0)` of `w` (PROVISIONAL reading, `alternate.currentOdd`). -/
+/-- The cells of the constructor's alternate odd child `T̂(p_0)` of `w` (`alternate.currentOdd`). -/
 def constructorAltOdd (w : Word) : Option (Finset Site) :=
   match evaluateNative w with
   | .ok regs => some regs.alternate.currentOdd.val.sites
   | .error _ => none
 
-/-- The cells of the constructor's alternate even child `T̂(q_0)` of `w` (PROVISIONAL reading, `alternate.currentEven`). -/
+/-- The cells of the constructor's alternate even child `T̂(q_0)` of `w` (`alternate.currentEven`). -/
 def constructorAltEven (w : Word) : Option (Finset Site) :=
   match evaluateNative w with
   | .ok regs => some regs.alternate.currentEven.val.sites

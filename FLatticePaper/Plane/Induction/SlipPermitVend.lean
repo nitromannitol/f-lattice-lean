@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.NonfreeBridge
 import FLatticePaper.Plane.Induction.RankFromForts
 import FLatticePaper.Plane.Induction.StrongCoreDef
 
-/-! The permit at the final V vertex `vLast = I + V` (the exempt root of the note's §1). Its prescribed sign `+1` input is `vLast + (1,0)`,
+/-! The permit at the final V vertex `vLast = I + V` (the exempt root). Its prescribed sign `+1` input is `vLast + (1,0)`,
 which lies in the closed polygon, so its slip is at most `2` (`slipRange`), while the slip at `vLast` is `2` (`slip_vLast`). -/
 
 namespace FLatticePaper.SlipPermitVend

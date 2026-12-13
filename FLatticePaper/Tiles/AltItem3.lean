@@ -7,7 +7,7 @@ import FLatticePaper.Tiles.VLinVertical
 
 /-! # Item (3) of `lemma:alternate_tile_properties`: the strings that start at `c(T̂) + s`
 
-Surgical edition 3243bef, `lemma:alternate_tile_properties` (3) and Step 2 of its proof: the even alternate child `T̂(q₀)` is a
+`lemma:alternate_tile_properties` (3) and Step 2 of its proof: the even alternate child `T̂(q₀)` is a
 `w_h(q₀)`-pseudo-square whose forward horizontal string starts at `c(T̂)`, and the odd alternate child `T̂(p₀)` is a
 `w_v(p₀)`-pseudo-square whose reversed vertical string starts at `c(T̂) + s` (`s = 0` in the even-first orientation,
 `s = -v_{q₁,1} + v_{p₁,2}` otherwise). In the frame of `SurgicalAltTiles` `c(T̂) = 0`.

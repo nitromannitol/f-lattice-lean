@@ -20,7 +20,7 @@ open Farey
 set_option maxHeartbeats 400000 in
 set_option maxHeartbeats 400000 in
 set_option maxHeartbeats 400000 in
-/-- `∂⁻T`, the sites of `T` with a lattice neighbour outside `T` (line 2312). -/
+/-- `∂⁻T`, the sites of `T` with a lattice neighbour outside `T` (line 2330 of `paper/farey_recursion.tex`). -/
 def innerBoundary (T : Set Site) : Set Site :=
   {x | x ∈ T ∧ ((x.1 + 1, x.2) ∉ T ∨ (x.1 - 1, x.2) ∉ T ∨ (x.1, x.2 + 1) ∉ T ∨ (x.1, x.2 - 1) ∉ T)}
 
@@ -322,7 +322,7 @@ private theorem alt_oddWhite_iff_interior {d a b : ℤ} (hd : 3 ≤ d) (hodd : d
 
 set_option maxHeartbeats 400000 in
 /-- An even boundary site of the alternate tile with charge one is one of the two boundary sites of
-`lemma:alt-staircase-laplacian`. -/
+the alternate part of `lemma:staircase_laplacian`. -/
 private theorem alt_evenBlack_boundary {d a b : ℤ} (hd : 3 ≤ d) (hodd : d % 2 = 1) (h0 : altP d a b)
     (hbd : ¬ (altP d (a + 1) b ∧ altP d (a - 1) b ∧ altP d a (b + 1) ∧ altP d a (b - 1)))
     (hev : (a + b) % 2 = 0) (hE : StairEvenAltEvenBlack d (a, b)) :
@@ -354,7 +354,7 @@ private theorem alt_oddWhite_boundary {d a b : ℤ} (hd : 3 ≤ d) (hodd : d % 2
 
 
 set_option maxHeartbeats 400000 in
-/-- `lemma:alt-staircase-laplacian` (`paper/farey_recursion.tex` lines 2324–2337), with the periodicity, the
+/-- The alternate part of `lemma:staircase_laplacian`, with the periodicity, the
 interior formula and the boundary value. -/
 theorem alt_staircase_laplacian {d : ℤ} (hd : 3 ≤ d ∧ d % 2 = 1) {field : Field} {constantU constantV : ℤ}
     (hagree : ∀ x ∈ paperStairAltTile d, field x = paperStairAltValue d x)
@@ -695,7 +695,7 @@ private theorem ladder5_boundary {d : ℤ} (hd : 4 ≤ d ∧ d % 2 = 0) (field :
     · exact (hW (ladder5_oddWhite_boundary hd1 hd.2 h0 hbd hpar)).elim
 
 set_option maxHeartbeats 400000 in
-/-- `lemma:doubled_staircase_laplacian` (`paper/farey_recursion.tex` lines 2530–2568), standard part. -/
+/-- `lemma:doubled_staircase_laplacian`, standard part. -/
 theorem doubled_staircase_laplacian {d : ℤ} (hd : 4 ≤ d ∧ d % 2 = 0) {field : Field} {constantU constantV : ℤ}
     (hagree : ∀ x ∈ paperLadderTile d, field x = paperLadderValue d x)
     (hperiod : HasGeneratorPeriods (Fraction.mk 1 d) field constantU constantV) :
@@ -1003,7 +1003,7 @@ private theorem ladder7_boundary {d : ℤ} (hd : 4 ≤ d ∧ d % 2 = 0) (field :
       rw [if_pos hW, if_neg hsp, neg_zero]
 
 set_option maxHeartbeats 400000 in
-/-- `lemma:doubled_alt_staircase_laplacian` (`paper/farey_recursion.tex` lines 2530–2568), alternate part. -/
+/-- `lemma:doubled_staircase_laplacian`, alternate part. -/
 theorem doubled_alt_staircase_laplacian {d : ℤ} (hd : 4 ≤ d ∧ d % 2 = 0) {field : Field}
     {constantU constantV : ℤ}
     (hagree : ∀ x ∈ paperLadderAltTile d, field x = paperLadderAltValue d x)

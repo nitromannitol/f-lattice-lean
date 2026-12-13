@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.JointAltV1
 
 /-! # The one induction of Sections 7 and 8 (`lemma:weak_standard_odometer_properties`, `lemma:tile-odometer-existence`)
 
-Surgical edition 274ad18: the weak odometers, the weak alternate odometers, the tile odometers, the alternate tile odometers and
+The weak odometers, the weak alternate odometers, the tile odometers, the alternate tile odometers and
 the L-corrected odometers of a word are built from the tile odometers (and the alternate tile and L-corrected odometers) of
 strictly shorter words, and the properties (c) of the weak odometers, (b) of the weak alternate odometers and (a)-(c) of the tile
 odometers are proved along the way.

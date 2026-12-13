@@ -7,8 +7,8 @@ The four marked strings of a standard tile `T` with words `wh`, `vw` are, in the
 horizontal string `Sh` (index 0), the reversed vertical string `Sv` (index 1), and the half-turn images `Sh.map halfTurn`
 (index 2, the reversed horizontal string) and `Sv.map halfTurn` (index 3, the vertical string).
 
-Numerically (all 3,772 nonempty mixed interfaces through length 5, both children, every pair of copies of different parents; the script
-`verify_rule.py`), the overlap `X ∩ Y` of a copy `X` of the odd register at offset `a` and a copy `Y` of the even register at
+Numerically (all 3,772 nonempty mixed interfaces through length 5, both children, every pair of copies of different parents),
+the overlap `X ∩ Y` of a copy `X` of the odd register at offset `a` and a copy `Y` of the even register at
 offset `b` equals `S_k(X) ∩ S_{k'}(Y)` for the pair `(k, k')` given by `chooseOdd`/`chooseEven` below, which depend only on the
 child, the parity flag `phase w = 1`, and the two piece indices.
 

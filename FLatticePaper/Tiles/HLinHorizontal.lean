@@ -4,7 +4,7 @@ import FLatticePaper.Tiles.FirstSentenceSurgical
 import FLatticePaper.Tiles.PTAffineTransport
 
 /-! The linear hypothesis `hlin` of `PTFamily.hkappa_of_families` for the horizontal Moreover pair, in the frame
-`v = -v_{n/d,2}`, `a = -a_{n/d,2}` (paper convention, lead's frame).
+`v = -v_{n/d,2}`, `a = -a_{n/d,2}` (paper convention).
 
 The forward family `FA` (on the bottom string `hStringAt wh 0`) is paired with the forward Moreover `P`; the family `FB`
 of `S(x - v) + a·x` on the stacked reversed string is paired with the reversed Moreover `M`. Translating `FB` back by `-v`

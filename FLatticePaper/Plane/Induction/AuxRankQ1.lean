@@ -6,8 +6,8 @@ import FLatticePaper.Plane.RestrictedBellmanRank
 import FLatticePaper.Plane.Induction.WeightChange
 import FLatticePaper.Plane.Induction.AuxRank
 
-/-! The auxiliary game of Q1 for a sign `η`, `permitsQ1`: black sites keep both inputs; a free white keeps its prescribed input
-(`FreePresc`); a nonfree white allows both inputs. (The slip permit of the selected input is proved separately, Q1's last paragraph.)
+/-! The auxiliary game for a sign `η`, `permitsQ1`: black sites keep both inputs; a free white keeps its prescribed input
+(`FreePresc`); a nonfree white allows both inputs. (The slip permit of the selected input is proved separately.)
 
 Proved here: `permitsQ1_permitLocal` (the local hypothesis of the Bellman rank: blacks both, whites one) and
 `permitsQ1_shift` (the deck invariance `permits (c + s) (i + s) ↔ permits c i` for every span element `s`). -/
@@ -17,7 +17,7 @@ namespace FLatticePaper.AuxRankQ1
 open Farey FLatticePaper FLatticePaper.Induction FLatticePaper.FreePolicy FLatticePaper.FreeClosure
 open FLatticePaper.SquareClauses FLatticePaper.AndOrRank FLatticePaper.AuxRank
 
-/-- The auxiliary game of Q1 for the sign `η`. -/
+/-- The auxiliary game for the sign `η`. -/
 def permitsQ1 (frame : ChildFrame) (F : Field) (η : ℤ) (c i : Site) : Prop :=
   (laplacian F c = -1 ∧ Edge i c) ∨
     (laplacian F c = 0 ∧ ((freeClosure frame c ∧ FreePresc frame η c i) ∨ (¬ freeClosure frame c ∧ Edge i c)))
@@ -62,7 +62,7 @@ theorem permitsQ1_shift (frame : ChildFrame) (F : Field) (η : ℤ)
   unfold permitsQ1
   simp only [hL, freeClosure_add_span frame hsp, freePresc_add_span frame η hsp, edge_shift hs]
 
-/-! ### The grade `K = P + J` and the burning rank of the Q1 game -/
+/-! ### The grade `K = P + J` and the burning rank of the game `permitsQ1` -/
 
 /-- The price drifts by `−i` and the rounded slip by `η j` along the deck vector `combine i j`. -/
 theorem grade_drift_combine (frame : ChildFrame) (F : Field) (η : ℤ)
@@ -104,7 +104,7 @@ theorem grade_hgrade (frame : ChildFrame) (F : Field) (η : ℤ)
   simp only [h1, h2]
   ring
 
-/-- **The Q1 burning rank**: the restricted no-fort premise for the Q1 game with the grade `K = P + J` gives an integer rank
+/-- **The burning rank of `permitsQ1`**: the restricted no-fort premise for this game with the grade `K = P + J` gives an integer rank
 `R` with `IsConstrainedBurningRank` for `permitsQ1`. The one named premise is `hno`. -/
 theorem permitsQ1_rank (frame : ChildFrame) (F : Field) (hP : frame.Packet F) (η : ℤ) (hη : η = 1 ∨ η = -1)
     (hPD : ∀ z, frame.price F (z + frame.child.modifiedDeck.kernel) = frame.price F z + -1 ∧
@@ -206,7 +206,7 @@ theorem hasSat_of_constrained {F : Field} {R : Site → ℤ} {P : Site → Site 
     · exact absurd (hb.symm.trans hw) (by norm_num)
   exact ⟨sel, hsel_in, squares_gen_sel F sel R hbin hbk hwh⟩
 
-/-- **`HasSatSelection` from the Q1 rank**: the satisfying selection of the field comes from the burning rank on `permitsQ1`,
+/-- **`HasSatSelection` from the rank of `permitsQ1`**: the satisfying selection of the field comes from the burning rank on `permitsQ1`,
 with the restricted no-fort premise `hno` the one named input. -/
 theorem hasSat_permitsQ1 (frame : ChildFrame) (F : Field) (hP : frame.Packet F) (η : ℤ) (hη : η = 1 ∨ η = -1)
     (hPD : ∀ z, frame.price F (z + frame.child.modifiedDeck.kernel) = frame.price F z + -1 ∧

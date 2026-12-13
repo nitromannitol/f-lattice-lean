@@ -7,10 +7,10 @@ import FLatticePaper.Graph
 /-!
 # The signed canonical policy e(-1, eta) on the reciprocal field
 
-The policy of flatrank3.py (`select`), in the native coordinates of the reciprocal tile (`NativeP`, the raw tile of
+The policy, in the native coordinates of the reciprocal tile (`NativeP`, the raw tile of
 `BaseMask.stairEven` at `d = 2k+3`), and its extension to all of `ℤ × ℤ` through the native representative of each deck class.
 
-* `freeEdge d η q e`: the free table of the sign `η` at a free point `q` for the displacement `e` (flatrank3.py `freeE`).
+* `freeEdge d η q e`: the free table of the sign `η` at a free point `q` for the displacement `e`.
 * `FreeAliasAt d c q`: `q` is a free native translate `shiftP d c i j` of `c` (an alias of `c`).
 * `RetNat d η black c i`: the rule at a native centre `c`: the input `i` is retained when `c` is black (both inputs), or
   `c` is an even white with no free alias and the x-rule selects `i`, or some free alias `q` of `c` has `freeEdge q (i − c)`.
@@ -79,7 +79,7 @@ theorem nativeP_of_raw {d : ℤ} {p : Pt} (h : p ∈ (BaseMask.stairEven.raw d).
   · left
     omega
 
-/-- The free table of the sign `η` at a free point `q` for the displacement `e` (flatrank3.py `freeE`). -/
+/-- The free table of the sign `η` at a free point `q` for the displacement `e`. -/
 def freeEdge (d η : ℤ) (q e : Pt) : Prop :=
   if IsHc d q then (if q.1 = 1 then e = (0, -η) else e.1 + e.2 = 1)
   else if IsVc d q then (if q = (0, 0) then e.1 = 1 else (e.1 = η ∧ e.2 = 0) ∨ (e.1 = 0 ∧ e.2 = -η))
@@ -89,7 +89,7 @@ def freeEdge (d η : ℤ) (q e : Pt) : Prop :=
 def FreeAliasAt (d : ℤ) (c q : Pt) : Prop :=
   ∃ i j, IsAlias i j ∧ q = shiftP d c i j ∧ NativeP d q ∧ IsFreeP d q
 
-/-- The retained inputs `i` of the sign-`η` policy at a native centre `c` (flatrank3.py `select`): a black centre keeps both
+/-- The retained inputs `i` of the sign-`η` policy at a native centre `c`: a black centre keeps both
 inputs; an even white with no free alias keeps its x-rule input; a white with a free alias `q` keeps the input `i` when the
 free table of `q` holds for the displacement `i - c`. -/
 def RetNat (d η : ℤ) (black : Prop) (c i : Pt) : Prop :=

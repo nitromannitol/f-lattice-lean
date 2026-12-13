@@ -11,7 +11,7 @@ import FLatticePaper.Plane.Induction.StrongHStrip
 The kernel `U = (d, n)` has `t(U) = 0` and `s(U) = T`, so a kernel shift changes `s` by multiples of `T` and keeps `t` and the parity.
 A site whose `t`-grade lies in the `t`-range of `E` (at its parity) is therefore moved into `E` by a kernel shift alone
 (`exists_kernel_mem_of_tWindow`, from the window `exists_kernel_shift`). The sites of a V star have `t` in those ranges, by arithmetic
-from the V root bounds (the named V arc geometry of the note): even roots `t ∈ [L − T, 0]`, odd roots `t ∈ [L + d − T, −d]`
+from the V root bounds (the named V arc geometry): even roots `t ∈ [L − T, 0]`, odd roots `t ∈ [L + d − T, −d]`
 (`vStar_even_root_mem`, `vStar_odd_root_mem`). -/
 
 namespace FLatticePaper.StrongVStar

@@ -5,7 +5,7 @@ import Mathlib.Tactic.Ring
 /-! Polynomial facet inequalities of the even child (`X = 2P + Q`, `μ_X = 1`).
 
 Each lemma is a fact about the admissible pairs `P = (d, n)` (odd, `d + n` odd) and `Q = (e, r)` (even, `e + r` even) with
-`d r − n e = ±1`. Hypothesis `3 ≤ d` excludes the single family `P = (2,1)` (the exceptional family of HAND_THEOREM §2), for which the
+`d r − n e = ±1`. Hypothesis `3 ≤ d` excludes the single family `P = (2,1)` (the exceptional family, `EvenP21`), for which the
 real corner facets fail and an integer argument is needed instead. The integer forms are used with `D = 2d + e` (the den of `X`),
 after clearing the denominator `β = e / D`. -/
 

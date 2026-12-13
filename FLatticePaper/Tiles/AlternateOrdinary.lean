@@ -9,7 +9,7 @@ An ordinary alternate schedule (`ordinaryAlternateSchedule`, for the odd output 
 output after digits `1` and `2`) places six standard donors at the jets `alternateJets`, and one alternate piece: the
 alternate retained tile of the other parity, restored by `alternateRestoration` and placed at `seventhAlternateJet`.
 
-The literal alternate tile `altPair` (AlternateTiles.lean, PROVISIONAL reading) places the same six standard donors at the
+The literal alternate tile `altPair` (AlternateTiles.lean, literal reading) places the same six standard donors at the
 same offsets, and its alternate piece at the literal offset. The only difference is the head restoration: the alternate
 piece is placed at its literal offset plus `alternateRestoration`. This file proves the odd and even membership statements
 against `altPair` with the restored alternate inputs `shift aO (alternateRestoration word .odd)` and

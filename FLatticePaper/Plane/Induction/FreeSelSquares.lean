@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.FreeSelSat
 import FLatticePaper.Plane.Induction.ProtectedWeb
 
-/-! # The square clauses of the canonical free selection (Q42 part (1))
+/-! # The square clauses of the canonical free selection
 
 Case 1: a unit square with exactly one free corner. The Protected Web lemma gives a nonfree white corner `u` with a free input `w`
 outside the square. The canonical selection at `u` is the forced output `forcedSel F u`, and `ProtectedWeb.forced_conj` says that the

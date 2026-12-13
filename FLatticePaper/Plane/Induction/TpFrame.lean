@@ -2,11 +2,11 @@ import FLatticePaper.Plane.Induction.HWeb
 import FLatticePaper.Plane.Induction.TpRange
 import FLatticePaper.Plane.Induction.W1ArcBottom
 
-/-! Task w3, step 1(b)(B): the parent t-grade range of the transport query, from the free H window of the word.
+/-! The parent t-grade range of the transport query, from the free H window of the word.
 
 For a free H point `z` of a child frame, the query is `x = z − sheetShift`, with `t_p(x) = t_p(z) − (1 − W) ε`
 (`parentTGrade_sheetShift`). The integer core is `TpRange`; here the free H bounds `t, u` are taken from the `HWeb` branches.
-The result (Q29's table): phase zero, even `x`: `1 ≤ t_p ≤ r`; odd `x`: `N + 1 ≤ t_p ≤ D`. Phase one, even: `1 ≤ t_p ≤ r`;
+The result: phase zero, even `x`: `1 ≤ t_p ≤ r`; odd `x`: `N + 1 ≤ t_p ≤ D`. Phase one, even: `1 ≤ t_p ≤ r`;
 odd: `N ≤ t_p ≤ D + 1`. -/
 
 namespace FLatticePaper.TpFrame

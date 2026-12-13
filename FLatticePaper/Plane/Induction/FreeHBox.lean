@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.HWeb
 
-/-! Task Q21 (step 1): the box of the free H cut of a child frame.
+/-! The box of the free H cut of a child frame.
 
 With `n = child.num`, `d = child.den`, `L = d + n`, `t = tGrade z`, `m = x + y`, the identities
 `L · x = d · m + t` and `L · y = n · m − t` (`div_identity`) and the ranges of `m` and `t` on the free H cut
@@ -41,7 +41,7 @@ theorem freeH_box_core (n d m t u v : ℤ) (hn : 1 ≤ n) (hnd : n + 2 ≤ d) (h
     linarith
 
 /-- **The child box of the free H cut.** A site of the closed polygon whose `t`-grade is in the H spectrum lies in
-`[1, d] × [0, n − 1]`. This is the box of the conjugate free H arc used by Q21. -/
+`[1, d] × [0, n − 1]`. This is the box of the conjugate free H arc. -/
 theorem ChildFrame.freeH_child_box (frame : ChildFrame) {z : Site}
     (hz : z ∈ frame.closedPolygon) (hsp : frame.hSpectrum (frame.tGrade z)) :
     1 ≤ z.1 ∧ z.1 ≤ frame.child.den ∧ 0 ≤ z.2 ∧ z.2 ≤ frame.child.num - 1 := by

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.Q3Rise
 import FLatticePaper.Plane.Induction.OldPolicy
 import FLatticePaper.Plane.Induction.Potentials
 
-/-! Task 62: `NoBlackPairRise` (OddRise.lean) assembled by the case split of fixes/Q3.md, paragraphs 3–10.
+/-! `NoBlackPairRise` (OddRise.lean) assembled by a case split of the rising black pairs.
 
 Proved here:
 * `slipIncrement_eq_chain_gap`: the rise increment at an input `i` of `c` (shift `σ = shortShift`) equals the chain-gap
@@ -11,9 +11,9 @@ Proved here:
   (the first common chart).
 * `laplacian_shortShift_eq_of_eps_one/neg_one`: the black partner `c + σ` has the Laplacian of `c − U_q` (ε = 1) or of
   `c + U_q` (ε = −1), since `σ = εU_p` and `U_p + U_q = U`; the packet period makes the Laplacian `U`-invariant.
-* `not_rising_of_blockPair`: a black pair of the V block (paragraph 10, `black_centres_contradiction`) is impossible.
-* `noBlackPairRise_of_cases`: `NoBlackPairRise` from the paper's case cover. The first common chart and the V block are
-  proved; the other cases are named hypotheses (see the task-62 report for the reason each is not closed).
+* `not_rising_of_blockPair`: a black pair of the V block (`black_centres_contradiction`) is impossible.
+* `noBlackPairRise_of_cases`: `NoBlackPairRise` from the case cover. The first common chart and the V block are
+  proved; the other cases are named hypotheses.
 * `noBlackPairRise_of_oldPolicy`: the first common chart's chain-gap monotonicity taken from `OldPolicyData`. -/
 
 namespace FLatticePaper.Induction
@@ -87,7 +87,7 @@ theorem laplacian_shortShift_eq_of_eps_neg_one {F : Field} (hP : frame.Packet F)
     ext <;> simp only [Prod.fst_add, Prod.snd_add, Prod.fst_sub, Prod.snd_sub] <;> omega
   rw [e, frame.laplacian_sub_child_kernel hP]
 
-/-- The V-block pair of paragraph 10, in the form the black pair takes: for `ε = 1` the pair is `{c − U_q, c}`, for
+/-- The V-block pair, in the form the black pair takes: for `ε = 1` the pair is `{c − U_q, c}`, for
 `ε = −1` it is `{c, c + U_q}`; the base `x = v + k U_p` is a V-cut vertex and both ends lie in the closed polygon `E`. -/
 def BlockPairAt (frame : ChildFrame) (c : Site) : Prop :=
   (frame.eps = 1 ∧ ∃ (v : Site) (k : ℤ), v ∈ frame.freeV ∧
@@ -119,8 +119,8 @@ theorem not_rising_of_blockPair {F : Field} (hP : frame.Packet F) {c : Site}
       exact hbs
     exact frame.black_centres_contradiction hP hv hx hcE hcuE hb hbu
 
-/-- `NoBlackPairRise` from the paper's case cover (fixes/Q3.md, paragraphs 3–10). The named leaves are the cases this
-file does not close (see the report); the first common chart and the V block are proved. -/
+/-- `NoBlackPairRise` from the case cover. The named leaves are the cases this
+file does not close; the first common chart and the V block are proved. -/
 theorem noBlackPairRise_of_cases {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
     (firstCommon adjacentPositive exitSameSlip negativeNonfree negativeFreeH negativeFreeV exceptionalVertex :
       Site → Site → Prop)

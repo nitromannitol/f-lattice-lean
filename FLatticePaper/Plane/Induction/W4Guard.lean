@@ -7,7 +7,7 @@ import FLatticePaper.Plane.Induction.W4Boundary
 import FLatticePaper.Plane.Induction.W4OfferB
 import FLatticePaper.Plane.Induction.W4White
 
-/-! # W4 (Q35/Q34): the free-tail case with `a(c) = 1`, and `NoRiseForced`
+/-! # The free-tail case with `a(c) = 1`, and `NoRiseForced`
 
 The rise `a(c) ≥ 1`, `a(i) = 0`, `B(c) ≥ 1` reduces to `a(c) = 1` by the unit price bound along `Edge i c` (`aJump_sub_le_one`).
 With `a(c) = 1` the free tail is one of: the old V star (a native H label `g` of the conjugate: `g = hFirst` (east), `g = hLast` with
@@ -157,7 +157,7 @@ theorem slip_I_sub_add_V {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
   linarith
 
 open FLatticePaper.W1 in
-/-- **The guard (Q35, ordinary old V root with `a = 1`).** Let `g` be a native free H label of the conjugate and the root satisfy
+/-- **The guard (ordinary old V root with `a = 1`).** Let `g` be a native free H label of the conjugate and the root satisfy
 `ζx = reflH g − U' + c₂V'`, with `c, c + uq` in the closed polygon and `c = x + sheetShift`. If `B(c) ≥ 1` and `c` is strictly
 interior, we have a contradiction. The shift `c₂` is `0` or `1` (polygon bounds), `B(c) = 2W − 2ε c₂` (the native slip zero and the
 transverse drift), and the boundary contradiction at `c = Zg` (`ε = 1`) or `c = Zg + (d, n)` (`ε = −1`). -/
@@ -374,7 +374,7 @@ theorem reflH_hFirst (frame : ChildFrame) :
   unfold FLatticePaper.ReflectedFan.reflH ChildFrame.hLast hFirst
   ext <;> simp
 
-/-- **The free-tail case with `a(c) = 1` (Q35, all free tails).** The free tail of `Z(c − lv)` is a conjugate free H point `h`
+/-- **The free-tail case with `a(c) = 1` (all free tails).** The free tail of `Z(c − lv)` is a conjugate free H point `h`
 (old V, with `g = reflH h`, `g = hFirst`: `j = 0`; `g = hLast` with `ε = 1`: the exceptional endpoint; otherwise the guard) or a
 conjugate free V point (old H, `oldH_star_jumpA'`). Each case gives `a(i) ≠ 0`, contradicting `a(i) = 0`. -/
 theorem freeTail_a1 {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))

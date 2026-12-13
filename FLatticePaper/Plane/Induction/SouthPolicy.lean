@@ -4,11 +4,11 @@ import FLatticePaper.Plane.Induction.PsiMonoOffset
 import FLatticePaper.Plane.Induction.ChainWire
 import FLatticePaper.Plane.Induction.PsiCalibration
 
-/-! # The sheet policy keeps the south input at the exceptional vertex (`hSouth` of `hwest_freePolicy`, Q19)
+/-! # The sheet policy keeps the south input at the exceptional vertex (`hSouth` of `hwest_freePolicy`)
 
 Let `v = (N − D + 1, N + D − 1)` be the exceptional vertex of the word (`N/D` the odd parent), with `ε = +1`, so `lv = 0`. Under the zTurn chart,
-`zTurn v = hFirst − K'` and `zTurn (incomingNeg v) = hFirst + (0, −1) − K'`, where `K' = (D + N, D − N)` is the conjugate kernel (Q19:
-`Z(v) = (1,0) − U'`). The conjugate policy retains `hFirst + (0, −1)` at the free H origin `hFirst` (its prescription for sign `ε = +1`,
+`zTurn v = hFirst − K'` and `zTurn (incomingNeg v) = hFirst + (0, −1) − K'`, where `K' = (D + N, D − N)` is the conjugate kernel
+(`Z(v) = (1,0) − U'`). The conjugate policy retains `hFirst + (0, −1)` at the free H origin `hFirst` (its prescription for sign `ε = +1`,
 or both inputs if the origin is black), and it is invariant under the conjugate deck (`ChainWire.deck_of_games`). -/
 
 namespace FLatticePaper.SouthPolicy

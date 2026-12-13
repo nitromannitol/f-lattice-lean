@@ -4,8 +4,8 @@ import FLatticePaper.Tiles.SiteInduction
 
 The cell is `B0 + [0,1) U + [0,1) V` with `B0 = (1/2, −1/2)`. Every integer `w` has rational coordinates `(u0, v0)` with
 `w − B0 = u0 U + v0 V`, and `z = w − ⌊u0⌋ U − ⌊v0⌋ V` is an integer point of the cell congruent to `w`. So a set `S` covers every
-class modulo `ℤU + ℤV` as soon as the integer points of the cell lie in `S` (`cell_cover`). The ordinary propagation note uses this
-reduction (its "pay each such lattice point z"). No parent covers are needed for this step. -/
+class modulo `ℤU + ℤV` as soon as the integer points of the cell lie in `S` (`cell_cover`). The ordinary propagation
+uses this reduction. No parent covers are needed for this step. -/
 
 namespace FLatticePaper.Tiles.SiteCell
 

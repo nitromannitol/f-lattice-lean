@@ -13,7 +13,7 @@ registers, each started at the copy's offset plus the register's own start. With
 * even child, `W_1` even: bottom `Q^+, P^{+,1}`; left `Q^+, P^{-,1}, P^{-,2}`; right `P^{+,1}, P^{+,2}, Q^-`; top `P^{-,2}, Q^-`;
 * even child, `W_1` odd: bottom `P^{+,1}, Q^+`; left `P^{+,1}, P^{+,2}, Q^-`; right `Q^+, P^{-,1}, P^{-,2}`; top `Q^-, P^{-,2}`.
 
-(Numerically, `tmp-w4/c_glue_concat.py`, these are exact for every non-base word of length at most 5.) The words come from
+(Numerically, these are exact for every non-base word of length at most 5.) The words come from
 `GlueWords`, the seams from `StringAppend`, and the positions from the corner anchors of the registers (`StdCornerAnchors`). -/
 
 namespace FLatticePaper.Tiles.GlueStringDecomp

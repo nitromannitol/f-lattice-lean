@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.ContactCone
 import FLatticePaper.Plane.Induction.FanPropagation
 import FLatticePaper.Plane.Induction.CapRay
 
-/-! # The all-branch contact fan (AUDIT_FREE_THREE_STEP_RETURNS §1, "Contact-fan acyclicity")
+/-! # The all-branch contact fan
 
 For the cone of base `b` (height `b.2`, depth `K`), the contact fan `D` is the set of cone sites of the open rectangle that are contacts of
 the parabola `parabolaField b.2 z = capMin (z.2 − b.2)`. Its physical edges (`fanRel`): an even contact is white with its east edge; an odd

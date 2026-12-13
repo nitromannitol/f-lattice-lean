@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.CellFourTests
 import FLatticePaper.Tiles.SubCriteria
 
-/-! Task Q25 (sub), the four-corner cell test for an even fraction.
+/-! The four-corner cell test for an even fraction.
 
 For an even fraction `f = (N, D)` (`N + D` even, so `μ = 1`) and the unit cell with lower-left corner `z`, the four corners of the
 cell lie in `H_f` exactly when `2D − T − k ≤ t(z) ≤ k` and `λ ≤ s(z) ≤ T − 2(D − N) − λ`, with `T = tOf f`, `k = cellK f ev` and

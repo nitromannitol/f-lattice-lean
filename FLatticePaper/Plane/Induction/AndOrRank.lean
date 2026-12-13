@@ -1,12 +1,12 @@
 import FLatticePaper.Plane.RestrictedBellmanRank
 
-/-! The AND-OR Bellman rank of `fixes/Q1.md`, paragraphs 7 and 8.
+/-! The AND-OR Bellman rank.
 
 The game is the one of `restrictedInputs`: a black site (laplacian `−1`) reads the maximum of both inputs, a white site
 (laplacian `0`) reads the minimum over its permitted inputs. The iteration `R_{j+1} = max(obstacle, 1 + restrictedInputs R_j)`
 stabilizes by `exists_restrictedValue_fixed`, with the stopping bound of `restrictedValue_le_of_uniform_escape`. Here the fixed point
-is read as a strict rank: it strictly decreases on both black edges and on a permitted edge at each white (paragraph 7), and at
-each unit square the minimum corner is white and its selected edge leaves the square (paragraph 8). -/
+is read as a strict rank: it strictly decreases on both black edges and on a permitted edge at each white, and at
+each unit square the minimum corner is white and its selected edge leaves the square. -/
 
 namespace FLatticePaper.AndOrRank
 

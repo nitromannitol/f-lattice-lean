@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.W1NonfreeHsqC
 import FLatticePaper.Plane.Induction.W1HagreeNonfree
 import FLatticePaper.Plane.Induction.W1Pointers
 
-/-! # `TieAgreeHyp` from the W1 route (Q15, the restricted form)
+/-! # `TieAgreeHyp` from the W1 route (the restricted form)
 
 At an M-white tie `x` (`Ψ x = 0`, `ΔM x = 0`) the parent points `zTurn (x − lv)` (A) and `zTurn (centre − x − lv)` (C) are white in the
 conjugate field. The free-root square `ParentSquareOut` at the A root comes from the W1 route (`FreeRoutes.hfree_assembled`), the

@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.W1NonfreeHsq
 import FLatticePaper.Plane.Induction.W1TieInputs
 
-/-! # The sheet difference along a three-edge return (Q32, reading (a), part 1)
+/-! # The sheet difference along a three-edge return
 
 At an `M`-white root `c` with `Ψ(c) ≥ 0`, the rejected input `p₀` of `c` satisfies `max(0, Ψ(c) − 1) ≤ Ψ(p₀)`, and the three retained
 `A`-arrows `p₀ → p₁ → p₂ → c` give `Ψ(p₀) ≤ Ψ(p₁) ≤ Ψ(p₂) ≤ Ψ(c)` (`psi_mono`). No square and no whiteness at the chain points is used:

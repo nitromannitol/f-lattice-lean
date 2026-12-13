@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.RespectsLetters
 import FLatticePaper.Tiles.NearLadderAltRespects
 import FLatticePaper.Construction.BaseCaseRecurrence
 
-/-! # The alternate ladder tile `T̂_{1/d}` as a partial `w_v`-pseudo-square (surgical `lemma:basecase_3k_odd_alt`, Moreover)
+/-! # The alternate ladder tile `T̂_{1/d}` as a partial `w_v`-pseudo-square (`lemma:basecase_3k_odd_alt`, Moreover)
 
 For `d = 2k+2` (`k ≥ 1`) and the word `w_v = p^{2k+1} q`, the tile `T̂_{1/d}` has the reversed vertical string of `w_v`
 anchored at its lower-left point `(-1,-1)`, and the forward vertical string of `w_v` at a free anchor `(4k+1, 1)`; the

@@ -1,11 +1,11 @@
 import FLatticePaper.Tiles.CellIntervals
 
-/-! Task Q25 (completeness of the seam), the box of the cell tile (`fixes/Q25.md`, "The cell boundary").
+/-! Completeness of the seam: the box of the cell tile.
 
 Let `T = D² + 2DN − N²`, `C = D − N`, `L = D + N`. The identities `T x = C t + D s` and `T y = N s − L t` (with `t = N x − D y`,
-`s = L x + C y`) turn the four-test bounds (1) into `1 − C ≤ x ≤ μD − 1` and `0 ≤ y ≤ μN + L − 2`. The only numerical inputs are
-`C k < D (2C + λ)`, `N λ − L k + T > 0` and `L k + T < 2NC + Nλ + 2LD` at the grade `k` and slope bound `λ` of the cell, and these hold
-for the even and the odd constants (`box_facts_even`, `box_facts_odd`). -/
+`s = L x + C y`) turn the four-test bounds (1) of `CellTestGen` into `1 − C ≤ x ≤ μD − 1` and `0 ≤ y ≤ μN + L − 2`. The only
+numerical inputs are `C k < D (2C + λ)`, `N λ − L k + T > 0` and `L k + T < 2NC + Nλ + 2LD` at the grade `k` and slope bound `λ`
+of the cell, and these hold for the even and the odd constants (`box_facts_even`, `box_facts_odd`). -/
 
 namespace FLatticePaper.Tiles.CellBox
 

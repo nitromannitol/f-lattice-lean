@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.VPathFloor
 import FLatticePaper.Plane.Induction.SheetCases
 
-/-! Task 72 (V-block converse, odd conjugate free H points and `V_p + I`).
+/-! The V-block converse: odd conjugate free H points and `V_p + I`.
 
 An odd free H point `w` of the conjugate child `(D − N, D + N)` is `w = (2l + 1 − b, b)`, and its transport
 `zTurn w = (−b, 2l − b)` is governed by `r = (D − N) l − D b`:

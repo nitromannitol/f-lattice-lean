@@ -8,8 +8,8 @@ import FLatticePaper.Plane.Induction.ComparisonEmpty
 
 At a strict-interior white `c` of the word's standard field, the unseeded forced input `o` equals the sheet pointer `sheetOut P c`.
 Proof: `sheetOut_forcedIn` puts the sheet pointer forced in the sheet minimum `MW` (from the square data `hsq`); `agree_MW_standard`
-transports that to the standard field at `c` and its inputs (`forcedEdgeIn_congr`), and `forced_sound` with the Q1 satisfiability selection
-says that every forced input equals that selection, so `o` and the sheet pointer coincide. -/
+transports that to the standard field at `c` and its inputs (`forcedEdgeIn_congr`), and `forced_sound` with the satisfiability
+selection of `permitsQ1` says that every forced input equals that selection, so `o` and the sheet pointer coincide. -/
 
 namespace FLatticePaper.ForcedSheet
 

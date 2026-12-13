@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.SiteInduction
 
 /-! The repeated `Q` cells of the group at `A = 2P` in the flag-true odd child.
 
-Source (Q17, paragraph 2): "Repeated Q cells split along U." The nominal owner is the box `[α, 1] × [0, β]` of `Q`
+The repeated `Q` cells split along `U`. The nominal owner is the box `[α, 1] × [0, β]` of `Q`
 (flag-true, `δ = dr − ne = −1`, `α = d/D`, `β = e/D`, `D = d + e`). Its local parameter `λ = (u − α)/(1 − α)` splits the two
 copies: `u ≤ θ = (1 + α)/2` (that is `λ ≤ 1/2`) takes the first copy `Q@2P`, and `u ≥ θ` takes the second copy `Q@2P + Q`.
 

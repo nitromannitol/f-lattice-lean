@@ -10,7 +10,7 @@ import FLatticePaper.Plane.Induction.ReflectedFan
 import FLatticePaper.Plane.Induction.CoveredSW
 import FLatticePaper.Plane.Induction.FanInputs
 
-/-! # The even H interior root: the NW square (Q32 even H, the C.2 diagonal)
+/-! # The even H interior root: the NW square (the diagonal case)
 
 For an even free H root `z` whose west input `z+W` is a free H point (prescription `N`, and `z+W ≠ hFirst`), with the north
 corners `z+N`, `z+NW` white and nonfree, the NW square is a parent square:

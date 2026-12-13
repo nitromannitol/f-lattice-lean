@@ -8,7 +8,7 @@ For an incoming copy `c` inserted into the occupied union `occupied`, with targe
 * comparison 3, contact: `c − o = target` at one site inside `occupied`.
 
 `HeightTile.Fits` is their conjunction with a common offset. If the copy agrees with the target up to one constant
-(the nominal price statement of ALL_PROPER_UNC_STANDARD_NOMINAL_PRICES, sections 2 to 4), comparisons 1 and 2 hold with
+(the nominal price statement), comparisons 1 and 2 hold with
 that constant; comparison 3 holds exactly when the copy meets the occupied union. -/
 
 namespace FLatticePaper.Construction

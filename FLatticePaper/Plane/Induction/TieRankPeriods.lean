@@ -9,7 +9,7 @@ import FLatticePaper.Plane.Induction.StrongResidual
 import FLatticePaper.Plane.Induction.StrongEstimates
 import FLatticePaper.Plane.Induction.TieRankBound
 
-/-! # The sheet difference and the rank on the conjugate deck (Q15, finiteness of the ties)
+/-! # The sheet difference and the rank on the conjugate deck (finiteness of the ties)
 
 Let `o` be the odd parent of the word. The two vectors `wK = (o.den − o.num, −(o.den + o.num)) = −tipVertex` and
 `wT = (2 o.den, 2 o.num)` have images `zTurn`-lifted to the kernel and transverse of the conjugate child:

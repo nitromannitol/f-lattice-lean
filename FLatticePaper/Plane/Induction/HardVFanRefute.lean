@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.RefuteTree
 import FLatticePaper.Plane.Induction.AuxRankQ1
 import FLatticePaper.Plane.Induction.NonfreeBridge
 
-/-! # The fan refutation with empty core (Q41 §3, the Refuted form)
+/-! # The fan refutation with empty core (the `Refuted` form)
 
 A contact fan of a rotated residual `f` (region `R`, cone of base `b` and depth `K`, `FanRegion.fanSet`) is refuted node by node:
 an even node is white with its contacting east input, an odd white node with a contacting vertical input, an odd black node with both

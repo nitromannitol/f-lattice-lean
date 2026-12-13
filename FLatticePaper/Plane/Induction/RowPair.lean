@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.FreeRows
 import FLatticePaper.Plane.Induction.PairTranslate
 import FLatticePaper.Plane.Induction.HChain
 
-/-! # The pairs of the V labels of the minus row (Q1 l.21–30, item (b) of task w3)
+/-! # The pairs of the V labels of the minus row
 
 For a field `F` on a child frame with the V cut `vpath` (`J` the rounded slip at `η = −1`, `P` the price):
 * `hPc`: `P = c₀` on the free V cut (`PriceDeck.price_on_freeV`);

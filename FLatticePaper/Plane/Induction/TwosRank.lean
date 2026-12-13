@@ -113,7 +113,7 @@ theorem twosRank_transverse (k : ℕ) (z : Site) :
 /-- **The twos rank is strict along the selected inputs (sign `+1`), from two tile-level facts.** The chain potential does not
 increase (`twosChain_nonincreasing`). On a drop edge (`Φ` lower at the input) the variation of `ρ` is below the weight `M = 2d+3`
 (`hvar`, the range of `ρ`), so `R` drops. On a flat edge (`Φ` equal) `ρ` itself drops (`hflat`). Both are named here: they are the
-tile-level facts of the archive's deck rank (checked numerically for `K = 1..4` in `scripts/twos_periodic_rank.py`). -/
+tile-level facts of the deck rank (checked numerically for `K = 1..4` in `scripts/twos_periodic_rank.py`). -/
 theorem twosRank_strict (k : ℕ) {S : Field}
     (hagree : (BaseMask.ladderOdd.raw (2 * (k : ℤ) + 4)).Agrees S 0)
     (hperiod : HasGeneratorPeriods (Fraction.mk 1 (2 * (k : ℤ) + 4)) S 0 (stairEvenConstantV (2 * (k : ℤ) + 4)))

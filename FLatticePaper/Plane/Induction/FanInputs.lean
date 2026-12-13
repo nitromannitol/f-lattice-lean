@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.CoveredSW
 
-/-! # Derived inputs of the even H NW-fan square (Q32 C.2)
+/-! # Derived inputs of the even H NW-fan square
 
 The fan square `EvenHSquare.parentSquareOut_evenH_NW_fan` took two named inputs, the depth bound `3n − 2 ≤ d` and the apex
 bound `n + 2 ≤ t(z+W)`. Both follow from the black corner `z+N` and the free set.

@@ -8,7 +8,7 @@ import FLatticePaper.Plane.Induction.TipWhiteness
 * `t(V_p) = −B`, `s(V_p) = 2 eps` (both are identities in `n_p, d_p, n, d`, using `eps_eq`);
 * `V_p` is even (its coordinates have the same parity as `2 n_p`).
 
-So the tip values `t(v) = −B`, `s(v) = 2 eps` of TIP_THEOREM are derived, not assumed. The phase is `eps`: W1 is `eps = 1`
+So the tip values `t(v) = −B`, `s(v) = 2 eps` of the cut tip are derived, not assumed. The phase is `eps`: W1 is `eps = 1`
 (`s = 2`), W0 is `eps = −1` (`s = −2`). The nonbase bounds `0 ≤ B` and `5L ≤ T − B` remain hypotheses. -/
 
 namespace FLatticePaper.Induction

@@ -3,21 +3,21 @@ import FLatticePaper.Plane.Induction.StrongPriceValues
 import FLatticePaper.Plane.Induction.ArcRanges
 import FLatticePaper.Plane.Induction.ChildGap
 
-/-! Task 72 / Q20 (chain monotonicity), the both-free exclusion, grade lemmas (BOTH_FREE_RAW_PHI_EXCLUSION.md §§1–3).
+/-! The both-free exclusion for the chain monotonicity: grade lemmas.
 
-Notation as in the note: `t = n x − d y`, `s = L x + (d − n) y` with `L = d + n`, `σ = shortShift` (`t σ = −2`), `z' = z + ησ`.
+Notation: `t = n x − d y`, `s = L x + (d − n) y` with `L = d + n`, `σ = shortShift` (`t σ = −2`), `z' = z + ησ`.
 The prescribed directions are those of `S3FreeBoundary` (`prescribedH η`, `prescribedV η`).
 
-* §2 (H/H): if `z` and `z' = z + ησ` are both free H representatives, their prescribed directions agree
+* H/H: if `z` and `z' = z + ησ` are both free H representatives, their prescribed directions agree
   (`prescribedH_shift_agree`). The only non-north odd choice is `H_0` (grade `n`), and the shift moves grade `n` to `n − 2η`,
   which is outside the odd H band unless `η = −1`; the `H_{d−1}` case is the same by grade `d`.
-* §3 (V/H endpoints): the grades of the V endpoints (`t(V_0) = 0`, `t(V_{L−1}) = L − T`) and their shifts, and the choices
+* V/H endpoints: the grades of the V endpoints (`t(V_0) = 0`, `t(V_{L−1}) = L − T`) and their shifts, and the choices
   `prescribedV η V_0 = east`, `prescribedV η V_{L−1} = η east`. The even H choice is east (`prescribedH_even_east`).
-* §1 (V star): the price is the constant `cutPrice` where the field is harmonic at the site and its parent shift
+* V star: the price is the constant `cutPrice` where the field is harmonic at the site and its parent shift
   (`price_eq_cutPrice_of_harmonic`, StrongPriceValues); the harmonic values on the star are a named input.
 
-Named external inputs of the note: the two-rank reduction (TWO_RANK audit), the
-V-arc order of the free V cut (§3, odd V grades), and the harmonic strip on the V star (§1). -/
+Named external inputs: the two-rank reduction, the
+V-arc order of the free V cut (odd V grades), and the harmonic strip on the V star. -/
 
 namespace FLatticePaper.BothFreeGrades
 
@@ -113,7 +113,7 @@ theorem not_even_hLast (frame : ChildFrame) : ¬ EvenSite frame.hLast := by
   simp only
   omega
 
-/-- **§2, the H/H pairs agree.** If `z` and `z + ησ` are both free H representatives, the prescribed directions agree:
+/-- **The H/H pairs agree.** If `z` and `z + ησ` are both free H representatives, the prescribed directions agree:
 the original sign `η` at `z` and the shifted sign `−η` at `z + ησ` give the same direction. -/
 theorem prescribedH_shift_agree (frame : ChildFrame) {η : ℤ} (hη : η = 1 ∨ η = -1) {z : Site}
     (hz : z ∈ frame.freeH) (hw : z + shiftσ frame η ∈ frame.freeH) :
@@ -216,7 +216,7 @@ theorem tGrade_sub_kV (frame : ChildFrame) (w : Site) (k : ℤ) :
   simp only [Prod.fst_sub, Prod.snd_sub]
   ring
 
-/-- **§3, odd V.** An odd V site with `t ∈ [−T+L+d, −d]` has no free H translate `w − kV` (`w = z + ησ`). -/
+/-- **Odd V.** An odd V site with `t ∈ [−T+L+d, −d]` has no free H translate `w − kV` (`w = z + ησ`). -/
 theorem no_H_class_of_odd_V (frame : ChildFrame) {η : ℤ} (hη : η = 1 ∨ η = -1) {z : Site}
     (hzt : -frame.child.periodDenominator + (frame.child.den + frame.child.num + frame.child.den) ≤
         frame.tGrade z ∧ frame.tGrade z ≤ -frame.child.den)
@@ -245,7 +245,7 @@ theorem no_H_class_of_odd_V (frame : ChildFrame) {η : ℤ} (hη : η = 1 ∨ η
     · have : frame.child.periodDenominator ≤ k * frame.child.periodDenominator := by nlinarith
       omega
 
-/-- **§3, even V.** An even V site with `t ∈ [−T+2L, −L]` (not an endpoint) has no free H translate `w − kV`. -/
+/-- **Even V.** An even V site with `t ∈ [−T+2L, −L]` (not an endpoint) has no free H translate `w − kV`. -/
 theorem no_H_class_of_even_V (frame : ChildFrame) {η : ℤ} (hη : η = 1 ∨ η = -1) {z : Site}
     (hzt : -frame.child.periodDenominator + 2 * (frame.child.den + frame.child.num) ≤ frame.tGrade z ∧
         frame.tGrade z ≤ -(frame.child.den + frame.child.num))
@@ -282,7 +282,7 @@ theorem shortShift_even (frame : ChildFrame) : (frame.shortShift.1 + frame.short
       2 * (frame.eps * frame.parents.odd.den + frame.eps * frame.parents.odd.num) by ring]
   omega
 
-/-- **§3, the endpoint `V_0`.** A free H translate of `V_0 + ησ` forces `η = −1` and `k = 0`. -/
+/-- **The endpoint `V_0`.** A free H translate of `V_0 + ησ` forces `η = −1` and `k = 0`. -/
 theorem vFirst_class (frame : ChildFrame) {η : ℤ} (hη : η = 1 ∨ η = -1) (k : ℤ) (r : Site)
     (hr : r = (vFirst + shiftσ frame η) - (k * frame.child.modifiedDeck.transverse.1, k * frame.child.modifiedDeck.transverse.2))
     (hfree : r ∈ frame.freeH) : η = -1 ∧ k = 0 := by
@@ -309,7 +309,7 @@ theorem vFirst_class (frame : ChildFrame) {η : ℤ} (hη : η = 1 ∨ η = -1) 
     · have : frame.child.periodDenominator ≤ k * frame.child.periodDenominator := by nlinarith
       omega
 
-/-- **§3, the endpoint `V_{L−1}`.** A free H translate of `V_{L−1} + ησ` forces `η = 1` and `k = 1`. -/
+/-- **The endpoint `V_{L−1}`.** A free H translate of `V_{L−1} + ησ` forces `η = 1` and `k = 1`. -/
 theorem vLast_class (frame : ChildFrame) {η : ℤ} (hη : η = 1 ∨ η = -1) (k : ℤ) (r : Site)
     (hr : r = (frame.vLast + shiftσ frame η) - (k * frame.child.modifiedDeck.transverse.1, k * frame.child.modifiedDeck.transverse.2))
     (hfree : r ∈ frame.freeH) : η = 1 ∧ k = 1 := by
@@ -373,7 +373,7 @@ theorem vLast_H_agree (frame : ChildFrame) (r : Site) (_hη : η = 1)
     omega
   rw [prescribedV_vLast frame 1 hne, prescribedH_even_east frame _ r hev]
 
-/-- **§1, the price on the V star.** If the field is harmonic at two sites and at their parent shifts, the primitive price
+/-- **The price on the V star.** If the field is harmonic at two sites and at their parent shifts, the primitive price
 agrees there (both are `cutPrice`). The harmonic values on the star are a named input (the strips of the harmonic field). -/
 theorem price_const_on_star (frame : ChildFrame) (F : Field) {z u : Site}
     (hz1 : F z = harmonicGrid z) (hz2 : F (z - frame.parentShift) = harmonicGrid (z - frame.parentShift))
@@ -382,7 +382,7 @@ theorem price_const_on_star (frame : ChildFrame) (F : Field) {z u : Site}
   rw [FLatticePaper.StrongPriceValues.price_eq_cutPrice_of_harmonic frame F u hu1 hu2,
     FLatticePaper.StrongPriceValues.price_eq_cutPrice_of_harmonic frame F z hz1 hz2]
 
-/-- **§3, the V/H choices agree.** For a free V root `z` whose shift has a free H translate `r = z + ησ − kV`, the prescribed
+/-- **The V/H choices agree.** For a free V root `z` whose shift has a free H translate `r = z + ησ − kV`, the prescribed
 directions agree. Only the endpoints `V_0`, `V_{L−1}` have such a translate; the other V sites are excluded by the V-arc grades
 (`hArc`, the named input: the odd and even non-endpoint V grades, from the order of the free V cut). -/
 theorem V_H_choices_agree (frame : ChildFrame)
@@ -422,13 +422,13 @@ theorem sGrade_parentShift (frame : ChildFrame) : frame.sGrade frame.parentShift
   simp only at h ⊢
   linarith
 
-/-- The native V star's grade set (the note's §1): even `s ∈ [2 − 2c, 2d − 2]`, odd `s ∈ [−L, d + 3n]`. -/
+/-- The native V star's grade set: even `s ∈ [2 − 2c, 2d − 2]`, odd `s ∈ [−L, d + 3n]`. -/
 def StarS (frame : ChildFrame) (s : ℤ) : Prop :=
   (s % 2 = 0 ∧ 2 - 2 * (frame.child.den - frame.child.num) ≤ s ∧ s ≤ 2 * frame.child.den - 2) ∨
     (s % 2 = 1 ∧ -(frame.child.den + frame.child.num) ≤ s ∧ s ≤ frame.child.den + 3 * frame.child.num)
 
-/-- **§1, the star lies in the harmonic strip.** For a star grade `s` with `c = d − n ≥ 3`, both `s` and `s − 2` lie in
-`[1 − 2d, 2L − 1]`, the window of `HasStrips` (the note's ordinary h0 strip). -/
+/-- **The star lies in the harmonic strip.** For a star grade `s` with `c = d − n ≥ 3`, both `s` and `s − 2` lie in
+`[1 − 2d, 2L − 1]`, the window of `HasStrips` (the ordinary h0 strip). -/
 theorem star_in_strip (frame : ChildFrame) (hc : 3 ≤ frame.child.den - frame.child.num) {s : ℤ}
     (hs : StarS frame s) :
     1 - 2 * frame.child.den ≤ s - 2 ∧ s ≤ 2 * (frame.child.den + frame.child.num) - 1 := by
@@ -436,7 +436,7 @@ theorem star_in_strip (frame : ChildFrame) (hc : 3 ≤ frame.child.den - frame.c
   unfold StarS at hs
   omega
 
-/-- **§1, the price on the V star from the harmonic strip.** If the sites `z`, `u` have star grades and the field satisfies
+/-- **The price on the V star from the harmonic strip.** If the sites `z`, `u` have star grades and the field satisfies
 `HasStrips`, the primitive price is the same at `z` and `u` (`cutPrice`). No harmonic input is named: the strips supply it. -/
 theorem price_const_on_star_of_strips (frame : ChildFrame) (F : Field) (hS : frame.HasStrips F)
     (hc : 3 ≤ frame.child.den - frame.child.num) {z u : Site} (hzs : StarS frame (frame.sGrade z))
@@ -459,7 +459,7 @@ theorem price_const_on_star_of_strips (frame : ChildFrame) (F : Field) (hS : fra
     exact hS.2 _ (by omega) (by omega)
   exact price_const_on_star frame F hz1 hz2 hu1 hu2
 
-/-- **§3, the V/H choices agree, with the V-arc grades derived.** The arc hypothesis of `V_H_choices_agree` is now a theorem
+/-- **The V/H choices agree, with the V-arc grades derived.** The arc hypothesis of `V_H_choices_agree` is now a theorem
 (`ArcRanges.arc_even_range`, `ArcRanges.arc_odd_range`). -/
 theorem V_H_choices_agree_derived (frame : ChildFrame) {η : ℤ} (hη : η = 1 ∨ η = -1) {z : Site}
     (hz : z ∈ frame.freeV) (k : ℤ) (r : Site)
@@ -473,8 +473,8 @@ theorem V_H_choices_agree_derived (frame : ChildFrame) {η : ℤ} (hη : η = 1 
       · exact Or.inr ⟨he, FLatticePaper.ArcRanges.arc_odd_range frame hz he⟩)
     hη hz k r hr hrH
 
-/-- **§1 from the word.** For a proper word that is not a two-power, the child gap is at least `4`, so the star price
-lemma applies: the price is constant on the star with no hypothesis beyond the word and `HasStrips`. -/
+/-- **The price on the V star from the word.** For a proper word that is not a two-power, the child gap is at least `4`, so
+the star price lemma applies: the price is constant on the star with no hypothesis beyond the word and `HasStrips`. -/
 theorem price_const_on_star_of_word (word : Word) (hprop : ∃ x ∈ word, x ≠ Digit.three) (hnot : ¬ IsTwoPow word)
     (F : Field) (hS : (frameAt word).HasStrips F) {z u : Site}
     (hzs : StarS (frameAt word) ((frameAt word).sGrade z)) (hus : StarS (frameAt word) ((frameAt word).sGrade u)) :

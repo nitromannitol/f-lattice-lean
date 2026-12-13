@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SubCeilOdd
 
-/-! Task Q25 (sub), the even bottom: the ceiling pack of the child `childQ` and its thresholds.
+/-! The even bottom: the ceiling pack of the child `childQ` and its thresholds.
 
 The even child word `x` has length `M = (D + N)/2` and `N` letters `q`, so its ceiling pack has the step `g (j + 1) = g j + M ε j − N`
 and the bounds `0 ≤ g j < M` (`CeilPackE`). The cursor grade of block `k` is `e_k = 2Nk − (D + N) Y_k` (with `Y_k = Yc ε k` of

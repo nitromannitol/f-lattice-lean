@@ -150,7 +150,8 @@ theorem count_eq_tail_add (x : Letter) (u : BinaryWord) (h : u.head? = some x) :
     simp
 
 /-- The last position of the vertical reversed string of `w_v.reverse` from `0`, for `w_v` starting with `p` and ending
-with `q` (surgical lines 1336-1342, with `n = #q(w_v)`, `d = |w_v|`): `(1 + n - d, n + d - 2) = (1, -2) + v_{n/d,2}`. -/
+with `q` (eq:zero-one-bs-reversed-vertical, with `n = #q(w_v)`, `d = |w_v|`):
+`(1 + n - d, n + d - 2) = (1, -2) + v_{n/d,2}`. -/
 theorem vRev_last_top (wv : BinaryWord) (hh : wv.head? = some Letter.p) (hl : wv.getLast? = some Letter.q) :
     lastPosOf (vRevStringAt wv.reverse 0) =
       (1 + (wv.count Letter.q : ℤ) - (wv.length : ℤ), (wv.count Letter.q : ℤ) + (wv.length : ℤ) - 2) := by

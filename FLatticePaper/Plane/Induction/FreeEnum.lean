@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.NonfreeBridge
 
 The free V cut `freeV` (the left boundary with the V spectrum, `S3FreeBoundary`) has one point on each ordinate `r` with `0 ≤ r < L`
 (`L = d + n`): this is `CutOnePerOrdinate`, checked numerically on the 24 reduced child frames with `d ≤ 15` (not yet proved in Lean; the
-proof needs the left-boundary floor arithmetic). Given a base `base r` (the point on ordinate `r`, `0 ≤ r < L`), the labels of Q13's insertion
+proof needs the left-boundary floor arithmetic). Given a base `base r` (the point on ordinate `r`, `0 ≤ r < L`), the labels of the insertion
 extend by the deck, `V_{j+L} = V_j + V` (`V = Vdeck = (n−d, n+d)` shifts the ordinate by `L`):
 
   `vAt base j = base (j mod L) + (j div L) · V`.

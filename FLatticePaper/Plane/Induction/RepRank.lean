@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.BulkForced
 import FLatticePaper.Plane.Induction.PassageRank
 import FLatticePaper.Plane.Induction.W1Step
 
-/-! # A rank of the passage on strict representatives (Q36 with representatives)
+/-! # A rank of the passage on strict representatives
 
 `RepStep F z o`: a black step (lap `−1`, `o` an input of `z`) or a forced white step (lap `0`, `o` the unseeded forced input).
 The rank of a nonfree site is the burning rank `R` of the sheet minimum at its strict representative `z + repShift z`.

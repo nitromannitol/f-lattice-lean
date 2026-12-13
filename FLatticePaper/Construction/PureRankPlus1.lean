@@ -5,7 +5,7 @@ import FLatticePaper.Construction.PureRankWhite
 /-!
 # The Q_plus rank
 
-The plus rank of prove_rank_plus.py: the value `valPlus` at a representative, with the alias offset `−i·2d − j·2(d+1)`.
+The plus rank: the value `valPlus` at a representative, with the alias offset `−i·2d − j·2(d+1)`.
 The representatives are the same as for Q_minus (they depend only on the geometry), so the uniqueness argument of
 `PureRank` carries over with the index.
 -/
@@ -14,7 +14,7 @@ namespace FLatticePaper.PureRank
 
 open Classical
 
-/-- The plus value at a point (prove_rank_plus.py `val`). -/
+/-- The plus value at a point. -/
 noncomputable def valPlus (d : ℤ) (p : Pt) : ℤ :=
   let p0 := (p.1 + p.2) % 2
   if IsHc d p then 2 * p.1 + p0 - 4
@@ -27,7 +27,7 @@ noncomputable def valPlus (d : ℤ) (p : Pt) : ℤ :=
 def RankOfP (d : ℤ) (p : Pt) (r : ℤ) : Prop :=
   ∃ i j, IsAlias i j ∧ IsRepP d (shiftP d p i j) ∧ r = valPlus d (shiftP d p i j) - i * (2 * d) - j * (2 * (d + 1))
 
-/-- The prescribed direction of a free point for the plus rule (the hits of prove_rank_plus.py). -/
+/-- The prescribed direction of a free point for the plus rule. -/
 noncomputable def prescribedPlus (d : ℤ) (p : Pt) : Pt :=
   if (p.1 + p.2) % 2 = 0 then (if IsHc d p then (-1, 0) else if p = (2 - d, d) then (-1, 0) else (1, 0))
   else (0, -1)

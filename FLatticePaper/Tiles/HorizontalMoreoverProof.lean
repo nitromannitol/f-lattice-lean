@@ -159,14 +159,14 @@ theorem slope_odo_gen (F : PTFamily) (k : ℕ) (l : Letter) (p : GInt) (htile : 
     exact tileShape_unitSquares_ne l (List.map_eq_nil_iff.mp h)
   rw [hodo, hdom, slopeOf_affine _ _ _ _ hT, slopeOf_translate]
 
-/-- The base slope of a plus tile plus the (zero) affine part of the plus family, in the surgical table. -/
+/-- The base slope of a plus tile plus the (zero) affine part of the plus family, in the slope table `surgicalSlopeDiff`. -/
 theorem slope_diff_plus (a b : Letter) :
     (slopeOf (zTileOdo (letterZTile b)) (tileShape (letterZTile b)) + (((0 : GInt).1 : ℚ), ((0 : GInt).2 : ℚ))) -
         (slopeOf (zTileOdo (letterZTile a)) (tileShape (letterZTile a)) + (((0 : GInt).1 : ℚ), ((0 : GInt).2 : ℚ))) =
       surgicalSlopeDiff .horizontal false a b := by
   cases a <;> cases b <;> simp only [slope_base_p, slope_base_q, surgicalSlopeDiff, Prod.fst_zero, Prod.snd_zero, Prod.mk_zero_zero] <;> norm_num
 
-/-- The base slope of a minus tile plus its affine factor `alphaH`, in the reversed surgical table. -/
+/-- The base slope of a minus tile plus its affine factor `alphaH`, in the reversed slope table `surgicalSlopeDiff`. -/
 theorem slope_diff_minus (a b : Letter) :
     (slopeOf (zTileOdo (letterZTile b)) (tileShape (letterZTile b)) + (((alphaH b).1 : ℚ), ((alphaH b).2 : ℚ))) -
         (slopeOf (zTileOdo (letterZTile a)) (tileShape (letterZTile a)) + (((alphaH a).1 : ℚ), ((alphaH a).2 : ℚ))) =

@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ArcRanges
 import FLatticePaper.Plane.Induction.BothFreeGrades
 import FLatticePaper.Plane.Induction.Binary
 
-/-! Task 72 / Q28, cases 2 and 3 of the native both-free exclusion. Two native free representatives `w0`, `w1` (free H or free V) with
+/-! Cases 2 and 3 of the native both-free exclusion. Two native free representatives `w0`, `w1` (free H or free V) with
 `t(w1) − t(w0) + 2η = T k` (`NativeCongruence.t_congruence`), the `P`-displacement `h` at `w0` (`prescribedH`/`prescribedV` at `w0`) and the
 `Q`-choice at `w1` equal to `−h`: these are impossible. The V-grade ranges are `ArcRanges.arc_even_range` / `arc_odd_range`, the endpoint
 grades `tGrade_vFirst` / `tGrade_vLast`, the H spectrum is `hSpectrum`. -/

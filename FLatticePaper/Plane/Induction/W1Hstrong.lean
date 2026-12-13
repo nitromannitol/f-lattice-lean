@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.W1Seeds
 import FLatticePaper.Plane.Induction.VArcOffers
 import FLatticePaper.Plane.Induction.Packet
 
-/-! The strengthened odd parent strip `hStrong` (W1_CONSTRUCTOR §1: odd `s_p ∈ [2 − 3D + N, 3D + N − 2]`), derived
+/-! The strengthened odd parent strip `hStrong` (odd `s_p ∈ [2 − 3D + N, 3D + N − 2]`), derived
 from the conjugate's zero strips. The parent field is `Fp = G∘Z + h0` (quarterTurnField), so `Fp(Q) = h0(Q)` iff `G(ZQ) = 0`.
 With `z = ZQ` (even for odd `Q`) and the conjugate child `(D−N, D+N)`, `t_c(z) = −s_p(Q) + (D+N)`: the ordinary zero strip of
 the conjugate (`t_c ∈ [1 − (D+N), 4D − 2]`) covers `s_p ≤ 2(D+N) − 1`, and the conjugate's extended even zero line

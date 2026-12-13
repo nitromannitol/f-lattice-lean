@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.OdometerTheorem
 import FLatticePaper.Plane.PeriodCocycle
 
-/-! The algebra of the surgical global odometers (the standard case of `eq:global_growth`).
+/-! The algebra of the global odometers (the standard case of `eq:global_growth`).
 
 For `g` on `Z^2` with the two translation rules of `HasGeneratorPeriods` (kernel `v_{n/d,1}` with constant `k_1`,
 transverse `v_{n/d,2}` with the affine term `a_{n/d,2}·x` and constant `k_2`), the corrected function

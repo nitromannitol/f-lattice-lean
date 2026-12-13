@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.RecursionIdentity
 import FLatticePaper.Tiles.StandardBaseWords
 import FLatticePaper.Tiles.BinaryWords
 
-/-! Task Q25 (c), the register link: the bottom edges of a word are the pseudo-square map of its child words.
+/-! The register link: the bottom edges of a word are the pseudo-square map of its child words.
 
 `quadAt [] u` is the word quadruple of the prefix `u` (`childP`, `childQ`, `parentP`, `parentQ`). Its child words are the
 child operator at the parent pair (`childPQ_eq`). The odd (even) parent word is the odd (even) child word of the prefix

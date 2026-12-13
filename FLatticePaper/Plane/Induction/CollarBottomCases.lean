@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.CollarUpper
 import FLatticePaper.Plane.Induction.W1Constructor
 
-/-! Task 72 (hcollar, band (a), the case analysis of the bottom witnesses).
+/-! The collar squares (`hcollar`), the free-root band: the case analysis of the bottom witnesses.
 
 * `strict_even_iff`, `strict_odd_iff`: `StrictInterior` in grade form.
 * `even_H_l1`: the even H point with `k = 2` is `(2, 0)` (floor law).

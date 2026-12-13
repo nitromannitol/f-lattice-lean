@@ -13,7 +13,7 @@ two-power takes the conjugate's estimates and seeds `(S, P)`, and gives the resi
 the conjugate, the boundary bound `hbd` and the policy `hpol` of the word) and the estimates by `strongEstimates_step_strong`; the seeds of
 the word come from `seedFields_of_conj`.
 
-So the only per-word inputs of the headline are `hbd` (the boundary bound, Q22) and `hpol` (the policy of the word, Q1).
+So the only per-word inputs of the headline are `hbd` (the boundary bound) and `hpol` (the policy of the word).
 -/
 
 namespace FLatticePaper.Induction

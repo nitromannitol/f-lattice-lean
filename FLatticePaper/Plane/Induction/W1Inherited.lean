@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.StrongResidual
 import FLatticePaper.Plane.Induction.StrongEstimates
 import FLatticePaper.Plane.Induction.WeightPolicy
 
-/-! # The increments of the inherited policy data (the lead's (2))
+/-! # The increments of the inherited policy data
 
 The inherited policy `P : OldPolicyRanked frame G seed η` carries, on one relation `P.retained`: the quota, the price and raw-slip
 monotonicity (`priceNonincreasing`, `rawSlipNonincreasing`), the base rank with increments `(−1, η)` (`rankIncr`), and the strict decrease

@@ -1,10 +1,10 @@
 import FLatticePaper.Plane.Induction.RestrictedPassage
 
-/-! # The minimal slice of a restricted fort keeps its pair along the passage (Q1 l.13, l.40)
+/-! # The minimal slice of a restricted fort keeps its pair along the passage
 
 Let `K = P + J`. At a site `z` of a restricted fort `S` where `K` is minimal over `S`, the passage (`RestrictedPassage.restricted_successor`)
 gives an input `u ∈ S` with `K u ≤ K z`. Minimality forces `K u = K z`. If the passage edges are componentwise nonincreasing (`P u ≤ P z`,
-`J u ≤ J z`, the lower-contact transfer of Q1 l.13, named here as `hpass`), then equality of the sums forces equality of both components:
+`J u ≤ J z`, the lower-contact transfer, named here as `hpass`), then equality of the sums forces equality of both components:
 the passage keeps the pair. -/
 
 namespace FLatticePaper.SlicePassage

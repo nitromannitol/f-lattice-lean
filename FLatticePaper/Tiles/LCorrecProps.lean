@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.PaperAltBase
 
 /-! # `lemma:l_correc_properties` and the corrected tiles, at the level of cells
 
-Surgical edition 274ad18. The L-corrections and the corrected decompositions of `JointFamily` are read here with the standard
+The L-corrections and the corrected decompositions of `JointFamily` are read here with the standard
 tiles (`oddTile`, `evenTile`) and the alternate tiles (`SurgicalAltTiles.altOddTile`, `altEvenTile`, with the base alternates of
 `prop:base_cases` placed with `c(T̂) = 0`, `paperAltBaseTiles`) as the domains of the parents. The statements are:
 
@@ -15,8 +15,8 @@ tiles (`oddTile`, `evenTile`) and the alternate tiles (`SurgicalAltTiles.altOddT
 * `CorrectedCells`: the corrected decompositions (definition of tile odometers) are the printed tiles.
 
 They hold numerically for every word of length at most 4 (rotation, 116 words of each kind) and 5 (sides, 179 words; corrected
-decompositions, 116 corrected and 237 uncorrected children of each of the four kinds), scripts `tmp-w6/chk1c.py`, `chk3.py`,
-`chk6.py` (a line-by-line port of these definitions). They are stated here and not proved. -/
+decompositions, 116 corrected and 237 uncorrected children of each of the four kinds), by a line-by-line port of these
+definitions. They are stated here and not proved. -/
 
 namespace FLatticePaper.Tiles.LCorrecProps
 

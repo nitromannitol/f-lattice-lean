@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.ReturnPrescribed
 import FLatticePaper.Plane.Induction.ThreeEdgeSquare
 import FLatticePaper.Plane.Induction.FreeAdjacency
 
-/-! # The west arrows at a free H root (Q32 part (a))
+/-! # The west arrows at a free H root
 
 For an odd free H root `z` (`n + 2 ≤ t(z)`, `z ≠ hLast`), the west point `w = z + W = (z.1 − 1, z.2)` is an even free H point (`freeH_west`):
 its `t`-grade `t(z) − n` lies in the H spectrum, and its south neighbour is outside the closed polygon. Its laplacian is zero (`white_west`):
@@ -170,7 +170,7 @@ theorem edge_west_adjacency {frame : ChildFrame} {G : Field} {seed : Site → Si
   left
   exact edgeOK_of_free_input P hs (hbin _) hFsw hy (Or.inl (freeH_west hz hodd hne hbt)) hwlap
 
-/-- **The west three-edge return of a free H root** (Q32, part (a)): with the fan designation `he1 : z+S → z+SW` (named), the arrows
+/-- **The west three-edge return of a free H root**: with the fan designation `he1 : z+S → z+SW` (named), the arrows
 `z+SW → z+W` (adjacency) and `z+W → z` (prescription) are edges of the canonical policy, and `ParentSquareOut` holds at the root. -/
 theorem parentSquareOut_of_freeH_west {frame : ChildFrame} {G : Field} {seed : Site → Site → Prop} {η : ℤ}
     (hS : frame.HasStrips G)

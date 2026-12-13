@@ -1,11 +1,11 @@
 import FLatticePaper.Tiles.AlmostTilingAssembly
 import FLatticePaper.Tiles.StandardTiles
 
-/-! Clause (a) of `lemma:standard_tile_properties` (`paper/farey_recursion.tex` 3005), for every word, derived from named
+/-! Clause (a) of `lemma:standard_tile_properties` for every word, derived from named
 inputs by `almost_square_tiling`.
 
 The cell tile of a vertex set `P` is `cellTileOf P`: the cells (lower-left corners) whose four corners lie in `P`
-(the convention of the repo's `stairCells`, `ladderCells`; `R2` in the notes). The standard tile of a word is the cell
+(the convention of the repo's `stairCells`, `ladderCells`). The standard tile of a word is the cell
 tile of `oddTile w` or `evenTile w` (`StandardTiles.lean`).
 
 The inputs of the structure `StandardInputs` are the statements that are not yet proved for all words:
@@ -13,8 +13,8 @@ The inputs of the structure `StandardInputs` are the statements that are not yet
   hat(rev w2)` with the bottom-edge words `W1`, `V1` and the right-edge words `W2`, `V2` (the boundary-word input,
   `StandardBoundaryWord`, numerically verified on the cell tiles of words of length at most six);
 * `sumOdd`, `sumEven`: the sums `Sigma w1 + i` and `Sigma w2 - 1` are the lattice vectors (texV1Odd, texV2 for the odd
-  tile, texV1Even, texV2 for the even tile), from w3's recursion;
-* `admOdd`, `admEven`: admissibility of `w1` and `-i w2` (w3);
+  tile, texV1Even, texV2 for the even tile), from the recursion;
+* `admOdd`, `admEven`: admissibility of `w1` and `-i w2`;
 * `simpleOdd`, `simpleEven`: the cell tile is simple (`IsSimpleTile`);
 * `packOdd`, `packEven`: the packing hypothesis of `almost_square_tiling`, stated, not proved (`NoFirstCrossing`,
   `NoFarAdjacency`). -/

@@ -1,11 +1,11 @@
 import FLatticePaper.Plane.Induction.AndOrRank
 
-/-! The square clauses and unit propagation (fixes/Q1.md paragraphs 4 and 8; W1_CONSTRUCTOR).
+/-! The square clauses and unit propagation.
 
-Archive wording, kept verbatim in the definitions below:
+The rules encoded by the definitions below:
 * "Even sites take horizontal inputs, odd sites vertical. White means physical Δ=0, black means −1."
-* "A fort contains at least one input at each of its black sites" (Q1 paragraph 1), and "its minimum-rank corner cannot be black:
-  one of its two inputs is in the square" (Q1 paragraph 8).
+* "A fort contains at least one input at each of its black sites", and "its minimum-rank corner cannot be black:
+  one of its two inputs is in the square".
 * "the clause of a unit square forbids the configuration where every corner's selected/kept inputs stay in the square."
 * "A 'private square' on a white root's rejected input has the other three edges directed back to the root."
 

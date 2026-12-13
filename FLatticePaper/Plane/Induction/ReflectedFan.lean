@@ -8,7 +8,7 @@ import FLatticePaper.Plane.Induction.WestForced
 import FLatticePaper.Plane.Induction.ShortRoute
 import FLatticePaper.Plane.Induction.DeckForced
 
-/-! # The reflected contact fan: the forced west arrow at the black `z+SW` roots (Q32 he1, source §B hard midpoint)
+/-! # The reflected contact fan: the forced west arrow at the black `z+SW` roots (the hard midpoint)
 
 `reflH z = U + I − z` (U = (d,n), I = (1,−1)) sends the root `z` to the odd free H point `x' = reflH z`, the start `x'+N` of the
 all-branch contact fan to `z+S`, and `x'+NE` to `z+SW`. Given the field symmetry `G (reflH y) = G y` (named), a forced edge of the fan

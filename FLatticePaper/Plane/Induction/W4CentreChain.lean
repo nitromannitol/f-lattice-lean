@@ -2,7 +2,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
-/-! # W4 (Q34): the centre star of a conjugate freeH point, as integer arithmetic
+/-! # The centre star of a conjugate freeH point, as integer arithmetic
 
 Parent fraction `N/D` with `1 ≤ N < D` (`D − N` and `D + N` odd), parent period `T = D² + 2DN − N²`.
 The conjugate frame has child `(n', d') = (D − N, D + N)`, so `L' = 2D`, `c' = 2N`, period `2T`, and

@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.WalkCover
 import FLatticePaper.Tiles.RegionBoundary
 import FLatticePaper.Tiles.FourWalks
 
-/-! Task Q25 (completeness of the seam), the lines of a walk: how many edges of a walk cross each column and each row.
+/-! The lines of a walk: how many edges of a walk cross each column and each row.
 
 For words `w1` (letters `one`, `i`) and `w2` (letters `i`, `negOne`) the walk `V = edgesFrom 0 (w1 ++ w2)` has its east starts at the
 columns `0, …, n1 − 1` (`n1` the number of `one` letters of `w1`), its west starts at the columns `z1.1 − j` for `j < n2` (`n2` the number

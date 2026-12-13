@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.FreeTraceBox
 import FLatticePaper.Plane.Induction.NonfreeBridge
 import FLatticePaper.Plane.Induction.FreeClosure
 
-/-! # The staircase claims of the free H and V cuts (Q39, Protected Web Lemma)
+/-! # The staircase claims of the free H and V cuts (the protected web lemma)
 
 For a child frame with `n = num`, `d = den` (odd, coprime, `n + 2 ≤ d`), `L = d + n`, `p = d - n`, `T = periodDenominator`, the
 claims `H1L`, `H1R`, `H2F`, `H2B`, `V1D`, `V1U`, `V2F`, `V2B` say that the neighbours of a free site are free up to the deck

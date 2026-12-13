@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.SurgicalDict
 
-/-! # The shifted doubling of an alternate tile (`def:alternate_doubled_tile`, surgical text at 274ad18, lines 3800-3815)
+/-! # The shifted doubling of an alternate tile (`def:alternate_doubled_tile`)
 
 For `n/d`, the shifted doubling `T^{ds,h/v,±}(n/d)` is `T^b(n/d) ∪ (T^{h/v,±}(n/d) + S_{n/d})`, where `T^b` is the boundary
 tile, `T^{h/v,±}` the partial tile (`def:partial_tile`) and `S_{n/d}` the doubling shift of `eq:alt_doubled`, which is

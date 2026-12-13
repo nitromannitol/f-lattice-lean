@@ -18,7 +18,7 @@ The named inputs are:
 * `hconf`: a restricted fort with `K ≥ c₀` lies in the closed polygon (plus: in `closedPolygon − plusV`);
 * `hcore`: the `H₀`-core step. A restricted fort with `K ≥ c₀` in the closed polygon whose boundary points outside the open rectangle
   are `H₀` or `V₀` (minus) is empty. This is the restricted analogue of `H0Core.h0_core_minus`; it needs the interior no-fort of the
-  Q1 game, which is not proved here.
+  game `permitsQ1`, which is not proved here.
 * `hPH`, `hJH` (the free H cut: `P ≤ c₀` with equality only at `H₀`, and `J = 0`), `hS`, `hO` (the strips), `hd`, `hr0`, `hrL2`.
 
 Nothing else is assumed. -/

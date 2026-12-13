@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.TilingBalance
 import FLatticePaper.Tiles.TilingSteps
 import FLatticePaper.Tiles.TilingLattice
 
-/-! Task 32: `prop:tiling_criteria` (Beauquier-Nivat), proved in Lean.
+/-! `prop:tiling_criteria` (Beauquier-Nivat), proved in Lean.
 
 Reading of the statement. A tile `T` (a simple tile, `IsSimpleTile`) generates a `(v₁, v₂)`-regular tiling when the translates
 `T + v`, `v ∈ latticeOf v₁ v₂`, cover every cell exactly once: `IsRegularTiling T v₁ v₂` says that every cell `x` lies in

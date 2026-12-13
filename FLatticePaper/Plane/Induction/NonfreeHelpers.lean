@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.FaceRows
 import FLatticePaper.Plane.Induction.W1CollarFrame
 
-/-! # Nonfreeness of the three helper corners of the collar faces (Q33 (1), the forced rows)
+/-! # Nonfreeness of the three helper corners of the collar faces (the forced rows)
 
 The helper corners `(−1,1)` (even), `(2,−2)` (even) and `(−1,−2)` (odd) are nonfree: no deck translate of them is a free H or V site.
 A deck vector `combine i j` shifts `t = n x − d y` by `−j T` and `s = L x + (d−n) y` by `i T`, with `T = d² + 2dn − n²`, `L = d + n`.

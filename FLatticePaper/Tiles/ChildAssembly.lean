@@ -54,7 +54,7 @@ def PlacedKeptPiece (parent child : PartialOdometer) (K : Set (ℤ × ℤ)) (off
   (∀ x ∈ K, x ∈ parent.dom) ∧
     ∀ x ∈ K, parent.val x = child.val (x - off) + (a.1 * x.1 + a.2 * x.2)
 
-/-- **The existence assembly on kept domains** (the operator's Step 1, manuscript dbd159d): from the mixed inputs `H1`, `H2` and
+/-- **The existence assembly on kept domains** (Step 1, the common extension): from the mixed inputs `H1`, `H2` and
 the doubled-pair agreement `H3`, one parent odometer, on the union of the placed domains, places every piece on its kept part. -/
 theorem placed_step_kept (ch : ℕ → PartialOdometer) (off a : ℕ → ℤ × ℤ) (M : ℕ → Set (ℤ × ℤ)) (Dbl : ℕ → ℕ → Prop)
     (H1 : PlacedMixed ch off M) (H2 : PlacedMarksAgree ch off a M) (H3 : PlacedDoubledAgree ch off a Dbl) :

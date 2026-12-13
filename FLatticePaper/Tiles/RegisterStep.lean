@@ -2,14 +2,14 @@ import FLatticePaper.Tiles.RegisterIdentity
 import FLatticePaper.Tiles.RegisterTiles
 import FLatticePaper.Tiles.StandardBoundary
 
-/-! Task Q25 (c), the S2 step of the register-to-tile link.
+/-! The S2 step of the register-to-tile link.
 
 `RegisterInduction.S2 w` says that the odd (even) register of `w` is the first arc of the boundary of the odd (even)
 register tile of `w`, with the arc data `ArcOK`. The register tile is the standard tile of the source
 (`RegisterTiles.tOdd_eq_oddTile`, `tEven_eq_evenTile`), and the register is the bottom edge of the source
 (`RegisterIdentity.regsAfter_fst`, `regsAfter_snd`). So S2 at every word follows from the standard boundary statement of the
 odd and even tiles at every word (`StandardBoundaryOdd`, `StandardBoundaryEven`) and the arc data of the bottom and right
-words of every word. These four facts are the named inputs of this module; they are the seam of Q25 (d)-(f) and the arc
+words of every word. These four facts are the named inputs of this module; they are the seam facts and the arc
 (sum and pattern) facts, which are not proved here. -/
 
 namespace FLatticePaper.Tiles.RegisterStep

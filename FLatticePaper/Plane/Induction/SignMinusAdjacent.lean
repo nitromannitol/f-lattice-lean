@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.PlusAdjacent
 import FLatticePaper.Plane.Induction.StrongCoreDef
 
-/-! # W4 (Q34): the sign `−1` slip at an `A`-root in the adjacent chart, as `−min(a, B)`
+/-! # The sign `−1` slip at an `A`-root in the adjacent chart, as `−min(a, B)`
 
 With `uq = ε U_q` and `v` a site with `v` and `v + uq` in the closed polygon, the sign `−1` slip is the adjacent difference
 `D₋(v) = F v − F (v + uq)` (kernel periodicity, both signs of `ε`). When `Ψ v ≥ 0` (so `F v = A v`) and `F (v + uq) = min(A, C)`,

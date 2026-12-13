@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W1Constructor
 import FLatticePaper.Plane.Induction.AndOrRank
 import FLatticePaper.Plane.Induction.FanCompat
 
-/-! # Regional compatibility of forced edges (Q32 he1, the source §A)
+/-! # Regional compatibility of forced edges
 
 A region `S` with a relation `C` (the region's chosen arrows) and a rank `r` strictly decreasing along `C`:
 black sites of `S` keep both inputs, white sites of `S` keep some input, and every `C`-target inside the strict interior `R`

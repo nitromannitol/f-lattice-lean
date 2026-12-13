@@ -1,13 +1,13 @@
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
-/-! Task 72 / Q29, the arithmetic core of the raw V cut (`ANCESTRAL_PSI_V_CUT_PROOF.md` §§2–3).
+/-! The arithmetic core of the raw V cut.
 
 The proof lifts each nonfinal child V root to an integer `b` and a residue `k` with `j = k + b r` (case (i)), `j = b r` (ii) and
 `j = b r − 1` (iii), with `r = D + N`, and reads off `ψ⁻ = b + 1_{k>0}` (case (i)), `b` (cases (ii), (iii)). In every case this is
 `ceil(j / r)`, and `Dminus(V_j) = −min(ceil(j/r), 2)` gives the cut list `0, (−1)^r, (−2)^(…)`.
 
-This file proves only that integer arithmetic. The geometric inputs of §§1–3 (the earlier price identities, the classification of the
+This file proves only that integer arithmetic. The geometric inputs (the earlier price identities, the classification of the
 child V roots, the value `g_j = ψ⁻(v_j)`, and the final root) are not formalized here. -/
 
 namespace FLatticePaper.ArcCut

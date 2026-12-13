@@ -8,7 +8,7 @@ the explicit ladder alternate.
 For `d` even, with `S0` a field with generator periods `(0, cV0)` for `1/d`, the function
 `twoH d S0 w = ceil((S0(w + (2,0)) + S0(w + (d,-d)) + dcorr d w) / 2) - w2` has generator periods `(-1, cV0 + 1 - d)`.
 (The kernel constant `-1` and transverse constant `cV0 + 1 - d = ladderOddAltConstantV d` are the ones of the explicit
-alternate; `twoH` agrees with it on the alternate tile, numerically checked in scripts/twos_uniqueness_check.py.) -/
+alternate; `twoH` agrees with it on the alternate tile, as checked numerically.) -/
 
 namespace FLatticePaper.Induction.TwosBaseIdentity
 

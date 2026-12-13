@@ -14,7 +14,7 @@ The statements here are proved; the horizontal half of the Moreover (the existen
 namespace FLatticePaper.Tiles
 
 /-- The offset `plus k − minus k` of the horizontal stacked string at an index `k > 0` with plus letter `x`; `last` says that
-`k` is the last index (lines 1361-1364 and the fixed-offset lemma). -/
+`k` is the last index (`lemma:zero-one-fixed-offsets`). -/
 def offH (x : Letter) (last : Bool) : GInt :=
   if last then ((-1 : ℤ), (1 : ℤ)) else if x = Letter.q then ((-2 : ℤ), (2 : ℤ)) else ((-1 : ℤ), (2 : ℤ))
 

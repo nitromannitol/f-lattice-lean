@@ -1,15 +1,15 @@
 import FLatticePaper.Plane.RestrictedBellmanRank
 
-/-! Task 72 (TIP_THEOREM, the two-edge cut-tip escape), in the restricted escape game of `RestrictedBellmanRank`.
+/-! The two-edge cut-tip escape, in the restricted escape game of `RestrictedBellmanRank`.
 
 A root `r` escapes at depth two through a white route `r → u → y` when `u` is an input of `r`, `y` is an input of `u`, the two
 sites are white (charge `0`), both edges are permitted, and the escape port `y` has grade below the level. This module proves that
-abstract statement (`two_edge_escape`), and instantiates it at the two cut-tip routes of TIP_THEOREM:
+abstract statement (`two_edge_escape`), and instantiates it at the two cut-tip routes:
 
 * W0: the odd root `v + (1,0)` takes its north input `v + (1,1)` (even), then its west input `v + (0,1)`;
 * W1: the even root `v` takes its west input `v + (−1,0)` (odd), then its north input `v + (−1,1)`.
 
-The field values (whiteness, permits, the grade decrease `J: 0 → −1` at the port) are hypotheses: TIP_THEOREM derives them from the
+The field values (whiteness, permits, the grade decrease `J: 0 → −1` at the port) are hypotheses: they come from the
 two-sheet fields, which are not modelled here. -/
 
 namespace FLatticePaper

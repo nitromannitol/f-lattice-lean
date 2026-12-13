@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.SwapContainNested
 import FLatticePaper.Tiles.GlueFull
 
-/-! # The overlap of a meeting swapped pair lies in the grandparent copy (text, lines 4545-4561)
+/-! # The overlap of a meeting swapped pair lies in the grandparent copy (proof of `lemma:tile-odometer-existence`)
 
 For each meeting swapped pair of a word `u d`, a point of both copies of the register tile `T` lies in the copy `X` of the
 decomposition of `T` in the first frame: `T` is the union of its six standard copies in each frame (`GlueFull.oddTile_union`,

@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.EvenWindow
 
-/-! Task 72 (case (b), the neighbour zero and the regular H drop).
+/-! Case (b): the neighbour zero and the regular H drop.
 
 With `u = t_p x + iT_p` the H-web value of the root, the neighbour `y` has `t_p y + iT_p = u + step`, where the step is `±N` for an
 odd neighbour and `±D` for an even neighbour (the incoming edge). Away from the exceptional value `u = N + D`, both arguments of

@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.TieDeficit
 import FLatticePaper.Plane.Induction.W1HagreeNonfree
 import FLatticePaper.Plane.Induction.StrongPriceValues
 
-/-! # One step of an `A`-chain between tie sites (Q15, the reformulated chain step)
+/-! # One step of an `A`-chain between tie sites (the reformulated chain step)
 
 For a tie `b` (`Ψ b = 0`) and a tie `z` with the `A` edge `b → z`, the reflected `A` edge `K − b → K − z` is the `C` edge `b → z`
 (`K` the centre). This step is obtained by cases on the minimum's colour at `b`:

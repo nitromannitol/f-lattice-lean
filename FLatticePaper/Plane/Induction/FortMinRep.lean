@@ -1,8 +1,8 @@
 import FLatticePaper.Plane.Induction.RestrictedFortShift
 
-/-! # W3 (hno, step 2 assembly): a restricted fort translates to one whose minimal pair is a representative
+/-! # The no-fort premise `hno`: a restricted fort translates to one whose minimal pair is a representative
 
-Step 2 of the Q1 no-fort (translate the set so that its minimum pair is at the fixed pair). The ingredients:
+A step of the no-fort argument for `permitsQ1`: translate the set so that its minimum pair is at the fixed pair. The ingredients:
 
 * the minimal grade site of a nonempty restricted fort with a lower bound `level ≤ K` (Mathlib `Int.exists_least_of_bdd`);
 * the representative `PeriodDeck.exists_square_representative`: every site has a representative `r` in the finite set
@@ -30,7 +30,7 @@ theorem modifiedDeck_det_pos (frame : ChildFrame) : 0 < frame.child.modifiedDeck
   rw [e]
   nlinarith
 
-/-- **The translation to a representative minimum (step 2).** A restricted fort `S` for `permitsQ1` with `level ≤ K` on
+/-- **The translation to a representative minimum.** A restricted fort `S` for `permitsQ1` with `level ≤ K` on
 `S` (`K = P + roundedSlip`, the grade of the no-fort) has a span translate `shiftSet S t` that is again a restricted fort,
 contains a representative `r` of `residueSquare`, and has `K r` minimal over the translate. -/
 theorem exists_fort_translate_min_rep (frame : ChildFrame) (F : Field) (η : ℤ)

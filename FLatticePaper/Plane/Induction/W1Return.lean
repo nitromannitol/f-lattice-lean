@@ -42,7 +42,7 @@ theorem sheetArrow_props (frame : ChildFrame) (Fp : Field) (Q : Site → Site �
 /-- The common arrow at a tie. The A pointer of a tie is retained by the A policy (the pointer lemma). It is also the C arrow exactly
 when the C policy retains it, which is the agreement of the two arrows at ties. The agreement is NOT a consequence of the
 monotonicity of the matched policies (both inputs of a tie are ties, so `Ψ(i) ≥ 0` and `Ψ(i) ≤ 0` already hold); it is the named
-hypothesis `hagree` (the archive's §5 rank descent along the tie band). Left as a hypothesis until the fixer answers Q15. -/
+hypothesis `hagree` (the rank descent along the tie band). -/
 theorem tie_common_arrow (F : Field) (QA QC : Site → Site → Prop) (psi : Site → ℤ) (hqA : RetainQuota F QA)
     (hagree : ∀ c, psi c = 0 → laplacian F c = 0 → QC c (pointerOf QA c)) (c : Site)
     (hbin : laplacian F c = -1 ∨ laplacian F c = 0) (htie : psi c = 0) (hwhite : laplacian F c = 0) :

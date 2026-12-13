@@ -6,7 +6,7 @@ import FLatticePaper.Tiles.CellTestGen
 import FLatticePaper.Tiles.WalkCover
 import FLatticePaper.Tiles.SubCriteria
 
-/-! Task Q25 (completeness of the seam), the generic cover and nodup of the four-walk boundary word (`fixes/Q25.md`, "The cell boundary").
+/-! The generic cover and nodup of the four-walk boundary word.
 
 For a fraction `f = (N, D)` with `0 < N < D`, the cell tile `T = cellTileOf P` of its H set `P` has interval rows and columns
 (`col_interval`, `row_interval`), lies in the box `[1 − C, μD − 1] × [0, μN + L − 2]` (`box_core`), where `C = D − N`, `L = D + N` and

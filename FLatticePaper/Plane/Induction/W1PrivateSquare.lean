@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1SheetSquare
 
-/-! # The three-step private square of a forcing square (the lead's nonfree hpar)
+/-! # The three-step private square of a forcing square
 
 The top unit of an unseeded forced derivation of a white `c` is a unit square `Q ∋ c` whose other corners are black or white with an inside
 input in `Q` (`forced_top_unit`). Each corner of `Q` has exactly one input in `Q` (`square_corner_input`), so the inside inputs form the

@@ -6,7 +6,7 @@ import FLatticePaper.Tiles.SiteHullOdd
 import FLatticePaper.Tiles.SiteSourcesAll
 import FLatticePaper.Tiles.MarksIn
 
-/-! Task Q25 (sub), the odd bottom copy for every word.
+/-! The odd bottom copy for every word.
 
 `BottomCopyOdd v` (the bottom walk of the odd child lies on the boundary of its cell tile) is proved for every word, with no named
 input: the odd tile is the H set of the odd current fraction for every word (`oddTile_eq_HSet_all`, from the marks of every

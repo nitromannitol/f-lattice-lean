@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.RowVPlus
 import FLatticePaper.Plane.Induction.CanonicalDirections
 import FLatticePaper.Plane.Induction.RotatedCap
 
-/-! # The plus reflection maps of the hard V fan (Q41 section 4, blocks 3 and 4)
+/-! # The plus reflection maps of the hard V fan (blocks 3 and 4)
 
 For the plus sign the fan nodes sit at the physical sites `Y q`, where `Y q = I − Zs q` (block 3, `I = (1,−1)`) or
 `Y q = vLast − Zs q` (block 4, `vLast − V = I`). Both maps are the reflection `z ↦ I − z` up to a span vector, which

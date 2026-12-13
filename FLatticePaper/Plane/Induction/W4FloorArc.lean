@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.NativeGrade
 import FLatticePaper.Plane.Induction.ZoneI1
 import FLatticePaper.Plane.Induction.W1Constructor
 
-/-! # W4 (Q35): the native V arc of the child, from the native H labels of the conjugate (the floor step)
+/-! # The native V arc of the child, from the native H labels of the conjugate (the floor step)
 
 Write `N, D` for the odd parent (`0 ≤ N < D`), `n, d` for the word's child (`2D ≤ d`, `Nd − Dn = ε = ±1`). The conjugate child is
 `(n', d') = (D − N, D + N)` with `T' = 2(D² + 2DN − N²)`. A native free H label `g = (x, y)` of the conjugate (spectrum and the closed
@@ -224,7 +224,7 @@ theorem k_odd_bounds {n d C T k sv : ℤ} (hn : 1 ≤ n) (hnd : n + 2 ≤ d) (hC
 
 open Farey FLatticePaper FLatticePaper.Induction FLatticePaper.W1
 
-/-- **The native V arc of the child (Q35, the floor step).** For a native free H label `g` of the conjugate with `g ≠ hLast`, the
+/-- **The native V arc of the child (the floor step).** For a native free H label `g` of the conjugate with `g ≠ hLast`, the
 child's V-path vertex `v = Z g = (−g₂, g₁ − 1)` lies on the initial left V arc: `w1c ≤ s(v) ≤ w1h`. -/
 theorem native_V_arc {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three) {g : Site}
     (hg : g ∈ (frameAt (conjWord word)).freeH)

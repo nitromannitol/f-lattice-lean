@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.ParentStepDischarge
 
-/-! Checks for the discharge of ParentStepSign (Q4 inequality (2)): standard axioms only. -/
+/-! Checks for the discharge of `ParentStepSign`: standard axioms only. -/
 #print axioms FLatticePaper.Induction.parentStepSign_of_price
 #print axioms FLatticePaper.Induction.parentStepSign_of_strong
 #print axioms FLatticePaper.Induction.vArcInputs_of_strong_discharged

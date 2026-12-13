@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.SlipReflect
 import FLatticePaper.Plane.Induction.StrongHStrip
 
-/-! The closed secondary equalities of STRONG §2 (the bottom exit and its reflected top, SECONDARY_SEAMS).
+/-! The closed secondary equalities of the strong estimates (the bottom exit and its reflected top).
 
 * **Bottom.** At the two `t`-levels of the secondary bottom, `n − 2` (the input `z`) and `L − 2` (the even endpoint `u`), the
   short slip vanishes: `D₋ = 0`. This is the zero band of the short slip (`StrongHStrip.slip_eq_zero_of_tBand`), which needs

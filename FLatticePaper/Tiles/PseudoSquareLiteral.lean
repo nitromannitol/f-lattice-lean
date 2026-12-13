@@ -2,8 +2,8 @@ import FLatticePaper.Tiles.PseudoSquareSites
 
 namespace FLatticePaper.Tiles
 
-/-! The literal pseudo-square predicate, `def:tile_boundary_strings` (lines 1626-1636) as printed, with the starts that
-the text does not fix quantified existentially. This is the PROVISIONAL literal reading of the task-27 call; it is not the
+/-! The literal pseudo-square predicate, `def:tile_boundary_strings` as printed, with the starts that
+the text does not fix quantified existentially. This is a literal reading; it is not the
 walk reading of `PseudoSquareAlong` and not the fixed stacking of `pseudoStrings` (`stackH`, `stackV`).
 
 The text fixes `c(T^+_{1,h}) = c(T^-_{1,v}) = c(T)`: the forward horizontal string of `w_h` and the reversed vertical string

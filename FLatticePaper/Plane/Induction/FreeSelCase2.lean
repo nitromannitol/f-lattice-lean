@@ -5,9 +5,9 @@ import FLatticePaper.Plane.Induction.StrictNonfree
 import FLatticePaper.Plane.Induction.ArcRanges
 import FLatticePaper.Plane.Induction.ShortPassages
 
-/-! # Case 2 of the square clauses (Q42 part (1)): the grade facts of the collar lemmas
+/-! # Case 2 of the square clauses: the grade facts of the collar lemmas
 
-Lemma C of Q42: the north neighbour of an even free H site is strictly interior, hence nonfree. -/
+The north neighbour of an even free H site is strictly interior, hence nonfree. -/
 
 namespace FLatticePaper.FreeSelCase2
 
@@ -57,7 +57,7 @@ theorem sGrade_combine (frame : ChildFrame) (i j : ℤ) :
   unfold w1s w1T
   ring
 
-/-- **Lemma D (Q42).** The west neighbour of an odd free V site is nonfree. -/
+/-- **The west neighbour of an odd free V site is nonfree.** -/
 theorem nonfree_west_of_odd_freeV (frame : ChildFrame) {wx wy : ℤ} (hw : (wx, wy) ∈ frame.freeV)
     (hodd : ¬ EvenSite (wx, wy)) : Nonfree frame (wx - 1, wy) := by
   obtain ⟨hn0, hnlt, -, -, -⟩ := frame.child_facts

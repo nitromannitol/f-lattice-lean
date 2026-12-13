@@ -4,7 +4,7 @@ import FLatticePaper.Tiles.BaseCaseAlmostTiling
 import FLatticePaper.Tiles.BaseCaseGlobal
 import FLatticePaper.Plane.Induction.Periodization
 
-/-! `lemma:common-extension-pseudo-square` (line 1705).
+/-! `lemma:common-extension-pseudo-square`.
 
 First sentence: a `(w_h, w_v)`-pseudo-square `T` with `(w_1, w_2) = G(w_h, w_v)` satisfying the conditions of
 `lemma:almost_square_tiling` generates a `(Σw_1 + i, Σw_2 - 1)`-regular almost tiling. The boundary word comes from the

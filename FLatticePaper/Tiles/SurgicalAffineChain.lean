@@ -6,7 +6,7 @@ import FLatticePaper.Tiles.SiteStrings
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 
-/-! # Affine factors along the boundary strings (surgical `lemma:weak_standard_odometer_properties` (b), in affine factors)
+/-! # Affine factors along the boundary strings (`lemma:weak_standard_odometer_properties` (b), in affine factors)
 
 The printed identities of (b) are differences of affine factors. Each corner restriction is a translation of a base zero-,
 one- or enlarged one-odometer (`PTFamily.odo`), and its affine factor is the `a` of that translation. Here the affine factor
@@ -264,7 +264,7 @@ theorem hRevStringAt_length (u : BinaryWord) (c : GInt) : (hRevStringAt u c).len
   omega
 
 /-- The first coordinates of the reversed horizontal string are its doubled tile sequence (`tileSeq u`, enlargement in the
-letter order of `u`, surgical lines 1293-1300). -/
+letter order of `u`, Section 5.4). -/
 theorem hRevStringAt_map_fst (u : BinaryWord) (c : GInt) :
     (hRevStringAt u c).map Prod.fst = tileSeq u := by
   unfold hRevStringAt

@@ -2,15 +2,15 @@ import FLatticePaper.Plane.Induction.Sheets
 
 /-! The written steps behind (I1) and (I2).
 
-* (I1) root values, H_SOURCE_ANCESTRAL_CLOSURE §2-3. For eps = -1 (archive W0; `W = (1 + eps)/2 = 0`), the calibration
+* (I1) root values. For eps = -1 (phase W0; `W = (1 + eps)/2 = 0`), the calibration
   at H_0 = (1, 0) and H_1 = (2, y), y in {0, 1, 2}, gives `C = h0` and `A = 0`, so `Psi = h0` there:
-  `Psi(H_0) = 0` and `Psi(H_1) = 1`. Along the child index, `Psi` is nondecreasing (the V-trace monotonicity of §1,
+  `Psi(H_0) = 0` and `Psi(H_1) = 1`. Along the child index, `Psi` is nondecreasing (the V-trace monotonicity,
   an input), so `Psi(H_j) >= 1` for `1 <= j < d`.
   Named inputs: the parent strips `Fp = h0` at `H_0 - V_q` and `H_1 - V_q`; the zero strips `Fp = 0` at `H_0 - U_q` and
   `H_1 - U_q` (the sheet A is zero on the root); the monotone order; the height y in {0, 1, 2} of H_1 (from n < d).
-* (I2) nontied roots, V_SOURCE_MONOTONICITY_AUDIT (eps = +1). If the sheet A agrees with h0 on the star of a root with
+* (I2) nontied roots (eps = +1). If the sheet A agrees with h0 on the star of a root with
   `Psi >= 1` and unit input gaps, then `min(A, C) = h0` on the complete star. The agreement of A with h0 is the parent
-  harmonic strip under the sp-guard of the audit (named input). -/
+  harmonic strip under the sp-guard (named input). -/
 
 namespace FLatticePaper.Induction
 open Farey FLatticePaper
@@ -192,7 +192,7 @@ theorem sheetA_eq_of_eps_pos (frame : ChildFrame) (Fp : Field) (hε : frame.eps 
   have hshift : frame.sheetShift = 0 := by unfold ChildFrame.sheetShift; rw [hW]; simp
   unfold ChildFrame.sheetA; rw [hshift, sub_zero]
 
-/-- The sp-guard of the audit for a site: `-2 D + 1 <= sp(u) <= 2 D + 2 N - 1` with `sp = (D + N) u_1 + (D - N) u_2`,
+/-- The sp-guard for a site: `-2 D + 1 <= sp(u) <= 2 D + 2 N - 1` with `sp = (D + N) u_1 + (D - N) u_2`,
 for the odd parent `N/D`. -/
 def ChildFrame.spGuard (frame : ChildFrame) (u : Site) : Prop :=
   -2 * frame.parents.odd.den + 1 ≤

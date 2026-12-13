@@ -9,7 +9,7 @@ the field at `z` is the tile value at `y` corrected by the generator period form
   2 * R_k(z) = 2 * stairEvenValue(y) + 2 j (-transverseGrade(y) + cV) - T j (j - 1),
 
 with `cV = stairEvenConstantV(2k+3)` and `T = periodDenominator(1/(2k+3))`. The floor of the reduction is any admissible
-`(i, j)`; the formula does not depend on the choice (checked numerically on d = 5, 7, 9 in scripts/twos_reciprocal_check.py). -/
+`(i, j)`; the formula does not depend on the choice (checked numerically on d = 5, 7, 9). -/
 
 namespace FLatticePaper.Induction
 open Farey Construction

@@ -7,15 +7,15 @@ import FLatticePaper.Plane.Induction.ForcedPriceSI
 `W4Reduction.RoundedMonoForced word` is a statement for every white forced edge in the polygon. The comparison argument behind it
 (`ComparisonEmpty.jminus_nonincrease_forced_of_sat`) needs the hypothesis `hT`, which says that at a contact the forced input of a comparison
 field is not below the field. That hypothesis is `TransferW1.hT_strict` at strict-interior contacts. Here we combine the two, with
-`HasSatSelection` (the Q1 rank) and `priceRangeOn_of_strong` (from `StrongCore`), to prove the rounded inequality at every strict-interior
-white forced edge of the polygon. -/
+`HasSatSelection` (the `permitsQ1` rank) and `priceRangeOn_of_strong` (from `StrongCore`), to prove the rounded inequality at every
+strict-interior white forced edge of the polygon. -/
 
 namespace FLatticePaper.RoundedLocal
 
 open Farey FLatticePaper FLatticePaper.Induction FLatticePaper.SquareClauses
 
 /-- **The rounded monotonicity at strict-interior forced whites.** The conclusion is the inequality of `RoundedMonoForced` for the edge
-`c → o`, with `c` strictly interior. The premises are the Q1 satisfiability `hW`, the W1 forcing `hW1` of the word, and the strong data. -/
+`c → o`, with `c` strictly interior. The premises are the satisfiability `hW`, the W1 forcing `hW1` of the word, and the strong data. -/
 theorem rounded_forced_SI {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hWord : StrongCore word) (hSE : StrongEstimates (conjWord word))
     (hW : HasSatSelection (standardField word))

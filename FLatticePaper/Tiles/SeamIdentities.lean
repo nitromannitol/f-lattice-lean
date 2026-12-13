@@ -42,7 +42,7 @@ def seamLHS (tX tY : ZTile) (aX aY : ℤ × ℤ) : ℚ × ℚ :=
   (zTileBaseSlope tY + ((aY.1 : ℚ), (aY.2 : ℚ))) - (zTileBaseSlope tX + ((aX.1 : ℚ), (aX.2 : ℚ)))
 
 /-- **The seam identity.** If the affine factors differ by `κ` and the table value is the base difference plus `κ`, the slope
-difference across the junction is the surgical table value. -/
+difference across the junction is the table value of `surgicalSlopeDiff`. -/
 theorem seam_identity (o : Orientation) (rev : Bool) (tX tY : ZTile) (aX aY κ : ℤ × ℤ)
     (hκ : aY.1 - aX.1 = κ.1 ∧ aY.2 - aX.2 = κ.2)
     (htab : surgicalSlopeDiff o rev (zTileLetter tX) (zTileLetter tY) =

@@ -8,10 +8,10 @@ import FLatticePaper.Plane.Induction.PriceDeck
 * `arc_ge_one`: a sequence with `Ψ = 1` at index `1` and nondecreasing along the arc from index `1` on is `≥ 1` from index `1` on.
 * `psi_arc_W0`, `psi_arc_W1`: the arc sequences `H j` (W0) and `refl (H j)` (W1, `refl z = (d+1−z₁, n−1−z₂)`, so `refl(H₀) = H_last`). The
   monotonicity along the arc is `psi_mono` applied to the retained edges of the inherited policy `P`, i.e. `sheetPolicyA P (sheetShift) (H j) (H (j+1))`
-  — the note's canonical V-chain edges. This is the one hypothesis `hret` of the arc (named: the note's canonical edges; the inherited structure
-  does not record them as fields, see the report).
+  — the canonical V-chain edges. This is the one hypothesis `hret` of the arc (named: the canonical edges; the inherited structure
+  does not record them as fields).
 * `bottom_W0`, `bottom_W1`: `PriceH`'s arc lemmas with the `Ψ` values above. The phase identities `P = c₀ − E_H` and `E_H = 1 + min(0,Ψ−1)`
-  (W0) or `P = c₀ − 1 − E_H(refl z)`, `E_H(refl z) = min(0, Ψ(refl z) − 1)` (W1) are the H-price note's identities, named as hypotheses. -/
+  (W0) or `P = c₀ − 1 − E_H(refl z)`, `E_H(refl z) = min(0, Ψ(refl z) − 1)` (W1) are the H-price identities, named as hypotheses. -/
 
 namespace FLatticePaper.ArcPsi
 

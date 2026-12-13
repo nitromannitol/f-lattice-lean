@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.TwosPriceClosed
 
-/-! Task 118, base inputs at `2^(k+1)` (the unit price): the exact price of the twos standard field on the closed polygon.
+/-! Base inputs at `2^(k+1)` (the unit price): the exact price of the twos standard field on the closed polygon.
 
 For a `TwosKey` point `z` (the closed polygon, `twos_E_key`), `P z = c₀ − δ(z)` with `c₀ = k²+5k+5` and `δ(z) = 1`
 exactly on the three bands `TwosDelta` (checked numerically for `k = 0,…,6` on all of the polygon). The proof runs through the

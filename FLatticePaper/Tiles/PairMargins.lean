@@ -1,7 +1,8 @@
 import FLatticePaper.Tiles.SiteBase
 
-/-! Task 53, item 2 (the margin layer of the ordinary propagation). Parents `P = (d, n)` odd and `Q = (e, r)` even, proper,
-with determinant `d r − n e = ±1`. The grade margins of the hand argument are integer inequalities in these parameters.
+/-! The margin layer of the ordinary propagation. Parents `P = (d, n)` odd and `Q = (e, r)` even, proper,
+with determinant `d r − n e = ±1`. The grade margins of the propagation argument are integer inequalities in these
+parameters.
 
 The first one: for the odd parent at `m = 1`, the `t` facet `E_t(P) = (2d + c)/(d + e)` (`c = d − n`) is below the inner margin
 `h_t(P) + 1 = (c + 2)/2`. This is `2(2d + c) < (c + 2)(d + e)`. -/

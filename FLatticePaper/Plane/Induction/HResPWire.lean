@@ -2,10 +2,10 @@ import FLatticePaper.Plane.Induction.NegTieSpan
 import FLatticePaper.Plane.Induction.HResP
 import FLatticePaper.Plane.Induction.StrongCoreDef
 
-/-! Task 72 (wiring of hResP through the V block).
+/-! The wiring of `hResP` through the V block.
 
 `hNegTie_of_Q21`: the negative tied-target exclusion `hNegTie` at a proper word, for a target with `0 ≤ Ψ i` (ties allowed at the target),
-from the conjugate H-cut case `hQ21` (the V-block input Q21, stated for the tie configuration), the conjugate `W1Forced` `hW1`, and the
+from the conjugate H-cut case `hQ21` (the V-block input, stated for the tie configuration), the conjugate `W1Forced` `hW1`, and the
 conjugate `SeedFields` `hpar`. It is `negTie_false_of_V_block`, with the slip bound from `StrongEstimates.slipRange`.
 
 `hResP_of_Q21`: the tied rising pair `hResP` at a proper word, by `hResP_of_negTie` with `hNegTie_of_Q21`. The membership of the input
@@ -18,7 +18,7 @@ namespace FLatticePaper.Induction
 
 open Farey FLatticePaper
 
-/-- **The negative tied-target exclusion from the V-block input Q21** (target `0 ≤ Ψ i`, ties allowed). -/
+/-- **The negative tied-target exclusion from the V-block input `hQ21`** (target `0 ≤ Ψ i`, ties allowed). -/
 theorem hNegTie_of_Q21 {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hE : StrongCore word) (hEc : StrongEstimates (conjWord word))
     (hpar : FLatticePaper.W1Seeds.SeedFields (conjWord word))
@@ -47,7 +47,7 @@ theorem hNegTie_of_Q21 {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
   exact negTie_false_of_V_block h hEc hE.packet hpar P hW1 hslip hr hcE hiE hcu hiu hΨc hjE hjΨ hΨi
     (hQ21 c i hr hcE hiE hcu hiu hΨc ⟨j, hjE, hjΨ⟩ hΨi)
 
-/-- **The tied rising pair `hResP` from the V-block input Q21.** -/
+/-- **The tied rising pair `hResP` from the V-block input `hQ21`.** -/
 theorem hResP_of_Q21 {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hE : StrongCore word) (hEc : StrongEstimates (conjWord word))
     (hpar : FLatticePaper.W1Seeds.SeedFields (conjWord word))

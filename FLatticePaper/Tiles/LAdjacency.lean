@@ -7,7 +7,7 @@ import FLatticePaper.Tiles.LAgree
 if they are consecutive stems, consecutive heads, or two of the last stem, the bridge and the first head (`LAgree.LEdge`). The
 proof of `lemma:l_correct_existence` states that tiles in each part that are not consecutive are disjoint and that every closed
 path of overlapping pieces lies in the triangle. Checked numerically for every word of length at most 5, both signs and
-elongations (`tmp-w7/lor/lgraph.py`). -/
+elongations. -/
 
 namespace FLatticePaper.Tiles.LAdjacency
 

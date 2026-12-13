@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.SheetRegions
 import FLatticePaper.Plane.Induction.SheetDifference
 import FLatticePaper.Plane.Induction.StrongEstimates
 
-/-! Task 56 (Q2, the offers of the longitudinal exits), derived from the conjugate packet.
+/-! The offers of the longitudinal exits, derived from the conjugate packet.
 
 The offers of `LongitudinalOffers` are statements about the sheets `A`, `C` of `Fp = quarterTurnField G` at `v + X`, where
 `G = standardField (conjWord word)` is the earlier field. The derivation uses only the packet of the earlier word:
@@ -961,7 +961,7 @@ theorem longitudinalOffers_of_conj {frame conj : ChildFrame} {G : Field}
     exact second_offer_of_longitudinal hconj hG hStrips hv hN hn hr1 hr2
 
 /-- The V-arc range `VArcInputs` of the current word, from the strong estimates of the earlier word `conjWord word`, the named
-`ParentStepSign` (the one input left to w2), and the child strip and height inputs. -/
+`ParentStepSign` (the one remaining named input), and the child strip and height inputs. -/
 theorem vArcInputs_of_strong {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three) {F : Field}
     (hSE : StrongEstimates (conjWord word))
     (hPSS : ParentStepSign (frameAt word) (quarterTurnField (standardField (conjWord word))))

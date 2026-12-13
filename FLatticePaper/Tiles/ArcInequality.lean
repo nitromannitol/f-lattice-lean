@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.ArcRows
 import FLatticePaper.Tiles.RowCols
 
-/-! Task 53, arc lemma. The boundary word `boundaryWordOf w1 w2 = w1 ++ w2 ++ w1.map neg ++ w2.map neg` (the forward
+/-! Arc lemma. The boundary word `boundaryWordOf w1 w2 = w1 ++ w2 ++ w1.map neg ++ w2.map neg` (the forward
 convention of the repository) is a four-arc loop: `w1` in `{1, i}`, `w2` in `{i, -1}`. Let `U = w1 ++ w2`,
 `F h = colN U 0 h` the column of the north step at height `h`, and `H = (sum U).2`. Then the right end of row `b` is
 `F b` and the left end is `(sum U).1 - F (H - 1 - b)` (`arc_left_eq`). The row inequalities reduce to one inequality:

@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.Q3White
 import FLatticePaper.Plane.Induction.OddRise
 
-/-! Task 61, paragraph 1 (the rise forces both centres black) and its use in the V-block contradiction.
+/-! The rise forces both centres black, and its use in the V-block contradiction.
 
 `rise_partner_neg/pos` (OddRise.lean) give, for a black centre `c` with a rise `slipIncrement = 1` at an input `u` of the
 slip `D_η` with shift `σ` (`σ` even), that the other input falls by one and the translate `c + σ` is black. The sum
@@ -10,7 +10,7 @@ The odd middle level `±1` is this unit bound; the ranges `D_±` are not needed 
 
 Here `σ = U_q = (d_q, n_q)`: the rise at a V-block centre `x = v + iU_p` gives the partner `x + U_q`, and
 `black_centres_contradiction` (Q3White.lean) excludes the pair. The unit slip for the shift `U_q` is a named input
-`hU`: the producer supplies the unit slip for the shift `shortShift = εU_p`, which is a different shift (see the report). -/
+`hU`: the producer supplies the unit slip for the shift `shortShift = εU_p`, which is a different shift. -/
 
 namespace FLatticePaper.Induction
 
@@ -38,7 +38,7 @@ theorem partner_black_of_rise {F : Field} (hP : frame.Packet F)
   · exact (rise_partner_neg hσ hP.binary hU hc hrise).2
   · exact (rise_partner_pos hσ hP.binary hU hc hrise).2
 
-/-- Paragraph 1 with paragraph 10: a rise at a black V-block centre `x = v + iU_p` (`v ∈ freeV`, `x, x + U_q ∈ E`) is
+/-- The rise lemma with the V-block contradiction: a rise at a black V-block centre `x = v + iU_p` (`v ∈ freeV`, `x, x + U_q ∈ E`) is
 impossible. -/
 theorem no_rise_at_block_centre {F : Field} (hP : frame.Packet F)
     (hU : HasUnitSlip F (fun z => F (z + (frame.parents.even.den, frame.parents.even.num))))

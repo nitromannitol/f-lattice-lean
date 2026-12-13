@@ -27,7 +27,7 @@ do not depend on the tiles.
 
 The text proves the same sum by moving the three shifted copies by `-S` onto a pseudo-square and applying
 `eq:boundary_path_difference`; here the sum is read at one point of each interface, as in the standard case
-(`ClosedPathSum`, `notes/C/C_other_proof_all_cases.md`). -/
+(`ClosedPathSum`). -/
 
 namespace FLatticePaper.Tiles.ClosedPathAltSum
 

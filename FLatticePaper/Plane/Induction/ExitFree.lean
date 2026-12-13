@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.PriceDeck
 For a fan point `x` (odd, open) at height `1` above the base `z` (`x.2 = z.2 + 1`) with `x.1 ≥ z.1 + 1` (the odd cone condition) and
 `n + 2 ≤ t(z)`, its south input `w = (x.1, z.2)` is an even site with `t(w) = t(z) + n(x.1 − z.1) ∈ [2, d + n − 2]`, lies in the closed polygon
 (`s(w) = s(x) − (d − n)`), and its south neighbour `(x.1, z.2 − 1)` is outside the closed polygon (`t > d` there). So `w ∈ freeH`: the exit of the
-cone at height zero is a free H site (Q23: "a strictly later H site"). The numerics (`scripts/w1_conj_fan_check.py`) show all 428 cone exits
+cone at height zero is a free H site (a strictly later H site). The numerics show all 428 cone exits
 are of this form. -/
 
 namespace FLatticePaper.ExitFree

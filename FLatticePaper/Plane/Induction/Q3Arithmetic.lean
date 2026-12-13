@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.ParentCoordinates
 import Mathlib.Tactic.FieldSimp
 
-/-! The arithmetic of fix Q3.md, paragraphs 4 and 9–10.
+/-! The arithmetic of the parent period and the V-block floors.
 
 * `sGrade_parentPeriod`: the parent's V period `U_p = 2(D, N)` has child grade `s(U_p) = 2C`, the scalar `B_0` of the
   common-chart argument.

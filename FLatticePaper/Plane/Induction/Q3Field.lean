@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.Q3Strong
 
-/-! The field identities of the negative chart and the reflection (PROVISIONAL readings).
+/-! The field identities of the negative chart and the reflection.
 
 Write `f = quarterTurnField G`, `Z x = (−x₂, x₁ − 1)` (`mapSite_quarterTurn_eq`), `I = (1, −1)`, `U_q = (d_q, n_q)`,
 `V_q = (n_q − d_q, n_q + d_q)`, `a_q = (n_q, −d_q)`, `c_e = (T_q − d_q − n_q)/2 + 2W`, `W = (1+ε)/2`, and `σ_c` the
@@ -8,8 +8,8 @@ shortShift of the conjugate. Facts proved here:
 * `harmonicGrid (I − y) = harmonicGrid y`, and `harmonicGrid (x − V_q) = harmonicGrid x + (−n_q x₁ + d_q x₂ + s)` with `2s = n_q+d_q−T_q`;
 * `coherentConstantU = 0` (the kernel of the earlier child is an exact period of its field);
 * `G(I − z) = G z` from the packet reflection and the generator periods (the constant `K = c_U + c_V + T + κ` vanishes);
-* paragraph 7: `f(I − y) = f(y)`, hence `a(x) = p(I − x)`;
-* paragraph 6: `f(x − V_q) − f(x) + a_q·x + c_e = (1 + ε) − (G(Zx) − G(Zx + ε σ_c))`, using the lattice relation
+* `paragraph7_identity`: `f(I − y) = f(y)`, hence `a(x) = p(I − x)`;
+* `paragraph6_identity`: `f(x − V_q) − f(x) + a_q·x + c_e = (1 + ε) − (G(Zx) − G(Zx + ε σ_c))`, using the lattice relation
   `w − ε σ_c = k (D+N, D−N)` (`w = (n_q+d_q, d_q−n_q)`) and the zero kernel period. -/
 
 namespace FLatticePaper.Induction

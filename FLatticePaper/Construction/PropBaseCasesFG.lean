@@ -1,8 +1,8 @@
 import FLatticePaper.Construction.NearOneBaseCases
 
-/-! # The inclusions of `prop:base_cases` (f) and (g) (surgical 7c65f09, lines 1959-2025)
+/-! # The inclusions of `prop:base_cases` (f) and (g)
 
-For `k ≥ 1`, `T(n/d, v) = T(n/d) ∪ (T(n/d) + v)`. The reading (confirmed by the operator): the first copy of the base tile `B`
+For `k ≥ 1`, `T(n/d, v) = T(n/d) ∪ (T(n/d) + v)`. The reading: the first copy of the base tile `B`
 is translated by `t = c(child) − c(base) + offset`, where `c` is the lower-left vertex, except `c(T̂_{1/d}) = (0,0)`; the second
 copy is that translate plus `v`. Each lemma states: a point of either copy lies in the child tile.
 

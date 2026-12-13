@@ -15,7 +15,7 @@ namespace FLatticePaper.Construction
 
 open Farey
 
-/-! ### Standard even staircase, `lemma:basecase_3k_even_std` (`paper/farey_recursion.tex` lines 2081–2092) -/
+/-! ### Standard even staircase, `lemma:basecase_3k_even_std` -/
 
 /-- The tile `T_{1/d}` of `lemma:basecase_3k_even_std`. -/
 def paperStairTile (d : ℤ) : Set Site :=
@@ -26,7 +26,7 @@ def paperStairTile (d : ℤ) : Set Site :=
 def paperStairValue (d : ℤ) (x : Site) : ℤ :=
   -(x.2 * (x.2 + 1) / 2) + (x.2 + min (x.1 - 1) 0) + if x = (0, 0) ∨ x = (2, d + 1) then 1 else 0
 
-/-! ### Alternate even staircase, `lemma:basecase_3k_even_alt` (lines 2221–2243) -/
+/-! ### Alternate even staircase, `lemma:basecase_3k_even_alt` -/
 
 /-- The set `A = {-(d-1)} × [-1,0] ∪ {3} × [d,d+1]` of `lemma:basecase_3k_even_alt`. -/
 def paperStairAltA (d : ℤ) : Set Site :=
@@ -53,7 +53,7 @@ noncomputable def paperStairAltValue (d : ℤ) (x : Site) : ℤ :=
   -(x.2 * (x.2 + 1) / 2) + min 0 (2 - x.1) + min 0 (d - 2 + x.1) + max (x.1 + x.2 - 2) 0 +
     (paperStairAltA d ∪ paperStairAltB d).indicator (fun _ => (1 : ℤ)) x
 
-/-! ### Standard odd doubled staircase, `lemma:basecase_3k_odd_std` (lines 2375–2392) -/
+/-! ### Standard odd doubled staircase, `lemma:basecase_3k_odd_std` -/
 
 /-- The set `A = (0,0) ∪ (d+2,d+2)` of `lemma:basecase_3k_odd_std`. -/
 def paperLadderA (d : ℤ) : Set Site := {(0, 0), (d + 2, d + 2)}
@@ -79,7 +79,7 @@ noncomputable def paperLadderValue (d : ℤ) (x : Site) : ℤ :=
   -(x.2 * (x.2 + 1) / 2) + (x.2 + min (x.1 - 1) 0) + min 0 (d + 1 - x.1) +
     max (x.1 + x.2 - d - 2) 0 + (paperLadderA d ∪ paperLadderB d).indicator (fun _ => (1 : ℤ)) x
 
-/-! ### Alternate odd doubled staircase, `lemma:basecase_3k_odd_alt` (lines 2429–2450) -/
+/-! ### Alternate odd doubled staircase, `lemma:basecase_3k_odd_alt` -/
 
 /-- The set `A = (-1,-1) ∪ (d,d+2)` of `lemma:basecase_3k_odd_alt`. -/
 def paperLadderAltA (d : ℤ) : Set Site := {(-1, -1), (d, d + 2)}

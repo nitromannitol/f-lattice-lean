@@ -1,9 +1,9 @@
 import FLatticePaper.Plane.Induction.TieCentre
 import FLatticePaper.Plane.Induction.Q3Strong
 
-/-! Task 72 (hResP, step 1: the positive-chart jump identity).
+/-! The positive-chart jump identity (for `hResP`).
 
-The sheet `A = sheetA Fp` with `Fp = quarterTurnField G` (`G` the conjugate's standard field) satisfies the paragraph-5 identity
+The sheet `A = sheetA Fp` with `Fp = quarterTurnField G` (`G` the conjugate's standard field) satisfies the price identity
 at the shifted site `z − uq` (`uq = εU_q`):
 
 `A (z − uq) − A z = cutPrice − price G (Z (z − l_v))`, `Z x = (−x₂, x₁ − 1)`.
@@ -14,7 +14,7 @@ namespace FLatticePaper.Induction
 
 open Farey FLatticePaper
 
-/-- **The paragraph-5 identity for the sheet A at `z − uq`.** -/
+/-- **The price identity for the sheet A at `z − uq`.** -/
 theorem sheetA_sub_uq_eq_cutPrice {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (z : Site) :
     (frameAt word).sheetA (quarterTurnField (standardField (conjWord word))) (z - (frameAt word).uq) -

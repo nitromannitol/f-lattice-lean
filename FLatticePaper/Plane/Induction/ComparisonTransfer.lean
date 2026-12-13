@@ -3,17 +3,16 @@ import FLatticePaper.Plane.Induction.SquareClauses
 import FLatticePaper.Plane.Induction.W1Lower
 import FLatticePaper.Plane.Induction.StrongCoreDef
 
-/-! Task 70 part 2 (c): `P`, `J₊`, `J₋` do not increase along retained black edges and forced white edges (fixes/Q1.md
-paragraphs 3–4).
+/-! `P`, `J₊`, `J₋` do not increase along retained black edges and forced white edges.
 
-Sources (archive, `canonical_evidence/chronology/B2_INDEPENDENT_PRERANK_AUDIT.md` §3, "Every required bulk edge is covered"):
+The two inputs (every required bulk edge is covered):
 
-* (T) the contained unit-proof transfer, quoted: "At a contact forced-white root, induct on its actual finite contained unit
+* (T) the contained unit-proof transfer: at a contact forced-white root, induct on its finite contained unit
   proof. If its forced input were not a contact, integrality forces the other input to be a contact and makes `m` black at the
-  root. Propagation around the proof square then creates a finite empty clause for `m`." Lean: `hT`, with `ForcedEdge` the
+  root; propagation around the proof square then creates a finite empty clause for `m`. Lean: `hT`, with `ForcedEdge` the
   contained unit proof (`SquareClauses.ForcedEdge`, seeded by the policy) and `EC m` the finite empty clause for `m`.
-* (W) the W1 no-refutation transferred to `m`, quoted: "`m` is an even-parity translate of `F` plus affine, so the current W1
-  global no-refutation statement transfers to it." Lean: `hW : ¬ EC m` for each comparison field `m`.
+* (W) the W1 no-refutation transferred to `m`: `m` is an even-parity translate of `F` plus affine, so the W1
+  global no-refutation statement transfers to it. Lean: `hW : ¬ EC m` for each comparison field `m`.
 
 Black roots need no transfer: `contact_black_E` (binarity of `m` and `m ≤ F` on `E`) gives both inputs as contacts.
 
@@ -25,20 +24,20 @@ namespace FLatticePaper.Induction
 
 open Farey FLatticePaper
 
-/-- The lower comparison field `m(z) = F(z − v) + ε a·z + c₀ − 1` of the word (paragraph 4(a)). -/
+/-- The lower comparison field `m(z) = F(z − v) + ε a·z + c₀ − 1` of the word. -/
 noncomputable def cmpLowW (word : Word) : Field :=
   FLatticePaper.Contacts.cmpLow (standardField word) (frameAt word).parentShift (frameAt word).eps
     ((frameAt word).parents.odd.num, -(frameAt word).parents.odd.den) (frameAt word).cutPrice
 
-/-- The upper comparison field `m(z) = F(z + σ)` of the word (paragraph 4(b), `D₊`). -/
+/-- The upper comparison field `m(z) = F(z + σ)` of the word (`D₊`). -/
 noncomputable def cmpUpW (word : Word) : Field :=
   FLatticePaper.Contacts.cmpUp (standardField word) (frameAt word).shortShift
 
-/-- The lower-slip comparison field `m(z) = F(z − σ) − 2` of the word (paragraph 4(b), `D₋`). -/
+/-- The lower-slip comparison field `m(z) = F(z − σ) − 2` of the word (`D₋`). -/
 noncomputable def cmpDownW (word : Word) : Field :=
   FLatticePaper.Contacts.cmpDown (standardField word) (frameAt word).shortShift
 
-/-- The three comparison fields of paragraph 4. -/
+/-- The three comparison fields. -/
 def IsCmpField (word : Word) (m : Field) : Prop :=
   m = cmpLowW word ∨ m = cmpUpW word ∨ m = cmpDownW word
 
@@ -93,7 +92,7 @@ theorem slip_minus_range {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
 
 /-- **The transfer step (T) and the W1 no-refutation (W) give the forced-contact property.** A contact forced-white root `c` of the
 comparison field `m` has every forced input `o` a contact: otherwise (T) produces an empty clause `EC m`, which (W) excludes.
-`EC m` is "a finite empty clause for `m`" in the unit closure. -/
+`EC m` is a finite empty clause for `m` in the unit closure. -/
 theorem forced_contact_transfer {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hSE : StrongEstimates (conjWord word)) (hWord : StrongCore word) {seed : Site → Site → Prop}
     (EC : Field → Prop)

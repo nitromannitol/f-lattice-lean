@@ -1,9 +1,9 @@
 import FLatticePaper.Plane.Induction.AuxRankQ1
 import FLatticePaper.Plane.Induction.ForcedArrows
 
-/-! # W3 (hno, step 2): the restricted no-fort is invariant under the deck translation
+/-! # `hno`, step 2: the restricted no-fort is invariant under the deck translation
 
-The translation step of the Q1 no-fort (Q1 l.13: translate the set so that its minimal site lies at the fixed pair) needs the
+The translation step of the no-fort argument (translate the set so that its minimal site lies at the fixed pair) needs the
 no-fort property to be translation invariant. This file gives the reusable forms:
 
 * `shiftSet S t = {z | z + t ∈ S}`, the translate of a site set by `−t` (so that `z ∈ shiftSet S t` iff `z + t ∈ S`).

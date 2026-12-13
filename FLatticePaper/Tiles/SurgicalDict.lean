@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.StandardTiles
 
-/-! # Placed copies of standard and alternate tiles (surgical edition, Section 7 notation; for Section 8)
+/-! # Placed copies of standard and alternate tiles (Section 7 notation; for Section 8)
 
 Section 7 writes the pieces of a standard or alternate decomposition as copies of a tile `T(p_1)`, `T(q_1)` or `T^{ds}(·)`,
 with superscripts `±` and an index `1, 2` for doubled copies. These are placed by printed offsets. This file gives those

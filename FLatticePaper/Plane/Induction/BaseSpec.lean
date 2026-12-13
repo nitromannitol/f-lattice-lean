@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.RootClassify
 import Mathlib.Tactic.LinearCombination
 
-/-! Task 72 / Q31 psi (1), the spectrum part of the base membership, in explicit parameters.
+/-! The spectrum part of the base membership, in explicit parameters.
 
 Parent `N/D` (odd, `N + D` odd, `1 ≤ N < D`), child `n/d` with `ε = N d − D n = ±1`, `r = D + N`, `c_p = D − N`, `L = d + n`, `c = d − n`.
 A base point `(x, i)` of the native cut has `s = L x + c i`, parent grade `p = r x + c_p i`, and `L p = r s − 2 ε i`.

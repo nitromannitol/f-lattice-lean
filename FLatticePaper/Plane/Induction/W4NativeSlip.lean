@@ -3,9 +3,9 @@ import FLatticePaper.Plane.Induction.SheetPieces
 import FLatticePaper.Plane.Induction.NativeCongruence
 import FLatticePaper.Plane.Induction.Potentials
 
-/-! # W4 (Q35): the slip `D'_η` of the conjugate vanishes on its native free H points
+/-! # The slip `D'_η` of the conjugate vanishes on its native free H points
 
-Q35 (display (1)): `D'_ε = 0` on the native H points, because their grades and their shifts by `±2` lie in the ordinary zero strip
+`D'_ε = 0` on the native H points, because their grades and their shifts by `±2` lie in the ordinary zero strip
 `[1 − d', n' + 2d' − 1]` of the conjugate's own standard field (`d' = den`, `n' = num` of the conjugate child).
 
 The own-frame strip is the `ChildFrame.zero_strip` of the conjugate frame, with the strip inputs `StripsM.stripInputs_M` (the sheet
@@ -43,7 +43,7 @@ theorem freeH_strip_margin (frame : ChildFrame) {z : Site} (hz : z ∈ frame.fre
   unfold ChildFrame.hSpectrum at hsp
   rcases hsp with ⟨-, h1, h2⟩ | ⟨-, h1, h2⟩ <;> constructor <;> omega
 
-/-- **`D'_η = 0` on the native free H points of the conjugate (Q35).** For `η = ±1`, the slip of the conjugate's standard field vanishes
+/-- **`D'_η = 0` on the native free H points of the conjugate.** For `η = ±1`, the slip of the conjugate's standard field vanishes
 at every conjugate free H point: both `z` and `z + η σ'` lie in the own zero strip. -/
 theorem conj_slip_zero_native_H (hX : ∃ x ∈ conjWord word, x ≠ Digit.three)
     (hSE' : StrongEstimates (conjWord (conjWord word))) {z : Site}

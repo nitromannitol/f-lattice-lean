@@ -8,7 +8,7 @@ For a word `v` and a last letter `x`, the reversed vertical string of `(v ++ [x]
 vertical string of `v ++ [x]` from `a`, about the constant `K = a + lastPos(vStringAt (v ++ [x]) 0) + shR x`, with the tiles in the
 reverse order: each placed tile `(t, P)` goes to `(t, K - P - shR t)`, where `shR t` is the shift of the letter of the tile
 (`(1,2)` for `zero`, `(1,1)` for `one`). This holds for every word, with no hypothesis on its letters (checked numerically on all
-binary words up to length 5, `scratchpad/halfturn_vert_uniform.py`). -/
+binary words up to length 5). -/
 
 namespace FLatticePaper.Tiles.VertStringReflect
 

@@ -1,14 +1,14 @@
 import FLatticePaper.Plane.Induction.BaseInputsProof
 
-/-! Task 56 (Q2, the transverse exits of the V-arc range).
+/-! The transverse exits of the V-arc range.
 
-For `z ∈ E` with a horizontal neighbour outside `E` (Q2: `OnVArc`), write `D_−(z) = F z − F (z − σ)`. Q2 proves
+For `z ∈ E` with a horizontal neighbour outside `E` (`OnVArc`), write `D_−(z) = F z − F (z − σ)`. Then
 `−2 ≤ D_− ≤ 0` there. The transverse part of the argument (this file) is:
 * the east neighbour `y = z + (1,0)` can only fail the transverse bound from above; then `t(z) ∈ [1−d, n+2d−3]` and
   `D_−(z) = 0` (zero strip);
 * the west neighbour `w = z − (1,0)` can only fail the transverse bound from below; then `z − V` has `t ∈ [1−d, n+2d−3]`,
   so `D_−(z − V) = 0`, and the transverse drift `D_−(z) = D_−(z − V) − 2` gives `D_−(z) = −2`.
-The longitudinal exits (the `s`-bounds) are the core of Q2 and are not in this file.
+The longitudinal exits (the `s`-bounds) are the core of the argument and are not in this file.
 
 Hypotheses used: the sewn strip data of the current word (`StripInputs`, agreement with the sheet minimum on `E`, the
 periods with `cU = 0`), and the numerical facts `3 ≤ n`, `n ≤ 2d − 3`, `3 ≤ d` (checked on the proper words of length ≤ 4). -/
@@ -21,11 +21,11 @@ namespace ChildFrame
 
 variable (frame : ChildFrame)
 
-/-- The upper transverse bound of `E` at the parity of `z` (`b_χ` of Q2). -/
+/-- The upper transverse bound of `E` at the parity of `z` (`b_χ`). -/
 def vUpper (z : Site) : ℤ :=
   if EvenSite z then frame.child.den + frame.child.num - 2 else frame.child.den
 
-/-- The lower transverse bound of `E` at the parity of `z` (`a_χ − T` of Q2). -/
+/-- The lower transverse bound of `E` at the parity of `z` (`a_χ − T`). -/
 def vLower (z : Site) : ℤ :=
   if EvenSite z then 2 - frame.child.periodDenominator else frame.child.num - frame.child.periodDenominator
 

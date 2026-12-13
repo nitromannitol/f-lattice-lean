@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.PseudoSquareSites
 namespace FLatticePaper.Tiles
 
 /-! The intended placement of the four zero-one strings along the boundary walk (exploratory; the reading of
-def:tile_boundary_strings, line 1626, that the base tiles of prop:base_cases satisfy).
+def:tile_boundary_strings that the base tiles of prop:base_cases satisfy).
 
 The walk of `pseudoBoundaryWord (gPseudo w_h w_v)` from `c` runs along the four sides of the tile in order: the lower
 side `w_1 = G(w_h)`, the right side `w_2 = G(w_v)`, the top side `hat(rev w_1)` and the left side `hat(rev w_2)`.
@@ -14,7 +14,7 @@ the corner of its first tile that lies on that side:
 * the right string `w_v` starts at `B - (1,0)` (the bottom-right corner of `T_{0/1}`),
 * the top string `rev w_h` starts at `D - (0,2)` (the top-left corner of `T_{0/1}`),
 * the left string `rev w_v` starts at `c` (the bottom-left corner of `T_{1/1}`).
-The later tiles of each string follow the offsets of its zero-one string (lines 1266-1342). -/
+The later tiles of each string follow the offsets of its zero-one string (Section 5.4). -/
 
 /-- The points of the boundary walk of `(w_h, w_v)` from `c`, starting with `c`. -/
 def boundaryWalk (c : GInt) (wh wv : BinaryWord) : List GInt :=
@@ -33,7 +33,7 @@ def alongStrings (wh wv : BinaryWord) (c : GInt) : List (ZTile × GInt) :=
     vRevStringAt wv.reverse c ++ vStringAt wv (walkAt c wh wv n1 + (-1, 0))
 
 /-- The two clauses of the pseudo-square definition for the walk placement: the placed sites lie in `T`, and they cover
-`∂⁻T`. The corner `c` is `c(T)` (line 1099). -/
+`∂⁻T`. The corner `c` is `c(T)` (Section 5.2). -/
 def alongCheck (T : List GInt) (wh wv : BinaryWord) : Bool :=
   match lowerLeftList T with
   | none => false

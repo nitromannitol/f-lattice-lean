@@ -3,11 +3,11 @@ import FLatticePaper.Plane.Induction.W1Constructor
 
 /-! The parent s-coordinate of the V-side query lies in the parent's h0 window.
 
-With `T t_p... ` the identities `T · s_p(r) = C s(r) + 2 ε t(r)` (`parent_transform_s`), the V-side collar ranges of
-W1_CONSTRUCTOR §2 (`even: L − T ≤ t ≤ 0, 2n < s ≤ 2L − 2`; `odd: d − T < t ≤ n − 2, L − 2 < s ≤ 3d + n − 2`) and the
+With `T t_p... ` the identities `T · s_p(r) = C s(r) + 2 ε t(r)` (`parent_transform_s`), the V-side collar ranges
+(`even: L − T ≤ t ≤ 0, 2n < s ≤ 2L − 2`; `odd: d − T < t ≤ n − 2, L − 2 < s ≤ 3d + n − 2`) and the
 parity of the lattice (`s` is even: `L` and `d − n` are even; `s_p` is even at even sites and `≡ D + N` mod 2 at odd sites),
-the query coordinates `s* = s_p(r)` (W1) and `s* = s_p(r) − 2` (W0) satisfy the archive's windows. The integer cores below
-are proved from these hypotheses only (the odd-W0 lower bound uses the parity of `s`, the lattice argument of the archive). -/
+the query coordinates `s* = s_p(r)` (W1) and `s* = s_p(r) − 2` (W0) satisfy the parent windows. The integer cores below
+are proved from these hypotheses only (the odd-W0 lower bound uses the parity of `s`, a lattice argument). -/
 
 namespace FLatticePaper.W1Vside
 
@@ -91,7 +91,7 @@ theorem w1s_even (frame : ChildFrame) (r : Site) : w1s frame.child.num frame.chi
   exact Int.mul_emod_right 2 _
 
 
-/-- The V-side query for W1, `I − (y − V_q)` with `y = V + I − r` (the archive's `r = R − z`). -/
+/-- The V-side query for W1, `I − (y − V_q)` with `y = V + I − r` (with `r = R − z`). -/
 def queryOne (frame : ChildFrame) (r : Site) : Site :=
   (1 - ((1 + (frame.child.num - frame.child.den) - r.1) - (frame.parents.even.num - frame.parents.even.den)),
     -1 - ((-1 + (frame.child.num + frame.child.den) - r.2) - (frame.parents.even.num + frame.parents.even.den)))
@@ -245,7 +245,7 @@ theorem even_value_zero {frame conj : ChildFrame} {G : Field}
 
 /-- **The V-side odd window, W1 (ε = 1).** The parent coordinate `s* = s_p(r)` lies in `(D+N−2, 3D+N)` and is odd-parity
 congruent to `D + N`, so `s* ≤ 3D + N − 2`; the parent h0 value on this range is the named strengthened strip `hStrong`
-(W1_CONSTRUCTOR §1: `odd s_p ∈ [2 − 3D + N, 3D + N − 2]`). -/
+(`odd s_p ∈ [2 − 3D + N, 3D + N − 2]`). -/
 theorem odd_value_one {frame : ChildFrame} {G : Field} (hE : frame.eps = 1)
     (hStrong : ∀ Q : Site, ¬ EvenSite Q → 2 - 3 * frame.parents.odd.den + frame.parents.odd.num ≤ frame.parentSGrade Q →
       frame.parentSGrade Q ≤ 3 * frame.parents.odd.den + frame.parents.odd.num - 2 →
@@ -289,7 +289,7 @@ theorem odd_value_one {frame : ChildFrame} {G : Field} (hE : frame.eps = 1)
 
 /-- **The V-side odd window, W0 (ε = −1).** `s* = s_p(r) − 2 ∈ (D+N−2, 3D+N)`, odd-parity congruent to `D + N`, so
 `s* ≤ 3D + N − 2`; the parent h0 value is the named strengthened strip `hStrong`. The lower bound `s_p(r) > D + N` uses
-the parity of `s` (`s ≥ L`), the lattice argument of the archive. -/
+the parity of `s` (`s ≥ L`), a lattice argument. -/
 theorem odd_value_zero {frame : ChildFrame} {G : Field} (hE : frame.eps = -1)
     (hStrong : ∀ Q : Site, ¬ EvenSite Q → 2 - 3 * frame.parents.odd.den + frame.parents.odd.num ≤ frame.parentSGrade Q →
       frame.parentSGrade Q ≤ 3 * frame.parents.odd.den + frame.parents.odd.num - 2 →

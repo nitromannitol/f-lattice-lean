@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.PseudoSquareSites
 import FLatticePaper.Tiles.AlmostTiling
 import FLatticePaper.Tiles.PseudoSquareAnchored
 
-/-! # Partial tiles and doubled tiles (surgical edition, `def:partial_tile` and `def:standard_odometer_doubling`)
+/-! # Partial tiles and doubled tiles (`def:partial_tile` and `def:standard_odometer_doubling`)
 
 A pseudo-square `T` with strings `(w_h, w_v)` has its four zero-one strings placed at its lower-left vertex `c(T)`
 (`pseudoStrings`, the clauses of `def:tile_boundary_strings`). A partial tile `T^{h±/v±}` is a tile that contains the string
@@ -12,7 +12,7 @@ boundary tile and the partial tile translated by `v_{n/d}`.
 
 A tile is a `CellTile` (a finite set of cells, identified by lower-left corners) with `IsSimpleTile`, the Section 4
 predicate (`Tiles/AlmostTiling.lean`). Its point set is its vertex set `CellTile.vertices`; the side strings are point sets
-(`placedSites`, from `tileShape`), and all containments are between point sets (operator convention, af007b5). -/
+(`placedSites`, from `tileShape`), and all containments are between point sets. -/
 
 namespace FLatticePaper.Tiles
 
@@ -25,10 +25,10 @@ inductive Side
   deriving DecidableEq, Repr
 
 /-- The zero-one string of one side of a pseudo-square with words `(w_h, w_v)` and lower-left vertex `c`:
-`w_h` (case `h^+`), `rev w_h` (case `h^-`), `w_v` (case `v^+`), `rev w_v` (case `v^-`), with the E07 anchors of
-`anchoredStrings`: the forward horizontal string at `c`, the reversed vertical string at `c`, the forward vertical string
-at the last position of the forward horizontal string, and the reversed horizontal string at the last position of the
-reversed vertical string. -/
+`w_h` (case `h^+`), `rev w_h` (case `h^-`), `w_v` (case `v^+`), `rev w_v` (case `v^-`), with the anchors of
+`anchoredStrings` (`def:tile_boundary_strings`): the forward horizontal string at `c`, the reversed vertical string at
+`c`, the forward vertical string at the last position of the forward horizontal string, and the reversed horizontal
+string at the last position of the reversed vertical string. -/
 def sideString (wh wv : BinaryWord) (c : GInt) : Side → List (ZTile × GInt)
   | .hPlus => hStringAt wh c
   | .hMinus => hRevStringAt wh.reverse (lastPosOf (vRevStringAt wv.reverse c))

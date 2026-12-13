@@ -10,7 +10,7 @@ import FLatticePaper.Plane.Induction.NonfreeBridge
 import FLatticePaper.Plane.Induction.WestSelect
 import FLatticePaper.Plane.Induction.DeckParentSquare
 
-/-! # The endpoint table of the free boundary (Q32, the §D rows of ALL_WHITE_THREE_STEP_RETURNS)
+/-! # The endpoint table of the free boundary
 
 Each row is a three-edge return `q0 → q1 → q2 → z` of a free endpoint `z`, written at the table's coordinates. The shifted endpoints
 `(0,−1) = Hlast − U`, `(1,−1) = Vend − V`, `(−1,−1) = Hprev − U` and `(1,−2) = Vprev − V` are carried to the native points by the

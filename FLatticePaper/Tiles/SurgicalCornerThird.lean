@@ -22,7 +22,7 @@ def epsZ : ZTile → ℚ
 theorem epsZ_letterZTile (x : Letter) : epsZ (letterZTile x) = if x = Letter.q then 1 else 0 := by
   cases x <;> simp [epsZ, letterZTile]
 
-/-- The vertical table of the surgical text does not depend on the reversal flag, and changes the base slope by `(e, -1)`. -/
+/-- The vertical table `surgicalSlopeDiff` does not depend on the reversal flag, and changes the base slope by `(e, -1)`. -/
 theorem table_vert (z1 z2 : ZTile) :
     surgicalSlopeDiff .vertical true (zTileLetter z1) (zTileLetter z2) =
       zTileBaseSlope z2 - zTileBaseSlope z1 + (epsZ z1, -1) := by

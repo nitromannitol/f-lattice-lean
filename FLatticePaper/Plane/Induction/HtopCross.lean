@@ -17,7 +17,7 @@ import FLatticePaper.Plane.Induction.ZoneCase
 import FLatticePaper.Plane.Induction.ZoneI1
 import FLatticePaper.Plane.Induction.SheetOffsets
 
-/-! # The cross-branch identity for the sheet `C` at the child's transverse vector (audit section 1)
+/-! # The cross-branch identity for the sheet `C` at the child's transverse vector
 
 For the word `w` with child `(n, d)`, transverse `V = (n - d, n + d)`, kernel `K = (d, n)`, sign `ε`, sheet shift `lv`
 and offset `e`, the identity (checked numerically for all tested words)

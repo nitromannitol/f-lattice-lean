@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.SurgicalAltOdometers
 import FLatticePaper.Tiles.SurgicalAltTileLemma
 
-/-! # The alternate tiles of the surgical edition (`def:alternate_tiles`, `eq:alt_decomp`) as point sets
+/-! # The alternate tiles (`def:alternate_tiles`, `eq:alt_decomp`) as point sets
 
 The alternate children of a word are unions of placed copies: the alternate decomposition (`eq:alt_decomp`) places the doubled
 standard tiles `T^{ds}(p_1)^±` (doubling shift `S_p`, `altShifts`), the standard tiles `T(q_1)^±`, and the alternate parent
@@ -10,7 +10,7 @@ standard tiles `T^{ds}(p_1)^±` (doubling shift `S_p`, `altShifts`), the standar
 carried as in the standard recursion (`stepState`). The base alternate tiles are a parameter `base` (their paper tiles are
 bridged separately). The pieces are placed by `Standard.shift`, and the doubled pieces by `SurgicalDict.doubled`.
 
-Items (1) and (2) are stated (not proved here; the covering of (2) is checked numerically in E32); items (4) and (5) are stated with the readings (b), (c) isolated, pending the operator. -/
+Items (1) and (2) are stated (not proved here); items (4) and (5) are stated with the readings (b), (c) isolated. -/
 
 namespace FLatticePaper.Tiles.SurgicalAltTiles
 
@@ -100,13 +100,13 @@ def altOddTile (base : Word → Standard.Tile × Standard.Tile) (w : Word) : Sta
 def altEvenTile (base : Word → Standard.Tile × Standard.Tile) (w : Word) : Standard.Tile :=
   (altChild base w (altRegs base w)).2
 
-/-! ### Item (1) of `lemma:alternate_tile_properties` (surgical 571253f, lines 3594-3599), stated, not proved.
+/-! ### Item (1) of `lemma:alternate_tile_properties`, stated, not proved.
 
 Item (3) is proved for the anchors (`alt_item3a`, `alt_item3b` in `SurgicalAltTileLemma`). Item (1) is stated below. Item (2) is stated (AltItem2),
 items (4), (5) are stated with the readings isolated. -/
 
-/-- Item (2), covering: the translates of `T̂(n/d)` by the lattice `L'(n/d)` (`paperLattice n d`, checked against the text at
-lines 169 and 405 of the manuscript 9a5b401) cover every point of Z^2. -/
+/-- Item (2), covering: the translates of `T̂(n/d)` by the lattice `L'(n/d)` (`paperLattice n d`)
+cover every point of Z^2. -/
 def AltItem2Covers (T : Standard.Tile) (n d : ℤ) : Prop :=
   ∀ z : GInt, ∃ y ∈ T, ∃ v ∈ FLatticePaper.Tiles.paperLattice n d, z = y + v
 
@@ -120,7 +120,7 @@ def AltItem2 (base : Word → Standard.Tile × Standard.Tile) : Prop :=
 /-! ### The standard subtiles of the alternate children, grouped by parent
 
 Items (4) and (5) use the standard subtiles only (the alternate parent piece is not standard). Each child has two groups: the
-pieces of the odd parent `p_1` and the pieces of the even parent `q_1` (operator's reading of item (5), 8824170). -/
+pieces of the odd parent `p_1` and the pieces of the even parent `q_1`. -/
 
 /-- The standard subtiles of the odd alternate child of `pre` from the odd parent `p_1`: the doubled `T^{ds}(p_1)^±`. -/
 def altOddPFam (pre : Word) : List Standard.Tile :=
@@ -194,7 +194,7 @@ strings as a free parameter, which made them hold trivially. -/
 def AltItem1Symmetric (T : Standard.Tile) : Prop :=
   ∃ s : GInt, ∀ x : GInt, x ∈ T ↔ (s.1 - x.1, s.2 - x.2) ∈ T
 
-/-- Item (1), rotation (operator's answer 8824170: up to a translation). The rotation of the alternate tile of `w` followed by the
+/-- Item (1), rotation (up to a translation). The rotation of the alternate tile of `w` followed by the
 translation with equal lower-left vertices is the alternate tile of the rotated word (`swapW w`, the parity exchanged). The lower-
 left vertices are `lowerLeftList` of the point lists. -/
 def AltItem1Rotation (base : Word → Standard.Tile × Standard.Tile) (w : Word) : Prop :=

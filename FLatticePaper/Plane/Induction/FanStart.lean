@@ -7,7 +7,7 @@ import FLatticePaper.Plane.Induction.ArcRanges
 import FLatticePaper.Plane.Induction.ShortPassages
 import FLatticePaper.Plane.Induction.W1Constructor
 
-/-! # The start of the rotated fan (Q41 section 3, "Verification of the apex and start")
+/-! # The start of the rotated fan (the apex and the start)
 
 For an even free V entry `w` with `1 ≤ w_2 ≤ L − 2`, the apex is `b = (w_2 + 1, −w_1)` and the start is `v₀ = (w_2 + 1, 1 − w_1)`
 (so `Zs v₀ = w + (−1, 0)`). In a frame with `n ≥ 3` and `n + 2 ≤ d`, the start lies in the residual region `resRegion n d`,

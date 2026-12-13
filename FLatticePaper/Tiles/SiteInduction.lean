@@ -1,23 +1,23 @@
 import FLatticePaper.Tiles.SiteStrings
 
-/-! The inductive proof of the four-string predicate (3005(b)) for the standard tiles, following the insertion of Q9
-(`fixes/Q9.md` 3020-3032), with the cited covers as named hypotheses on the words.
+/-! The inductive proof of the four-string predicate (`lemma:standard_tile_properties` (b)) for the standard tiles, with the
+cited covers as named hypotheses on the words.
 
 The literal tile of a non-base word is the six-source union `oddChildB`/`evenChildB` of the two registers (`stateAt`), and each
 register is the literal tile of a strictly shorter prefix (`regOdd_exists`, `regEven_exists`). The claim `P = H` is proved for
-every word by induction on the length, with `H = HSet f` the set `H_X` of Part III section 2
-(`ALL_WORD_NATIVE_UPPER_SUPPORT_BY_CHRONOLOGICAL_HAND_INDUCTION.md`), `f` the current fraction of the word. The root registers
+every word by induction on the length, with `H = HSet f` the set `H_X`, `f` the current fraction
+of the word. The root registers
 `zeroTile`/`oneTile` are never read by a non-base word, so the base case is the literal base tile `oddTile w`/`evenTile w` of the
 base words (`IsBase`), which the hypothesis `baseEq` identifies with `H`.
 
-The cited covers enter only through `SourceHyps`, each field naming its source. -/
+The cited covers enter only through `SourceHyps`. -/
 
 namespace FLatticePaper.Tiles.SiteInduction
 
 open FLatticePaper.Farey FLatticePaper.Construction FLatticePaper.Tiles FLatticePaper.Tiles.Standard
 open FLatticePaper.Tiles.SiteStrings
 
-/-! ### The set `H_X` (Part III section 2) -/
+/-! ### The set `H_X` -/
 
 /-- The period multiplier `μ`: `2` for the odd type (`num + den` odd), `1` otherwise. -/
 def muOf (f : Fraction) : ℤ := if (f.num + f.den) % 2 = 1 then 2 else 1
@@ -243,7 +243,7 @@ theorem regEven_exists : ∀ w : Word, (∃ x ∈ w, x ≠ Digit.two) →
 
 /-! ### The marked strings and the cited covers as hypotheses -/
 
-/-- The marked sites of the odd standard tile of `w` (the four strings of the Q9 reading). -/
+/-- The marked sites of the odd standard tile of `w` (the four strings of `SiteStrings.markedSites`). -/
 def marksOdd (w : Word) : Set (ℤ × ℤ) :=
   {z | z ∈ markedSites (oddTile w) (hWordOf w false) (vWordOf w false)}
 
@@ -259,19 +259,16 @@ abbrev curE (w : Word) : Fraction := (parentsAt w).current .even
 def innerBd (S : Set (ℤ × ℤ)) : Set (ℤ × ℤ) :=
   {z | z ∈ S ∧ ∃ e ∈ unitNeighbours z, e ∉ S}
 
-/-- **The cited covers and the Q9 facts, as named hypotheses.** The word-indexed fields quantify over the words that produce the
-parents of the induction, which is the scope the sources state (the actual selected parents of section 3(B)).
+/-- **The cited covers and the string facts, as named hypotheses.** The word-indexed fields quantify over the words that
+produce the parents of the induction (the actual selected parents).
 
 * `baseEq`, `baseCov`: the literal base tiles (`IsBase`: the empty word, `3^k`, `2^k`) equal `H_X` of their current fractions, and
-  cover every class. Source: `ALL_WORD_NATIVE_UPPER_SUPPORT_BY_CHRONOLOGICAL_HAND_INDUCTION.md` section 3(A) (the four literal
-  pure standard initializer families satisfy `H`), and `F_LATTICE_LITERAL_INITIALIZERS_NATIVE_QUOTIENT_COVER_HAND_20261120.md`
-  (the native quotient cover of the literal initializers).
+  cover every class (the four literal pure standard initializer families satisfy `H`, and the literal initializers cover
+  every class of the quotient).
 * `encOdd`, `encEven`: the six natural standard-source `H` sets of the parents of a non-base word lie in `H` of its child.
-  Source: section 3(B) of the same note.
 * `propOdd`, `propEven`: an ordinary six-source child of covered parents covers every class of its own deck.
-  Source: `ALL_ORDINARY_STANDARD_NATIVE_COVER_PROPAGATES_HAND_THEOREM.md`.
-* `hull`, `hullE`: a site of `H` that is not the unique representative of its class is marked (Q9, the hull band).
-* `marksIn`: the marked strings lie in the tile. `boundary`: the inner boundary of `H` is covered by the marks (Q9, the strings). -/
+* `hull`, `hullE`: a site of `H` that is not the unique representative of its class is marked (the hull band).
+* `marksIn`: the marked strings lie in the tile. `boundary`: the inner boundary of `H` is covered by the marks. -/
 structure SourceHyps : Prop where
   baseEq : ∀ w : Word, IsBase w →
     ((oddTile w : Finset (ℤ × ℤ)) : Set (ℤ × ℤ)) = HSet (curO w) ∧

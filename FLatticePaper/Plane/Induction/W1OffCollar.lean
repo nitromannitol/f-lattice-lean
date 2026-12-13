@@ -1,6 +1,6 @@
 import FLatticePaper.Plane.Induction.W1Exit
 
-/-! # The off-collar lemma of W1_CONSTRUCTOR §1, in the child's own coordinates
+/-! # The off-collar lemma, in the child's own coordinates
 
 For a child `n/d` (n, d odd, coprime, `d ≥ n + 2`): grades `t = n x − d y`, `s = (d + n) x + (d − n) y`, `T = d² + 2dn − n²`, `L = d + n`.
 The strict interior `E°` is `StrictInterior n d` (W1Constructor). A free H vertex is a point of the closed rectangle whose lower neighbour is

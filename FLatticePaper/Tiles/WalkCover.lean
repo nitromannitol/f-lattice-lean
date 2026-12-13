@@ -2,8 +2,7 @@ import FLatticePaper.Tiles.SubCriteria
 import FLatticePaper.Tiles.CellIntervals
 import FLatticePaper.Tiles.RowScan
 
-/-! Task Q25 (completeness of the seam), the generic cover and nodup of a closed walk along the boundary of a cell tile
-(`fixes/Q25.md`, "The cell boundary").
+/-! The generic cover and nodup of a closed walk along the boundary of a cell tile.
 
 A directed boundary edge of the cell tile `T` is one of four kinds: east `(p, p+E)` (bottom side of the cell `p`), north `(p, p+N)`
 (right side of the cell `p−E`), west `(p, p−E)` (top side of the cell `p−E−N`), south `(p, p−N)` (left side of the cell `p−N`).

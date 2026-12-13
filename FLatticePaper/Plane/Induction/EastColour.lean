@@ -43,7 +43,7 @@ theorem lap_east_zero_of_small_t (frame : ChildFrame) {G : Field} (hS : frame.Ha
   · rw [hP]
     constructor <;> linarith
 
-/-- **The east neighbour of a late even H point is white (Q38).** For an even `zf` with `d ≤ t(zf) ≤ d + n − 2`, the east neighbour
+/-- **The east neighbour of a late even H point is white.** For an even `zf` with `d ≤ t(zf) ≤ d + n − 2`, the east neighbour
 `q = zf + (1,0)` has `G q = 0` by the ordinary zero band (`t q ∈ [d + n, d + 2n − 2]`), its positive input `zf + (1,1)` by the band too
 (`t ∈ [n, 2n − 2]`), and its negative input `zf + (1,−1)` in the child's upper extended even zero interval `[n + 2d − 1, 2L − 2]`,
 where the input `hZ` gives zero (for the standard field, `W1Strips.even_zero_full`). -/

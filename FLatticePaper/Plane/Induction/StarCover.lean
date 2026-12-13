@@ -1,7 +1,7 @@
 import Mathlib.Data.Int.Notation
 
 /-!
-# The covering of the grade torus by the three kinds of full stars (STRONG_PRICE §3, combinatorial core)
+# The covering of the grade torus by the three kinds of full stars (combinatorial core)
 
 For a child `n/d` (odd `n`, `d`), write `t = n x − d y` and `s = (d+n) x + (d−n) y` for the grades of a site `(x, y)`, and
 `T = d² + 2dn − n²`. The deck translates act on the grades by `(t, s) ↦ (t − jT, s + iT)`, so a deck classification of a star is a
@@ -14,7 +14,7 @@ A site with grades `(t, s)` is of one of three kinds: an interior site of the cl
 `(t, s) ↦ (t + 2T, s − T)` classifies the three sites of the star of `(t, s)`. The translate is `(t + 2T, s − T)` exactly for odd `t`
 in the top band `T − (d − n) + 2 ≤ s ≤ T − 2`, and `(t − T, s)` otherwise.
 
-The hypotheses `3 ≤ n` and `n + 4 ≤ d` are the arithmetic of proper nonbase children (STRONG_PRICE; numerically checked on the proper words
+The hypotheses `3 ≤ n` and `n + 4 ≤ d` are the arithmetic of proper nonbase children (numerically checked on the proper words
 of length at most five). They are not derived here.
 -/
 

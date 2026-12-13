@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.W1Strips
 import FLatticePaper.Plane.Induction.W1Seeds
 import FLatticePaper.Plane.Induction.StrongCoreDef
 
-/-! # The protected web hypotheses at the word's own field (Q39, the word frame)
+/-! # The protected web hypotheses at the word's own field (the word frame)
 
 For a word `word` with `StrongCore word` (packet, slip range) and `SeedFields word` (even seed), the field `standardField word` on
 the child frame `frameAt word` satisfies `ProtectedWeb.WebHyp`:

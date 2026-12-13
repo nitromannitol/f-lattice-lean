@@ -5,7 +5,7 @@ import FLatticePaper.Tiles.TilingGreen
 
 /-! # Item (5) of `lemma:alternate_tile_properties`: the interfaces between copies of different parents
 
-Surgical edition 3243bef, `lemma:alternate_tile_properties` (5) and its proof (Step 2): when `T̂(n/d)` has an alternate
+`lemma:alternate_tile_properties` (5) and its proof (Step 2): when `T̂(n/d)` has an alternate
 decomposition, the shared boundary between neighbouring standard subtiles of different parents is part of, or is, a stacked
 horizontal or vertical zero-one boundary string.
 
@@ -493,7 +493,7 @@ lies on both strands of one of the four stacked strings: the forward horizontal 
 string of the other, or the reversed vertical string of one copy and the forward vertical string of the other (the strings in
 the order of `MixedOverlapStrings.strPart`: `0` forward horizontal, `1` reversed vertical, `2` reversed horizontal, `3` forward
 vertical). The input `StackedMixedOdd` is the same statement for the pairs of copies of the standard odd child, which is the
-stacked form of item (d) (E29, proved in the text at 7a40613; its formalisation is in progress), in the shape agreed for it. -/
+stacked form of item (d) (proved in the text; its formalisation is in progress). -/
 
 /-- The shared vertices of two cell tiles: the endpoints of the boundary edges of `X` whose reversals are boundary edges of
 `Y`. -/

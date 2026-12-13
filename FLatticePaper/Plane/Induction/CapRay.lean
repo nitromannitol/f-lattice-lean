@@ -7,12 +7,12 @@ import FLatticePaper.Plane.Induction.FanPropagation
 import FLatticePaper.Plane.Induction.W1Exit
 import FLatticePaper.Plane.Induction.ConeRoot
 
-/-! The diagonal ray of the all-slope cap on a frame's packet (ALL_SLOPE_STEP, "The uniform quadratic cap", the high-slope case `d > 3n`
+/-! The diagonal ray of the all-slope cap on a frame's packet (the uniform quadratic cap, the high-slope case `d > 3n`
 with `(N, D, a) = (n, d, 2)`).
 
 Start: integers `p, q` with `N p − D q = 2 − N` (possible since `N, D` are coprime). The ray sites `(p+k, q+k)` are odd, with t-grade
 `2 − N − kC`, `C = D − N`; the even sites `(p+j+1, q+j)` have t-grade `2 − jC`. The strips and anchors come from the packet
-(`zero_value`, `anchor_value`, `anchor_value_odd`); the sheet monotonicities are derived from the signed comparison `hsig` (Q26). -/
+(`zero_value`, `anchor_value`, `anchor_value_odd`); the sheet monotonicities are derived from the signed comparison `hsig`. -/
 
 namespace FLatticePaper.CapRay
 
@@ -41,7 +41,7 @@ theorem start_parity (frame : ChildFrame) {p q : ℤ} (hs : frame.child.num * p 
 
 /-- **The diagonal cap of the high-slope ray.** With `p, q` the start (`ray_start`), the even ray sites, the odd ray sites and their anchors
 satisfy `m(k) ≤ F(p+k, q+k)` for all `k ≤ K`. The zero strip and the harmonic anchors come from `frame.Packet` (`hP`); the sheet
-monotonicities come from `hsig` (Q26). The bounds `J, K` are the integer ranges of the anchors:
+monotonicities come from `hsig`. The bounds `J, K` are the integer ranges of the anchors:
 `2N J ≤ N + D − 2 < 2N (J+1)` and `2N K ≤ 3D + 3N − 1`. Hypotheses `3 ≤ N`, `4 ≤ D − N` are the proper nonbase conditions. -/
 theorem ray_cap (frame : ChildFrame) {F : Field} (hP : frame.Packet F)
     (hsig : ∀ w ∈ frame.closedPolygon, F w - F (w - frame.shortShift) ≤ 0)
@@ -122,9 +122,9 @@ theorem ray_cap (frame : ChildFrame) {F : Field} (hP : frame.Packet F)
     exact hle
   exact diag_cap F p q hpq hbin J K hmono hA0 hA1 hB hanchor
 
-/-- **The odd halo cap** (ALL_SLOPE_STEP, "Why this scalar cap kills all long forks", the odd inputs of the fan): an odd site `z` whose
+/-- **The odd halo cap** (the odd inputs of the fan): an odd site `z` whose
 t'-grade is at least the odd threshold `2 − N − kC` (the grade of the ray point of height `k`) and at most the top of the zero strip
-satisfies `m(k) ≤ F z`. Negative grades: the odd sheet monotonicity (`hsig`, Q26) against the ray point, whose cap is the
+satisfies `m(k) ≤ F z`. Negative grades: the odd sheet monotonicity (`hsig`) against the ray point, whose cap is the
 hypothesis `hcap` (`ray_cap`). Nonnegative grades: the zero strip, and `m(k) ≤ 0`. -/
 theorem odd_halo (frame : ChildFrame) {F : Field} (hP : frame.Packet F)
     (hsig : ∀ w ∈ frame.closedPolygon, F w - F (w - frame.shortShift) ≤ 0)
@@ -162,8 +162,8 @@ theorem kC_nonneg (frame : ChildFrame) (k : ℕ) : 0 ≤ (k : ℤ) * (frame.chil
   obtain ⟨h1, h2, -⟩ := frame.child_facts
   exact mul_nonneg (by positivity) (by omega)
 
-/-- **The even ray value** (ALL_SLOPE_STEP, the even centres `B_k`: "both odd inputs have heights at least `A_k`, admission gives
-`B_k ≥ m(k)`"). The even ray point `(p+k+1, q+k)` has the odd west input `(p+k, q+k)` (on the ray, `ray_cap`) and the odd east input of
+/-- **The even ray value** (the even centres `B_k`: both odd inputs have heights at least `A_k`, and admission gives
+`B_k ≥ m(k)`). The even ray point `(p+k+1, q+k)` has the odd west input `(p+k, q+k)` (on the ray, `ray_cap`) and the odd east input of
 grade `2+N−kC`, which the odd halo (`odd_halo`) bounds below by `m(k)`. The binary laplacian gives `2 F c ≥ F(west) + F(east)`. -/
 theorem even_ray_lower (frame : ChildFrame) {F : Field} (hP : frame.Packet F) (hsig : ∀ w ∈ frame.closedPolygon, F w - F (w - frame.shortShift) ≤ 0)
     {p q : ℤ} (hs : frame.child.num * p - frame.child.den * q = 2 - frame.child.num) (K : ℕ)
@@ -191,9 +191,9 @@ theorem even_ray_lower (frame : ChildFrame) {F : Field} (hP : frame.Packet F) (h
     (by rw [hrtE]; nlinarith)
   rcases hb with h | h <;> linarith
 
-/-- **The even halo cap** (ALL_SLOPE_STEP, the even inputs of the fan): an even site `z` whose t'-grade is at least `2 − kC` (the grade of
+/-- **The even halo cap** (the even inputs of the fan): an even site `z` whose t'-grade is at least `2 − kC` (the grade of
 the even ray point of height `k`) and at most the top of the zero strip satisfies `m(k) ≤ F z`. Negative grades: the even sheet
-monotonicity (`hsig`, Q26) against the even ray point, whose value is `even_ray_lower`. Nonnegative grades: the zero strip. -/
+monotonicity (`hsig`) against the even ray point, whose value is `even_ray_lower`. Nonnegative grades: the zero strip. -/
 theorem even_halo (frame : ChildFrame) {F : Field} (hP : frame.Packet F)
     (hsig : ∀ w ∈ frame.closedPolygon, F w - F (w - frame.shortShift) ≤ 0)
     {p q : ℤ} (hs : frame.child.num * p - frame.child.den * q = 2 - frame.child.num) (K : ℕ)
@@ -225,7 +225,7 @@ theorem even_halo (frame : ChildFrame) {F : Field} (hP : frame.Packet F)
     unfold FLatticePaper.QuadraticCap.capMin
     linarith
 
-/-! ### The star-restricted window (ALL_SLOPE_STEP, "Propagation"; the replacement of `hwin`)
+/-! ### The star-restricted window (propagation; the replacement of `hwin`)
 
 From the start `b` (odd, `t b ≥ N + 2`, the condition `t'(b) ≥ N + a` with `a = 2`), a root `x` of the cone has height `k = x_y − b_y`
 in `[1, K−1]`, with `ℓ = x_x − b_x ≥ k − 1` on even roots and `ℓ ≥ k` on odd roots. Its two inputs are then in `InCone`, and the
@@ -332,7 +332,7 @@ theorem cone_window {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
   exact cone_input frame hP hsig hs K hcap b hb i (cone_input_of_root b K x hR i hi)
     (FLatticePaper.W1Exit.rectInputs frame x hopen i hi)
 
-/-- **One fan step keeps the cone** (ALL_SLOPE_STEP, "Propagation"). An even root moves east (`fan_step`), which keeps the cone. An odd
+/-- **One fan step keeps the cone** (propagation). An even root moves east (`fan_step`), which keeps the cone. An odd
 root moves north or south: north keeps the cone when the height is at most `K−2`, south when it is at least `2`. These two boundary
 facts are the hypotheses `hdown`, `hup`; they are the lower and upper arcs of the fan, not yet proved here. -/
 theorem cone_next_root (b : Site) (K : ℕ) (x w : Site) (hR : ConeRoot b K x)
@@ -376,7 +376,7 @@ theorem cone_next_root (b : Site) (K : ℕ) (x w : Site) (hR : ConeRoot b K x)
       · exfalso
         exact h (by unfold EvenSite; dsimp only; omega)
 
-/-! ### The strict top of the cap (ALL_SLOPE_STEP: "Strictness excludes height K*"; the upper arc of the cone)
+/-! ### The strict top of the cap (strictness excludes height `K*`; the upper arc of the cone)
 
 The odd anchor `(3−k, k−2)` has harmonic value `m(k−1)` (`h0 = −y(y+1)/2` at `x + y = 1`), which is above `m(k)`. Monotonicity of the
 odd sheet then makes the ray point of height `K` strictly above `m(K)`; the even ray point and every cone input at height `K` follow. A
@@ -408,7 +408,7 @@ theorem anchor3_value {frame : ChildFrame} {F : Field} (hS : frame.HasStrips F) 
   rw [ht]
   omega
 
-/-- **The strict ray value at height `K`** (ALL_SLOPE_STEP, "Strictness excludes height K*"): `m(K−1) ≤ F(p+K, q+K)`. The anchor is
+/-- **The strict ray value at height `K`** (strictness excludes height `K*`): `m(K−1) ≤ F(p+K, q+K)`. The anchor is
 `(3−K, K−2)`, with `t(anchor) ≤ t(ray)` when `NK ≥ D + 2N − 1`; the odd sheet monotonicity (from `hsig`) compares them. -/
 theorem ray_strict {F : Field} (frame : ChildFrame) (hP : frame.Packet F)
     (hsig : ∀ w ∈ frame.closedPolygon, F w - F (w - frame.shortShift) ≤ 0)
@@ -566,7 +566,7 @@ theorem lower_arc (frame : ChildFrame) (b : Site) (hb : frame.child.num + 2 ≤ 
   have ht2 := ho.2.1
   linarith
 
-/-- **A fan step stays in the window** (the two height bounds of the cone, ALL_SLOPE_STEP "Propagation"). Let `x` be a window root
+/-- **A fan step stays in the window** (the two height bounds of the cone, propagation). Let `x` be a window root
 (open rectangle and cone) and `w` its fan successor (`fan_step`: east from an even root; north or south from an odd root), with `w`
 open and a contact (`F w = m w`). Then `w` is again a window root. The south step from height `1` lands on the lower arc, which is not
 open (`lower_arc`); the north step to height `K` is a contact strictly above `m(K)` (`cone_strict_top`), so it cannot occur. -/

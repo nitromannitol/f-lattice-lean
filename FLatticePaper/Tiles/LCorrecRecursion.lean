@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.LCorrecProps
 
 /-! # The recursion of the L-corrections in the length of the trailing run
 
-Surgical edition 274ad18, proof of `lemma:l_correc_properties` (2): for `w = w_1 s 3^k` with `k ≥ 1` and `q_0'` the even child of
+Proof of `lemma:l_correc_properties` (2): for `w = w_1 s 3^k` with `k ≥ 1` and `q_0'` the even child of
 `w` without its last letter, the elongated correction satisfies
 `T^{L,+}(q_0) = T(p_1) ∪ (T^{L,+}(q_0') + v_{p_1,1}) ∪ (T̂(p_1) ∪ T̂(p_1) + v_{p_1,2}) + ((k+1) v_{p_1,1} + K_3 + (2k+1) v_{p_1,2})`
 in case `10`. In the frame of the first stem the cells of an L-correction depend only on `w_1 s`, `k`, the parity of `W_1`, the sign
@@ -11,7 +11,7 @@ the correction of `k - 1` translated by `K_1`, and the last two heads (`evenLRel
 `oddLRel` are written from the same tables and offsets as `evenLPieces` and `oddLPieces`, with the initial offset removed; the
 equality of `LCorrecProps.evenLCells` with the translate of `evenLRel` is not proved here. With `K_1 = v_{p_1,1}` and
 `K_4 = v_{p_1,2}` in case `10` this is the displayed identity (it is an identity for the definition read with the `c`-relations,
-`k K_1 + K_2`; E40 concerns the literal reading). -/
+`k K_1 + K_2`). -/
 
 namespace FLatticePaper.Tiles.LCorrecRecursion
 

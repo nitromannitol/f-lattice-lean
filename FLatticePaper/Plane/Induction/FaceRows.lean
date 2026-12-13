@@ -1,9 +1,9 @@
 import FLatticePaper.Plane.Induction.EndpointRows
 import FLatticePaper.Plane.Induction.GenericSquare
 
-/-! # The face rows of the collar, in the conjugate frame (Q33 (1))
+/-! # The face rows of the collar, in the conjugate frame
 
-The physical face table of Q33 is mapped by `zTurn` into the conjugate frame; the four conjugate root classes are `(1,0)`, `(0,0)`,
+The physical face table is mapped by `zTurn` into the conjugate frame; the four conjugate root classes are `(1,0)`, `(0,0)`,
 `(0,−1)`, `(1,−1)`. Each row is a unit square at its root, with corners `q0 → q1 → q2 → root` (`ParentSquareOut`). The rows whose
 corners are black, free or a deck translate of a free site are instances of the generic square `GenericSquare.psq_of_arrows`:
 

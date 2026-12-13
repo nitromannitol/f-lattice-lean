@@ -3,7 +3,7 @@ import FLatticePaper.Tiles.Gluing
 import FLatticePaper.Tiles.DeckCoverage
 import FLatticePaper.Tiles.StandardAll
 
-/-! Gluing the translated odd odometers into one function on `Z^2` (step (1) of the surgical global odometers, the
+/-! Gluing the translated odd odometers into one function on `Z^2` (step (1) of the global odometers of the paper, the
 standard case, odd child). The closed walks of the overlap graph of the translates have zero offset sum, so the translates
 glue to a function `f` (`exists_compatible_iff_walkSum_eq_zero`). The overlap graph is connected, its unit steps being the
 overlaps of `oddTile` with its translates (`oddTile_hA1h`, `oddTile_hA1v`). The translates cover `Z^2` through the modified

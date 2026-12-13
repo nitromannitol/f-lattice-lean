@@ -2,9 +2,9 @@ import FLatticePaper.Construction.NativeSchedules
 import FLatticePaper.Construction.NativeCoverage
 import Mathlib.Tactic.FinCases
 
-/-! Step 1 of the ordinary odd alternate cover (hand theorem, 20 November 2026): the seven placed sources of the odd
+/-! Step 1 of the ordinary odd alternate cover: the seven placed sources of the odd
 alternate schedule, for a word `beforePush ++ [digit]` with `digit ≠ 2` and phase `1`, are reduced modulo the native
-periods `U = 2p + 2e`, `V = w + f` to the six displayed translates of `P`, `Q`, `D` used by the hand proof. The
+periods `U = 2p + 2e`, `V = w + f` to six fixed translates of `P`, `Q`, `D`. The
 covering property is invariant under translations by the period lattice, so the reduced list covers exactly when the
 seven sources cover. -/
 
@@ -129,8 +129,8 @@ theorem seventh_odd_fst (beforePush : Word) (digit : Digit) (hdigit : digit ≠ 
   · exact absurd rfl hdigit
   · simp [kernelSite, transverseSite, kernelJet_fst, transverseJet_fst]
 
-/-- The reduced six-plus-seventh list of the hand proof: each source is translated by a period vector from its
-placement, to the displayed translates of `P`, `Q` and `D`. The order matches the schedule. -/
+/-- The reduced six-plus-seventh list: each source is translated by a period vector from its
+placement, to fixed translates of `P`, `Q` and `D`. The order matches the schedule. -/
 def oddAltReduced (tp : TileParents) (word : Word) : List NonemptyTile :=
   let po := (parentsAt word).odd
   let pe := (parentsAt word).even
@@ -260,7 +260,7 @@ theorem seventh_odd_fst_zero (beforePush : Word) (digit : Digit) (hphase : phase
   simp [hphase, kernelJet_fst, transverseJet_fst, kernelSite, transverseSite]
 
 /-- The reduced seven sources of the phase-zero odd alternate, in schedule order. Each one is a period translate
-(`U = 2p+2e`, `V = w+f`) of the matching literal source, and the list is the hand proof's `E0` (with `P` at `e`
+(`U = 2p+2e`, `V = w+f`) of the matching literal source (with `P` at `e`
 listed twice, as the literal schedule does). -/
 def oddAltReduced0 (tp : TileParents) (word : Word) : List NonemptyTile :=
   let po := (parentsAt word).odd

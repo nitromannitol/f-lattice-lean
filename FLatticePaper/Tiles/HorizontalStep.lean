@@ -4,7 +4,7 @@ import FLatticePaper.Tiles.CeilBlocks
 import FLatticePaper.Tiles.CeilWords
 import FLatticePaper.Tiles.StandardTiles
 
-/-! Task 53, marksIn (horizontal induction, the non-base step).
+/-! The field `marksIn` (horizontal induction, the non-base step).
 
 `Inv u`: the four forward horizontal strings of `u` lie in the odd tile, the even tile, and the two registers of the state of
 `u`. For a word `u·d` that is not a base word, `Inv u` gives `Inv (u·d)`:

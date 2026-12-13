@@ -227,7 +227,7 @@ theorem lattice_kappa (N D Nu Du epsU k1 k2 : ℤ) (hdet : Nu * (D + N) - Du * (
   · linear_combination (-(epsU * k1)) * hdet + (-(epsU * Du)) * hk + (-k1) * hε2
   · linear_combination (-(epsU * k2)) * hdet + (-(epsU * Nu)) * hk + (-k2) * hε2
 
-/-- Step (c), inequality (1) of Q4-strips: on the earlier word the slip `F y − F (y + σ)` is nonnegative where
+/-- Step (c): on the earlier word the slip `F y − F (y + σ)` is nonnegative where
 `t(y) ≤ r` and nonpositive where `t(y) > r` (`r = D + N`). -/
 theorem slip_sign (F : Site → ℤ) (N D Nu Du epsU : ℤ) (hN : 0 < N) (hND : N < D) (hr : (D + N) % 2 = 1)
     (hdet : Nu * (D + N) - Du * (D - N) = epsU) (hepsU : epsU = 1 ∨ epsU = -1) (hodd : (Nu + Du) % 2 = 1)

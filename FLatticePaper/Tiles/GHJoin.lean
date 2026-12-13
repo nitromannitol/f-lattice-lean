@@ -1,7 +1,7 @@
 import FLatticePaper.Tiles.PseudoSquare
 import FLatticePaper.Tiles.BinaryWords
 
-/-! Task Q25 (c), the join rule of the pseudo-square map `gH`.
+/-! The join rule of the pseudo-square map `gH`.
 
 `gH w` is the pair map of the tile sequence of the binary word `w`, followed by a final `1`. For a word `X' ++ [p]` ending in
 the letter `p` and a word `q :: Y'` starting with `q`, the tile sequence of the concatenation is the concatenation of the tile

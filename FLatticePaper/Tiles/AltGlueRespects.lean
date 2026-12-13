@@ -5,9 +5,9 @@ import FLatticePaper.Tiles.GlueStringDecomp
 
 At an alternate child that is not corrected, each half string of the alternate tile (`rev(w_v)` and `w_v` of the odd alternate
 child, `w_h` and `rev(w_h)` of the even one) is the concatenation of two whole strings of the same kind of two standard copies
-of the registers (numerics `tmp-w6/chk23.py`, every uncorrected alternate child of length at most 6). It is the string of the same
+of the registers (checked numerically for every uncorrected alternate child of length at most 6). It is the string of the same
 kind of the standard child, translated, with both blocks translated and their affine factors shifted by one common vector
-(`tmp-w6/chk24.py`), so its seams are those of the standard child. With the values of the glued odometer on the two copies, the
+(checked numerically), so its seams are those of the standard child. With the values of the glued odometer on the two copies, the
 half string is respected (`GlueRegister.respects_two`, `GlueSeams`). This file has the four two-block lemmas, one for each kind of
 string. -/
 

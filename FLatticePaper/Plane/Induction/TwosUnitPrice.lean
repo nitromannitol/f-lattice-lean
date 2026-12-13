@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.TwosPriceDelta
 import FLatticePaper.Plane.Induction.StrongEstimates
 
-/-! Task 118, base inputs at `2^(k+1)`: `F1_unitPrice` (the primitive price has unit increments on every edge).
+/-! Base inputs at `2^(k+1)`: `F1_unitPrice` (the primitive price has unit increments on every edge).
 
 On the closed polygon the price is `c₀ − δ` with the bands `TwosDelta` (`twos_price_delta`). A unit step from a polygon point
 lands, after a lattice shift `±U` or `±V` (the kernel and transverse periods, `twos_price_U_step`, `twos_price_V_step`), again in the

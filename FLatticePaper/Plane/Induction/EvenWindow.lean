@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.W1Strips
 import FLatticePaper.Plane.Induction.W1Seeds
 import FLatticePaper.Plane.Induction.OddStep
 
-/-! Task 72 (case (b), the even window `hWin` and the neighbour zero strip `hsy`).
+/-! The even window `hWin` and the neighbour zero strip `hsy`.
 
 The extended even window of the parent field, `1 − r ≤ t_p ≤ 2r − 1` with `r = D + N`, is the conjugate's extended odd `h0` band:
 for `x` even, `z = Z x` is odd, `s_c(z) = 2 (t_p x − N)` runs over `[2 − 3d_c + n_c, 3d_c + n_c − 2] = [2 − 2D − 4N, 4D + 2N − 2]`,

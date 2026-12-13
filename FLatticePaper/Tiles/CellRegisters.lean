@@ -6,8 +6,8 @@ import FLatticePaper.Tiles.StandardCornerCells
 /-! The connection of the cell derivation of (d) to the register copies.
 
 The cell set of a finite site set `T` is `cellTileOf T` (its unit squares with all corners in `T`). For a register tile the three
-cell facts of the operator's argument are:
-* `H1` (register tiles; w1 proves it for the standard tiles): every point of `T` is a corner of one of its cells;
+cell facts used are:
+* `H1` (register tiles; proved for the standard tiles): every point of `T` is a corner of one of its cells;
 * `H2` (register tiles, OPEN): every boundary vertex of the cell region of `T` lies in its marked sites. The repository has the
   unit-neighbour form only (`FourStrings`, clause 2: the inner boundary lies in the marks); the walk form is not yet proved;
 * `H3` (copies, OPEN): no cell of the copy `T1 + a` is a cell of the copy `T2 + b`.

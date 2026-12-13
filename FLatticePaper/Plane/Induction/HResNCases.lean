@@ -1,10 +1,10 @@
 import FLatticePaper.Plane.Induction.HResPWire
 
-/-! Task 72 (hResN, the case reduction to the negative tie).
+/-! `hResN`: the case reduction to the negative tie.
 
 `hResN_of_cases`: the negative tied rising pair `hResN` (`−σ`, tied centre, an input `j` with `Ψ j = −1`), by the sign of the target:
 * `Ψ i ≥ 0` (strict or tied target): the negative tie `hNeg` (the configuration of `hNegTie`, target allowed to tie; reduced to the
-  V-block input Q21 by `hNegTie_of_Q21`);
+  conjugate H-cut input of the V block by `hNegTie_of_Q21`);
 * `Ψ i ≤ −1`: reflect about the centre to a `σ` pair with target `Ψ ≥ 1`. If the other input has `Ψ > 0`, the positive adjacent chart
   excludes it (`adjacent_chart_excluded`); otherwise every input of the reflected centre is nonnegative and
   `plus_adjacent_target_excluded` applies. -/

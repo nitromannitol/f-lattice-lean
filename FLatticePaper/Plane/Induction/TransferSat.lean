@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.PassagePR
 import FLatticePaper.Plane.Induction.W1Constructor
 import FLatticePaper.Plane.Induction.W1PrivateSquare
 
-/-! # (T) by the direct proof: the transfer at a forced white contact (Q18)
+/-! # (T) by the direct proof: the transfer at a forced white contact
 
 Let `F`, `m` be binary fields with `m ≤ F` on `P`, and let `c` be a white site of `F` with `F c = m c` (a contact). Let `c` have a forced
 derivation `ForcedEdgeIn F R ∅ c o` whose unit squares have all corners, and all inputs of those corners, in `P` (`StarIn P`). Take

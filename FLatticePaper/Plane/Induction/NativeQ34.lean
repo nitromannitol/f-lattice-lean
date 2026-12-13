@@ -3,9 +3,9 @@ import FLatticePaper.Plane.Induction.W1NonfreeHsq
 import FLatticePaper.Plane.Induction.W1HagreeNonfree
 import FLatticePaper.Plane.Induction.SheetPieces
 
-/-! # The native chart of Q34, in the form of the note (sign `+1`, both phases)
+/-! # The native chart (sign `+1`, both phases)
 
-Q34: at the `A`-contacts, `S(v) = F(v + σ) − A(v)` and `S = min(0, Ψ − 2)` in the native chart, since `A` is `σ`-periodic and
+At the `A`-contacts, `S(v) = F(v + σ) − A(v)` and `S = min(0, Ψ − 2)` in the native chart, since `A` is `σ`-periodic and
 `C(v + σ) = C(v) − 2`. So with `v` and `v + σ` in the closed polygon, and `F = min(A, C)` there (`standardField_eq_sheetMin_of_strong`),
 
   `D₊(v) = F(v) − F(v + σ) = min(0, Ψ v) − min(0, Ψ v − 2)`,  with `Ψ = C − A`.

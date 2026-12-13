@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.NonfreeRoot
 import FLatticePaper.Plane.Induction.ConjFreeRoot
 import FLatticePaper.Plane.Induction.MatchedPolicy
 
-/-! # W4 (Q34): the drop cases of `hnofall_forced`, wired to the existing lemmas
+/-! # The drop cases of `hnofall_forced`, wired to the existing lemmas
 
 A drop `a(x) = 1 → a(x') = 0` along a retained parent edge `parentPolicy P x x'` (with `x = c − l_v`, `x' = i − l_v`) is excluded
 in each case of the old-root split:

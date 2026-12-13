@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.PairMargins
 import FLatticePaper.Tiles.PairCellWindows
 
 /-! The box of the odd parent `P` at zero offset, for `δ = dr − ne = −1`
-(the flag-true odd child of `SitePairScope`, the note's W1).
+(the flag-true odd child of `SitePairScope`, the pairing `W1`).
 
 On the box `0 ≤ u, v ≤ α`, `α = d/(d + e)`, the cell point `B0 + uU + vV` has the parent-`P` functionals
 `t = (d + n)/2 + 2u − (T + K) v` and `s = n + 2(T + K) u − 2 v` (`T = T_P`, `K = s_P(Q)`).

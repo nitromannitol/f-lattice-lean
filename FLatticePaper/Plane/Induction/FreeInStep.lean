@@ -4,7 +4,7 @@ import FLatticePaper.Plane.Induction.EvenWindow
 import FLatticePaper.Plane.Induction.StrongEstimates
 import FLatticePaper.Plane.Induction.W1Seeds
 
-/-! # `hFreeIn` from the strong estimates (Q39, the W1 and games steps)
+/-! # `hFreeIn` from the strong estimates (the W1 and games steps)
 
 At the field `standardField (conjWord w)` of a word `w` whose conjugate has strong estimates and seed fields, the protected web
 hypotheses are the packet strips and periods, the extended even zero strip (`W1Strips.even_zero_full`) and the odd `h_0` band

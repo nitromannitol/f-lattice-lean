@@ -5,14 +5,14 @@ import FLatticePaper.Plane.Induction.Q3Paragraph8
 
 /-! The bounds of the parent query `x = y − εU − (1 − W)(d_q, n_q)` in the parent strips.
 
-`parentTGrade_query` gives `t_p(x) = t_p(y) − W`. The `y`-ranges are the top-collar ranges of W1_CONSTRUCTOR.md §2 ("Top"),
+`parentTGrade_query` gives `t_p(x) = t_p(y) − W`. The `y`-ranges are the top-collar ranges,
 named here as hypotheses: even `y`: `L − 2 < t(y) ≤ 2L − 2`, `2n < s(y) < T`; odd `y`: `d < t(y) ≤ n + 2d − 2`,
 `L − 2 < s(y) < T + 2 − d + n`. The parent identities `T·t_p(y) = C t + ε s` (`parent_transform_t`) are exact.
 
 * Odd `y`: `1 − D ≤ t_p(x) ≤ N + 2D − 1`, the ORDINARY odd-parent zero strip. `StrongEstimates.zeroStripInterval` of the
   conjugate word gives `quarterTurnField (standardField (conjWord w)) x = 0` with no further input (`top_odd_query_zero`).
 * Even `y`: `1 − (D+N) ≤ t_p(x) ≤ 2(D+N) − 1`, the STRENGTHENED even-parent window. Its vanishing is the named input `hWin`
-  (W1_CONSTRUCTOR.md §1: the even window is the conjugate's opposite strip with parity tracked). -/
+  (the even window is the conjugate's opposite strip with parity tracked). -/
 
 namespace FLatticePaper.W1Top
 
@@ -237,7 +237,7 @@ theorem top_odd_query_zero {w : Word} (hw : ∃ x ∈ w, x ≠ Digit.three) (h :
   · rw [parentN_conjWord hw, parentD_conjWord hw]; exact b1
   · rw [parentN_conjWord hw, parentD_conjWord hw]; exact b2
 
-/-- **Top collar, even parity, zero from the strengthened even window** (the named input `hWin`, W1_CONSTRUCTOR.md §1). -/
+/-- **Top collar, even parity, zero from the strengthened even window** (the named input `hWin`). -/
 theorem top_even_query_zero {w : Word}
     (hWin : ∀ x : Site, EvenSite x →
       1 - ((frameAt w).parents.odd.den + (frameAt w).parents.odd.num) ≤ (frameAt w).parentTGrade x →
@@ -254,8 +254,8 @@ theorem top_even_query_zero {w : Word}
   exact hWin _ ((queryX_evenSite_iff (frameAt w) y).2 hy) b1 b2
 
 /-- **The two odd seeds are one input.** Under the I-reflection (`hIsym`, `sGrade_iRefl`, `harmonicGrid_iRefl`), `F = h0` on the
-bottom line `s = 2 − 3d + n` (`lower_odd_h0`'s `hseed`) is equivalent to `F = h0` on the top line `s = 3d + n − 2`, the upper zero
-of NO_ODD_SLIP_AUDIT §3. -/
+bottom line `s = 2 − 3d + n` (`lower_odd_h0`'s `hseed`) is equivalent to `F = h0` on the top line `s = 3d + n − 2`, the upper odd
+zero. -/
 theorem seed_bottom_iff_top (frame : ChildFrame) {F : Field} (hIsym : ∀ z, F (iRefl z) = F z) (z : Site)
     (hz : ¬ EvenSite z) (hs : frame.sGrade z = 2 - 3 * frame.child.den + frame.child.num) :
     F z = harmonicGrid z ↔

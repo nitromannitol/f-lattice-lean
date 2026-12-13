@@ -6,7 +6,7 @@ import FLatticePaper.Plane.Induction.BaseRange
 `hbd` of `priceRange_of_conjugate` asks `P z ≤ c₀` at every `z` with `OnBoundary E z`, where `OnBoundary E z` is an outward unit direction
 leaving `E` at `z`. The boundary splits into four sides by that direction. This file proves the combinator: the four side bounds give `hbd`.
 
-The side bounds are the traces of Q13's insertion, named here with their claimed content:
+The side bounds are the traces of the price on the four sides, named here with their claimed content:
 * bottom (outward `(0,−1)`): on the native H arc, `P(H_0) = c₀` and `P(H_j) = c₀ − 1` for `j > 0` (`PriceH.price_arc_W0/W1`); the
   non-spectrum bottom points are deck translates of free ones (`outside_SI_free`), which needs the deck price drift;
 * top (outward `(0,1)`): the zero price drift translate of the bottom H trace (named);

@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.TwosPriceClosed
 -- TwosSlipForm1: part 1 of 2; declarations from twosSlip to twos_slip_band0_mid.
 import FLatticePaper.Plane.Induction.TwosUnitPrice
 
-/-! Task 118, base slip at `2^(k+1)`: the explicit slip `D(z) = F(z) − F(z + σ)` on the closed polygon.
+/-! Base slip at `2^(k+1)`: the explicit slip `D(z) = F(z) − F(z + σ)` on the closed polygon.
 
 Since `σ = (1,1) − U` (`twos_shortShift_explicit`, `twos_kernel_explicit`), the kernel period gives `F(z + σ) = F(z + (1,1))`
 (`twos_shift_F`). On the closed polygon `F(z) = paperNearLadderValue (z + (0,1))` (`twos_F_E`), and `F(z + (1,1))` is the tile value

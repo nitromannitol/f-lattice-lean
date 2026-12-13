@@ -1,9 +1,9 @@
 import FLatticePaper.Plane.Induction.CollarGlue
 import FLatticePaper.Plane.Induction.NonfreeBridge
 
-/-! Task 72 (hcollar, the strictness of the collar squares, lemma (a)).
+/-! The strictness of the collar squares (`hcollar`): the free-root band.
 
-Lemma 1 of the four: a free root is a translate of a free point by the child deck. If `z` is not nonfree, some deck translate
+A free root is a translate of a free point by the child deck. If `z` is not nonfree, some deck translate
 `z + (i U + j V)` lies in `freeH ∪ freeV`, where `U = (d, n)` and `V = (n − d, n + d)` are the child kernel and transverse. -/
 
 namespace FLatticePaper.CollarBand

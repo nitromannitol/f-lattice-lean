@@ -3,7 +3,7 @@ import FLatticePaper.Plane.Induction.FanInputs
 import FLatticePaper.Plane.Induction.PriceDeck
 import FLatticePaper.Plane.Induction.SheetMonoChild
 
-/-! # The rotated monotonicity (Q26, long V): proved from the frame's price, not named
+/-! # The rotated monotonicity (long V): proved from the frame's price, not named
 
 With `h = G − h0` (the standard field minus the harmonic grid) and `f = quarterTurnField G = h ∘ Z` (`Z(x,y) = (−y, x−1)`):
 * `h` is transverse-periodic (`h_transverse`), so `f` is periodic under the residual kernel `2(D,N)` (`quarterTurnField_kernel`).

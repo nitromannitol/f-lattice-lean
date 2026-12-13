@@ -9,7 +9,7 @@ import FLatticePaper.Plane.Induction.NativeQ34
 import FLatticePaper.Plane.Induction.UnitBound
 import FLatticePaper.Plane.Induction.StrongCoreDef
 
-/-! # W3 of Q34: the sign `+1` permit at a strict `A`-edge in the positive adjacent chart
+/-! # The sign `+1` permit at a strict `A`-edge in the positive adjacent chart
 
 For a sheet-`A` edge `z → u` with `Ψ z ≥ 0` (so `F z = A z`) and `Ψ u ≥ 1` (so `F u = A u`), and both `z − uq`, `u − uq` in the closed
 polygon (`uq = ε U_q` is the adjacent shift):
@@ -123,7 +123,7 @@ theorem slip_adj_min {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
   simp only [FqW] at *
   omega
 
-/-- **W3 (Q34): the sign `+1` permit at a strict `A`-edge in the positive adjacent chart.** The unit bound along `e` is
+/-- **The sign `+1` permit at a strict `A`-edge in the positive adjacent chart.** The unit bound along `e` is
 `UnitBound.unit_bound` (proved from the conjugate's price range and drifts), so no premise beyond the word and the edge. -/
 theorem plus_adjacent_strictA {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hW : StrongCore word) (hSE : StrongEstimates (conjWord word))

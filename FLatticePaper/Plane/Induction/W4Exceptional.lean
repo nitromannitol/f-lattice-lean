@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W4OldV
 import FLatticePaper.Plane.Induction.PsiMonoOffset
 import FLatticePaper.Plane.Induction.PriceDeck
 
-/-! # W4 (Q35): the exceptional endpoint `v_{r−1}` of the old V star, under the west prescription
+/-! # The exceptional endpoint `v_{r−1}` of the old V star, under the west prescription
 
 The old root `x` with `ζx = hFirst + c₁U' + c₂V'` (`hFirst = H'_0`, `reflH hLast = hFirst`) is the exceptional `v_{r−1}`: its `Y`-image is
 `hLast` and its target under the free policy is the west neighbour `x' = x − (1,0)` (`ζx' = ζx + (0, −η)` by `prescribedH η hFirst`).
@@ -94,7 +94,7 @@ theorem west_of_prescription (_h : ∃ x ∈ word, x ≠ Digit.three)
   have hPf := (hPres (zTurn x) hfc hwhite (zTurn x')).mp hpol
   exact FreePolicy.freePresc_single C η hPf hpres1
 
-/-- **The exceptional endpoint of the old V star (Q35, `j = r − 1`).** With `ε = 1` and `ζx = hFirst + c₁U' + c₂V'`, the retained target is
+/-- **The exceptional endpoint of the old V star (`j = r − 1`).** With `ε = 1` and `ζx = hFirst + c₁U' + c₂V'`, the retained target is
 `x' = x − (1,0)` and `a(x) = a(x') = −c₁`. -/
 theorem oldV_exceptional (h : ∃ x ∈ word, x ≠ Digit.three) (hSE : StrongEstimates (conjWord word))
     (hTr : TraceFromPsi.TraceAt (conjWord word)) (hW : (frameAt word).eps = 1)

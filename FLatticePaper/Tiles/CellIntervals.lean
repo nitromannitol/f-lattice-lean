@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.CellTestGen
 
-/-! Task Q25 (completeness of the seam), the interval property of the cell tile (`fixes/Q25.md`, "The cell boundary").
+/-! Completeness of the seam: the interval property of the cell tile.
 
 The cells passing the test (1) of `CellTestGen` form an interval in each column and in each row. The four one-sided tests are
 monotone along the line: in a column the upper grade test and the lower slope test hold upward, the lower grade test and the upper

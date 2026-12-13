@@ -9,7 +9,7 @@ import FLatticePaper.Plane.Induction.FaceWitness
 import FLatticePaper.Plane.Induction.FaceReflect
 import FLatticePaper.Plane.Induction.CollarTie
 
-/-! # The explicit parent square of a forcing unit (Q33 (2)): `PSquare` from the unit fields of `ForcedEdge`
+/-! # The explicit parent square of a forcing unit: `PSquare` from the unit fields of `ForcedEdge`
 
 `psquare_of_unit` is the proof of `W1NonfreeOut.parentSquareOut_of_forced` with the unit data as arguments, so the explicit square
 (the corners `q0 q1 q2` of the square `(a,b)` and the rejected output `o`) is available. -/
@@ -265,7 +265,7 @@ theorem psquare_sub_span {frame : ChildFrame} {G : Field} {R : Site → Site →
         exact hk
       exact eq_sub_of_add_eq (u _ hk')
 
-/-- **The tie agreement** (the named input `hagree`, Q15): at a tie `Ψ x = 0`, the `A` and `C` policies retain the same arrows. -/
+/-- **The tie agreement** (the named input `hagree`): at a tie `Ψ x = 0`, the `A` and `C` policies retain the same arrows. -/
 def TieAgreeHyp (word : Word) {seed : Site → Site → Prop}
     (P : FLatticePaper.W1Phase.OldPolicyRanked (frameAt (conjWord word)) (standardField (conjWord word)) seed
       (frameAt word).eps) : Prop :=
@@ -314,7 +314,7 @@ def WitnessDichotomy (word : Word) : Prop :=
     (FLatticePaper.FaceWitness.BottomWit (frameAt word) c ∨ FLatticePaper.FaceWitness.AlignedWit (frameAt word) c))
 
 /-- **The free-root strictness** (the named input `hRow`): for a strict white collar centre `c` with `Ψ c ≥ 0` whose parent root is
-free up to a deck translate, an explicit parent square at the root has strictly interior child corners (the six face rows, Q33 (1)). -/
+free up to a deck translate, an explicit parent square at the root has strictly interior child corners (the six face rows). -/
 def RowStrictHyp (word : Word) (G : Field) (R : Site → Site → Prop) : Prop :=
   ∀ c : Site, FLatticePaper.W1.StrictInterior (frameAt word).child.num (frameAt word).child.den c →
     laplacian (MW word) c = 0 → 0 ≤ sheetPsi word c → FLatticePaper.W1CollarFrame.CollarFrame (frameAt word) c →

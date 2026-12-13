@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.WestSelect
 import FLatticePaper.Plane.Induction.CanonicalSigned
 import FLatticePaper.Plane.Induction.W1Witness
 
-/-! # The H-root bridge with the canonical white rule (Q32 (iv), covered odd H roots)
+/-! # The H-root bridge with the canonical white rule (covered odd H roots)
 
 For a covered odd free H root `z` (`t(z) ≥ n+2`, `z ≠ hLast`, `z` and `z+S` white) the three arrows of the west square hold for the
 canonical policy `C` (a white keeps exactly its selected input; the root keeps its prescription), with the west corner `z+SW` forced

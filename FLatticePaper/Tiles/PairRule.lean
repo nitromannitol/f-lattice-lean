@@ -1,7 +1,7 @@
 import Mathlib.Order.MinMax
 import Mathlib.Algebra.Order.Group.Int
 
-/-! Task Q25 (2): the east-step inequality of the bottom walk, as integer arithmetic.
+/-! The east-step inequality of the bottom walk, as integer arithmetic.
 
 For the odd fraction `(n, d)` (`0 < n < d`, `L = d + n`, `C = d − n`) the pair `j` of the bottom walk has cursor `(2j − b, b)`,
 where `b` is the ceiling `⌈(2nj − M)/L⌉` with `M = max(C, 2n)`; its grade is `e = 2nj − L b`, and `M − L < e ≤ M` (the ceiling).

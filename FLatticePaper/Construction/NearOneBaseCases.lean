@@ -10,8 +10,8 @@ import FLatticePaper.Construction.LadderCoverage
 import FLatticePaper.Construction.LadderRotation
 
 /-! The four near-one base cases of Section 6 of `paper/farey_recursion.tex`. The tiles and heights are transcribed
-literally from the TeX (`lemma:basecase_2k_odd_std` lines 2180–2192, `lemma:basecase_2k_odd_alt` lines 2261–2280,
-`lemma:basecase_2k_even_std` lines 2402–2420, `lemma:basecase_2k_even_alt` lines 2478–2500). The fraction is
+literally from the TeX (`lemma:basecase_2k_odd_std`, `lemma:basecase_2k_odd_alt`, `lemma:basecase_2k_even_std`,
+`lemma:basecase_2k_even_alt`). The fraction is
 `Fraction.rotate ⟨1, d⟩`. The physical graph is the one of `Graph.lean`; the paper's extension is stated in TeX
 coordinates, and the recurrence and superharmonicity are stated for the physical translate `z ↦ field (z - (0,1))`. -/
 
@@ -19,7 +19,7 @@ namespace FLatticePaper.Construction
 
 open Farey
 
-/-! ### Standard odd near-one staircase, `lemma:basecase_2k_odd_std` (lines 2180–2192) -/
+/-! ### Standard odd near-one staircase, `lemma:basecase_2k_odd_std` -/
 
 /-- The tile `T_{p_1}` of `lemma:basecase_2k_odd_std`. -/
 def paperNearStairTile (d : ℤ) : Set Site :=
@@ -30,7 +30,7 @@ def paperNearStairTile (d : ℤ) : Set Site :=
 def paperNearStairValue (d : ℤ) (x : Site) : ℤ :=
   -((x.2 - x.1) ^ 2 / 4) + min (d - x.2) 0 + if x = (0, d + 1) ∨ x = (d + 1, d - 1) then 1 else 0
 
-/-! ### Alternate odd near-one staircase, `lemma:basecase_2k_odd_alt` (lines 2261–2280) -/
+/-! ### Alternate odd near-one staircase, `lemma:basecase_2k_odd_alt` -/
 
 /-- `A = [-1,0] × {2d} ∪ [d,d+1] × {d-2}` of `lemma:basecase_2k_odd_alt`. -/
 def paperNearStairAltA (d : ℤ) : Set Site :=
@@ -58,7 +58,7 @@ noncomputable def paperNearStairAltValue (d : ℤ) (x : Site) : ℤ :=
   -((x.2 - x.1) ^ 2 / 4) + min (d - x.2 - 1) 0 + min ((2 * d - 1) - x.2) 0 +
     max ((x.2 - x.1) - d + 1) 0 + (paperNearStairAltA d ∪ paperNearStairAltB d).indicator (fun _ => (1 : ℤ)) x
 
-/-! ### Standard even near-one doubled staircase, `lemma:basecase_2k_even_std` (lines 2402–2420) -/
+/-! ### Standard even near-one doubled staircase, `lemma:basecase_2k_even_std` -/
 
 /-- `A = (-1, 2d+1) ∪ (d+1, d-1)` of `lemma:basecase_2k_even_std`, as two sites. -/
 def paperNearLadderA (d : ℤ) : Set Site := {(-1, 2 * d + 1), (d + 1, d - 1)}
@@ -84,7 +84,7 @@ noncomputable def paperNearLadderValue (d : ℤ) (x : Site) : ℤ :=
   -((x.2 - x.1) ^ 2 / 4) + min 0 (d - x.2) + min 0 (2 * d - x.2) + max ((x.2 - x.1) - d) 0 +
     (paperNearLadderA d ∪ paperNearLadderB d).indicator (fun _ => (1 : ℤ)) x
 
-/-! ### Alternate even near-one doubled staircase, `lemma:basecase_2k_even_alt` (lines 2478–2500) -/
+/-! ### Alternate even near-one doubled staircase, `lemma:basecase_2k_even_alt` -/
 
 /-- `A = (-2, 2d) ∪ (d+1, d-1)` of `lemma:basecase_2k_even_alt`, as two sites. -/
 def paperNearLadderAltA (d : ℤ) : Set Site := {(-2, 2 * d), (d + 1, d - 1)}

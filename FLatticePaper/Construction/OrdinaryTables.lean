@@ -2,7 +2,7 @@ import FLatticePaper.Construction.OrdinaryComparisons
 
 /-! The written case tables of the ordinary standard.
 
-The insertion order of the six copies (Part II, the table of the actual positioned insertion order), and the origins
+The insertion order of the six copies (the table of the actual positioned insertion order), and the origins
 and slopes of the odd standard placements in phase 0 and phase 1. The 1-based slot numbers of the paper are the
 0-based `Fin 6` slots here. -/
 
@@ -10,13 +10,13 @@ namespace FLatticePaper.Construction
 
 open Farey
 
-/-- Part II table: an odd standard is inserted in the order `1,2,5,6,3,4` (here `0,1,4,5,2,3`). -/
+/-- Insertion table: an odd standard is inserted in the order `1,2,5,6,3,4` (here `0,1,4,5,2,3`). -/
 theorem insertion_order_odd_standard : (0 :: afterFirstStandard .odd) = [0, 1, 4, 5, 2, 3] := rfl
 
-/-- Part II table: an even standard is inserted in the order `1,3,4,2,5,6` (here `0,2,3,1,4,5`). -/
+/-- Insertion table: an even standard is inserted in the order `1,3,4,2,5,6` (here `0,2,3,1,4,5`). -/
 theorem insertion_order_even_standard : (0 :: afterFirstStandard .even) = [0, 2, 3, 1, 4, 5] := rfl
 
-/-- The odd standard placements in phase 0 (ALL_PROPER_UNC_STANDARD_NOMINAL_PRICES section 1, the W0 row):
+/-- The odd standard placements in phase 0 (the W0 row):
 origins `0, Z, 2C+V_C, 2C+V_C+Z, 2Z, V_Z` and slopes `0, 0, b_C, b_C, 0, b_Z`, where `Z` is the even parent's kernel,
 `C` the odd parent's kernel, and `V_C`, `V_Z` the transverse jets. -/
 theorem standardJets_odd_phase0 (word : Word) (h : phase word = 0) :

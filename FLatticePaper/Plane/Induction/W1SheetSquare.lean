@@ -1,7 +1,7 @@
 import FLatticePaper.Plane.Induction.W1MSheet
 import FLatticePaper.Plane.Induction.W1HagreeNonfree
 
-/-! # The square data of the sheets from the parent squares (the lead's (1))
+/-! # The square data of the sheets from the parent squares
 
 The sheet map `c ↦ zTurn (c − lv)` (with `lv` even) carries unit squares to unit squares and inputs to inputs (`zTurn_neighbors`), and its
 inverse is `zTurnInv`. So the sheet square data `hsq` of `a_arrow_forced`, for the relation `sheetQ Q lv`, is the parent square data at the

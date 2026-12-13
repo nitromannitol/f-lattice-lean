@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.ParentCoordinates
 import FLatticePaper.Plane.Induction.ConjFreeRoot
 import FLatticePaper.Plane.Induction.W1Phase
 
-/-! # The grade transport between the physical child and the conjugate child (the boundary calculus of Q33)
+/-! # The grade transport between the physical child and the conjugate child
 
 For the odd parent `(N, D)` of a child frame with child `(n, d)`, `T = d² + 2dn − n²` (the child period), `T_p = D² + 2DN − N²`
 (the odd parent's period), `C = D(d+n) + N(d−n)` and `ε` the determinant, the identity `C² − 2ε² = T_p · T` holds, and the

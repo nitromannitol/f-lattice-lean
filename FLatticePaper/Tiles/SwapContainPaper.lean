@@ -2,7 +2,7 @@ import FLatticePaper.Tiles.SwapContainMain
 import FLatticePaper.Tiles.SwapDisjoint
 import FLatticePaper.Tiles.SameParentAlt
 
-/-! # The overlap of a meeting swapped pair (text, lines 4545-4561): `GlueFull.SwapContainInput`
+/-! # The overlap of a meeting swapped pair (proof of `lemma:tile-odometer-existence`): `GlueFull.SwapContainInput`
 
 For a swapped pair of copies of one parent in the standard decomposition of a child `w` that is not corrected, and a register
 `u` that is not a base word: when the two copies meet, `w = u d` with `d` the letter of the class (odd `0, 1` after a `2`; odd
@@ -377,8 +377,9 @@ theorem swap_e45 (D : JointData) (hS : D.S = paperS) (f : Word → JSlice) (w u1
       · exact SwapContainMain.contain_e45_of v hb hph U1 U2 hT1 hT2 hU1 hU2 h1 h2
       · exact SwapContainMain.contain_e45_ef v hb hph U1 U2 hT1 hT2 hU1 hU2 h1 h2
 
-/-- **`SwapContainInput`** (text, lines 4545-4561): the overlap of a meeting swapped pair of copies of one parent lies in one copy
-of the decomposition of the register, placed at the same point with the same affine factor in the two frames. -/
+/-- **`SwapContainInput`** (proof of `lemma:tile-odometer-existence`, line 4558 of `paper/farey_recursion.tex`): the
+overlap of a meeting swapped pair of copies of one parent lies in one copy of the decomposition of the register, placed
+at the same point with the same affine factor in the two frames. -/
 theorem swapContain_paper (D : JointData) : GlueFull.SwapContainInput D := by
   intro hS f w u1 u2 hgood hw hreg
   exact ⟨fun hc => ⟨fun hb => swap_o01 D hS f w u1 u2 hgood hw hreg hc hb,

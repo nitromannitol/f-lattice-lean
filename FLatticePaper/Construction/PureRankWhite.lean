@@ -3,7 +3,7 @@ import FLatticePaper.Construction.PureRank
 /-!
 # The white predicate of the Q_minus edge rule, and the Q_minus gate
 
-The edge predicate of prove_rank.py, transcribed: `starV`, `lapV`, `corrV` (the corner correction), `cgAt` (the corner
+The edge predicate: `starV`, `lapV`, `corrV` (the corner correction), `cgAt` (the corner
 white), `freeHit`/`cgHit`/`hasWhite`, and `Retained` (parity-axis, and no white or a matching hit). The exclusion lemmas show
 that a unit edge outside the listed directions of each family is not retained; the family lemmas then assemble the gate
 `qminus_gate`: every rank of a retained unit edge target is below `qRank` of the source.
@@ -13,16 +13,16 @@ namespace FLatticePaper.PureRank
 
 open Classical
 
-/-- The corner correction of the edge predicate (prove_rank.py `corr`). -/
+/-- The corner correction of the edge predicate. -/
 def corrV (d X Y : ℤ) : ℤ :=
   min (X - 1) 0 + (if (X = 0 ∧ Y = 0) ∨ (X = 2 ∧ Y = d + 1) then 1 else 0)
 
-/-- The Laplacian of the correction, by parity (prove_rank.py `lap`). -/
+/-- The Laplacian of the correction, by parity. -/
 def lapV (d X Y : ℤ) : ℤ :=
   if (X + Y) % 2 = 0 then corrV d (X - 1) Y + corrV d (X + 1) Y - 2 * corrV d X Y
   else -1 + corrV d X (Y - 1) + corrV d X (Y + 1) - 2 * corrV d X Y
 
-/-- The star predicate (prove_rank.py `star`). -/
+/-- The star predicate. -/
 def starV (d X Y : ℤ) : Prop :=
   NativeP d (X, Y) ∧
     (((X + Y) % 2 = 0 ∧ NativeP d (X - 1, Y) ∧ NativeP d (X + 1, Y)) ∨
@@ -31,7 +31,7 @@ def starV (d X Y : ℤ) : Prop :=
 /-- The source `(X,Y)` has no free translate by an alias. -/
 def noFree (d X Y : ℤ) : Prop := ∀ i j, IsAlias i j → ¬ IsFreeP d (shiftP d (X, Y) i j)
 
-/-- The corner-type white at a translate `q` of the source (prove_rank.py `cg`). -/
+/-- The corner-type white at a translate `q` of the source. -/
 def cgAt (d X Y : ℤ) (q : Pt) : Prop :=
   starV d q.1 q.2 ∧ lapV d q.1 q.2 = 0 ∧ (q.1 + q.2) % 2 = 0 ∧ (q.1 ≤ 0 ∨ 2 ≤ q.1) ∧ noFree d X Y
 
@@ -134,7 +134,7 @@ def cgHit (d X Y dx dy : ℤ) : Prop :=
 def hasWhite (d X Y : ℤ) : Prop :=
   ∃ i j, IsAlias i j ∧ (IsFreeP d (shiftP d (X, Y) i j) ∨ cgAt d X Y (shiftP d (X, Y) i j))
 
-/-- The retained-edge predicate of prove_rank.py `edge`: parity-axis, and no white or a matching hit. -/
+/-- The retained-edge predicate: parity-axis, and no white or a matching hit. -/
 def Retained (d X Y dx dy : ℤ) : Prop :=
   (((X + Y) % 2 = 0 ∧ dy = 0) ∨ ((X + Y) % 2 ≠ 0 ∧ dx = 0)) ∧
     (¬ hasWhite d X Y ∨ freeHit d X Y dx dy ∨ cgHit d X Y dx dy)

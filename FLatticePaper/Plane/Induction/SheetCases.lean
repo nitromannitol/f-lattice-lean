@@ -2,13 +2,13 @@ import FLatticePaper.Plane.Induction.DeckForced
 import FLatticePaper.Plane.Induction.MatchedPolicy
 import FLatticePaper.Plane.Induction.NoBlackPair
 
-/-! Task 63: `NoBlackPairRise` for the word field, with the leaves wired to the proved drop lemmas of `MatchedPolicy`.
+/-! `NoBlackPairRise` for the word field, with the leaves wired to the proved drop lemmas of `MatchedPolicy`.
 
 The leaves that are closed here (no hypothesis beyond the strong estimates and the policy):
 * `nonfree_drop_excluded`: a drop `a = 1 → 0` along a transported policy edge (nonfree root);
-* `H_drop_excluded`: a drop from an old H root, with the H-web condition `hweb` supplied in the cover (open, paragraph 8);
-* `ChildFrame.not_rising_of_blockPair`: the free V block pair (paragraph 10);
-* `exceptional_drop_excluded`: the exceptional vertex, with the named `V_p`-step `hT` (paragraph 10).
+* `H_drop_excluded`: a drop from an old H root, with the H-web condition `hweb` supplied in the cover (open);
+* `ChildFrame.not_rising_of_blockPair`: the free V block pair;
+* `exceptional_drop_excluded`: the exceptional vertex, with the named `V_p`-step `hT`.
 
 Named (not closed here): the cover `hcover` (the sheet choice and the chart classification of a rising black pair), and the
 first-common-chart, adjacent-chart and exit leaves `hfirst`, `hadj`, `hexit`. -/
@@ -17,7 +17,7 @@ namespace FLatticePaper.Induction
 
 open Farey FLatticePaper
 
-/-- The exceptional vertex `V_p + I = (N − D + 1, D + N − 1)` of the parent (paragraph 10, `W = 1`). -/
+/-- The exceptional vertex `V_p + I = (N − D + 1, D + N − 1)` of the parent (`W = 1`). -/
 def excVertex (frame : ChildFrame) : Site :=
   (frame.parents.odd.num - frame.parents.odd.den + 1, frame.parents.odd.den + frame.parents.odd.num - 1)
 

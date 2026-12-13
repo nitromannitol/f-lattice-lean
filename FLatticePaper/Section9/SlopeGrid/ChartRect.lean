@@ -71,7 +71,7 @@ def ell : ℤ := (D.t + 1) * D.b + D.f
 /-- The index of the abscissa `x` (exact when `r ∣ x`). -/
 def ix (x : ℤ) : ℤ := x / (D.r : ℤ)
 
-/-- The arithmetic facts used by the proof (all follow from the word; card B-W). -/
+/-- The arithmetic facts used by the proof (all follow from the word). -/
 structure Valid : Prop where
   r_cases : D.r = 1 ∨ D.r = 2
   eps_le : D.eps ≤ 1
@@ -333,7 +333,7 @@ def ChildMixed : Prop := MixedGood (Int.sign D.b) D.childGrid
 
 end RectData
 
-/-! ### The statements of the cards (each a `Prop`, to be proved) -/
+/-! ### The component statements (each a `Prop`, to be proved) -/
 
 /-- Final assembly by `isGridFun_unique` (the proof of Lemma 9.4, "Apply Lemma grid"). -/
 def AssemblyStatement : Prop :=

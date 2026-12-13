@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.W1Phase
 import FLatticePaper.Plane.Induction.W1Constructor
 import FLatticePaper.Plane.Induction.W1Pointers
 
-/-! # W1Forced from the return structure (the lead's (3))
+/-! # W1Forced from the return structure
 
 `W1Forced n d F`: every strict-interior white is forced by unit propagation from no seeds, inside the strict interior. The forcing lemma
 `forcing_of_phase_policy` gives this from three things: a finite strict interior, the pointer `out c` of each strict white (an input, by the

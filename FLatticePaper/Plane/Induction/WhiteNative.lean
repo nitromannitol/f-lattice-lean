@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.WhiteSheetPlus
 import FLatticePaper.Plane.Induction.Sec3Monotone
 import FLatticePaper.Plane.Induction.StrongCoreDef
 
-/-! # W2 of the white case of Q34: the native chart at a forced white (`ε = +1`, sign `+1`)
+/-! # The white case: the native chart at a forced white (`ε = +1`, sign `+1`)
 
 At a white `z` with `F z = FqW z` (an `A`-root) and a forced input `u`, the input `u` is an `A`-root (`WhiteSheetPlus.inputs_aroot_plus`),
 and the native chart gives `D₊(u) ≤ D₊(z)` as soon as the forced edge is a retained edge of the parent at the chart points
@@ -14,7 +14,7 @@ namespace FLatticePaper.WhiteNative
 
 open Farey FLatticePaper FLatticePaper.Induction FLatticePaper.W1MSheet FLatticePaper.Sec3Shift
 
-/-- **W2 (native chart, sign `+1`, `ε = +1`).** -/
+/-- **The native chart (sign `+1`, `ε = +1`).** -/
 theorem forced_native_plus {word : Word} (h : ∃ x ∈ word, x ≠ Digit.three)
     (hW : StrongCore word) (hSE : StrongEstimates (conjWord word))
     {seed : Site → Site → Prop} (P : OldPolicyData (frameAt (conjWord word)) (standardField (conjWord word)) seed (frameAt word).eps)

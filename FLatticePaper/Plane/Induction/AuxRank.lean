@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.FreePolicy
 import FLatticePaper.Plane.Induction.BlackPermit
 import FLatticePaper.Plane.Induction.ReflectionI
 
-/-! hslip: the auxiliary graph, and the permits of the forced edges (the lead's (b) and (c)).
+/-! hslip: the auxiliary graph, and the permits of the forced edges ((b) and (c) below).
 
 * (b) Sign −1 by reflection. If `F (I − z) = F z`, then the sign −1 raw slip at `c` against `F(· − σ)` equals the sign +1 raw slip at
   `I − c` against `F(· + σ)`, with the reflected inputs. So a sign −1 permit is a sign +1 permit at the reflected pair

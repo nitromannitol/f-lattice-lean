@@ -1,6 +1,6 @@
 import FLatticePaper.Tiles.RespectsLetters
 
-/-! # The horizontal zero-one strings with the enlarged tiles (surgical lines 1293-1300; the operator's answer)
+/-! # The horizontal zero-one strings with the enlarged tiles (lines 1294-1301 of `paper/farey_recursion.tex`)
 
 In every horizontal zero-one string, the tile after a `qq` interface is the enlarged tile `T^d_{1/1} = oneD` with the same corner.
 Each part of the stacked string is taken in its own letter order. The tile of the letter `k` is `hTt (ℓ (k-1)) (ℓ k)`, with

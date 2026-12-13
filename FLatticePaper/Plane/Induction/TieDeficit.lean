@@ -1,7 +1,7 @@
 import Mathlib.Tactic
 import FLatticePaper.Graph
 
-/-! # Deficits at a tie of the sheet minimum (Q15 deficit sums, Q16 one-edge retention)
+/-! # Deficits at a tie of the sheet minimum (deficit sums, one-edge retention)
 
 For sheet fields `A`, `C` on the sites and `M = min(A, C)` (pointwise), the deficit of `A` over `M` on the two inputs of a
 site `c` with `M c = A c` is `ΔA − ΔM` (`laplacian`). At a white tie with both parents white the deficits vanish, so both inputs
@@ -26,7 +26,7 @@ theorem deficit_sum (A M : Site → ℤ) (c : Site) (hMc : M c = A c) :
 theorem zero_of_nonneg_sum (a b : ℤ) (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a + b = 0) : a = 0 ∧ b = 0 := by
   constructor <;> linarith
 
-/-- **Q15, deficit sums at a white tie.** If `A` and `C` are white at `c` (`ΔA = ΔC = 0`), the sheet minimum is white at `c`
+/-- **Deficit sums at a white tie.** If `A` and `C` are white at `c` (`ΔA = ΔC = 0`), the sheet minimum is white at `c`
 (`ΔM = 0`), and `A c = C c`, then both inputs of `c` are ties: `A = C` there. -/
 theorem tie_inputs (A C : Site → ℤ) (c : Site) (hA : laplacian A c = 0) (hC : laplacian C c = 0)
     (hM : laplacian (minF A C) c = 0) (htie : C c = A c) :
@@ -49,7 +49,7 @@ theorem tie_inputs (A C : Site → ℤ) (c : Site) (hA : laplacian A c = 0) (hC 
   obtain ⟨c1, c2⟩ := zero_of_nonneg_sum _ _ nC1 nC2 (by linarith)
   constructor <;> linarith
 
-/-- **Q16, the other input of a black minimum.** If `M = min(A, C)` is black at `c` (`ΔM = −1`), `A` is white at `c`, `A c = C c`,
+/-- **The other input of a black minimum.** If `M = min(A, C)` is black at `c` (`ΔM = −1`), `A` is white at `c`, `A c = C c`,
 and the input `i` is an `A`-contact (`M i = A i`), then the other input `j` has `Ψ j = C j − A j = −1`. -/
 theorem other_gap (A C : Site → ℤ) (c : Site) (hA : laplacian A c = 0) (hM : laplacian (minF A C) c = -1)
     (htie : C c = A c) (i j : Site) (hij : (i = incomingNeg c ∧ j = incomingPos c) ∨
@@ -68,7 +68,7 @@ theorem other_gap (A C : Site → ℤ) (c : Site) (hA : laplacian A c = 0) (hM :
   omega
 
 
-/-- **Q16, the one-edge retention in the `C` orientation.** Let `c` be a tie (`C c = A c`) with `M = min(A, C)` black at `c`, and
+/-- **The one-edge retention in the `C` orientation.** Let `c` be a tie (`C c = A c`) with `M = min(A, C)` black at `c`, and
 let the `C` policy `QC` satisfy the quota at `c` (black keeps both inputs, white keeps one) and the monotonicity
 `QC c j → C j − A j ≤ C c − A c`. If `z` is an input of `c` with `M z = C z`, then `QC c z`. -/
 theorem one_edge_C (A C : Site → ℤ) (QC : Site → Site → Prop) (c z : Site)

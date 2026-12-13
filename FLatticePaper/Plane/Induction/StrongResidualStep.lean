@@ -9,7 +9,7 @@ import FLatticePaper.Plane.Induction.W1SeedFields
 import FLatticePaper.Farey.Numerators
 
 /-!
-# The strong residual of a proper word from the conjugate's strong estimates (task w1: the residual, field by field)
+# The strong residual of a proper word from the conjugate's strong estimates (the residual, field by field)
 
 `strongResidual_of_conj`: `StrongResidual word` from `StrongEstimates (conjWord word)` and four named inputs. Every other field is
 derived from the packet of the word, which is itself derived from the conjugate's strong estimates (`packet_of_strong`):
@@ -21,8 +21,6 @@ derived from the packet of the word, which is itself derived from the conjugate'
 * `zeroEvenLine` from `zeroEvenLine_field`, with the even seed `hseed` named;
 * `F1_unitPrice`, `F1_noPriceSaddle` from `unitPrice_and_noSaddle`, with the star classification derived (`hcls` is no longer named);
 * `F2F3_policy` from `rankWithIncrements_of_strict_hull`, with the policy and the strict rank `hpol` named.
-
-The survey of the four named inputs is in `reports/w1-strong-residual-step.md`.
 -/
 
 namespace FLatticePaper.Induction

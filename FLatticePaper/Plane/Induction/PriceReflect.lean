@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.Q3VStar
 import FLatticePaper.Plane.Induction.ClippedIdentity
 import FLatticePaper.CanonicalHeadline
 
-/-! Task 72 / Q31 psi, the reflected form `ψ(x) = c₀' − P'(I − Z x)`.
+/-! The jump `ψ`, the reflected form `ψ(x) = c₀' − P'(I − Z x)`.
 
 * `price_reflectI`: for a field with `F(I − z) = F z`, `P(q + v) + P(I − q) = 2 c₀` (`v = parentShift`, `c₀ = cutPrice`). The `F`-terms cancel,
   and `−ε(s_p(v) + s_p(I)) = T − ε(N + D) = 2c₀`, using `ε² = 1` and the evenness of `T − ε(N + D)`.

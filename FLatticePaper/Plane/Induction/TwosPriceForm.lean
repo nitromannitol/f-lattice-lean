@@ -2,7 +2,7 @@ import FLatticePaper.Plane.Induction.TwosPriceE
 import FLatticePaper.Plane.Induction.TwosTileCover
 import FLatticePaper.Plane.Induction.TwosDrifts
 
-/-! Task 118, base inputs at `2^(k+1)` (the unit price): the explicit price of the twos standard field on the closed polygon.
+/-! Base inputs at `2^(k+1)` (the unit price): the explicit price of the twos standard field on the closed polygon.
 
 On the closed polygon, which is the linear predicate `TwosKey` (`twos_E_key`), the field is the near-one closed form
 `paperNearLadderValue` at `z + (0,1)` (`twos_F_E`), and the price `P z = F z − F(z − v) + slope z` is evaluated in one of the

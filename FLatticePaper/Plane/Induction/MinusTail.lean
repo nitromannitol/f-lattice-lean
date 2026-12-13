@@ -5,7 +5,7 @@ import FLatticePaper.Plane.Induction.RowVEasy
 import FLatticePaper.Plane.Induction.RowAt
 import FLatticePaper.Plane.Induction.FreeRows
 
-/-! # The minus tail of the hard V block (Q41 section 4, block 2): positions and the translated fan map
+/-! # The minus tail of the hard V block (block 2): positions and the translated fan map
 
 The minus tail `V_{-1}, …, V_{r+1-L}` follows the H block. Its entry `V_m` sits at position `r + d − m` of the minus row. The fan of a
 tail entry is taken in the physical map `Y q = Zs q − V` (the translation by the deck vector `V`, an even shift), so the input

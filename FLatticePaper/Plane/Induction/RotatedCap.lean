@@ -9,7 +9,7 @@ The residual `f = quarterTurnField G`, `f(x) = G(Zx) + h0(x)` with `Z(x, y) = (�
 `G` at `Zx`, since `Z` interchanges the parity classes and the axes, and `h0` is harmonic (`laplacian_quarterTurnField`). Its strips
 are the windows of `HasStrips G` read in the grades `(N, D)`: the zero window `1 − D ≤ Nx − Dy ≤ N + 2D − 1` is the sGrade window of `G`
 at `Zx` (`sGrade(Zx) = 2(Nx − Dy) − 2N`), and the harmonic window `1 − 2D ≤ (D+N)x + (D−N)y ≤ 2(D+N) − 1` is the tGrade window at `Zx`
-(`tGrade(Zx) = (D+N) − ((D+N)x + (D−N)y)`). The sheet monotonicities in the `(N, D)`-grades are named inputs (Q26). -/
+(`tGrade(Zx) = (D+N) − ((D+N)x + (D−N)y)`). The sheet monotonicities in the `(N, D)`-grades are named inputs. -/
 
 namespace FLatticePaper.RotatedCap
 
@@ -61,7 +61,7 @@ theorem laplacian_quarterTurnField (G : Field) (x : Site) :
 /-- **The diagonal cap of the rotated residual.** For the rotated grades `(N, D)` of a child frame `(n, d)` (`2N = d − n`,
 `2D = d + n`), with `0 < N < D`, the residual of the standard field `G` satisfies the cap on the ray `(p+k, q+k)` with
 `N p − D q = 2 − N`, `p + q` odd, for `k ≤ K`. The strips are those of `G` (`frame.HasStrips G`), the binary laplacian is that of `G`;
-the two sheet monotonicities of the residual in the `(N, D)`-grades are the named inputs `hodd`, `heven` (Q26). -/
+the two sheet monotonicities of the residual in the `(N, D)`-grades are the named inputs `hodd`, `heven`. -/
 theorem rotated_ray_cap {frame : ChildFrame} {G : Field} (hS : frame.HasStrips G)
     (hbin : ∀ x : Site, laplacian G x = -1 ∨ laplacian G x = 0)
     (N D a : ℤ) (ha1 : 1 ≤ a) (ha2 : a ≤ 2)

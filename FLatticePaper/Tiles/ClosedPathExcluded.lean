@@ -11,7 +11,7 @@ that of `Y + 1` and that of `X`, and imaginary coordinate between `0` and that o
 `lemma:weak_alternate_odometer_properties`). Here this is `site_box_odd` and `site_box_even`, from the box of the cell tile
 (`SeamCover.box_of_mem`) and the fact that every site is a corner of a cell (`CellRegisters.tileH1_of_hcc`).
 
-The excluded pairs are those of Step 3 of `lemma:standard_tile_properties` (surgical edition at 7a40613): for the even child
+The excluded pairs are those of Step 3 of `lemma:standard_tile_properties`: for the even child
 `T(q_0)`, `T(q_1)^+ ∩ T(p_1)^{-,2} = T(q_1)^- ∩ T(p_1)^{+,1} = ∅` in both orientations (here the copies `4, 3` and `5, 0` of
 `ExclEven`); for the odd child `T(p_0)`, by rotation, `(T(p_1)^+, T(q_1)^{+,1})`, `(T(p_1)^-, T(q_1)^{-,2})` for `W_1` even and
 `(T(p_1)^+, T(q_1)^{+,2})`, `(T(p_1)^-, T(q_1)^{-,1})` for `W_1` odd (the copies `0, 2`, `1, 5` and `0, 3`, `1, 4` of `ExclOdd`).

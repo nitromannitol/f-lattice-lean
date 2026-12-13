@@ -2,14 +2,14 @@ import Mathlib.Tactic.Linarith
 
 /-! The window bounds of the shifted edge, as integer statements.
 
-PROVISIONAL readings (from the notation of Q2.md, paragraph 3; checked numerically before stating):
+Readings of the notation (checked numerically before stating):
 * transverse grade = `t` (tGrade), longitudinal grade = `s`;
 * supported interval at parity `χ`: `[a_χ − T, b_χ]` with `(a_e, b_e) = (2, L−2)`, `(a_o, b_o) = (n, d)`;
 * the two ends: the centre `z` and its input `u`; the shifted edge `(z + ησ, u + ησ)` with `t(· + ησ) = t(·) − 2η`;
 * an upper exit at parity `χ`: the shifted `t` exceeds `b_χ` (η = −1 for an even end, and for an odd end);
 * a lower exit: the shifted `t` is below `a_χ − T` (η = +1).
 
-Numerically (words ≤ 4, `scripts/q3_window_check_inE.py`), with both ends in `E`: all 464 upper exits and all 464 lower
+Numerically (words ≤ 4), with both ends in `E`: all 464 upper exits and all 464 lower
 exits satisfy the bounds below; the shifted grades lie in the ordinary zero strip `[1−d, n+2d−1]` (upper) and its transverse
 translate (lower). With `u` outside `E` the bounds fail, so `u ∈ E` is a hypothesis (the paper's "membership in E").
 
