@@ -69,7 +69,7 @@ theorem Valid.cand_P_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candid
       (by omega) D.N
     (by omega) (by unfold c at h2; nlinarith)
   have hm : (D.pieceP k).region (j, i) := by
-    simp only [pieceP, xyBox, Set.mem_setOf_eq, uP]
+    simp only [pieceP, xyBox, uP]
     refine ⟨by nlinarith, by nlinarith, h3, h4⟩
   have := hV.1 _ (mem_pieces_lower_spt (pieceP_mem_spt hk)) _ hm
   rw [this]
@@ -81,7 +81,7 @@ theorem Valid.cand_P_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candid
   rw [hD.ix_uP_spt k, hp]
   split_ifs <;> simp [hadj] <;> ring
 
-theorem Valid.cand_F_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V) (hg : D.g ≠ 0)
+theorem Valid.cand_F_spt (_hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V) (hg : D.g ≠ 0)
     {j i : ℤ} (h1 : 0 ≤ (D.r : ℤ) * j) (h2 : (D.r : ℤ) * j ≤ D.g) (h3 : 0 ≤ i) (h4 : i ≤ D.g) :
     V j i = stdGrid D.r D.g D.f j i + D.adjF j i :=
   hV.1 _ (mem_pieces_lower_spt (pieceF_mem_spt hg)) (j, i) ⟨h1, h2, h3, h4⟩
@@ -130,7 +130,7 @@ theorem adjP_pos_spt (hq : 0 < D.q) (j i : ℤ) : D.adjP j i = 0 := by
 theorem stripVal_pos_spt (hq : 0 < D.q) (j i : ℤ) : D.stripVal j i = D.starGrid j i := by
   simp [stripVal, adjJ, hq.ne']
 
-theorem Valid.c_eq_h_spt (hD : D.Valid) : D.a + D.c = D.h - D.eps * D.a := by
+theorem Valid.c_eq_h_spt (_hD : D.Valid) : D.a + D.c = D.h - D.eps * D.a := by
   unfold c h t; push_cast; ring
 
 /-- The column `x = 0` reads `0` on `0 ≤ y ≤ h - a` (`q > 0`). -/

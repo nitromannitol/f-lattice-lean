@@ -84,7 +84,7 @@ private theorem physPart_P (u : Word) :
   ext p
   simp only [physPart, normPart, partRegionP, xyBox, lZero, lZeroP, tileNums_one_a, box,
     Nat.cast_one, one_mul]
-  split_ifs <;> simp only [Set.mem_setOf_eq] <;> omega
+  split_ifs <;> simp only [Set.mem_setOf_eq]; omega
 
 /-- The part of the even standard is the box `[0, h]²` in either orientation. -/
 private theorem physPart_Q (u : Word) :
@@ -92,7 +92,7 @@ private theorem physPart_Q (u : Word) :
   ext p
   simp only [physPart, normPart, partRegionQ, xyBox, lZero, lZeroQ, tileNums_one_h, box,
     Nat.cast_one, one_mul]
-  split_ifs <;> simp only [Set.mem_setOf_eq] <;> omega
+  split_ifs <;> simp only [Set.mem_setOf_eq]; omega
 
 /-- The centre of the half-turn of the odd standard. -/
 theorem Place.physCentre_P (u : Word) :
@@ -105,7 +105,7 @@ theorem Place.physCentre_P (u : Word) :
 private theorem physCentre_Q (u : Word) :
     physCentre u .Q = ((fracEven u).num + 1, 2 * (fracEven u).num + (fracEven u).den - 1) := by
   simp only [physCentre, physD, physV, Construction.texV1Even, Construction.texV2]
-  ext <;> simp <;> ring
+  ext <;> simp; ring
 
 /-- The gradient of the half-turn of the odd standard. -/
 theorem Place.physSlope_P (u : Word) :
@@ -804,7 +804,7 @@ private theorem facts (v : Word) (one : Bool) (N eps : ℕ) :
   have hg : (rectData 1 v one N eps).g = (parentsAt (v ++ [Place.dl one])).even.num := by
     rw [Place.parentsAt_dl]
     cases one <;> simp [RectData.g, RectData.a, rectData, chartPair, Place.dl, Parents.step,
-      Parents.current, Parents.combine] <;> ring
+      Parents.current, Parents.combine]; ring
   have hc : (rectData 1 v one N eps).c = (rectData 1 v one N eps).g +
       2 * N * (rectData 1 v one N eps).a := rfl
   refine ⟨rfl, ?_, ?_, ?_, ?_, hfe, rfl, ?_, ?_, hg, ?_, hcq.symm, hd⟩
@@ -820,7 +820,7 @@ private theorem facts (v : Word) (one : Bool) (N eps : ℕ) :
   · simp [RectData.b, rectData, chartPair, fracOdd, Parents.current, Parents.combine]; ring
   · rw [Place.parentsAt_dl]
     cases one <;> simp [RectData.f, rectData, chartPair, Place.dl, Parents.step, Parents.current,
-      Parents.combine] <;> ring
+      Parents.combine]; ring
 
 private theorem even_W (x : Word) : Even ((parentsAt x).even.den + (parentsAt x).even.num) :=
   Int.even_iff.mpr (by have := even_parity' x; omega)

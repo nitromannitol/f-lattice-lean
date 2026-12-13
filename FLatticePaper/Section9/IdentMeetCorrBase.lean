@@ -27,20 +27,19 @@ theorem Meet.W1Odd_threes (m : ℕ) : W1Odd (List.replicate m Digit.three) = fal
   rw [h]; rfl
 
 private theorem Meet.isBase_threes (m : ℕ) : Standard.IsBase (List.replicate m Digit.three) :=
-  Or.inr (Or.inl fun d hd => (List.eq_of_mem_replicate hd))
+  Or.inr (Or.inl fun _d hd => (List.eq_of_mem_replicate hd))
 
 /-- The period `X` of the even standard tile of `3^m` is `(2m + 3, 1)`. -/
 theorem Meet.texV1Even_threes (m : ℕ) :
     texV1Even (fracEven (List.replicate m Digit.three)) = ((2 * m + 3 : ℤ), 1) := by
-  ext <;> simp [fracEven, Meet.parentsAt_threes, Parents.current, Parents.combine, texV1Even] <;>
+  ext <;> simp [fracEven, Meet.parentsAt_threes, Parents.current, Parents.combine, texV1Even];
     ring
 
 /-- The point `B + 1` of the odd alternate tile of `3^m` is `(-2m, 2m + 3)`. -/
 theorem Meet.texV2Odd_threes (m : ℕ) :
     texV2 (fracOdd (List.replicate m Digit.three)) + (1, 0) =
       (((-2 * m : ℤ)), ((2 * m + 3 : ℤ))) := by
-  ext <;> simp [fracOdd, Meet.parentsAt_threes, Parents.current, Parents.combine, texV2,
-    Prod.fst_add, Prod.snd_add] <;> ring
+  ext <;> simp [fracOdd, Meet.parentsAt_threes, Parents.current, Parents.combine, texV2]; ring
 
 /-- The even alternate tile of `3^m` is `T̂_{1/(2m+3)}`. -/
 theorem Meet.altEven_threes (m : ℕ) :
@@ -67,7 +66,7 @@ private theorem wordSign_threes (m : ℕ) : wordSign (List.replicate m Digit.thr
 private theorem physCentre_threes_H (m : ℕ) :
     physCentre (List.replicate m Digit.three) .H = (((1 - 2 * m : ℤ)), ((2 * m + 3 : ℤ))) := by
   ext <;> simp [physCentre, physD, physV, wordSign_threes, Meet.parentsAt_threes, texV1Odd,
-    texV1Even, texV2, Prod.fst_add, Prod.snd_add] <;> ring
+    texV1Even, texV2] <;> ring
 
 /-- The omitted sites of the even alternate tile of `3^m`: `(3, d)`, `(3, d + 1)` and their
 half-turns `(1 - d, 0)`, `(1 - d, -1)`, with `d = 2m + 3`. -/
@@ -91,14 +90,14 @@ theorem Meet.omitH_threes (m : ℕ) {z : Site} (hz : z ∈ baseOmit (List.replic
 /-- The centre `D̂` of the even alternate tile of `3^m`. -/
 theorem Meet.altD_threes_even (m : ℕ) :
     altD (List.replicate m Digit.three) false = (((1 - 2 * m : ℤ)), ((2 * m + 3 : ℤ))) := by
-  ext <;> simp [altD, Meet.W1Odd_threes, vP1, vP2, vQ2, Meet.parentsAt_threes, texV1Odd, texV1Even,
-    texV2, Parents.current, Parents.combine, Prod.fst_add, Prod.snd_add] <;> ring
+  ext <;> simp [altD, Meet.W1Odd_threes, vP1, vP2, vQ2, Meet.parentsAt_threes, texV1Odd,
+    texV2] <;> ring
 
 /-- The centre `D̂` of the odd alternate tile of `3^m`. -/
 theorem Meet.altD_threes_odd (m : ℕ) :
     altD (List.replicate m Digit.three) true = (((2 * m + 3 : ℤ)), ((2 * m + 5 : ℤ))) := by
   ext <;> simp [altD, Meet.W1Odd_threes, vP1, vP2, vQ1, vQ2, Meet.parentsAt_threes, texV1Odd,
-    texV1Even, texV2, Parents.current, Parents.combine, Prod.fst_add, Prod.snd_add] <;> ring
+    texV1Even, texV2] <;> ring
 
 /-- The point `B + 1` lies in the odd alternate tile of `3^m`. -/
 theorem Meet.altOdd_B1_threes (m : ℕ) :

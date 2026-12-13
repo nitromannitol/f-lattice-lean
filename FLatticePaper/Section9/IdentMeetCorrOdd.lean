@@ -57,7 +57,7 @@ theorem Meet.leaves_J_corr (f : Word → JSlice) (w : Word) (hc : w.getLast? = s
       (oddLLeaves f w.dropLast true true).map (Meet.cmp (Meet.jSp w) (Meet.jAp w)) ++
       [Meet.jLeaf f w 3, Meet.jLeaf f w 4, Meet.jLeaf f w 5] := by
   have h : decide (w.getLast? = some Digit.two) = true := by simpa using hc
-  simp [leaves, tileAltOddPieces, expand, h, hc, SurgicalAlt.altTypeOf, SurgicalAlt.altQ1Coeff]
+  simp [leaves, tileAltOddPieces, expand, hc, SurgicalAlt.altTypeOf, SurgicalAlt.altQ1Coeff]
   exact ⟨rfl, rfl⟩
 
 /-- The vector identities of a tile after the letters `d 2^(k+1)`: every vector in the parents of

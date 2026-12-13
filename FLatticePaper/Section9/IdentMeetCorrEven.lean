@@ -354,7 +354,7 @@ private theorem leaves_H_corr (f : Word → JSlice) (w : Word) (hc : w.getLast? 
       (evenLLeaves f w.dropLast false true).map (Meet.cmp (hSm w) (hAm w)) ++
       [Meet.hLeaf f w Digit.three 4, Meet.hLeaf f w Digit.three 5] := by
   have h : decide (w.getLast? = some Digit.three) = true := by simpa using hc
-  simp [leaves, tileAltEvenPieces, expand, h, hc, SurgicalAlt.altTypeOf, SurgicalAlt.altP1Coeff,
+  simp [leaves, tileAltEvenPieces, expand, hc, SurgicalAlt.altTypeOf, SurgicalAlt.altP1Coeff,
     stdPiece]
   exact ⟨rfl, rfl, rfl, rfl⟩
 

@@ -117,7 +117,7 @@ theorem agr_gv_iff (hV : D.Valid) (P Q : Piece) (j i k l : ℤ) :
     have := agr_r_perJ hV
     have h2 : ((D.r : ℤ) * (j + k * D.perJ) : ℤ) = D.r * j + k * (D.agrMper * D.h) := by
       rw [mul_add, ← this]; ring
-    exact_mod_cast (by push_cast at h2 ⊢; linarith [h2] : _)
+    exact_mod_cast (by linarith [h2] : _)
   have key : D.childProfile.eval (j + k * D.perJ) (i + l * D.perI) - D.childProfile.eval j i =
       (D.agrIncr (D.r * j) i k l : ℚ) := by
     rw [agr_eval, agr_eval]
@@ -310,7 +310,7 @@ theorem agr_mem_J (j i : ℤ) : (j, i) ∈ D.agrJ.region ↔
     (0 < D.q ∧ D.q ≤ (D.r : ℤ) * j ∧ (D.r : ℤ) * j ≤ 2 * D.a - D.q ∧ min D.g D.a ≤ i ∧
       i ≤ max D.g D.a) := Iff.rfl
 
-theorem agr_mem_opp (hV : D.Valid) (P : Piece) (j i : ℤ) :
+theorem agr_mem_opp (_hV : D.Valid) (P : Piece) (j i : ℤ) :
     (j, i) ∈ (D.oppPiece P).region ↔ (D.ix (2 * D.a) - j, D.h - i) ∈ P.region := Iff.rfl
 
 theorem agr_r_opp (hV : D.Valid) (j : ℤ) :
@@ -398,7 +398,7 @@ theorem agr_d_even (hV : D.Valid) : D.r = 1 → Even D.d := by
   intro h; obtain ⟨m, hm⟩ := (hV.chart_one h).2.1
   exact ⟨m + D.N * D.b, by simp only [RectData.d, hm]; ring⟩
 
-theorem agr_r_sub (hV : D.Valid) {x : ℤ} (hx : (D.r : ℤ) ∣ x) (j : ℤ) :
+theorem agr_r_sub (_hV : D.Valid) {x : ℤ} (hx : (D.r : ℤ) ∣ x) (j : ℤ) :
     (D.r : ℤ) * (j - D.ix x) = D.r * j - x := by rw [mul_sub, agr_mul_ix hx]
 
 theorem agr_c_pos (hV : D.Valid) : 0 < D.c := by

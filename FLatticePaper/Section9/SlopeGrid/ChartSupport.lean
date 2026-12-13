@@ -218,7 +218,6 @@ private theorem Valid.candSupport (hD : D.Valid) (hcov : D.Coverage) : D.CandSup
       rw [hsv]
       first
         | linear_combination hdet | linear_combination (-1 : ℚ) * hdet
-        | linear_combination 2 * hdet | linear_combination (-2 : ℚ) * hdet
     · exact hD.supp_dom hV (by omega) hi1 (Or.inl ⟨e, by omega, by omega⟩)
   · have hx0 : (D.r : ℤ) * D.ix 0 = 0 := by simp [ix]
     obtain ⟨k, hk0, hk1⟩ := hred 0 hx0

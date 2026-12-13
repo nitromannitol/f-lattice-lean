@@ -224,7 +224,7 @@ private theorem corr3_data {w : Word} (hp : Physical w) (hb : ¬ Standard.IsBase
   refine ⟨x, e, k, u2, he, by simp, g1, h2, hx, ?_⟩
   simp only [Meet.eDouble, Meet.ePre, Meet.stripTrailing_rep _ _ hpre k]
   simp only [List.mem_append, List.mem_singleton] at hn2
-  push_neg at hn2
+  push Not at hn2
   obtain ⟨d, hd, hd2⟩ := hn2
   have : (x ++ [e]).all (fun d => decide (d = Digit.two)) = false :=
     List.all_eq_false.2 ⟨d, by simpa using hd, by simpa using hd2⟩

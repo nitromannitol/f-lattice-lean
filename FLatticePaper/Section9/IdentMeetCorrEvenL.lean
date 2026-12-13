@@ -209,7 +209,7 @@ theorem Meet.evenL_block {f : Word → JSlice} (hf : IsJointFamily JointFamilyPa
   have mH : ∀ i < Meet.nh (Meet.eK v) elong, Meet.cmp s sa (Meet.eHeadL f v plus i) ∈
       leaves f w t :=
     fun i hi => hmem _ (Meet.mem_evenLList.2 (Or.inr (Or.inr ⟨i, hi, rfl⟩)))
-  have hk : 0 < Meet.nh (Meet.eK v) elong := by cases elong <;> simp [Meet.nh] <;> omega
+  have hk : 0 < Meet.nh (Meet.eK v) elong := by cases elong <;> simp [Meet.nh]; omega
   -- the stems
   have es : ∀ j < Meet.eK v, Relation.ReflTransGen (LeavesMeet f w t)
       (Meet.cmp s sa (Meet.eStemL f v plus j)) (Meet.cmp s sa (Meet.eStemL f v plus (j + 1))) := by

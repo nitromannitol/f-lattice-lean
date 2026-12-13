@@ -47,7 +47,7 @@ theorem Valid.axPt_of_onAxis_spt (hD : D.Valid) {j i : ℤ}
     · left; rw [hi, hm, mul_zero]
     · right; left
       have : D.b * i - D.a * k ≤ 1 := by
-        by_contra hc; push_neg at hc; nlinarith
+        by_contra hc; push Not at hc; nlinarith
       have : D.b * i - D.a * k = 1 := by omega
       rw [hi, this, mul_one]
   · -- a column: `x ≡ a (mod h)`

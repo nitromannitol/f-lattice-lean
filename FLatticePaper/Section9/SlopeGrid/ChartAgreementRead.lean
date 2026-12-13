@@ -112,6 +112,7 @@ theorem agr_rF_right (hg : D.g ≠ 0) {j i : ℤ} (hj : (D.r : ℤ) * j = D.g) :
   rw [agr_std_col (hA.2.2.2.2 hg) hg 1 j i (by rw [hj]; ring)
     (agr_vdvd hV _ (by intro h; simpa using agr_f_even hV h))]; ring
 
+set_option linter.unusedSectionVars false in
 theorem agr_rF_top (hg : D.g ≠ 0) {j i : ℤ} (hi : i = D.g) :
     D.pieceF.val j i = D.f * (D.r * j) + D.adjF j i := by
   subst hi; simp only [pieceF]

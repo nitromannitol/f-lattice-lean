@@ -122,6 +122,7 @@ theorem exists_raised (hne : H.Nonempty) : ∃ i j, lowD U H i j = Dfun U i j + 
   have := lowD_le_Dfun_add_one (H := H) hU hC i (s - i)
   exact ⟨i, s - i, by omega⟩
 
+set_option linter.unusedSectionVars false in
 /-- The raised set is finite: a raised pair forces a point of `H` on its active column, where
 the two vertical neighbors bound `s`, and the pair is then determined by `s` and the column. -/
 theorem raised_finite : Set.Finite {p : ℤ × ℤ | lowD U H p.1 p.2 = Dfun U p.1 p.2 + 1} := by
@@ -357,6 +358,7 @@ theorem Aoff_zero_neg_one : Aoff U H i0 j0 a b 0 (-1) ≤ -1 := by
 
 /-! ### The three columns -/
 
+set_option linter.unusedSectionVars false in
 include hU hC hX in
 /-- Reading a column minimum from the centered offsets: if `k² + C(σ-k,2) + A(k,σ-k) ≤ k x₀`
 for all `k`, then the centered `n_σ(x₀)` is nonnegative. -/

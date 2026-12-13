@@ -381,19 +381,19 @@ theorem Place.physPart_P2 (u : Word) :
   ext p
   simp only [physPart, normPart, partRegionP, xyBox, lZero, lZeroP, tileNums_one_a, Place.box,
     Nat.cast_one, one_mul]
-  split_ifs <;> simp only [Set.mem_setOf_eq] <;> omega
+  split_ifs <;> simp only [Set.mem_setOf_eq]; omega
 
 theorem Place.physPart_Q2 (u : Word) :
     physPart u .Q = Place.box (fracEven u).num (fracEven u).num := by
   ext p
   simp only [physPart, normPart, partRegionQ, xyBox, lZero, lZeroQ, tileNums_one_h, Place.box,
     Nat.cast_one, one_mul]
-  split_ifs <;> simp only [Set.mem_setOf_eq] <;> omega
+  split_ifs <;> simp only [Set.mem_setOf_eq]; omega
 
 theorem Place.physCentre_Q2 (u : Word) :
     physCentre u .Q = ((fracEven u).num + 1, 2 * (fracEven u).num + (fracEven u).den - 1) := by
   simp only [physCentre, physD, physV, Construction.texV1Even, Construction.texV2]
-  ext <;> simp <;> ring
+  ext <;> simp; ring
 
 theorem Place.physSlope_Q2 (u : Word) :
     physSlope u .Q = ((fracEven u).num, -(fracEven u).den) := by
@@ -775,19 +775,19 @@ theorem Place.facts2 (v : Word) (one : Bool) (N eps : ℕ) :
   refine ⟨((parentsAt v).even.den + (parentsAt v).even.num) / 2, by omega, ?_, ?_, ?_, ?_⟩
   · rw [rectData_z, Standard.parentsAt_swapW]
     simp only [Parents.rotate, Fraction.rotate_of_even hv.even_parity, chartOf_two]
-    simp only [Chart.size, Chart.two]
+    simp only [Chart.size]
     omega
   · rw [rectData_q, Standard.parentsAt_swapW]
     simp only [Parents.rotate, Fraction.rotate_of_odd hv.odd_parity, chartOf_two]
-    simp only [Chart.size, Chart.two]
+    simp only [Chart.size]
     omega
   · rw [rectData_γ, hs, Standard.parentsAt_swapW]
     simp only [Parents.rotate, Fraction.rotate_of_even hv.even_parity, chartOf_two]
-    simp only [Chart.second, Chart.two]
+    simp only [Chart.second]
     ring_nf
   · rw [rectData_φ, hs, Standard.parentsAt_swapW]
     simp only [Parents.rotate, Fraction.rotate_of_odd hv.odd_parity, chartOf_two]
-    simp only [Chart.second, Chart.two]
+    simp only [Chart.second]
     ring
 
 /-! ### The pieces at `v δ̃ 2^N` -/

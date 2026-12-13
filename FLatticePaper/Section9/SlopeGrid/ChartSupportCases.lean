@@ -99,8 +99,8 @@ theorem Valid.supLeaf2_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Cand
 
 /-- Support in the case 3 of the fundamental domain. -/
 theorem Valid.supLeaf3_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
-    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j < 2 * D.a - D.q) (hc1 : (D.r : ℤ) * j = 0)
-    (hc2 : i < D.h - D.a) (hc3 : D.q = 0) :
+    {j i : ℤ} (hF : D.Facts_spt j i) (_hc0 : (D.r : ℤ) * j < 2 * D.a - D.q) (hc1 : (D.r : ℤ) * j = 0)
+    (_hc2 : i < D.h - D.a) (hc3 : D.q = 0) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
     hz0', hXo⟩ := hF
@@ -109,7 +109,7 @@ theorem Valid.supLeaf3_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Cand
 
 /-- Support in the case 4 of the fundamental domain. -/
 theorem Valid.supLeaf4_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
-    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j < 2 * D.a - D.q) (hc1 : (D.r : ℤ) * j = 0)
+    {j i : ℤ} (hF : D.Facts_spt j i) (_hc0 : (D.r : ℤ) * j < 2 * D.a - D.q) (hc1 : (D.r : ℤ) * j = 0)
     (hc2 : i < D.h - D.a) (hc3 : ¬ D.q = 0) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
@@ -142,7 +142,7 @@ theorem Valid.supLeaf6_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Cand
 /-- Support in the case 7 of the fundamental domain. -/
 theorem Valid.supLeaf7_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
     {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j < 2 * D.a - D.q) (hc1 : (D.r : ℤ) * j = 0)
-    (hc2 : i = D.h - D.a) (hc3 : D.a < i) (hc4 : D.q = 0) :
+    (hc2 : i = D.h - D.a) (_hc3 : D.a < i) (hc4 : D.q = 0) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
     hz0', hXo⟩ := hF
@@ -185,7 +185,7 @@ theorem Valid.supLeaf10_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Can
 /-- Support in the case 11 of the fundamental domain. -/
 theorem Valid.supLeaf11_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
     {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j < 2 * D.a - D.q) (hc1 : 0 < (D.r : ℤ) * j)
-    (hc2 : (D.r : ℤ) * j < 2 * D.a - D.g) (hc3 : i < D.h - D.a) (hc4 : i < D.g)
+    (hc2 : (D.r : ℤ) * j < 2 * D.a - D.g) (_hc3 : i < D.h - D.a) (hc4 : i < D.g)
     (hc5 : (D.r : ℤ) * j = D.q) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
@@ -318,7 +318,7 @@ theorem Valid.supLeaf22_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Can
 /-- Support in the case 23 of the fundamental domain. -/
 theorem Valid.supLeaf23_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
     {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j < 2 * D.a - D.q) (hc1 : 0 < (D.r : ℤ) * j)
-    (hc2 : (D.r : ℤ) * j = 2 * D.a - D.g) (hc3 : D.g < i) (hc4 : D.h - D.g < i) :
+    (hc2 : (D.r : ℤ) * j = 2 * D.a - D.g) (_hc3 : D.g < i) (hc4 : D.h - D.g < i) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
     hz0', hXo⟩ := hF
@@ -372,7 +372,7 @@ theorem Valid.supLeaf27_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Can
 /-- Support in the case 28 of the fundamental domain. -/
 theorem Valid.supLeaf28_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
     {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j < 2 * D.a - D.q) (hc1 : 0 < (D.r : ℤ) * j)
-    (hc2 : 2 * D.a - D.g < (D.r : ℤ) * j) (hc3 : D.g < i) (hc4 : D.h - D.g < i) :
+    (hc2 : 2 * D.a - D.g < (D.r : ℤ) * j) (_hc3 : D.g < i) (hc4 : D.h - D.g < i) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
     hz0', hXo⟩ := hF
@@ -390,8 +390,8 @@ theorem Valid.supLeaf29_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Can
     (by omega) (by omega) (by omega) (by omega)
 
 /-- Support in the case 30 of the fundamental domain. -/
-theorem Valid.supLeaf30_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
-    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j = 2 * D.a - D.q) (hc1 : ¬ D.q = 0)
+theorem Valid.supLeaf30_spt (_hD : D.Valid) {V : ℤ → ℤ → ℤ} (_hV : D.Candidate V)
+    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j = 2 * D.a - D.q) (_hc1 : ¬ D.q = 0)
     (hc2 : (D.r : ℤ) * j < 2 * D.a - D.g) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
@@ -400,7 +400,7 @@ theorem Valid.supLeaf30_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Can
 
 /-- Support in the case 31 of the fundamental domain. -/
 theorem Valid.supLeaf31_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
-    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j = 2 * D.a - D.q) (hc1 : ¬ D.q = 0)
+    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j = 2 * D.a - D.q) (_hc1 : ¬ D.q = 0)
     (hc2 : (D.r : ℤ) * j = 2 * D.a - D.g) (hc3 : i < D.a) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
@@ -410,8 +410,8 @@ theorem Valid.supLeaf31_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Can
 
 /-- Support in the case 32 of the fundamental domain. -/
 theorem Valid.supLeaf32_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
-    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j = 2 * D.a - D.q) (hc1 : ¬ D.q = 0)
-    (hc2 : (D.r : ℤ) * j = 2 * D.a - D.g) (hc3 : i = D.a) (hc4 : i < D.h - D.a) (hc5 : D.z = 0) :
+    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j = 2 * D.a - D.q) (_hc1 : ¬ D.q = 0)
+    (hc2 : (D.r : ℤ) * j = 2 * D.a - D.g) (hc3 : i = D.a) (_hc4 : i < D.h - D.a) (hc5 : D.z = 0) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
     hz0', hXo⟩ := hF
@@ -430,7 +430,7 @@ theorem Valid.supLeaf33_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Can
 
 /-- Support in the case 34 of the fundamental domain. -/
 theorem Valid.supLeaf34_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
-    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j = 2 * D.a - D.q) (hc1 : ¬ D.q = 0)
+    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j = 2 * D.a - D.q) (_hc1 : ¬ D.q = 0)
     (hc2 : (D.r : ℤ) * j = 2 * D.a - D.g) (hc3 : i = D.a) (hc4 : i = D.h - D.a) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
@@ -440,7 +440,7 @@ theorem Valid.supLeaf34_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Can
 
 /-- Support in the case 35 of the fundamental domain. -/
 theorem Valid.supLeaf35_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
-    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j = 2 * D.a - D.q) (hc1 : ¬ D.q = 0)
+    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j = 2 * D.a - D.q) (_hc1 : ¬ D.q = 0)
     (hc2 : (D.r : ℤ) * j = 2 * D.a - D.g) (hc3 : i = D.a) (hc4 : D.h - D.a < i) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
@@ -463,8 +463,8 @@ theorem Valid.supLeaf36_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Can
 
 /-- Support in the case 37 of the fundamental domain. -/
 theorem Valid.supLeaf37_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
-    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j = 2 * D.a - D.q) (hc1 : ¬ D.q = 0)
-    (hc2 : (D.r : ℤ) * j = 2 * D.a - D.g) (hc3 : D.a < i) (hc4 : i = D.h - D.a) (hc5 : D.z = 0) :
+    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j = 2 * D.a - D.q) (_hc1 : ¬ D.q = 0)
+    (hc2 : (D.r : ℤ) * j = 2 * D.a - D.g) (_hc3 : D.a < i) (hc4 : i = D.h - D.a) (hc5 : D.z = 0) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
     hz0', hXo⟩ := hF
@@ -486,8 +486,8 @@ theorem Valid.supLeaf38_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Can
 
 /-- Support in the case 39 of the fundamental domain. -/
 theorem Valid.supLeaf39_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
-    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j = 2 * D.a - D.q) (hc1 : ¬ D.q = 0)
-    (hc2 : (D.r : ℤ) * j = 2 * D.a - D.g) (hc3 : D.a < i) (hc4 : D.h - D.a < i) :
+    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : (D.r : ℤ) * j = 2 * D.a - D.q) (_hc1 : ¬ D.q = 0)
+    (hc2 : (D.r : ℤ) * j = 2 * D.a - D.g) (_hc3 : D.a < i) (hc4 : D.h - D.a < i) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
     hz0', hXo⟩ := hF
@@ -616,7 +616,7 @@ theorem Valid.supLeaf50_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Can
 
 /-- Support in the case 51 of the fundamental domain. -/
 theorem Valid.supLeaf51_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
-    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : 2 * D.a - D.q < (D.r : ℤ) * j) (hc1 : D.a < i)
+    {j i : ℤ} (hF : D.Facts_spt j i) (_hc0 : 2 * D.a - D.q < (D.r : ℤ) * j) (hc1 : D.a < i)
     (hc2 : 2 * D.a < (D.r : ℤ) * j) (hc3 : i < D.h - D.a) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
@@ -626,7 +626,7 @@ theorem Valid.supLeaf51_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Can
 
 /-- Support in the case 52 of the fundamental domain. -/
 theorem Valid.supLeaf52_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
-    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : 2 * D.a - D.q < (D.r : ℤ) * j) (hc1 : D.a < i)
+    {j i : ℤ} (hF : D.Facts_spt j i) (_hc0 : 2 * D.a - D.q < (D.r : ℤ) * j) (hc1 : D.a < i)
     (hc2 : 2 * D.a < (D.r : ℤ) * j) (hc3 : i = D.h - D.a) (hc4 : i < D.a + D.c) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
@@ -636,7 +636,7 @@ theorem Valid.supLeaf52_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Can
 
 /-- Support in the case 53 of the fundamental domain. -/
 theorem Valid.supLeaf53_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
-    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : 2 * D.a - D.q < (D.r : ℤ) * j) (hc1 : D.a < i)
+    {j i : ℤ} (hF : D.Facts_spt j i) (_hc0 : 2 * D.a - D.q < (D.r : ℤ) * j) (hc1 : D.a < i)
     (hc2 : 2 * D.a < (D.r : ℤ) * j) (hc3 : i = D.h - D.a) (hc4 : i = D.a + D.c) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
@@ -645,9 +645,9 @@ theorem Valid.supLeaf53_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Can
     (by omega) (by omega) (by omega)
 
 /-- Support in the case 54 of the fundamental domain. -/
-theorem Valid.supLeaf54_spt (hD : D.Valid) {V : ℤ → ℤ → ℤ} (hV : D.Candidate V)
-    {j i : ℤ} (hF : D.Facts_spt j i) (hc0 : 2 * D.a - D.q < (D.r : ℤ) * j) (hc1 : D.a < i)
-    (hc2 : 2 * D.a < (D.r : ℤ) * j) (hc3 : i = D.h - D.a) (hc4 : D.a + D.c < i) :
+theorem Valid.supLeaf54_spt (_hD : D.Valid) {V : ℤ → ℤ → ℤ} (_hV : D.Candidate V)
+    {j i : ℤ} (hF : D.Facts_spt j i) (_hc0 : 2 * D.a - D.q < (D.r : ℤ) * j) (_hc1 : D.a < i)
+    (_hc2 : 2 * D.a < (D.r : ℤ) * j) (hc3 : i = D.h - D.a) (hc4 : D.a + D.c < i) :
     SuppAt_spt D.r D.s V j i := by
   obtain ⟨hi0, hi1, hdom, ha, hq0, hz0, haz, hgc, hgz, hNa, hc', he, hht, htt, hr, hpar, hq0',
     hz0', hXo⟩ := hF

@@ -247,7 +247,7 @@ private theorem place_P_succ_neg {f : Word → JSlice} {v : Word} {one : Bool} {
   have hW1 := w1Odd_of_neg he
   have hW : W1Odd (donorWord v one M) = true := hWs ▸ hW1
   simp only [hW1, Bool.not_true, Bool.false_eq_true, ↓reduceIte, List.mem_map,
-    List.mem_singleton, Bool.and_true, Bool.and_false] at hl
+    List.mem_singleton] at hl
   rcases hl with rfl | rfl | ⟨a, ha, rfl⟩ | rfl | rfl | ⟨a, ha, rfl⟩
   · obtain ⟨-, rfl⟩ := regSrc_some hsrc; exact absurd (Or.inl rfl) hs
   · obtain ⟨-, rfl⟩ := regSrc_some hsrc; exact absurd (Or.inl rfl) hs

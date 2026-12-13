@@ -333,7 +333,7 @@ theorem Place.parents_three_rep (k : ℕ) :
   | succ k ih =>
     rw [List.replicate_succ', parentsAt_append_singleton, ih]
     simp only [Parents.step, Parents.current, Parents.combine]
-    congr 2 <;> push_cast <;> ring
+    congr 2; push_cast; ring
 
 theorem Place.parents_of_three {v : Word} (h : ∀ x ∈ v, x = Digit.three) :
     parentsAt v = ⟨⟨0, 1⟩, ⟨1, 2 * v.length + 1⟩⟩ := by

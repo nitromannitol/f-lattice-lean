@@ -171,7 +171,7 @@ theorem Meet.altEven_X {u : Word} (hu : ¬ Standard.IsBase u) :
     convert h using 1
     ext <;> simp [hW', Meet.oQ0, AltRotStep.offQ0, texV1Even, fracEven, Parents.current,
       Parents.combine, vQ1, texV1Odd, SurgicalAlt.coeffOff, SurgicalAlt.altQ0Coeff,
-      texV2] <;> ring
+      texV2]
 
 /-- The odd alternate tile of a word that is not a base word contains `1 + B`,
 `B = v_{p_0,2}`. -/
@@ -191,7 +191,7 @@ theorem Meet.altOdd_B1 {u : Word} (hu : ¬ Standard.IsBase u) :
       (by simp [AltPieces.oddPOffs]) SP1
     convert h using 1
     ext <;> simp [hW', Meet.oP0, Meet.sP0, AltRotStep.offP0, AltRotStep.shP, texV2, fracOdd,
-      Parents.current, Parents.combine, vP2, vQ2, vQ1, texV1Even, SurgicalAlt.coeffOff,
+      Parents.current, Parents.combine, texV1Even, SurgicalAlt.coeffOff,
       SurgicalAlt.altP0Coeff, texV1Odd, altShifts] <;> ring
 
 /-! ### The trailing letters -/
@@ -427,7 +427,7 @@ theorem Meet.oddL_block {f : Word → JSlice} (hf : IsJointFamily JointFamilyPap
   have mH : ∀ i < Meet.nh (Meet.oK v) elong, Meet.cmp s sa (Meet.oHeadL f v plus i) ∈
       leaves f w t :=
     fun i hi => hmem _ (Meet.mem_oddLList.2 (Or.inr (Or.inr ⟨i, hi, rfl⟩)))
-  have hk : 0 < Meet.nh (Meet.oK v) elong := by cases elong <;> simp [Meet.nh] <;> omega
+  have hk : 0 < Meet.nh (Meet.oK v) elong := by cases elong <;> simp [Meet.nh]; omega
   -- the stems
   have es : ∀ j < Meet.oK v, Relation.ReflTransGen (LeavesMeet f w t)
       (Meet.cmp s sa (Meet.oStemL f v plus j)) (Meet.cmp s sa (Meet.oStemL f v plus (j + 1))) := by
@@ -453,13 +453,13 @@ theorem Meet.oddL_block {f : Word → JSlice} (hf : IsJointFamily JointFamilyPap
           (Meet.cmp s sa (Meet.oBridgeL f v plus)) := by
     cases plus <;> cases hW : W1Odd v
     · exact Meet.edge (mS _ le_rfl) mB _ (Meet.oStem_site dS (QH _ QY) rfl)
-        (Meet.oBridge_site dB (PH _ P1) (by simp only [Meet.oCB, Meet.oHC, hW, htr]; blk_eq))
+        (Meet.oBridge_site dB (PH _ P1) (by simp only [Meet.oCB, hW, htr]; blk_eq))
     · exact Meet.edge (mS _ le_rfl) mB _ (Meet.oStem_site dS Q1 rfl)
-        (Meet.oBridge_site dB PY (by simp only [Meet.oCB, Meet.oHC, hW, htr]; blk_eq))
+        (Meet.oBridge_site dB PY (by simp only [Meet.oCB, hW, htr]; blk_eq))
     · exact Meet.edge (mS _ le_rfl) mB _ (Meet.oStem_site dS QY rfl)
-        (Meet.oBridge_site dB P1 (by simp only [Meet.oCB, Meet.oHC, hW, htr]; blk_eq))
+        (Meet.oBridge_site dB P1 (by simp only [Meet.oCB, hW, htr]; blk_eq))
     · exact Meet.edge (mS _ le_rfl) mB _ (Meet.oStem_site dS (QH _ Q1) rfl)
-        (Meet.oBridge_site dB (PH _ PY) (by simp only [Meet.oCB, Meet.oHC, hW, htr]; blk_eq))
+        (Meet.oBridge_site dB (PH _ PY) (by simp only [Meet.oCB, hW, htr]; blk_eq))
   -- the heads
   have eh : ∀ i, i + 1 < Meet.nh (Meet.oK v) elong → Relation.ReflTransGen (LeavesMeet f w t)
       (Meet.cmp s sa (Meet.oHeadL f v plus i)) (Meet.cmp s sa (Meet.oHeadL f v plus (i + 1))) := by

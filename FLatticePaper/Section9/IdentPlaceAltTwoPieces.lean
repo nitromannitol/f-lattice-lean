@@ -359,7 +359,7 @@ theorem Place.inQ (v : Word) (one : Bool) (N : ℕ) :
       (tileNums 1 (Place.pw v one N)).z := by
     rw [← hz, RectData.ix, rectData_r]; push_cast; omega
   rw [hix]
-  simp only [Nat.cast_zero, zero_add, mul_one] at hh
+  simp only [Nat.cast_zero] at hh
   have hz0 : 0 ≤ (tileNums 1 (Place.pw v one N)).z :=
     rectData_z_nonneg 1 (Place.pw v one N) false 0 0
   simp only [physPart, normPart, partRegionQ, xyBox, lZero, lZeroQ, Set.mem_setOf_eq,
@@ -428,7 +428,7 @@ theorem Place.variant (v : Word) (N eps k : ℕ) (hk : k < (rectData 2 (swapW v)
       intro c hc
       have := hpart c hc
       simp only [RectData.adjJ, hq0, rectData_one, Bool.false_eq_true, not_false_eq_true,
-        and_self, ↓reduceIte, hix, hDh, SlopeGrid.bump, Prod.mk.injEq, he, hh, hq, ha,
+        and_self, ↓reduceIte, hix, hDh, SlopeGrid.bump, he, hh, hq, ha,
         Place.sOff, Prod.ext_iff]
       split_ifs <;> push_cast at * <;> omega
     by_cases hk0 : k = 0
@@ -436,7 +436,7 @@ theorem Place.variant (v : Word) (N eps k : ℕ) (hk : k < (rectData 2 (swapW v)
         rfl⟩, fun c hc => ?_⟩
       rw [hadj c hc, Ident.bump]
       have := hpart c hc
-      split_ifs <;> simp_all <;> omega
+      split_ifs <;> simp_all; omega
     by_cases hkt : k + 1 = (rectData 2 (swapW v) false N eps).t
     · refine ⟨Ident.bump (1, 1) (physGrid v .H), Or.inr ⟨hbase, (1, 1), by simp [baseCorners],
         rfl⟩, fun c hc => ?_⟩

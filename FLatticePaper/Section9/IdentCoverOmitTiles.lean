@@ -549,16 +549,16 @@ theorem Cover.coverJ {f : Word → JSlice} (hf : IsJointFamily JointFamilyPaper.
         rcases hz with hz | hz | hz | hz
         · refine hP 2 (Or.inr rfl) x ?_
           rw [e2, hz]
-          exact Cover.oddTile_threes a _ (Or.inl (by ext <;> simp <;> ring))
+          exact Cover.oddTile_threes a _ (Or.inl (by ext <;> simp; ring))
         · refine hP 2 (Or.inr rfl) x ?_
           rw [e2, hz]
-          exact Cover.oddTile_threes a _ (Or.inr (Or.inl (by ext <;> simp <;> ring)))
+          exact Cover.oddTile_threes a _ (Or.inr (Or.inl (by ext <;> simp; ring)))
         · refine hP 1 (Or.inl rfl) x ?_
           rw [e1, hz]
-          exact Cover.oddTile_threes a _ (Or.inr (Or.inr (Or.inl (by ext <;> simp <;> ring))))
+          exact Cover.oddTile_threes a _ (Or.inr (Or.inr (Or.inl (by ext <;> simp; ring))))
         · refine hP 1 (Or.inl rfl) x ?_
           rw [e1, hz]
-          exact Cover.oddTile_threes a _ (Or.inr (Or.inr (Or.inr (by ext <;> simp <;> ring))))
+          exact Cover.oddTile_threes a _ (Or.inr (Or.inr (Or.inr (by ext <;> simp; ring))))
       · exfalso
         simp only [List.cons_append, List.getElem?_cons_succ] at hs
         split at hs <;> simp at hs

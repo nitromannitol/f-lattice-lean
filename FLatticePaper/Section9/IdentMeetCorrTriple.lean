@@ -131,7 +131,7 @@ private theorem oddL_block_triple {f : Word → JSlice}
   have mH : ∀ i < Meet.nh (Meet.oK v) elong, Meet.cmp s sa (Meet.oHeadL f v plus i) ∈
       leaves f w t :=
     fun i hi => hmem _ (Meet.mem_oddLList.2 (Or.inr (Or.inr ⟨i, hi, rfl⟩)))
-  have hk : 0 < Meet.nh (Meet.oK v) elong := by cases elong <;> simp [Meet.nh] <;> omega
+  have hk : 0 < Meet.nh (Meet.oK v) elong := by cases elong <;> simp [Meet.nh]; omega
   -- the stems
   have es : ∀ jj < Meet.oK v, Relation.ReflTransGen (LeavesMeet f w t)
       (Meet.cmp s sa (Meet.oStemL f v plus jj))
@@ -162,20 +162,20 @@ private theorem oddL_block_triple {f : Word → JSlice}
           (Meet.cmp s sa (Meet.oHeadL f v plus 0)) := by
     cases plus
     · exact Meet.edge (mS _ le_rfl) (mH 0 hk) _ (Meet.oStem_site dS Q0 rfl)
-        (site H11 (by refine ⟨fun h => ?_, ?_⟩ <;> simp at * <;> omega) (by tblk hp hW htr))
+        (site H11 (by refine ⟨fun h => ?_, ?_⟩ <;> simp at *; omega) (by tblk hp hW htr))
     · exact Meet.edge (mS _ le_rfl) (mH 0 hk) _ (Meet.oStem_site dS (QH _ Q0) rfl)
-        (site HC (by refine ⟨fun h => ?_, ?_⟩ <;> simp at * <;> omega) (by tblk hp hW htr))
+        (site HC (by refine ⟨fun h => ?_, ?_⟩ <;> simp at *; omega) (by tblk hp hW htr))
   -- the heads
   have eh : ∀ i, i + 1 < Meet.nh (Meet.oK v) elong → Relation.ReflTransGen (LeavesMeet f w t)
       (Meet.cmp s sa (Meet.oHeadL f v plus i)) (Meet.cmp s sa (Meet.oHeadL f v plus (i + 1))) := by
     intro i hi
     cases plus
     · exact Meet.edge (mH i (by omega)) (mH (i + 1) hi) _
-        (site H0 (by refine ⟨fun h => ?_, ?_⟩ <;> simp at * <;> omega) rfl)
+        (site H0 (by refine ⟨fun h => ?_, ?_⟩ <;> simp at *; omega) rfl)
         (site HX (by refine ⟨fun h => ?_, ?_⟩ <;> simp at * <;> omega) (by tblk hp hW htr))
     · exact Meet.edge (mH i (by omega)) (mH (i + 1) hi) _
         (site HX (by refine ⟨fun h => ?_, ?_⟩ <;> simp at * <;> omega) rfl)
-        (site H0 (by refine ⟨fun h => ?_, ?_⟩ <;> simp at * <;> omega) (by tblk hp hW htr))
+        (site H0 (by refine ⟨fun h => ?_, ?_⟩ <;> simp at *; omega) (by tblk hp hW htr))
   have hh : ∀ i < Meet.nh (Meet.oK v) elong, Relation.ReflTransGen (LeavesMeet f w t)
       (Meet.cmp s sa (Meet.oHeadL f v plus 0)) (Meet.cmp s sa (Meet.oHeadL f v plus i)) := by
     intro i hi
@@ -325,7 +325,7 @@ theorem Meet.meet_Q_triple {f : Word → JSlice}
   have ehh := Meet.edge mHl mH0 _
     (tHead_site (c := ((0 : ℤ), (0 : ℤ))) hf ep'
       (by simp [PaperAltBase.stairAltF, PaperAltBase.boxF]; omega)
-      (by refine ⟨fun h => ?_, ?_⟩ <;> simp at * <;> omega) rfl)
+      (by refine ⟨fun h => ?_, ?_⟩ <;> simp at *; omega) rfl)
     (tHead_site (c := ((2 * j + 3 : ℤ), (1 : ℤ))) hf ep'
       (by simp [PaperAltBase.stairAltF, PaperAltBase.boxF]; omega)
       (by refine ⟨fun h => ?_, ?_⟩ <;> simp at * <;> omega) (by tqgeo hw hv ep ek hW))
@@ -425,7 +425,7 @@ theorem Meet.meet_J_triple {f : Word → JSlice}
   have ehh := Meet.edge mHl mH0 _
     (tHead_site (c := ((0 : ℤ), (0 : ℤ))) hf ep'
       (by simp [PaperAltBase.stairAltF, PaperAltBase.boxF]; omega)
-      (by refine ⟨fun h => ?_, ?_⟩ <;> simp at * <;> omega) rfl)
+      (by refine ⟨fun h => ?_, ?_⟩ <;> simp at *; omega) rfl)
     (tHead_site (c := ((2 * j + 3 : ℤ), (1 : ℤ))) hf ep'
       (by simp [PaperAltBase.stairAltF, PaperAltBase.boxF]; omega)
       (by refine ⟨fun h => ?_, ?_⟩ <;> simp at * <;> omega) (by tqgeo hw hv ep ek hW))

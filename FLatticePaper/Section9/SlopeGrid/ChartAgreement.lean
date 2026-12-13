@@ -185,6 +185,7 @@ theorem agr_LL {X Y : Piece} (hX : D.agrLow X) (hY : D.agrLow Y) : D.agrAgree X 
   · exact agr_swap (agr_c_BS hV hA hR hO hS)
   · exact agr_c_SS hV hA hR hO hS
 
+set_option linter.unusedSectionVars false in
 /-- From the agreement of `X` with the opposite of `Y`, that of `Y` with the opposite of `X`. -/
 theorem agr_flip {X Y : Piece} (h : D.agrAgree X (D.oppPiece Y)) : D.agrAgree Y (D.oppPiece X) :=
   agr_swap (agr_sub (agr_opp hV h) (agr_psub_refl _) (agr_opp_opp_sub hV Y))

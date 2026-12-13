@@ -571,7 +571,7 @@ theorem Cover.oddColumn (σ : Bool) (l : Leaf) (hl : l ∈ oddLLeaves f v σ lon
         have : x - oddStemPos v false long = (x - oddHeadPos v false long 0) + (-1, -1) := by
           rw [he]; abel
         rw [this, hz]
-        exact Cover.stairF a _ (Or.inr (Or.inr (Or.inl (by ext <;> simp <;> ring))))
+        exact Cover.stairF a _ (Or.inr (Or.inr (Or.inl (by ext <;> simp; ring))))
     · by_cases hc : c0 + 1 ≤ oddNH v long
       · refine key (c0 + 1) (by omega) hc _ (goodH a _ (Or.inr (Or.inr (Or.inr rfl)))) ?_
         rw [hx', hz, hstep, add_smul, one_smul]
@@ -583,7 +583,7 @@ theorem Cover.oddColumn (σ : Bool) (l : Leaf) (hl : l ∈ oddLLeaves f v σ lon
         have : x - oddStemPos v false long = (x - oddHeadPos v false long 0) + (-1, -1) := by
           rw [he]; abel
         rw [this, hz]
-        exact Cover.stairF a _ (Or.inr (Or.inr (Or.inr (by ext <;> simp <;> ring))))
+        exact Cover.stairF a _ (Or.inr (Or.inr (Or.inr (by ext <;> simp; ring))))
     · by_cases hc : 1 ≤ c0
       · refine key (c0 - 1) (by omega) (by omega) _ (goodH a _ (Or.inl rfl)) ?_
         rw [hx', hz, hstep, sub_smul, one_smul]
@@ -596,7 +596,7 @@ theorem Cover.oddColumn (σ : Bool) (l : Leaf) (hl : l ∈ oddLLeaves f v σ lon
             (x - oddHeadPos v true long 0) + (2 * (a : ℤ) + 2, 2) := by
           rw [he]; abel
         rw [this, hz]
-        exact Cover.stairF a _ (Or.inl (by ext <;> simp <;> ring))
+        exact Cover.stairF a _ (Or.inl (by ext <;> simp; ring))
     · by_cases hc : 1 ≤ c0
       · refine key (c0 - 1) (by omega) (by omega) _ (goodH a _ (Or.inr (Or.inl rfl))) ?_
         rw [hx', hz, hstep, sub_smul, one_smul]
@@ -609,7 +609,7 @@ theorem Cover.oddColumn (σ : Bool) (l : Leaf) (hl : l ∈ oddLLeaves f v σ lon
             (x - oddHeadPos v true long 0) + (2 * (a : ℤ) + 2, 2) := by
           rw [he]; abel
         rw [this, hz]
-        exact Cover.stairF a _ (Or.inr (Or.inl (by ext <;> simp <;> ring)))
+        exact Cover.stairF a _ (Or.inr (Or.inl (by ext <;> simp; ring)))
   · -- prefix `3^a 1`: `oddStep v = -X`
     simp only [if_true] at hstep
     rcases hz with hz | hz | hz | hz
@@ -625,7 +625,7 @@ theorem Cover.oddColumn (σ : Bool) (l : Leaf) (hl : l ∈ oddLLeaves f v σ lon
         have : x - oddBridgePos v true long = (x - oddHeadPos v true long 0) + (-1, -1) := by
           rw [he]; abel
         rw [this, hz]
-        exact Cover.oddTile_threes a _ (Or.inl (by ext <;> simp <;> ring))
+        exact Cover.oddTile_threes a _ (Or.inl (by ext <;> simp; ring))
     · by_cases hc : 1 ≤ c0
       · refine key (c0 - 1) (by omega) (by omega) _
           (goodH a _ (Or.inr (Or.inr (Or.inr rfl)))) ?_
@@ -638,7 +638,7 @@ theorem Cover.oddColumn (σ : Bool) (l : Leaf) (hl : l ∈ oddLLeaves f v σ lon
         have : x - oddBridgePos v true long = (x - oddHeadPos v true long 0) + (-1, -1) := by
           rw [he]; abel
         rw [this, hz]
-        exact Cover.oddTile_threes a _ (Or.inr (Or.inl (by ext <;> simp <;> ring)))
+        exact Cover.oddTile_threes a _ (Or.inr (Or.inl (by ext <;> simp; ring)))
     · by_cases hc : c0 + 1 ≤ oddNH v long
       · refine key (c0 + 1) (by omega) hc _ (goodH a _ (Or.inl rfl)) ?_
         rw [hx', hz, hstep, add_smul, one_smul]
@@ -651,7 +651,7 @@ theorem Cover.oddColumn (σ : Bool) (l : Leaf) (hl : l ∈ oddLLeaves f v σ lon
             (x - oddHeadPos v false long 0) + (2 * (2 * (a : ℤ) + 3) - 2, 2) := by
           rw [he]; abel
         rw [this, hz]
-        exact Cover.oddTile_threes a _ (Or.inr (Or.inr (Or.inl (by ext <;> simp <;> ring))))
+        exact Cover.oddTile_threes a _ (Or.inr (Or.inr (Or.inl (by ext <;> simp; ring))))
     · by_cases hc : c0 + 1 ≤ oddNH v long
       · refine key (c0 + 1) (by omega) hc _ (goodH a _ (Or.inr (Or.inl rfl))) ?_
         rw [hx', hz, hstep, add_smul, one_smul]
@@ -664,7 +664,7 @@ theorem Cover.oddColumn (σ : Bool) (l : Leaf) (hl : l ∈ oddLLeaves f v σ lon
             (x - oddHeadPos v false long 0) + (2 * (2 * (a : ℤ) + 3) - 2, 2) := by
           rw [he]; abel
         rw [this, hz]
-        exact Cover.oddTile_threes a _ (Or.inr (Or.inr (Or.inr (by ext <;> simp <;> ring))))
+        exact Cover.oddTile_threes a _ (Or.inr (Or.inr (Or.inr (by ext <;> simp; ring))))
 
 end OddSupply
 
