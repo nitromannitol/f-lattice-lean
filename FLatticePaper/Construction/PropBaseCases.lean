@@ -14,8 +14,8 @@ Each family is one theorem stating the proved items together:
 - (d) the pseudo-square, by the boundary-walk placement (`IsPseudoSquareAlongT`), or by the rotated placement
   (`IsRotPseudoSquareT`) for the near-one rows.
 
-Item (e), the exact translations of earlier odometers, is not stated: its parity obstruction is
-recorded in SOURCE-MAP, Root and pure cases row. -/
+Item (e) is in `PropBaseCasesE`. Item (f), the exact translations of earlier odometers, is not stated here; the tile
+inclusions of items (f) and (g) are in `PropBaseCasesFG`. -/
 
 namespace FLatticePaper.Construction
 
