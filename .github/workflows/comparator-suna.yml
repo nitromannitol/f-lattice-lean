@@ -1,0 +1,100 @@
+name: Comparator audit (project runner)
+
+# Runs the official leanprover/comparator on the two FLatticeAudit pairs (hyperbola and circle packing): for each pair it
+# checks that Solution proves a statement whose full dependency closure matches Challenge's, uses only the permitted axioms,
+# and is accepted by BOTH the Lean kernel (replay) and the independent nanoda kernel (the committed configurations set
+# enable_nanoda).
+#
+# Fallback for the GitHub-hosted workflow comparator.yml. It runs on the project's own runner, which keeps the Lake build between runs and holds the four verification tools in
+# ~/tools, built at the commits pinned below; the job checks those commits before using the tools.
+
+# Manual trigger only: these builds are Mathlib-scale, so they run on request.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: comparator-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  COMPARATOR_REV: "5756749"      # leanprover/comparator commit
+  LEAN4EXPORT_REV: "v4.32.0"     # MUST match ./lean-toolchain
+  NANODA_REV: "6ae1f0c"          # ammkrn/nanoda_lib commit
+  LANDRUN_REV: "811cfff"         # Zouuup/landrun commit (v0.1.18)
+
+jobs:
+  comparator:
+    runs-on: [self-hosted, Linux, X64, flattice-suna]
+    timeout-minutes: 350
+    permissions:
+      contents: read
+    env:
+      LEAN_NUM_THREADS: "2"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Prepare pinned Lean and the local Lake cache
+        run: |
+          test -n "$F_LATTICE_RUNNER_CACHE"
+          fingerprint=$(sha256sum lean-toolchain lake-manifest.json | sha256sum | cut -d ' ' -f 1)
+          lake_cache="$F_LATTICE_RUNNER_CACHE/lake-$fingerprint"
+          mkdir -p "$lake_cache"
+          ln -s "$lake_cache" .lake
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Get Mathlib cache
+        run: lake exe cache get
+
+      - name: Build the library and the audit surfaces
+        run: lake build FLatticeAudit
+
+      - name: Check the pinned verification tools
+        run: |
+          set -euo pipefail
+          T="$HOME/tools"
+          pinned() { test "$(git -C "$1" rev-parse HEAD)" = "$(git -C "$1" rev-parse "$2^{commit}")" || { echo "$1 is not at $2"; exit 1; }; }
+          pinned "$T/comparator" "$COMPARATOR_REV"
+          pinned "$T/lean4export" "$LEAN4EXPORT_REV"
+          pinned "$T/nanoda_lib" "$NANODA_REV"
+          pinned "$T/landrun-src" "$LANDRUN_REV"
+          test "$(cat "$T/lean4export/lean-toolchain")" = "$(cat lean-toolchain)" \
+            || { echo "lean4export toolchain does not match project toolchain"; exit 1; }
+          for f in comparator/.lake/build/bin/comparator lean4export/.lake/build/bin/lean4export \
+                   nanoda_lib/target/release/nanoda_bin bin/landrun; do
+            test -x "$T/$f" || { echo "missing $T/$f"; exit 1; }
+          done
+
+      - name: Run the comparator on both pairs
+        run: |
+          set -euo pipefail
+          export COMPARATOR_LANDRUN="$HOME/tools/bin/landrun"
+          export COMPARATOR_LEAN4EXPORT="$HOME/tools/lean4export/.lake/build/bin/lean4export"
+          export COMPARATOR_NANODA="$HOME/tools/nanoda_lib/target/release/nanoda_bin"
+          mkdir -p comparator-logs
+          fail=0
+          for X in Hyperbola CirclePacking; do
+            echo "::group::$X"
+            if lake env "$HOME/tools/comparator/.lake/build/bin/comparator" "FLatticeAudit/$X/comparator.json" \
+                 | tee "comparator-logs/$X.log" \
+               && grep -q "Your solution is okay!" "comparator-logs/$X.log"; then
+              echo "$X: OK"
+            else
+              echo "$X: FAILED"
+              fail=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$fail"
+
+      - name: Upload comparator logs
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: comparator-logs
+          path: comparator-logs/*.log

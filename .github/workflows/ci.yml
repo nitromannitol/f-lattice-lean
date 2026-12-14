@@ -1,47 +1,53 @@
 name: CI
 
+# A fresh build of the library on a GitHub-hosted runner: Mathlib comes from its cache, the project is built from source.
+# The build log, with the time of every module, is kept as an artifact.
+
 on:
   push:
-    branches: [main]
+    branches: [main, optimize]
+  pull_request:
   workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
-    runs-on: [self-hosted, Linux, X64, flattice-suna]
-    timeout-minutes: 720
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
     permissions:
       contents: read
-    env:
-      LEAN_NUM_THREADS: "2"
     defaults:
       run:
         shell: bash
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
-      - name: Prepare pinned Lean and the local Lake cache
+      - name: Free disk space
         run: |
-          test -n "$F_LATTICE_RUNNER_CACHE"
-          fingerprint=$(sha256sum lean-toolchain lake-manifest.json | sha256sum | cut -d ' ' -f 1)
-          lake_cache="$F_LATTICE_RUNNER_CACHE/lake-$fingerprint"
-          mkdir -p "$lake_cache"
-          ln -s "$lake_cache" .lake
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
-          df -h "$lake_cache"
 
       - name: Get Mathlib cache
         run: lake exe cache get
 
       - name: Build the library
         run: |
-          lake build FLatticePaper 2>&1 | tee build.log
-          lake build --no-build FLatticePaper
+          set -o pipefail
+          start=$(date +%s)
+          status=0
+          timeout 340m lake build FLatticePaper 2>&1 | tee build.log || status=$?
+          echo "Build wall time: $(( ($(date +%s) - start) / 60 )) min (exit $status)" | tee -a build.log
+          nproc; free -g; df -h /
+          exit "$status"
 
       - name: Fail on any error or warning
         run: |
@@ -54,3 +60,11 @@ jobs:
         run: |
           lake env lean checks/HeadlineAxiomReport.lean 2>&1 | tee axioms.log
           python3 tools/check_axioms.py axioms.log
+
+      - name: Upload the build log
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
