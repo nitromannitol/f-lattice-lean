@@ -102,7 +102,7 @@ private abbrev Neg (r : Register) (i j : ℕ) := ∀ k : Fin 26, (test r i j).bo
 
 /-- Unfold one test by evaluation and close its validity condition. -/
 local macro "valid_case" : tactic =>
-  `(tactic| (whnf; (try simp only [Line.valid, true_and]); first | trivial | omega))
+  `(tactic| (whnf <;> (try simp only [Line.valid, true_and]) <;> (first | trivial | omega)))
 
 private theorem valid0 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 26) :
     (test r 0 j.val).valid k.val := by

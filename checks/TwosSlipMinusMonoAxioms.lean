@@ -1,3 +1,0 @@
-import FLatticePaper.Plane.Induction.TwosSlipMinusMono
-
-#print axioms FLatticePaper.Induction.twos_roundedSlipM_nonincreasing
