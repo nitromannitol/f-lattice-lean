@@ -1446,5 +1446,7 @@ import FLatticePaper.Tiles.PseudoSquareRespects
 import FLatticePaper.Tiles.StandardPseudoSquareAnchored
 import FLatticePaper.Tiles.PseudoSquarePaperResults
 import FLatticePaper.Tiles.PseudoSquareBaseLemmas
+import FLatticePaper.Section9.AltWidth
+import FLatticePaper.Section9.AltWidthBase
 
 /-! Root import for the corrected F-lattice paper. -/
