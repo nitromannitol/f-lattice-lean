@@ -133,8 +133,8 @@ theorem early_odd_parent_window (w u1 u2 : Word)
     rcases hoff with rfl | rfl <;>
       simp only [tCo, sCo, tOf, texV2, Prod.fst_sub, Prod.snd_sub, sub_zero] at hW ⊢ <;>
       rcases hW with ⟨htlo, hthi, hslo, hshi⟩ <;>
-      refine ⟨by nlinarith [htlo], fun h => (h hph).elim, fun _ => ?_⟩
-    all_goals nlinarith [hshi]
+      refine ⟨by linarith [htlo], fun h => (h hph).elim, fun _ => ?_⟩
+    all_goals linarith [hshi]
   · have hdet := GlueColumns.det_of w u1 u2 hp hq
     rw [ClosedPathTriOdd.phase_zero_of w hph] at hdet
     norm_num at hdet
@@ -154,8 +154,8 @@ theorem early_odd_parent_window (w u1 u2 : Word)
       simp only [tCo, sCo, tOf, texV1Even, texV2, Prod.fst_add, Prod.snd_add,
         Prod.fst_sub, Prod.snd_sub] at hW ⊢ <;>
       rcases hW with ⟨htlo, hthi, hslo, hshi⟩ <;>
-      refine ⟨by nlinarith [htlo], fun _ => ?_, fun h => (hph h).elim⟩
-    all_goals nlinarith [hslo, hroom1, hroom2]
+      refine ⟨by linarith [htlo], fun _ => ?_, fun h => (hph h).elim⟩
+    all_goals linarith [hslo, hroom1, hroom2]
 
 
 /-- Coordinate bounds for any site of the even child. -/
@@ -191,7 +191,7 @@ theorem early_odd_excluded_left (w u1 u2 : Word)
   rw [ClosedPathTriOdd.phase_zero_of w hph] at hdet
   norm_num at hdet
   have hdet' : (fracOdd u1).num * (fracEven u2).den -
-      (fracOdd u1).den * (fracEven u2).num = -1 := by nlinarith [hdet]
+      (fracOdd u1).den * (fracEven u2).num = -1 := by linarith [hdet]
   have hP := (early_odd_parent_window w u1 u2 hreg hlast j hj x hcopy).2.1 hph
   have hC := even_child_window w x hx
   have hCv := even_child_window w (x + texV1Even (fracEven w)) hxv
@@ -202,7 +202,7 @@ theorem early_odd_excluded_left (w u1 u2 : Word)
       2 * (fracEven w).num + (fracEven w).den - 2 := by
     have hu := hCv.2.2.2.1
     simp only [sCo, tOf, texV1Even, Prod.fst_add, Prod.snd_add] at hu ⊢
-    nlinarith
+    linarith
   have hleft' : sCo (fracEven w) x ≤ 3 * (fracEven w).den - 2 := by omega
   have hidentity : (fracOdd u1).den * sCo (fracEven w) x =
       (fracEven w).den * sCo (fracOdd u1) x -
@@ -237,10 +237,10 @@ private theorem odd_phase_gap (a b c d : ℤ)
     by_contra h
     have hn : b * E - 2 * D * Ep - b * D * (d + c) ≤ -1 := by omega
     have hm := mul_le_mul_of_nonneg_left hn (show 0 ≤ d by omega)
-    nlinarith [sq_nonneg (a * d - b * c)]
+    linarith [sq_nonneg (a * d - b * c)]
   have hroom : 0 ≤ b * D * (d + c - 4) := mul_nonneg hbD (by omega)
   dsimp [D, N, E, Ep] at hgap hroom ⊢
-  nlinarith
+  linarith
 
 /-- An early odd-parent copy is disjoint from the right first-vector overlap in the odd phase. -/
 theorem early_odd_excluded_right (w u1 u2 : Word)
@@ -258,7 +258,7 @@ theorem early_odd_excluded_right (w u1 u2 : Word)
   rw [hph] at hdet
   norm_num at hdet
   have hdet' : (fracOdd u1).num * (fracEven u2).den -
-      (fracOdd u1).den * (fracEven u2).num = 1 := by nlinarith [hdet]
+      (fracOdd u1).den * (fracEven u2).num = 1 := by linarith [hdet]
   have hP := (early_odd_parent_window w u1 u2 hreg hlast j hj x hcopy).2.2 hph
   have hC := even_child_window w x hx
   have hCv := even_child_window w (x - texV1Even (fracEven w)) hxv
@@ -271,7 +271,7 @@ theorem early_odd_excluded_right (w u1 u2 : Word)
   have hright : tOf (fracEven w) + 2 - (fracEven w).den ≤ sCo (fracEven w) x := by
     have hl := hCv.2.2.1
     simp only [sCo, tOf, texV1Even, Prod.fst_sub, Prod.snd_sub] at hl ⊢
-    nlinarith
+    linarith
   have hidentity : (fracOdd u1).den * sCo (fracEven w) x =
       (fracEven w).den * sCo (fracOdd u1) x -
         ((fracOdd u1).num * (fracEven u2).den -
@@ -289,10 +289,9 @@ theorem early_odd_excluded_right (w u1 u2 : Word)
     (fracEven u2).num (fracEven u2).den (by omega) (by omega) (by omega) hqgap
   rw [← hn, ← hd] at hgap
   simp only [tOf] at hgap hs1 hs2
-  nlinarith [hidentity, hs1, hs2, hlin', hgap]
+  linarith [hidentity, hs1, hs2, hlin', hgap]
 
 
-set_option maxHeartbeats 400000 in
 /-- An early odd-parent copy is disjoint from the upper second-vector overlap. -/
 theorem early_odd_excluded_upper (w u1 u2 : Word)
     (hreg : regsAt w = (some u1, some u2)) (hlast : w.getLast? = some Digit.two)
@@ -317,10 +316,10 @@ theorem early_odd_excluded_upper (w u1 u2 : Word)
     by_cases hph : phase w = 1
     · rw [hph] at hdet
       norm_num at hdet
-      nlinarith [hdet]
+      linarith [hdet]
     · rw [ClosedPathTriOdd.phase_zero_of w hph] at hdet
       norm_num at hdet
-      nlinarith [hdet]
+      linarith [hdet]
   let x : GInt := y - texV2 (fracEven w)
   have hW := even_child_window w x hyv
   have hP := (early_odd_parent_window w u1 u2 hreg hlast j hj y hcopy).1
@@ -329,7 +328,7 @@ theorem early_odd_excluded_upper (w u1 u2 : Word)
         tCo (fracOdd u1) x := by
     dsimp [x]
     simp only [tCo, tOf, texV2, Prod.fst_sub, Prod.snd_sub, hn, hd] at hP ⊢
-    nlinarith
+    linarith
   have hidentity : (fracEven w).num * tCo (fracOdd u1) x =
       (fracOdd u1).num * tCo (fracEven w) x +
         ((fracOdd u1).num * (fracEven u2).den -
@@ -351,19 +350,19 @@ theorem early_odd_excluded_upper (w u1 u2 : Word)
   have hroom : 0 ≤ ((fracEven w).num - 3) * ((fracOdd u1).den + 1) :=
     mul_nonneg (by omega) (by omega)
   have hden : (fracEven w).den ≤ (fracEven w).num * ((fracOdd u1).den + 1) := by
-    nlinarith [hroom]
+    linarith [hroom]
   have hupper : tCo (fracOdd u1) x ≤
       (fracOdd u1).num + 2 * (fracOdd u1).den + 3 := by
     by_contra h
     have hh : (fracOdd u1).num + 2 * (fracOdd u1).den + 4 ≤
         tCo (fracOdd u1) x := by omega
     have hh' := mul_le_mul_of_nonneg_left hh (show 0 ≤ (fracEven w).num by omega)
-    nlinarith [hidentity, hdetmul, hscaled, hh', hden, hrelation, hdethi, hymax]
+    linarith [hidentity, hdetmul, hscaled, hh', hden, hrelation, hdethi, hymax]
   have hroom1 : 0 ≤ (fracEven u2).num *
       ((fracOdd u1).den - (fracOdd u1).num) := mul_nonneg (by omega) (by omega)
   have hroom2 : 0 ≤ ((fracEven u2).den - 3) *
       ((fracOdd u1).num + (fracOdd u1).den) := mul_nonneg (by omega) (by omega)
-  nlinarith [hlower, hupper, hroom1, hroom2]
+  linarith [hlower, hupper, hroom1, hroom2]
 
 
 private theorem late_odd_kept_of_exclusions (w u1 u2 : Word) (i : ℕ)

@@ -10,7 +10,7 @@ local macro "alternate_ladder_rank" : tactic => `(tactic|
   (simp (disch := omega) only [ladderOddAltRankCorrection, BaseMask.LadderOddAltCorner,
       BaseMask.LadderOddAltDiagonal, LadderOddAltTop, LadderOddAltShelf, LadderOddAltBand,
       LadderOddAltLeftHigh, LadderOddAltRightHigh, LadderOddAltMiddle, Prod.fst_add, Prod.snd_add,
-      Prod.fst_sub, Prod.snd_sub, if_pos, if_neg]
+      Prod.fst_sub, Prod.snd_sub, if_neg, if_pos]
    repeat' first | omega | (split <;> rename_i hclause <;>
      simp only [true_and, and_true, true_or, or_true, false_and, and_false, false_or, or_false,
        not_true_eq_false, not_false_eq_true] at hclause)))
@@ -48,7 +48,6 @@ private theorem rankCorrection_sub_representative {den : ℤ} {correction : Fiel
   rw [sub_add_cancel] at h
   exact h.trans (hcorrect _ hmem)
 
-set_option maxHeartbeats 400000 in
 private theorem ladderOddAlt_rank_even_black {den x y : ℤ} (hden : BaseMask.ladderOddAlt.Valid den)
     {correction : Field} (hcorrect : ∀ point ∈ (BaseMask.ladderOddAlt.raw den).sites,
       correction point = ladderOddAltRankCorrection den point)
@@ -70,7 +69,6 @@ private theorem ladderOddAlt_rank_even_black {den x y : ℤ} (hden : BaseMask.la
   · by_cases hlast : y = den + 1 <;> constructor <;> alternate_ladder_rank
   · by_cases hend : x = den - 2 <;> constructor <;> alternate_ladder_rank
 
-set_option maxHeartbeats 400000 in
 /-- The default case of the even white B7 rank: the lower left neighbour is not in the raw mask's left boundary. -/
 private theorem ladderOddAlt_even_white_default {den x y : ℤ} {correction : Field}
     (hden : BaseMask.ladderOddAlt.Valid den)
@@ -110,7 +108,6 @@ private theorem ladderOddAlt_even_white_default {den x y : ℤ} {correction : Fi
   have hdefault : x < 0 ∨ y = -1 ∨ (x = 0 ∧ y = den) := by omega
   rcases hdefault with h | h | h <;> alternate_ladder_rank
 
-set_option maxHeartbeats 400000 in
 private theorem ladderOddAlt_rank_even_white {den x y : ℤ} (hden : BaseMask.ladderOddAlt.Valid den)
     {correction : Field} (hcorrect : ∀ point ∈ (BaseMask.ladderOddAlt.raw den).sites,
       correction point = ladderOddAltRankCorrection den point)
@@ -185,7 +182,6 @@ private theorem ladderOddAlt_up_notMem_iff {den x y : ℤ} (hden : BaseMask.ladd
   rw [← reflectLadderOddAlt_mem_iff den (x, y + 1), hshift]
   exact ladderOddAlt_down_notMem_iff hden href hpar
 
-set_option maxHeartbeats 400000 in
 /-- The rows of the odd black case of the B7 ladder. -/
 private theorem ladderOddAlt_odd_black_rows {den x y : ℤ} (hden : BaseMask.ladderOddAlt.Valid den)
     (hpoint : (x, y) ∈ (BaseMask.ladderOddAlt.raw den).sites) (hodd : ¬ EvenSite (x, y))
@@ -196,14 +192,12 @@ private theorem ladderOddAlt_odd_black_rows {den x y : ℤ} (hden : BaseMask.lad
   dsimp only at hx hy
   have hbody := hshape.resolve_left (by clear hblack; simp only [BaseMask.LadderOddAltCorner]; omega)
   dsimp only at hbody
-  have hb1 : ¬ LadderOddAltLowerExit den (x, y) := fun h => hblack (Or.inl h)
-  have hb2 : ¬ LadderOddAltLowerExit den (reflectLadderOddAlt den (x, y)) :=
-    fun h => hblack (Or.inr (Or.inl h))
+  have hb1 : ¬ (y = -1 ∧ 0 ≤ x ∧ x ≤ den - 2) := fun h => hblack (Or.inl (Or.inl h))
+  have hb2 : ¬ (den + 1 - y = -1 ∧ 0 ≤ den - 1 - x ∧ den - 1 - x ≤ den - 2) :=
+    fun h => hblack (Or.inr (Or.inl (Or.inl h)))
   clear hblack hshape
-  simp only [LadderOddAltLowerExit, reflectLadderOddAlt, Prod.fst_sub, Prod.snd_sub] at hb1 hb2
   omega
 
-set_option maxHeartbeats 400000 in
 /-- The ends of the left-high segment of the odd black case. -/
 private theorem ladderOddAlt_odd_black_xEnds {den x y : ℤ} (hden : BaseMask.ladderOddAlt.Valid den)
     (hpoint : (x, y) ∈ (BaseMask.ladderOddAlt.raw den).sites) (hodd : ¬ EvenSite (x, y))
@@ -221,29 +215,21 @@ private theorem ladderOddAlt_odd_black_xEnds {den x y : ℤ} (hden : BaseMask.la
   simp only [LadderOddAltLeftHigh] at hl
   omega
 
-set_option maxHeartbeats 400000 in
 /-- The row bound of the right-high segment of the odd black case. -/
 private theorem ladderOddAlt_odd_black_row {den x y : ℤ} (hden : BaseMask.ladderOddAlt.Valid den)
-    (hpoint : (x, y) ∈ (BaseMask.ladderOddAlt.raw den).sites) (hodd : ¬ EvenSite (x, y))
+    (_hpoint : (x, y) ∈ (BaseMask.ladderOddAlt.raw den).sites) (hodd : ¬ EvenSite (x, y))
     (hblack : ¬ LadderOddAltOddWhite den (x, y))
-    (hs : ¬ LadderOddAltShelf den (x, y)) (hl : ¬ LadderOddAltLeftHigh den (x, y))
+    (_hs : ¬ LadderOddAltShelf den (x, y)) (_hl : ¬ LadderOddAltLeftHigh den (x, y))
     (hr : LadderOddAltRightHigh den (x, y)) :
     2 ≤ y ∧ x ≤ 2 * den - 3 := by
   have ⟨hmin, hd⟩ := hden
   have hxy : (x + y) % 2 ≠ 0 := hodd
-  obtain ⟨hx, hy, hshape⟩ := BaseMask.mem_ladderOddAlt_raw_iff.mp hpoint
-  dsimp only at hx hy
-  have hbody := hshape.resolve_left (by clear hblack; simp only [BaseMask.LadderOddAltCorner]; omega)
-  dsimp only at hbody
-  simp only [LadderOddAltOddWhite, LadderOddAltLowerExit, reflectLadderOddAlt, Prod.fst_sub,
-    Prod.snd_sub] at hblack
-  simp only [LadderOddAltShelf] at hs
-  simp only [LadderOddAltLeftHigh] at hl
+  have hb : ¬ (y = 1 ∧ den ≤ x ∧ x ≤ 2 * den - 2) :=
+    fun h => hblack (Or.inl (Or.inr (Or.inr h)))
   simp only [LadderOddAltRightHigh] at hr
-  clear hbody
+  clear hblack _hs _hl _hpoint
   omega
 
-set_option maxHeartbeats 400000 in
 /-- The spine of the right-high segment of the odd black case. -/
 private theorem ladderOddAlt_odd_black_xSpine {den x y : ℤ} (hden : BaseMask.ladderOddAlt.Valid den)
     (hpoint : (x, y) ∈ (BaseMask.ladderOddAlt.raw den).sites) (hodd : ¬ EvenSite (x, y))
@@ -261,29 +247,21 @@ private theorem ladderOddAlt_odd_black_xSpine {den x y : ℤ} (hden : BaseMask.l
   simp only [LadderOddAltRightHigh] at hr
   omega
 
-set_option maxHeartbeats 400000 in
 /-- The far bound of the middle segment of the odd black case. -/
 private theorem ladderOddAlt_odd_black_far {den x y : ℤ} (hden : BaseMask.ladderOddAlt.Valid den)
-    (hpoint : (x, y) ∈ (BaseMask.ladderOddAlt.raw den).sites) (hodd : ¬ EvenSite (x, y))
+    (_hpoint : (x, y) ∈ (BaseMask.ladderOddAlt.raw den).sites) (hodd : ¬ EvenSite (x, y))
     (hblack : ¬ LadderOddAltOddWhite den (x, y))
-    (hm : LadderOddAltMiddle den (x, y)) (hr : ¬ LadderOddAltRightHigh den (x, y))
-    (hs : ¬ LadderOddAltShelf den (x, y)) (hl : ¬ LadderOddAltLeftHigh den (x, y)) :
+    (hm : LadderOddAltMiddle den (x, y)) (_hr : ¬ LadderOddAltRightHigh den (x, y))
+    (_hs : ¬ LadderOddAltShelf den (x, y)) (_hl : ¬ LadderOddAltLeftHigh den (x, y)) :
     den + 3 ≤ x + y := by
   have ⟨hmin, hd⟩ := hden
   have hxy : (x + y) % 2 ≠ 0 := hodd
-  obtain ⟨hx, hy, hshape⟩ := BaseMask.mem_ladderOddAlt_raw_iff.mp hpoint
-  dsimp only at hx hy
-  have hbody := hshape.resolve_left (by clear hblack; simp only [BaseMask.LadderOddAltCorner]; omega)
-  dsimp only at hbody
-  simp only [LadderOddAltOddWhite, LadderOddAltLowerExit, reflectLadderOddAlt, Prod.fst_sub,
-    Prod.snd_sub] at hblack
+  have hb : ¬ (1 ≤ x ∧ x ≤ den - 2 ∧ (x + y = den - 1 ∨ x + y = den + 1)) :=
+    fun h => hblack (Or.inr (Or.inr (Or.inr (Or.inr h))))
   simp only [LadderOddAltMiddle] at hm
-  simp only [LadderOddAltShelf] at hs
-  simp only [LadderOddAltLeftHigh] at hl
-  simp only [LadderOddAltRightHigh] at hr
+  clear hblack _hr _hs _hl _hpoint
   omega
 
-set_option maxHeartbeats 400000 in
 /-- The default region of the odd black case of the B7 ladder: the left strip with the vertical bounds. -/
 private theorem ladderOddAlt_odd_black_default {den x y : ℤ} (hden : BaseMask.ladderOddAlt.Valid den)
     (hpoint : (x, y) ∈ (BaseMask.ladderOddAlt.raw den).sites) (hodd : ¬ EvenSite (x, y))
@@ -320,7 +298,6 @@ private theorem ladderOddAlt_odd_black_default {den x y : ℤ} (hden : BaseMask.
   · clear hb1 hb3 hb4 hb5; omega
   · clear hb1 hb3 hb4 hb5; omega
 
-set_option maxHeartbeats 400000 in
 private theorem ladderOddAlt_rank_odd_black {den x y : ℤ} (hden : BaseMask.ladderOddAlt.Valid den)
     {correction : Field} (hcorrect : ∀ point ∈ (BaseMask.ladderOddAlt.raw den).sites,
       correction point = ladderOddAltRankCorrection den point)
@@ -371,7 +348,6 @@ private theorem ladderOddAlt_rank_odd_black {den x y : ℤ} (hden : BaseMask.lad
   clear hblack
   constructor <;> alternate_ladder_rank
 
-set_option maxHeartbeats 400000 in
 private theorem ladderOddAlt_rank_odd_white {den x y : ℤ} (hden : BaseMask.ladderOddAlt.Valid den)
     {correction : Field} (hcorrect : ∀ point ∈ (BaseMask.ladderOddAlt.raw den).sites,
       correction point = ladderOddAltRankCorrection den point)

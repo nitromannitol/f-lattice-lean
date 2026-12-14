@@ -25,7 +25,7 @@ theorem le_SkHi_t1t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_BHi_t1t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ 4*dp^4*i - 4*dp^4 + 12*dp^3*dq*i - 8*dp^3*dq + 16*dp^3*i*np + 12*dp^3*i*nq - 16*dp^3*np - 4*dp^3*nq - 8*dp^3 + 13*dp^2*dq^2*i - 5*dp^2*dq^2 + 36*dp^2*dq*i*np + 26*dp^2*dq*i*nq - 28*dp^2*dq*np - 6*dp^2*dq*nq - 16*dp^2*dq + 8*dp^2*i*np^2 + 12*dp^2*i*np*nq + 3*dp^2*i*nq^2 - 8*dp^2*np^2 - 16*dp^2*np + dp^2*nq^2 - 8*dp^2*nq - 2*dp^2 + 6*dp*dq^3*i - dp*dq^3 + 26*dp*dq^2*i*np + 18*dp*dq^2*i*nq - 14*dp*dq^2*np - 2*dp*dq^2*nq - 10*dp*dq^2 + 12*dp*dq*i*np^2 + 20*dp*dq*i*np*nq + 6*dp*dq*i*nq^2 - 16*dp*dq*np^2 - 4*dp*dq*np*nq - 24*dp*dq*np + dp*dq*nq^2 - 12*dp*dq*nq - dp*dq - 16*dp*i*np^3 - 36*dp*i*np^2*nq - 26*dp*i*np*nq^2 - 6*dp*i*nq^3 + 16*dp*np^3 + 20*dp*np^2*nq + 8*dp*np^2 + 6*dp*np*nq^2 + 8*dp*np*nq - 4*dp*np + 2*dp*nq^2 - dp*nq - 2*dp + dq^4*i + 6*dq^3*i*np + 4*dq^3*i*nq - 2*dq^3*np - 2*dq^3 + 3*dq^2*i*np^2 + 6*dq^2*i*np*nq + 2*dq^2*i*nq^2 - 7*dq^2*np^2 - 3*dq^2*np*nq - 8*dq^2*np - 4*dq^2*nq - 12*dq*i*np^3 - 26*dq*i*np^2*nq - 18*dq*i*np*nq^2 - 4*dq*i*nq^3 + 12*dq*np^3 + 14*dq*np^2*nq + 8*dq*np^2 + 4*dq*np*nq^2 + 8*dq*np*nq - dq*np + 2*dq*nq^2 - dq + 4*i*np^4 + 12*i*np^3*nq + 13*i*np^2*nq^2 + 6*i*np*nq^3 + i*nq^4 - 4*np^4 - 8*np^3*nq - 5*np^2*nq^2 + 2*np^2 - np*nq^3 + np*nq - 4*np - 2*nq - 1 := by
@@ -34,7 +34,7 @@ theorem le_BHi_t1t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_HH2_t1 (np dp nq dq m : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hm : 2 ≤ m) :
     0 ≤ dp^2*m - 2*dp^2 + 2*dp*dq*m - 3*dp*dq + 2*dp*m*np + 2*dp*m*nq - 4*dp*np - dp*nq - 3*dp + dq^2*m - dq^2 + 2*dq*m*np + 2*dq*m*nq - 5*dq*np - 2*dq*nq - 3*dq - m*np^2 - 2*m*np*nq - m*nq^2 + 2*np^2 + 3*np*nq + np + nq^2 + nq - 1 := by
@@ -43,7 +43,7 @@ theorem le_HH2_t1 (np dp nq dq m : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, m = 2 + (h : ℤ) := ⟨(m - 2).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_SkHi_t1f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ dp^2*i + 2*dp*dq*i + 2*dp*i*np + 2*dp*i*nq + 2*dp*nq - 2*dp + dq^2*i + 2*dq*i*np + 2*dq*i*nq - 2*dq*np - 2*dq - i*np^2 - 2*i*np*nq - i*nq^2 := by
@@ -52,7 +52,7 @@ theorem le_SkHi_t1f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_BHi_t1f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ 4*dp^4*i - 4*dp^4 + 12*dp^3*dq*i - 8*dp^3*dq + 16*dp^3*i*np + 12*dp^3*i*nq - 16*dp^3*np - 8*dp^3 + 13*dp^2*dq^2*i - 5*dp^2*dq^2 + 36*dp^2*dq*i*np + 26*dp^2*dq*i*nq - 32*dp^2*dq*np - 2*dp^2*dq*nq - 16*dp^2*dq + 8*dp^2*i*np^2 + 12*dp^2*i*np*nq + 3*dp^2*i*nq^2 - 8*dp^2*np^2 + 8*dp^2*np*nq - 16*dp^2*np + 5*dp^2*nq^2 - 8*dp^2*nq + 2*dp^2 + 6*dp*dq^3*i - dp*dq^3 + 26*dp*dq^2*i*np + 18*dp*dq^2*i*nq - 18*dp*dq^2*np - dp*dq^2*nq - 10*dp*dq^2 + 12*dp*dq*i*np^2 + 20*dp*dq*i*np*nq + 6*dp*dq*i*nq^2 - 24*dp*dq*np^2 - 4*dp*dq*np*nq - 24*dp*dq*np + 3*dp*dq*nq^2 - 12*dp*dq*nq + 3*dp*dq - 16*dp*i*np^3 - 36*dp*i*np^2*nq - 26*dp*i*np*nq^2 - 6*dp*i*nq^3 + 16*dp*np^3 + 16*dp*np^2*nq + 8*dp*np^2 + 2*dp*np*nq^2 + 12*dp*np*nq + 4*dp*np - dp*nq^3 + 4*dp*nq^2 + 3*dp*nq - 2*dp + dq^4*i + 6*dq^3*i*np + 4*dq^3*i*nq - 3*dq^3*np - 2*dq^3 + 3*dq^2*i*np^2 + 6*dq^2*i*np*nq + 2*dq^2*i*nq^2 - 11*dq^2*np^2 - 5*dq^2*np*nq - 8*dq^2*np - 4*dq^2*nq + dq^2 - 12*dq*i*np^3 - 26*dq*i*np^2*nq - 18*dq*i*np*nq^2 - 4*dq*i*nq^3 + 16*dq*np^3 + 18*dq*np^2*nq + 4*dq*np^2 + 5*dq*np*nq^2 + 6*dq*np*nq + 3*dq*np + 2*dq*nq^2 + 2*dq*nq - dq + 4*i*np^4 + 12*i*np^3*nq + 13*i*np^2*nq^2 + 6*i*np*nq^3 + i*nq^4 - 4*np^4 - 8*np^3*nq - 5*np^2*nq^2 - 2*np^2 - np*nq^3 - 3*np*nq - nq^2 - 1 := by
@@ -61,7 +61,7 @@ theorem le_BHi_t1f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_SkHi_t2t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ dp^2*i - dp^2 + 2*dp*dq*i - dp*dq + 2*dp*i*np + 2*dp*i*nq - 2*dp*np + dp*nq - 2*dp + dq^2*i + 2*dq*i*np + 2*dq*i*nq - 3*dq*np - 2*dq - i*np^2 - 2*i*np*nq - i*nq^2 + np^2 + np*nq := by
@@ -70,7 +70,7 @@ theorem le_SkHi_t2t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_BHi_t2t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ dp^2*dq^2*i + 2*dp^2*dq*i*nq - dp^2*i*nq^2 + 2*dp*dq^3*i + 2*dp*dq^2*i*np + 6*dp*dq^2*i*nq + 2*dp*dq^2*nq - 2*dp*dq^2 + 4*dp*dq*i*np*nq + 2*dp*dq*i*nq^2 + 4*dp*dq*nq^2 - 4*dp*dq*nq + dp*dq - 2*dp*i*np*nq^2 - 2*dp*i*nq^3 - 2*dp*nq^3 + 2*dp*nq^2 + dp*nq + dq^4*i + 2*dq^3*i*np + 4*dq^3*i*nq - 2*dq^3*np - 2*dq^3 - dq^2*i*np^2 + 2*dq^2*i*np*nq + 2*dq^2*i*nq^2 - 4*dq^2*np*nq - 4*dq^2*nq + dq^2 - 2*dq*i*np^2*nq - 6*dq*i*np*nq^2 - 4*dq*i*nq^3 + 2*dq*np*nq^2 + dq*np + 2*dq*nq^2 + 2*dq*nq - dq + i*np^2*nq^2 + 2*i*np*nq^3 + i*nq^4 - np*nq - nq^2 - 1 := by
@@ -79,7 +79,7 @@ theorem le_BHi_t2t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_HH2_t2 (np dp nq dq m : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hm : 2 ≤ m) :
     0 ≤ dp^2*m - 2*dp^2 + 2*dp*dq*m - 3*dp*dq + 2*dp*m*np + 2*dp*m*nq - 4*dp*np - dp*nq - 3*dp + dq^2*m - dq^2 + 2*dq*m*np + 2*dq*m*nq - 5*dq*np - 2*dq*nq - 3*dq - m*np^2 - 2*m*np*nq - m*nq^2 + 2*np^2 + 3*np*nq + np + nq^2 + nq - 1 := by
@@ -88,7 +88,7 @@ theorem le_HH2_t2 (np dp nq dq m : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, m = 2 + (h : ℤ) := ⟨(m - 2).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_SkHi_t2f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ dp^2*i - dp^2 + 2*dp*dq*i - dp*dq + 2*dp*i*np + 2*dp*i*nq - 2*dp*np + dp*nq - 2*dp + dq^2*i + 2*dq*i*np + 2*dq*i*nq - 3*dq*np - 2*dq - i*np^2 - 2*i*np*nq - i*nq^2 + np^2 + np*nq := by
@@ -97,7 +97,7 @@ theorem le_SkHi_t2f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_BHi_t2f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ dp^2*dq^2*i + 2*dp^2*dq*i*nq - dp^2*i*nq^2 + 2*dp*dq^3*i + 2*dp*dq^2*i*np + 6*dp*dq^2*i*nq + dp*dq^2*nq - 2*dp*dq^2 + 4*dp*dq*i*np*nq + 2*dp*dq*i*nq^2 + 2*dp*dq*nq^2 - 4*dp*dq*nq + dp*dq - 2*dp*i*np*nq^2 - 2*dp*i*nq^3 - dp*nq^3 + dp*nq + dq^4*i + 2*dq^3*i*np + 4*dq^3*i*nq - dq^3*np - 2*dq^3 - dq^2*i*np^2 + 2*dq^2*i*np*nq + 2*dq^2*i*nq^2 - 2*dq^2*np*nq - 4*dq^2*nq - 2*dq*i*np^2*nq - 6*dq*i*np*nq^2 - 4*dq*i*nq^3 + dq*np*nq^2 + 2*dq*np*nq + dq*np + 2*dq*nq^2 - dq + i*np^2*nq^2 + 2*i*np*nq^3 + i*nq^4 - np*nq - 2*nq - 1 := by
@@ -106,7 +106,7 @@ theorem le_BHi_t2f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_SkHi_f1t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ dp^2*i + 2*dp*dq*i + 2*dp*i*np + 2*dp*i*nq - dp*nq - 2*dp + dq^2*i + 2*dq*i*np + 2*dq*i*nq + dq*np - 2*dq - i*np^2 - 2*i*np*nq - i*nq^2 := by
@@ -115,7 +115,7 @@ theorem le_SkHi_f1t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_BHi_f1t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ 4*dp^4*i - 4*dp^4 + 12*dp^3*dq*i - 8*dp^3*dq + 16*dp^3*i*np + 12*dp^3*i*nq - 16*dp^3*np - 12*dp^3*nq - 8*dp^3 + 13*dp^2*dq^2*i - 5*dp^2*dq^2 + 36*dp^2*dq*i*np + 26*dp^2*dq*i*nq - 20*dp^2*dq*np - 14*dp^2*dq*nq - 16*dp^2*dq + 8*dp^2*i*np^2 + 12*dp^2*i*np*nq + 3*dp^2*i*nq^2 - 8*dp^2*np^2 - 16*dp^2*np*nq - 16*dp^2*np - 7*dp^2*nq^2 - 8*dp^2*nq + 2*dp^2 + 6*dp*dq^3*i - dp*dq^3 + 26*dp*dq^2*i*np + 18*dp*dq^2*i*nq - 6*dp*dq^2*np - 4*dp*dq^2*nq - 10*dp*dq^2 + 12*dp*dq*i*np^2 + 20*dp*dq*i*np*nq + 6*dp*dq*i*nq^2 - 4*dp*dq*np*nq - 24*dp*dq*np - 3*dp*dq*nq^2 - 12*dp*dq*nq + 3*dp*dq - 16*dp*i*np^3 - 36*dp*i*np^2*nq - 26*dp*i*np*nq^2 - 6*dp*i*nq^3 + 16*dp*np^3 + 28*dp*np^2*nq + 8*dp*np^2 + 14*dp*np*nq^2 + 8*dp*np*nq + 4*dp*np + 2*dp*nq^3 + 2*dp*nq^2 + 3*dp*nq - 2*dp + dq^4*i + 6*dq^3*i*np + 4*dq^3*i*nq - 2*dq^3 + 3*dq^2*i*np^2 + 6*dq^2*i*np*nq + 2*dq^2*i*nq^2 + dq^2*np^2 + dq^2*np*nq - 8*dq^2*np - 4*dq^2*nq + dq^2 - 12*dq*i*np^3 - 26*dq*i*np^2*nq - 18*dq*i*np*nq^2 - 4*dq*i*nq^3 + 4*dq*np^3 + 6*dq*np^2*nq + 8*dq*np^2 + 2*dq*np*nq^2 + 8*dq*np*nq + 3*dq*np + 2*dq*nq^2 + 2*dq*nq - dq + 4*i*np^4 + 12*i*np^3*nq + 13*i*np^2*nq^2 + 6*i*np*nq^3 + i*nq^4 - 4*np^4 - 8*np^3*nq - 5*np^2*nq^2 - 2*np^2 - np*nq^3 - 3*np*nq - nq^2 - 1 := by
@@ -124,7 +124,7 @@ theorem le_BHi_f1t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_HH2_f1 (np dp nq dq m : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hm : 2 ≤ m) :
     0 ≤ dp^2*m - 2*dp^2 + 2*dp*dq*m - 3*dp*dq + 2*dp*m*np + 2*dp*m*nq - 4*dp*np - 3*dp*nq - 3*dp + dq^2*m - dq^2 + 2*dq*m*np + 2*dq*m*nq - 3*dq*np - 2*dq*nq - 3*dq - m*np^2 - 2*m*np*nq - m*nq^2 + 2*np^2 + 3*np*nq + np + nq^2 + nq - 1 := by
@@ -133,7 +133,7 @@ theorem le_HH2_f1 (np dp nq dq m : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, m = 2 + (h : ℤ) := ⟨(m - 2).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_SkHi_f1f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ dp^2*i + 2*dp*dq*i + 2*dp*i*np + 2*dp*i*nq - dp*nq - 2*dp + dq^2*i + 2*dq*i*np + 2*dq*i*nq + dq*np - 2*dq - i*np^2 - 2*i*np*nq - i*nq^2 := by
@@ -142,7 +142,7 @@ theorem le_SkHi_f1f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_BHi_f1f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ 4*dp^4*i - 4*dp^4 + 12*dp^3*dq*i - 8*dp^3*dq + 16*dp^3*i*np + 12*dp^3*i*nq - 16*dp^3*np - 8*dp^3*nq - 8*dp^3 + 13*dp^2*dq^2*i - 5*dp^2*dq^2 + 36*dp^2*dq*i*np + 26*dp^2*dq*i*nq - 24*dp^2*dq*np - 10*dp^2*dq*nq - 16*dp^2*dq + 8*dp^2*i*np^2 + 12*dp^2*i*np*nq + 3*dp^2*i*nq^2 - 8*dp^2*np^2 - 8*dp^2*np*nq - 16*dp^2*np - 3*dp^2*nq^2 - 8*dp^2*nq - 2*dp^2 + 6*dp*dq^3*i - dp*dq^3 + 26*dp*dq^2*i*np + 18*dp*dq^2*i*nq - 10*dp*dq^2*np - 3*dp*dq^2*nq - 10*dp*dq^2 + 12*dp*dq*i*np^2 + 20*dp*dq*i*np*nq + 6*dp*dq*i*nq^2 - 8*dp*dq*np^2 - 4*dp*dq*np*nq - 24*dp*dq*np - dp*dq*nq^2 - 12*dp*dq*nq - dp*dq - 16*dp*i*np^3 - 36*dp*i*np^2*nq - 26*dp*i*np*nq^2 - 6*dp*i*nq^3 + 16*dp*np^3 + 24*dp*np^2*nq + 8*dp*np^2 + 10*dp*np*nq^2 + 12*dp*np*nq - 4*dp*np + dp*nq^3 + 4*dp*nq^2 - dp*nq - 2*dp + dq^4*i + 6*dq^3*i*np + 4*dq^3*i*nq - dq^3*np - 2*dq^3 + 3*dq^2*i*np^2 + 6*dq^2*i*np*nq + 2*dq^2*i*nq^2 - 3*dq^2*np^2 - dq^2*np*nq - 8*dq^2*np - 4*dq^2*nq - 12*dq*i*np^3 - 26*dq*i*np^2*nq - 18*dq*i*np*nq^2 - 4*dq*i*nq^3 + 8*dq*np^3 + 10*dq*np^2*nq + 4*dq*np^2 + 3*dq*np*nq^2 + 6*dq*np*nq - dq*np + 2*dq*nq^2 - dq + 4*i*np^4 + 12*i*np^3*nq + 13*i*np^2*nq^2 + 6*i*np*nq^3 + i*nq^4 - 4*np^4 - 8*np^3*nq - 5*np^2*nq^2 + 2*np^2 - np*nq^3 + np*nq - 4*np - 2*nq - 1 := by
@@ -151,7 +151,7 @@ theorem le_BHi_f1f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_SkHi_f2t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ dp^2*i - dp^2 + 2*dp*dq*i - dp*dq + 2*dp*i*np + 2*dp*i*nq - 2*dp*np - 2*dp*nq - 2*dp + dq^2*i + 2*dq*i*np + 2*dq*i*nq - 2*dq - i*np^2 - 2*i*np*nq - i*nq^2 + np^2 + np*nq := by
@@ -160,7 +160,7 @@ theorem le_SkHi_f2t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_BHi_f2t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ dp^2*dq^2*i + 2*dp^2*dq*i*nq - dp^2*i*nq^2 + 2*dp*dq^3*i + 2*dp*dq^2*i*np + 6*dp*dq^2*i*nq - 2*dp*dq^2 + 4*dp*dq*i*np*nq + 2*dp*dq*i*nq^2 - 4*dp*dq*nq + dp*dq - 2*dp*i*np*nq^2 - 2*dp*i*nq^3 + 2*dp*nq^2 + dp*nq + dq^4*i + 2*dq^3*i*np + 4*dq^3*i*nq - 2*dq^3 - dq^2*i*np^2 + 2*dq^2*i*np*nq + 2*dq^2*i*nq^2 - 4*dq^2*nq - 2*dq*i*np^2*nq - 6*dq*i*np*nq^2 - 4*dq*i*nq^3 + dq*np + 2*dq*nq^2 - dq + i*np^2*nq^2 + 2*i*np*nq^3 + i*nq^4 - np*nq - 2*nq - 1 := by
@@ -169,7 +169,7 @@ theorem le_BHi_f2t (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_HH2_f2 (np dp nq dq m : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hm : 2 ≤ m) :
     0 ≤ dp^2*m - 2*dp^2 + 2*dp*dq*m - 3*dp*dq + 2*dp*m*np + 2*dp*m*nq - 4*dp*np - 3*dp*nq - 3*dp + dq^2*m - dq^2 + 2*dq*m*np + 2*dq*m*nq - 3*dq*np - 2*dq*nq - 3*dq - m*np^2 - 2*m*np*nq - m*nq^2 + 2*np^2 + 3*np*nq + np + nq^2 + nq - 1 := by
@@ -178,7 +178,7 @@ theorem le_HH2_f2 (np dp nq dq m : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, m = 2 + (h : ℤ) := ⟨(m - 2).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_SkHi_f2f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ dp^2*i - dp^2 + 2*dp*dq*i - dp*dq + 2*dp*i*np + 2*dp*i*nq - 2*dp*np - 2*dp*nq - 2*dp + dq^2*i + 2*dq*i*np + 2*dq*i*nq - 2*dq - i*np^2 - 2*i*np*nq - i*nq^2 + np^2 + np*nq := by
@@ -187,7 +187,7 @@ theorem le_SkHi_f2f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 theorem le_BHi_f2f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h3 : 1 ≤ nq) (h4 : nq + 2 ≤ dq) (hi : 1 ≤ i) :
     0 ≤ dp^2*dq^2*i + 2*dp^2*dq*i*nq - dp^2*i*nq^2 + 2*dp*dq^3*i + 2*dp*dq^2*i*np + 6*dp*dq^2*i*nq - dp*dq^2*nq - 2*dp*dq^2 + 4*dp*dq*i*np*nq + 2*dp*dq*i*nq^2 - 2*dp*dq*nq^2 - 4*dp*dq*nq + dp*dq - 2*dp*i*np*nq^2 - 2*dp*i*nq^3 + dp*nq^3 + dp*nq + dq^4*i + 2*dq^3*i*np + 4*dq^3*i*nq + dq^3*np - 2*dq^3 - dq^2*i*np^2 + 2*dq^2*i*np*nq + 2*dq^2*i*nq^2 + 2*dq^2*np*nq - 4*dq^2*nq + dq^2 - 2*dq*i*np^2*nq - 6*dq*i*np*nq^2 - 4*dq*i*nq^3 - dq*np*nq^2 + 2*dq*np*nq + dq*np + 2*dq*nq^2 + 2*dq*nq - dq + i*np^2*nq^2 + 2*i*np*nq^3 + i*nq^4 - np*nq - nq^2 - 1 := by
@@ -196,10 +196,9 @@ theorem le_BHi_f2f (np dp nq dq i : ℤ) (h1 : 0 ≤ np) (h2 : np + 1 ≤ dp) (h
   obtain ⟨c, rfl⟩ : ∃ c : ℕ, nq = 1 + (c : ℤ) := ⟨(nq - 1).toNat, by omega⟩
   obtain ⟨g, rfl⟩ : ∃ g : ℕ, dq = 1 + (c : ℤ) + 2 + (g : ℤ) := ⟨(dq - 3 - c).toNat, by omega⟩
   obtain ⟨h, rfl⟩ : ∃ h : ℕ, i = 1 + (h : ℤ) := ⟨(i - 1).toNat, by omega⟩
-  ring_nf; positivity
+  ring_nf; clear * -; positivity
 
 
-set_option maxHeartbeats 400000 in
 theorem sepE_SkHi_one (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.three w = v ++ [Digit.one])
     (hp1 : 0 ≤ (parentsAt v).odd.num) (hp2 : (parentsAt v).odd.num + 1 ≤ (parentsAt v).odd.den)
     (hq1 : 1 ≤ (parentsAt v).even.num) (hq2 : (parentsAt v).even.num + 2 ≤ (parentsAt v).even.den)
@@ -230,7 +229,7 @@ theorem sepE_SkHi_one (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thr
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_SkHi_t1f np dp nq dq (i : ℤ) hp1 hp2 hq1 hq2 (by exact_mod_cast hi)
-      nlinarith [mg]
+      linarith [mg]
     · have hph : phase v = 1 := by simpa [W1Odd] using h
       rw [if_pos hph] at hdet
       simp only [evenKCoeff, Prod.smul_mk, smul_eq_mul, Prod.fst_add, Prod.snd_add, vP1, vP2, vQ1, vQ2, texV1Odd,
@@ -242,7 +241,7 @@ theorem sepE_SkHi_one (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thr
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_SkHi_t1t np dp nq dq (i : ℤ) hp1 hp2 hq1 hq2 (by exact_mod_cast hi)
-      nlinarith [mg]
+      linarith [mg]
   · cases plus
     · have hph : ¬ phase v = 1 := by simpa [W1Odd] using h
       rw [if_neg hph] at hdet
@@ -255,7 +254,7 @@ theorem sepE_SkHi_one (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thr
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_SkHi_f1f np dp nq dq (i : ℤ) hp1 hp2 hq1 hq2 (by exact_mod_cast hi)
-      nlinarith [mg]
+      linarith [mg]
     · have hph : ¬ phase v = 1 := by simpa [W1Odd] using h
       rw [if_neg hph] at hdet
       simp only [evenKCoeff, Prod.smul_mk, smul_eq_mul, Prod.fst_add, Prod.snd_add, vP1, vP2, vQ1, vQ2, texV1Odd,
@@ -267,9 +266,8 @@ theorem sepE_SkHi_one (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thr
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_SkHi_f1t np dp nq dq (i : ℤ) hp1 hp2 hq1 hq2 (by exact_mod_cast hi)
-      nlinarith [mg]
+      linarith [mg]
 
-set_option maxHeartbeats 400000 in
 theorem sepE_SkHi_two (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.three w = v ++ [Digit.two])
     (hp1 : 0 ≤ (parentsAt v).odd.num) (hp2 : (parentsAt v).odd.num + 1 ≤ (parentsAt v).odd.den)
     (hq1 : 1 ≤ (parentsAt v).even.num) (hq2 : (parentsAt v).even.num + 2 ≤ (parentsAt v).even.den)
@@ -299,7 +297,7 @@ theorem sepE_SkHi_two (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thr
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_SkHi_t2f np dp nq dq (i : ℤ) hp1 hp2 hq1 hq2 (by exact_mod_cast hi)
-      nlinarith [mg]
+      linarith [mg]
     · have hph : phase v = 1 := by simpa [W1Odd] using h
       rw [if_pos hph] at hdet
       simp only [evenKCoeff, Prod.smul_mk, smul_eq_mul, Prod.fst_add, Prod.snd_add, vP1, vP2, vQ1, vQ2, texV1Odd,
@@ -310,7 +308,7 @@ theorem sepE_SkHi_two (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thr
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_SkHi_t2t np dp nq dq (i : ℤ) hp1 hp2 hq1 hq2 (by exact_mod_cast hi)
-      nlinarith [mg]
+      linarith [mg]
   · cases plus
     · have hph : ¬ phase v = 1 := by simpa [W1Odd] using h
       rw [if_neg hph] at hdet
@@ -322,7 +320,7 @@ theorem sepE_SkHi_two (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thr
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_SkHi_f2f np dp nq dq (i : ℤ) hp1 hp2 hq1 hq2 (by exact_mod_cast hi)
-      nlinarith [mg]
+      linarith [mg]
     · have hph : ¬ phase v = 1 := by simpa [W1Odd] using h
       rw [if_neg hph] at hdet
       simp only [evenKCoeff, Prod.smul_mk, smul_eq_mul, Prod.fst_add, Prod.snd_add, vP1, vP2, vQ1, vQ2, texV1Odd,
@@ -333,9 +331,8 @@ theorem sepE_SkHi_two (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thr
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_SkHi_f2t np dp nq dq (i : ℤ) hp1 hp2 hq1 hq2 (by exact_mod_cast hi)
-      nlinarith [mg]
+      linarith [mg]
 
-set_option maxHeartbeats 400000 in
 theorem sepE_HH2_one (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.three w = v ++ [Digit.one])
     (hp1 : 0 ≤ (parentsAt v).odd.num) (hp2 : (parentsAt v).odd.num + 1 ≤ (parentsAt v).odd.den)
     (hq1 : 1 ≤ (parentsAt v).even.num) (hq2 : (parentsAt v).even.num + 2 ≤ (parentsAt v).even.den)
@@ -367,7 +364,7 @@ theorem sepE_HH2_one (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thre
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_HH2_t1 np dp nq dq ((i' : ℤ) - (i : ℤ)) hp1 hp2 hq1 hq2 (by omega)
-      nlinarith [mg]
+      linarith [mg]
     · have hph : phase v = 1 := by simpa [W1Odd] using h
       rw [if_pos hph] at hdet
       simp only [evenKCoeff, Prod.smul_mk, smul_eq_mul, Prod.fst_add, Prod.snd_add, vP1, vP2, vQ1, vQ2, texV1Odd,
@@ -379,7 +376,7 @@ theorem sepE_HH2_one (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thre
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_HH2_t1 np dp nq dq ((i' : ℤ) - (i : ℤ)) hp1 hp2 hq1 hq2 (by omega)
-      nlinarith [mg]
+      linarith [mg]
   · cases plus
     · have hph : ¬ phase v = 1 := by simpa [W1Odd] using h
       rw [if_neg hph] at hdet
@@ -392,7 +389,7 @@ theorem sepE_HH2_one (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thre
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_HH2_f1 np dp nq dq ((i' : ℤ) - (i : ℤ)) hp1 hp2 hq1 hq2 (by omega)
-      nlinarith [mg]
+      linarith [mg]
     · have hph : ¬ phase v = 1 := by simpa [W1Odd] using h
       rw [if_neg hph] at hdet
       simp only [evenKCoeff, Prod.smul_mk, smul_eq_mul, Prod.fst_add, Prod.snd_add, vP1, vP2, vQ1, vQ2, texV1Odd,
@@ -404,9 +401,8 @@ theorem sepE_HH2_one (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thre
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_HH2_f1 np dp nq dq ((i' : ℤ) - (i : ℤ)) hp1 hp2 hq1 hq2 (by omega)
-      nlinarith [mg]
+      linarith [mg]
 
-set_option maxHeartbeats 400000 in
 theorem sepE_HH2_two (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.three w = v ++ [Digit.two])
     (hp1 : 0 ≤ (parentsAt v).odd.num) (hp2 : (parentsAt v).odd.num + 1 ≤ (parentsAt v).odd.den)
     (hq1 : 1 ≤ (parentsAt v).even.num) (hq2 : (parentsAt v).even.num + 2 ≤ (parentsAt v).even.den)
@@ -437,7 +433,7 @@ theorem sepE_HH2_two (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thre
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_HH2_t2 np dp nq dq ((i' : ℤ) - (i : ℤ)) hp1 hp2 hq1 hq2 (by omega)
-      nlinarith [mg]
+      linarith [mg]
     · have hph : phase v = 1 := by simpa [W1Odd] using h
       rw [if_pos hph] at hdet
       simp only [evenKCoeff, Prod.smul_mk, smul_eq_mul, Prod.fst_add, Prod.snd_add, vP1, vP2, vQ1, vQ2, texV1Odd,
@@ -448,7 +444,7 @@ theorem sepE_HH2_two (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thre
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_HH2_t2 np dp nq dq ((i' : ℤ) - (i : ℤ)) hp1 hp2 hq1 hq2 (by omega)
-      nlinarith [mg]
+      linarith [mg]
   · cases plus
     · have hph : ¬ phase v = 1 := by simpa [W1Odd] using h
       rw [if_neg hph] at hdet
@@ -460,7 +456,7 @@ theorem sepE_HH2_two (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thre
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_HH2_f2 np dp nq dq ((i' : ℤ) - (i : ℤ)) hp1 hp2 hq1 hq2 (by omega)
-      nlinarith [mg]
+      linarith [mg]
     · have hph : ¬ phase v = 1 := by simpa [W1Odd] using h
       rw [if_neg hph] at hdet
       simp only [evenKCoeff, Prod.smul_mk, smul_eq_mul, Prod.fst_add, Prod.snd_add, vP1, vP2, vQ1, vQ2, texV1Odd,
@@ -471,9 +467,8 @@ theorem sepE_HH2_two (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thre
       generalize (parentsAt v).even.num = nq at *
       generalize (parentsAt v).even.den = dq at *
       have mg := le_HH2_f2 np dp nq dq ((i' : ℤ) - (i : ℤ)) hp1 hp2 hq1 hq2 (by omega)
-      nlinarith [mg]
+      linarith [mg]
 
-set_option maxHeartbeats 400000 in
 theorem sepE_BHi_one (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.three w = v ++ [Digit.one])
     (hp1 : 0 ≤ (parentsAt v).odd.num) (hp2 : (parentsAt v).odd.num + 1 ≤ (parentsAt v).odd.den)
     (hq1 : 1 ≤ (parentsAt v).even.num) (hq2 : (parentsAt v).even.num + 2 ≤ (parentsAt v).even.den)
@@ -586,7 +581,6 @@ theorem sepE_BHi_one (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.thre
       have hde : ((2 * dp + dq) ^ 2 + 2 * (2 * dp + dq) * (2 * np + nq) - (2 * np + nq) ^ 2) * (np * dq - nq * dp) = ((2 * dp + dq) ^ 2 + 2 * (2 * dp + dq) * (2 * np + nq) - (2 * np + nq) ^ 2) * (-1) := by rw [hdet]
       linarith [mg, hde]
 
-set_option maxHeartbeats 400000 in
 theorem sepE_BHi_two (w v : Word) (plus : Bool) (hpre : stripTrailing Digit.three w = v ++ [Digit.two])
     (hp1 : 0 ≤ (parentsAt v).odd.num) (hp2 : (parentsAt v).odd.num + 1 ≤ (parentsAt v).odd.den)
     (hq1 : 1 ≤ (parentsAt v).even.num) (hq2 : (parentsAt v).even.num + 2 ≤ (parentsAt v).even.den)
