@@ -2232,6 +2232,8 @@ import FLatticePaper.Tiles.StackedOrientCheck
 import FLatticePaper.Tiles.WalkTilesAlgebra
 import FLatticePaper.Tiles.FixedE29Closure
 import FLatticePaper.Tiles.FixedInterfaceExact
+import FLatticePaper.Tiles.SharedBoundaryStacked
+import FLatticePaper.Tiles.SharedBoundaryDoubled
 import FLatticePaper.Tiles.OrderedSharedEdges
 import FLatticePaper.Tiles.OrderedContactRotation
 import FLatticePaper.Tiles.MonotoneSharedEdge
