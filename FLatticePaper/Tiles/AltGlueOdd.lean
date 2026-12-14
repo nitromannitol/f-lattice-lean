@@ -61,12 +61,17 @@ theorem cert_p_zero {w : Word} (hw : ¬ IsBase w) : ((0 : ℤ), (0 : ℤ)) ∈ (
     first
     | omega
     | (refine ⟨?_, ?_, ?_, ?_⟩ <;>
-      nlinarith [min_le_left (2 * n1) (d1 - n1),
-        min_le_right (2 * n1) (d1 - n1),
-        min_le_left (d1 - n1) (3 * n1 - d1),
-        min_le_right (d1 - n1) (3 * n1 - d1),
-        mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
-        mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3])
+      (first
+        | linarith [min_le_left (2 * n1) (d1 - n1),
+          min_le_right (2 * n1) (d1 - n1),
+          min_le_left (d1 - n1) (3 * n1 - d1),
+          min_le_right (d1 - n1) (3 * n1 - d1),
+          mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
+          mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3]
+        | nlinarith [min_le_left (2 * n1) (d1 - n1),
+          min_le_right (2 * n1) (d1 - n1),
+          min_le_left (d1 - n1) (3 * n1 - d1),
+          min_le_right (d1 - n1) (3 * n1 - d1)]))
 
 theorem cert_p_one {w : Word} (hw : ¬ IsBase w) : ((1 : ℤ), (0 : ℤ)) ∈ (stateAt w).tOdd := by
   rw [mem_tOdd_iff hw]
@@ -79,12 +84,17 @@ theorem cert_p_one {w : Word} (hw : ¬ IsBase w) : ((1 : ℤ), (0 : ℤ)) ∈ (s
     first
     | omega
     | (refine ⟨?_, ?_, ?_, ?_⟩ <;>
-      nlinarith [min_le_left (2 * n1) (d1 - n1),
-        min_le_right (2 * n1) (d1 - n1),
-        min_le_left (d1 - n1) (3 * n1 - d1),
-        min_le_right (d1 - n1) (3 * n1 - d1),
-        mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
-        mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3])
+      (first
+        | linarith [min_le_left (2 * n1) (d1 - n1),
+          min_le_right (2 * n1) (d1 - n1),
+          min_le_left (d1 - n1) (3 * n1 - d1),
+          min_le_right (d1 - n1) (3 * n1 - d1),
+          mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
+          mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3]
+        | nlinarith [min_le_left (2 * n1) (d1 - n1),
+          min_le_right (2 * n1) (d1 - n1),
+          min_le_left (d1 - n1) (3 * n1 - d1),
+          min_le_right (d1 - n1) (3 * n1 - d1)]))
 
 theorem cert_p_A {w : Word} (hw : ¬ IsBase w) : texV1Odd (parentsAt w).odd ∈ (stateAt w).tOdd := by
   rw [mem_tOdd_iff hw]
@@ -97,12 +107,17 @@ theorem cert_p_A {w : Word} (hw : ¬ IsBase w) : texV1Odd (parentsAt w).odd ∈ 
     first
     | omega
     | (refine ⟨?_, ?_, ?_, ?_⟩ <;>
-      nlinarith [min_le_left (2 * n1) (d1 - n1),
-        min_le_right (2 * n1) (d1 - n1),
-        min_le_left (d1 - n1) (3 * n1 - d1),
-        min_le_right (d1 - n1) (3 * n1 - d1),
-        mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
-        mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3])
+      (first
+        | linarith [min_le_left (2 * n1) (d1 - n1),
+          min_le_right (2 * n1) (d1 - n1),
+          min_le_left (d1 - n1) (3 * n1 - d1),
+          min_le_right (d1 - n1) (3 * n1 - d1),
+          mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
+          mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3]
+        | nlinarith [min_le_left (2 * n1) (d1 - n1),
+          min_le_right (2 * n1) (d1 - n1),
+          min_le_left (d1 - n1) (3 * n1 - d1),
+          min_le_right (d1 - n1) (3 * n1 - d1)]))
 
 theorem cert_p_B1 {w : Word} (hw : ¬ IsBase w) : texV2 (parentsAt w).odd + ((1 : ℤ), (0 : ℤ)) ∈ (stateAt w).tOdd := by
   rw [mem_tOdd_iff hw]
@@ -115,12 +130,17 @@ theorem cert_p_B1 {w : Word} (hw : ¬ IsBase w) : texV2 (parentsAt w).odd + ((1 
     first
     | omega
     | (refine ⟨?_, ?_, ?_, ?_⟩ <;>
-      nlinarith [min_le_left (2 * n1) (d1 - n1),
-        min_le_right (2 * n1) (d1 - n1),
-        min_le_left (d1 - n1) (3 * n1 - d1),
-        min_le_right (d1 - n1) (3 * n1 - d1),
-        mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
-        mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3])
+      (first
+        | linarith [min_le_left (2 * n1) (d1 - n1),
+          min_le_right (2 * n1) (d1 - n1),
+          min_le_left (d1 - n1) (3 * n1 - d1),
+          min_le_right (d1 - n1) (3 * n1 - d1),
+          mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
+          mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3]
+        | nlinarith [min_le_left (2 * n1) (d1 - n1),
+          min_le_right (2 * n1) (d1 - n1),
+          min_le_left (d1 - n1) (3 * n1 - d1),
+          min_le_right (d1 - n1) (3 * n1 - d1)]))
 
 theorem cert_q_one {w : Word} (hw : ¬ IsBase w) : ((1 : ℤ), (0 : ℤ)) ∈ (stateAt w).tEven := by
   rw [mem_tEven_iff hw]
@@ -133,14 +153,18 @@ theorem cert_q_one {w : Word} (hw : ¬ IsBase w) : ((1 : ℤ), (0 : ℤ)) ∈ (s
     first
     | omega
     | (refine ⟨?_, ?_, ?_, ?_⟩ <;>
-      nlinarith [min_le_left (2 * n2) (d2 - n2),
-        min_le_right (2 * n2) (d2 - n2),
-        min_le_left (d2 - n2) (3 * n2 - d2),
-        min_le_right (d2 - n2) (3 * n2 - d2),
-        mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
-        mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3])
+      (first
+        | linarith [min_le_left (2 * n2) (d2 - n2),
+          min_le_right (2 * n2) (d2 - n2),
+          min_le_left (d2 - n2) (3 * n2 - d2),
+          min_le_right (d2 - n2) (3 * n2 - d2),
+          mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
+          mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3]
+        | nlinarith [min_le_left (2 * n2) (d2 - n2),
+          min_le_right (2 * n2) (d2 - n2),
+          min_le_left (d2 - n2) (3 * n2 - d2),
+          min_le_right (d2 - n2) (3 * n2 - d2)]))
 
-set_option maxHeartbeats 400000 in
 theorem cert_q_UVB {w : Word} (hw : ¬ IsBase w) (hdd : (parentsAt w).odd.den < (parentsAt w).even.den) (ho : phase w = 1) : texV1Even (parentsAt w).even + texV2 (parentsAt w).even - texV2 (parentsAt w).odd ∈ (stateAt w).tEven := by
   rw [mem_tEven_iff hw]
   obtain ⟨h1, h2, h3, h4, hpo, hqe, hdet⟩ := AltPieces.parents_facts hw
@@ -152,14 +176,24 @@ theorem cert_q_UVB {w : Word} (hw : ¬ IsBase w) (hdd : (parentsAt w).odd.den < 
     first
     | omega
     | (refine ⟨?_, ?_, ?_, ?_⟩ <;>
-      nlinarith [min_le_left (2 * n2) (d2 - n2),
-        min_le_right (2 * n2) (d2 - n2),
-        min_le_left (d2 - n2) (3 * n2 - d2),
-        min_le_right (d2 - n2) (3 * n2 - d2),
-        mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
-        mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3, mul_pos (sub_pos.2 hdd) h3, mul_pos (sub_pos.2 hdd) h1, mul_pos (sub_pos.2 hdd) (sub_pos.2 h4), mul_pos (sub_pos.2 hdd) (sub_pos.2 h2)])
+      (first
+        | linarith [min_le_left (2 * n2) (d2 - n2),
+          min_le_right (2 * n2) (d2 - n2),
+          min_le_left (d2 - n2) (3 * n2 - d2),
+          min_le_right (d2 - n2) (3 * n2 - d2),
+          mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
+          mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3, mul_pos (sub_pos.2 hdd) h3, mul_pos (sub_pos.2 hdd) h1, mul_pos (sub_pos.2 hdd) (sub_pos.2 h4), mul_pos (sub_pos.2 hdd) (sub_pos.2 h2)]
+        | nlinarith [min_le_left (2 * n2) (d2 - n2),
+          min_le_right (2 * n2) (d2 - n2),
+          min_le_left (d2 - n2) (3 * n2 - d2),
+          min_le_right (d2 - n2) (3 * n2 - d2)]
+        | nlinarith [min_le_left (2 * n2) (d2 - n2),
+          min_le_right (2 * n2) (d2 - n2),
+          min_le_left (d2 - n2) (3 * n2 - d2),
+          min_le_right (d2 - n2) (3 * n2 - d2),
+          mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
+          mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3, mul_pos (sub_pos.2 hdd) h3, mul_pos (sub_pos.2 hdd) h1, mul_pos (sub_pos.2 hdd) (sub_pos.2 h4), mul_pos (sub_pos.2 hdd) (sub_pos.2 h2)]))
 
-set_option maxHeartbeats 400000 in
 theorem cert_q_BU {w : Word} (hw : ¬ IsBase w) (hdd : (parentsAt w).odd.den < (parentsAt w).even.den) (ho : phase w ≠ 1) : texV2 (parentsAt w).odd + texV1Even (parentsAt w).even ∈ (stateAt w).tEven := by
   rw [mem_tEven_iff hw]
   obtain ⟨h1, h2, h3, h4, hpo, hqe, hdet⟩ := AltPieces.parents_facts hw
@@ -171,12 +205,23 @@ theorem cert_q_BU {w : Word} (hw : ¬ IsBase w) (hdd : (parentsAt w).odd.den < (
     first
     | omega
     | (refine ⟨?_, ?_, ?_, ?_⟩ <;>
-      nlinarith [min_le_left (2 * n2) (d2 - n2),
-        min_le_right (2 * n2) (d2 - n2),
-        min_le_left (d2 - n2) (3 * n2 - d2),
-        min_le_right (d2 - n2) (3 * n2 - d2),
-        mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
-        mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3, mul_pos (sub_pos.2 hdd) h3, mul_pos (sub_pos.2 hdd) h1, mul_pos (sub_pos.2 hdd) (sub_pos.2 h4), mul_pos (sub_pos.2 hdd) (sub_pos.2 h2)])
+      (first
+        | linarith [min_le_left (2 * n2) (d2 - n2),
+          min_le_right (2 * n2) (d2 - n2),
+          min_le_left (d2 - n2) (3 * n2 - d2),
+          min_le_right (d2 - n2) (3 * n2 - d2),
+          mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
+          mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3, mul_pos (sub_pos.2 hdd) h3, mul_pos (sub_pos.2 hdd) h1, mul_pos (sub_pos.2 hdd) (sub_pos.2 h4), mul_pos (sub_pos.2 hdd) (sub_pos.2 h2)]
+        | linarith [min_le_left (d2 - n2) (3 * n2 - d2), mul_pos h3 h3,
+            mul_pos (sub_pos.2 h4) (show (0 : ℤ) < d2 + 3 * n2 - 2 by omega)]
+        | (have hn : n1 < n2 := (by
+              by_contra hc
+              linarith [mul_le_mul_of_nonneg_right (not_lt.mp hc) (show (0 : ℤ) ≤ d1 by omega),
+                mul_lt_mul_of_pos_left hdd h1]);
+            linarith [min_le_left (2 * n2) (d2 - n2),
+              mul_nonneg (show (0 : ℤ) ≤ n2 - n1 - 1 by omega) (show (0 : ℤ) ≤ d2 - n2 - 1 by omega),
+              mul_nonneg (show (0 : ℤ) ≤ d2 - d1 - 1 by omega) (show (0 : ℤ) ≤ d2 - n2 - 1 by omega),
+              mul_nonneg (show (0 : ℤ) ≤ d2 - d1 - 1 by omega) (show (0 : ℤ) ≤ n2 - 1 by omega)])))
 
 theorem cert_q_U {w : Word} (hw : ¬ IsBase w) : texV1Even (parentsAt w).even ∈ (stateAt w).tEven := by
   rw [mem_tEven_iff hw]
@@ -189,12 +234,17 @@ theorem cert_q_U {w : Word} (hw : ¬ IsBase w) : texV1Even (parentsAt w).even �
     first
     | omega
     | (refine ⟨?_, ?_, ?_, ?_⟩ <;>
-      nlinarith [min_le_left (2 * n2) (d2 - n2),
-        min_le_right (2 * n2) (d2 - n2),
-        min_le_left (d2 - n2) (3 * n2 - d2),
-        min_le_right (d2 - n2) (3 * n2 - d2),
-        mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
-        mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3])
+      (first
+        | linarith [min_le_left (2 * n2) (d2 - n2),
+          min_le_right (2 * n2) (d2 - n2),
+          min_le_left (d2 - n2) (3 * n2 - d2),
+          min_le_right (d2 - n2) (3 * n2 - d2),
+          mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
+          mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3]
+        | nlinarith [min_le_left (2 * n2) (d2 - n2),
+          min_le_right (2 * n2) (d2 - n2),
+          min_le_left (d2 - n2) (3 * n2 - d2),
+          min_le_right (d2 - n2) (3 * n2 - d2)]))
 
 theorem cert_q_V1 {w : Word} (hw : ¬ IsBase w) : texV2 (parentsAt w).even + ((1 : ℤ), (0 : ℤ)) ∈ (stateAt w).tEven := by
   rw [mem_tEven_iff hw]
@@ -207,12 +257,17 @@ theorem cert_q_V1 {w : Word} (hw : ¬ IsBase w) : texV2 (parentsAt w).even + ((1
     first
     | omega
     | (refine ⟨?_, ?_, ?_, ?_⟩ <;>
-      nlinarith [min_le_left (2 * n2) (d2 - n2),
-        min_le_right (2 * n2) (d2 - n2),
-        min_le_left (d2 - n2) (3 * n2 - d2),
-        min_le_right (d2 - n2) (3 * n2 - d2),
-        mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
-        mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3])
+      (first
+        | linarith [min_le_left (2 * n2) (d2 - n2),
+          min_le_right (2 * n2) (d2 - n2),
+          min_le_left (d2 - n2) (3 * n2 - d2),
+          min_le_right (d2 - n2) (3 * n2 - d2),
+          mul_pos h1 h3, mul_pos h1 h1, mul_pos h3 h3, mul_pos (sub_pos.2 h2) (sub_pos.2 h4),
+          mul_pos (sub_pos.2 h2) h3, mul_pos h1 (sub_pos.2 h4), mul_pos (sub_pos.2 h2) h1, mul_pos (sub_pos.2 h4) h3]
+        | nlinarith [min_le_left (2 * n2) (d2 - n2),
+          min_le_right (2 * n2) (d2 - n2),
+          min_le_left (d2 - n2) (3 * n2 - d2),
+          min_le_right (d2 - n2) (3 * n2 - d2)]))
 
 /-! ### The seven pieces and their half-turn partners -/
 
