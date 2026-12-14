@@ -10,16 +10,6 @@ open FLatticePaper.Farey CorrectedLevelTests CorrectedRegisterDiagram Lean
 
 private abbrev Piece (r : Register) (i : ℕ) := corrected r false 1 true i
 
-local macro "close_register" "[" xs:term,* "]" : tactic => do
-  let facts := xs.getElems
-  let names := facts.mapIdx fun i _ => mkIdent (Name.mkSimple s!"rowFact{i}")
-  let steps ← (names.zip facts).mapM fun (n,f) => `(tactic| have $n := $f)
-  `(tactic| (
-    $[$steps:tactic]*
-    clear * - $names:ident*
-    norm_num [Piece,corrected,Shape.probe,Shape.line,Probe.line,Line.fact,bias,displacement,
-      orientation,oldOdd,oldEven,Fin.ext_iff,Prod.smul_mk,mulI] at $names:ident*
-    all_goals omega))
 
 private abbrev Pos (r : Register) (i : ℕ) := ∀ j, (Piece r i).bounds r false 2 j true
 private abbrev Neg (r : Register) (i : ℕ) (j : Fin 4) := (Piece r i).bounds r false 2 j false
@@ -36,398 +26,1664 @@ private abbrev gap {r : Register} (h : Hyp r) (i : Fin 10) (j : Fin 4) (l a k : 
 private abbrev gapS {r : Register} (h : Hyp r) (j k : ℤ) :=
   period_gap (show 0 ≤ r.M by have := h.regular.scale; omega) h.multiple j k
 
+local macro "normalize_fact" t:term : tactic =>
+  `(tactic| (have x := $t; norm_num [Piece,corrected,Shape.probe,Shape.line,Probe.line,Line.fact,bias,displacement, orientation,oldOdd,oldEven,Fin.ext_iff,Prod.smul_mk,mulI] at x; exact x))
+
+private theorem fact0 {r : Register} (b0 : Hyp r) :
+    2 ≤ r.f - r.g := by
+  normalize_fact b0.regular.evenDiff
+
+private theorem fact1 {r : Register} (b0 : Hyp r) :
+    r.f ≤ 2 * r.g := by
+  normalize_fact b0.regular.evenSector.2
+
+private theorem fact2 {r : Register} (b0 : Hyp r) :
+    3 * (r.d + r.n) + (r.d - r.n) ≤ 2 * r.T := by
+  normalize_fact b0.regular.evenSize
+
+private theorem fact3 {r : Register} (b0 : Hyp r) :
+    2 ≤ 2 * r.d - 2 * r.f - (2 * r.n - 2 * r.g) := by
+  normalize_fact b0.regular.oddDiff
+
+private theorem fact4 {r : Register} (b0 : Hyp r) :
+    2 * r.d ≤ 2 * (2 * r.n - 2 * r.g) + 2 * r.f := by
+  normalize_fact b0.regular.oddSector.2
+
+private theorem fact5 {r : Register} (b0 : Hyp r) :
+    4 * (r.d + r.n) + 2 * (r.d - r.n) ≤ 2 * (r.M - 2 * r.T) := by
+  normalize_fact b0.regular.oddSize
+
+private theorem fact6 {r : Register} (b0 : Neg r 3 0) :
+    r.Y - 1 + 2 * r.n < 0 := by
+  normalize_fact b0 0
+
+private theorem fact7 {r : Register} (b0 : Neg r 5 0) :
+    r.Y + 2 * r.n < 0 ∨ 0 < r.X + (-r.d + -r.n) := by
+  normalize_fact b0 5
+
+private theorem fact8 {r : Register} (b0 : Pos r 0) :
+    -4 ≤ r.Y + 2 * r.n := by
+  normalize_fact b0 0 0
+
+private theorem fact9 {r : Register} (b0 : Pos r 0) :
+    -1 < r.Y + 2 * r.n ∨ r.X + (-r.d + -r.n) + r.M + r.S ≤ -r.T := by
+  normalize_fact b0 0 4
+
+private theorem fact10 {r : Register} (b0 : Pos r 0) :
+    0 < r.Y + 2 * r.n ∨ r.X + (-r.d + -r.n) ≤ 0 := by
+  normalize_fact b0 0 5
+
+private theorem fact11 {r : Register} (b0 : Pos r 0) :
+    r.Y + (r.d - r.n) ≤ r.M + 2 * (r.S + r.T) + 4 := by
+  normalize_fact b0 1 0
+
+private theorem fact12 {r : Register} (b0 : Pos r 0) :
+    -4 ≤ r.X := by
+  normalize_fact b0 2 0
+
+private theorem fact13 {r : Register} (b0 : Neg r 5 1) :
+    2 * r.T ≤ 4 + (r.Y + (r.d - r.n)) := by
+  normalize_fact b0 0
+
+private theorem fact14 {r : Register} (b0 : Hyp r) :
+    1 ≤ r.d - r.n := by
+  normalize_fact b0.regular.den
+
+private theorem fact15 {r : Register} (b0 : Hyp r) :
+    1 ≤ r.n := by
+  normalize_fact b0.regular.num
+
+private theorem fact16 {r : Register} (b0 : Hyp r) :
+    r.M ≤ r.S := by
+  normalize_fact b0.regular.run
+
+private theorem fact17 {r : Register} (b0 : Neg r 5 2) :
+    r.X < 0 ∨ 0 < r.Y := by
+  normalize_fact b0 5
+
+private theorem fact18 {r : Register} (b0 : Pos r 0) :
+    -1 < r.X ∨ r.Y + r.M ≤ -(2 * (r.S + r.T)) := by
+  normalize_fact b0 2 4
+
+private theorem fact19 {r : Register} (b0 : Neg r 5 3) :
+    r.T ≤ 4 + (r.X + -r.n) := by
+  normalize_fact b0 0
+
+private theorem fact20 {r : Register} (b0 : Hyp r) :
+    1 ≤ r.g := by
+  normalize_fact b0.regular.evenY
+
+private theorem fact21 {r : Register} (b0 : Neg r 2 0) :
+    r.Y - (-1 + r.M) + 2 * r.n ≤ 4 := by
+  normalize_fact b0 0
+
+private theorem fact22 {r : Register} (b0 : Neg r 3 1) :
+    r.M < r.Y - 1 + (r.d - r.n) := by
+  normalize_fact b0 0
+
+private theorem fact23 {r : Register} (b0 : Neg r 3 2) :
+    r.X < r.T := by
+  normalize_fact b0 0
+
+private theorem fact24 {r : Register} (b0 : Neg r 5 0) :
+    r.Y + 2 * r.n < 1 ∨ r.T < r.X + (-r.d + -r.n) := by
+  normalize_fact b0 6
+
+private theorem fact25 {r : Register} (b0 : Hyp r) :
+    r.g % 2 = 1 := by
+  normalize_fact b0.regular.evenNumParity
+
+private theorem fact26 {r : Register} (b0 : Hyp r) :
+    3 ≤ r.f := by
+  normalize_fact b0.regular.evenX
+
+private theorem fact27 {r : Register} (b0 : Hyp r) :
+    2 ≤ 2 * r.n - 2 * r.g := by
+  normalize_fact b0.regular.oddY
+
+private theorem fact28 {r : Register} (b0 : Neg r 5 1) :
+    2 * r.T < r.Y + (r.d - r.n) ∨ r.X + r.d < 1 := by
+  normalize_fact b0 5
+
+private theorem fact29 {r : Register} (b0 : Neg r 7 0) :
+    r.Y - 2 * r.T + 2 * r.n ≤ 4 := by
+  normalize_fact b0 0
+
+private theorem fact30 {r : Register} (b0 : Pos r 0) :
+    0 < r.X ∨ r.Y ≤ 0 := by
+  normalize_fact b0 2 5
+
+private theorem fact31 {r : Register} (b0 : Neg r 7 1) :
+    2 * r.S ≤ 4 + (r.Y - 2 * r.T + (r.d - r.n) - r.M) := by
+  normalize_fact b0 0
+
+private theorem fact32 {r : Register} (b0 : Neg r 7 2) :
+    r.X < 1 := by
+  normalize_fact b0 0
+
+private theorem fact33 {r : Register} (b0 : Neg r 7 3) :
+    r.M - r.T + r.n < r.X - 1 := by
+  normalize_fact b0 0
+
+private theorem fact34 {r : Register} (b0 : Hyp r) :
+    r.f % 2 = 1 := by
+  normalize_fact b0.regular.evenDenParity
+
+private theorem fact35 {r : Register} (b0 : Neg r 5 2) :
+    r.X < 1 ∨ 2 * r.T < r.Y := by
+  normalize_fact b0 6
+
+private theorem fact36 {r : Register} (b0 : Pos r 0) :
+    -2 < r.X ∨ r.Y ≤ -(2 * (r.M + 2 * (r.S + r.T))) := by
+  normalize_fact b0 2 3
+
+private theorem fact37 {r : Register} (b0 : Pos r 0) :
+    r.X ≤ r.M + (r.S + r.T) + 4 + r.n := by
+  normalize_fact b0 3 0
+
+private theorem fact38 {r : Register} (b0 : Neg r 3 3) :
+    r.S < r.X - r.T + -r.n - r.M := by
+  normalize_fact b0 0
+
+private theorem fact39 {r : Register} (b0 : Pos r 0) :
+    -3 < r.Y + 2 * r.n ∨ r.X + (-r.d + -r.n) ≤ -(3 * (r.M + (r.S + r.T))) := by
+  normalize_fact b0 0 2
+
+private theorem fact40 {r : Register} (b0 : Pos r 0) :
+    -2 < r.Y + 2 * r.n ∨ r.X + (-r.d + -r.n) ≤ -(2 * (r.M + (r.S + r.T))) := by
+  normalize_fact b0 0 3
+
+private theorem fact41 {r : Register} (b0 : Pos r 0) :
+    r.X < 1 + (r.M + (r.S + r.T)) + r.n ∨ 1 - (r.Y + (r.d + r.n)) + r.M ≤ -(2 * (r.S + r.T)) := by
+  normalize_fact b0 3 4
+
+private theorem fact42 {r : Register} (b0 : Hyp r) :
+    4 ≤ 2 * r.d - 2 * r.f := by
+  normalize_fact b0.regular.oddX
+
+private theorem fact43 {r : Register} (b0 : Hyp r) :
+    7 ≤ r.M := by
+  normalize_fact b0.regular.scale
+
+private theorem fact44 {r : Register} (b0 : Neg r 2 1) :
+    2 * (r.S + r.T) ≤ 4 + (r.Y - (-1 + r.M) + (r.d - r.n)) := by
+  normalize_fact b0 0
+
+private theorem fact45 {r : Register} (b0 : Neg r 2 1) :
+    2 * (r.S + r.T) - (r.Y - (-1 + r.M) + (r.d - r.n)) < -2 ∨ r.X - (-r.T + -r.S) + r.d < 2 * (r.S + r.T) + 1 := by
+  normalize_fact b0 3
+
+private theorem fact46 {r : Register} (b0 : Neg r 2 1) :
+    2 * (r.S + r.T) - (r.Y - (-1 + r.M) + (r.d - r.n)) < -1 ∨ -r.T < 1 - (r.X - (-r.T + -r.S) + r.d) + r.S := by
+  normalize_fact b0 4
+
+private theorem fact47 {r : Register} (b0 : Pos r 0) :
+    r.Y + (r.d - r.n) < 4 + (r.M + 2 * (r.S + r.T)) ∨ 4 * (r.M + (r.S + r.T)) + 1 ≤ r.X + r.d := by
+  normalize_fact b0 1 1
+
+private theorem fact48 {r : Register} (b0 : Pos r 0) :
+    r.Y + (r.d - r.n) < 3 + (r.M + 2 * (r.S + r.T)) ∨ 3 * (r.M + (r.S + r.T)) + 1 ≤ r.X + r.d := by
+  normalize_fact b0 1 2
+
+private theorem fact49 {r : Register} (b0 : Pos r 0) :
+    r.Y + (r.d - r.n) < 2 + (r.M + 2 * (r.S + r.T)) ∨ 2 * (r.M + (r.S + r.T)) + 1 ≤ r.X + r.d := by
+  normalize_fact b0 1 3
+
+private theorem fact50 {r : Register} (b0 : Pos r 0) :
+    r.Y + (r.d - r.n) < 1 + (r.M + 2 * (r.S + r.T)) ∨ 1 - (r.X + r.d) + r.M + r.S ≤ -r.T := by
+  normalize_fact b0 1 4
+
+private theorem fact51 {r : Register} (b0 : Neg r 2 2) :
+    r.X ≤ 4 + (-r.T + -r.S) := by
+  normalize_fact b0 0
+
+private theorem fact52 {r : Register} (b0 : Neg r 2 3) :
+    r.S + r.T ≤ 4 + (r.X - (-r.T + -r.S) + -r.n) := by
+  normalize_fact b0 0
+
+private theorem fact53 {r : Register} (b0 : Neg r 4 0) :
+    r.Y - (2 * (r.S + r.T) - 1 + r.M) + 2 * r.n < 0 := by
+  normalize_fact b0 0
+
+private theorem fact54 {r : Register} (b0 : Pos r 0) :
+    -4 < r.Y + 2 * r.n ∨ r.X + (-r.d + -r.n) ≤ -(4 * (r.M + (r.S + r.T))) := by
+  normalize_fact b0 0 1
+
+private theorem fact55 {r : Register} (b0 : Hyp r) :
+    r.M % 2 = 1 := by
+  normalize_fact b0.regular.scaleParity
+
+private theorem fact56 {r : Register} (b0 : Neg r 2 3) :
+    r.S + r.T - (r.X - (-r.T + -r.S) + -r.n) < 1 ∨ 2 * (r.S + r.T) < 1 - (r.Y - (-1 + r.M) + (r.d + r.n)) := by
+  normalize_fact b0 6
+
+private theorem fact57 {r : Register} (b0 : Neg r 7 0) :
+    r.Y - 2 * r.T + 2 * r.n < 0 ∨ 0 < r.n + r.d + (1 - r.X) := by
+  normalize_fact b0 5
+
+private theorem fact58 {r : Register} (b0 : Neg r 7 0) :
+    r.Y - 2 * r.T + 2 * r.n < 1 ∨ r.M - r.T < r.n + r.d + (1 - r.X) := by
+  normalize_fact b0 6
+
+private theorem fact59 {r : Register} (b0 : Hyp r) :
+    (r.d + r.n) % 2 = 1 := by
+  normalize_fact b0.regular.oddParity
+
+private theorem fact60 {r : Register} (b0 : Neg r 1 0) :
+    r.Y - r.M + 2 * r.n ≤ 4 := by
+  normalize_fact b0 0
+
+private theorem fact61 {r : Register} (b0 : Neg r 1 1) :
+    2 * (r.S + r.T) ≤ 4 + (r.Y - r.M + (r.d - r.n)) := by
+  normalize_fact b0 0
+
+private theorem fact62 {r : Register} (b0 : Neg r 8 0) :
+    r.Y - (r.M + 1) + 2 * r.n ≤ 4 := by
+  normalize_fact b0 0
+
+private theorem fact63 {r : Register} (b0 : Neg r 8 1) :
+    2 * r.S ≤ 4 + (r.Y - (r.M + 1) + (r.d - r.n) - r.M) := by
+  normalize_fact b0 0
+
+private theorem fact64 {r : Register} (b0 : Neg r 8 2) :
+    r.X < r.T := by
+  normalize_fact b0 0
+
+private theorem fact65 {r : Register} (b0 : Neg r 1 2) :
+    r.X ≤ 4 + r.M := by
+  normalize_fact b0 0
+
+private theorem fact66 {r : Register} (b0 : Neg r 8 3) :
+    r.M - r.T + r.n < r.X - r.T := by
+  normalize_fact b0 0
+
+private theorem fact67 {r : Register} (b0 : Neg r 1 3) :
+    r.S + r.T - (r.X - r.M + -r.n) < -1 ∨ r.Y - r.M + (r.d + r.n) < 2 * (r.S + r.T) + 1 := by
+  normalize_fact b0 4
+
+private theorem fact68 {r : Register} (b0 : Neg r 1 3) :
+    r.S + r.T + r.n < r.X - r.M ∨ r.Y - r.M + (r.d + r.n) < 1 := by
+  normalize_fact b0 5
+
+private theorem fact69 {r : Register} (b0 : Pos r 0) :
+    r.X < 4 + (r.M + (r.S + r.T)) + r.n ∨ 4 * (r.M + 2 * (r.S + r.T)) + 1 ≤ r.Y + (r.d + r.n) := by
+  normalize_fact b0 3 1
+
+private theorem fact70 {r : Register} (b0 : Pos r 0) :
+    r.X < 3 + (r.M + (r.S + r.T)) + r.n ∨ 3 * (r.M + 2 * (r.S + r.T)) + 1 ≤ r.Y + (r.d + r.n) := by
+  normalize_fact b0 3 2
+
+private theorem fact71 {r : Register} (b0 : Pos r 0) :
+    r.X < 2 + (r.M + (r.S + r.T)) + r.n ∨ 2 * (r.M + 2 * (r.S + r.T)) + 1 ≤ r.Y + (r.d + r.n) := by
+  normalize_fact b0 3 3
+
+private theorem fact72 {r : Register} (b0 : Neg r 4 1) :
+    r.M < r.Y - (2 * (r.S + r.T) - 1 + r.M) + (r.d - r.n) := by
+  normalize_fact b0 0
+
+private theorem fact73 {r : Register} (b0 : Neg r 4 2) :
+    r.X < 1 - r.T - r.S := by
+  normalize_fact b0 0
+
+private theorem fact74 {r : Register} (b0 : Neg r 4 3) :
+    r.S < r.X - (1 - r.T - r.S) + -r.n - r.M := by
+  normalize_fact b0 0
+
+private theorem fact75 {r : Register} (b0 : Neg r 1 1) :
+    2 * (r.S + r.T) - (r.Y - r.M + (r.d - r.n)) < -1 ∨ -r.T < 1 - (r.X - r.M + r.d) + r.S := by
+  normalize_fact b0 4
+
+private theorem fact76 {r : Register} (b0 : Neg r 1 1) :
+    2 * (r.S + r.T) < r.Y - r.M + (r.d - r.n) ∨ r.X - r.M + r.d < 1 := by
+  normalize_fact b0 5
+
+private theorem fact77 {r : Register} (b0 : Neg r 1 0) :
+    r.Y - r.M + 2 * r.n < -1 ∨ -r.T < r.X - r.M + (-r.d + -r.n) + r.S := by
+  normalize_fact b0 4
+
+private theorem fact78 {r : Register} (b0 : Neg r 1 0) :
+    r.Y - r.M + 2 * r.n < 0 ∨ 0 < r.X - r.M + (-r.d + -r.n) := by
+  normalize_fact b0 5
+
+private theorem fact79 {r : Register} (b0 : Pos r 9) :
+    -4 ≤ r.Y - (r.M - 1) + 2 * r.n := by
+  normalize_fact b0 0 0
+
+private theorem fact80 {r : Register} (b0 : Pos r 9) :
+    -2 < r.Y - (r.M - 1) + 2 * r.n ∨ r.X - (-r.T + -r.S) + (-r.d + -r.n) ≤ -(2 * (r.M + (r.S + r.T))) := by
+  normalize_fact b0 0 3
+
+private theorem fact81 {r : Register} (b0 : Pos r 9) :
+    -1 < r.Y - (r.M - 1) + 2 * r.n ∨ r.X - (-r.T + -r.S) + (-r.d + -r.n) + r.M + r.S ≤ -r.T := by
+  normalize_fact b0 0 4
+
+private theorem fact82 {r : Register} (b0 : Pos r 9) :
+    0 < r.Y - (r.M - 1) + 2 * r.n ∨ r.X - (-r.T + -r.S) + (-r.d + -r.n) ≤ 0 := by
+  normalize_fact b0 0 5
+
+private theorem fact83 {r : Register} (b0 : Pos r 9) :
+    r.Y - (r.M - 1) + (r.d - r.n) ≤ r.M + 2 * (r.S + r.T) + 4 := by
+  normalize_fact b0 1 0
+
+private theorem fact84 {r : Register} (b0 : Pos r 9) :
+    -r.T ≤ r.X + 4 + r.S := by
+  normalize_fact b0 2 0
+
+private theorem fact85 {r : Register} (b0 : Pos r 9) :
+    r.X - (-r.T + -r.S) < 1 + (r.M + (r.S + r.T)) + r.n ∨ 1 - (r.Y - (r.M - 1) + (r.d + r.n)) + r.M ≤ -(2 * (r.S + r.T)) := by
+  normalize_fact b0 3 4
+
+private theorem fact86 {r : Register} (b0 : Neg r 6 0) :
+    r.Y - (r.M + 2 * (r.S + r.T) - 1 - 2 * r.T + r.M) + 2 * r.n ≤ 4 := by
+  normalize_fact b0 0
+
+private theorem fact87 {r : Register} (b0 : Neg r 6 1) :
+    2 * r.T - (r.Y - (r.M + 2 * (r.S + r.T) - 1 - 2 * r.T + r.M) + (r.d - r.n)) < -1 ∨ r.X - (r.M + 1 - r.T - 1) + r.d < r.T + 1 := by
+  normalize_fact b0 4
+
+private theorem fact88 {r : Register} (b0 : Pos r 9) :
+    r.Y - (r.M - 1) + (r.d - r.n) < 3 + (r.M + 2 * (r.S + r.T)) ∨ 3 * (r.M + (r.S + r.T)) + 1 ≤ r.X - (-r.T + -r.S) + r.d := by
+  normalize_fact b0 1 2
+
+private theorem fact89 {r : Register} (b0 : Pos r 9) :
+    r.Y - (r.M - 1) + (r.d - r.n) < 2 + (r.M + 2 * (r.S + r.T)) ∨ 2 * (r.M + (r.S + r.T)) + 1 ≤ r.X - (-r.T + -r.S) + r.d := by
+  normalize_fact b0 1 3
+
+private theorem fact90 {r : Register} (b0 : Pos r 9) :
+    r.Y - (r.M - 1) + (r.d - r.n) < 1 + (r.M + 2 * (r.S + r.T)) ∨ 1 - (r.X - (-r.T + -r.S) + r.d) + r.M + r.S ≤ -r.T := by
+  normalize_fact b0 1 4
+
+private theorem fact91 {r : Register} (b0 : Pos r 9) :
+    r.X ≤ r.M + (r.S + r.T) + 4 + r.n + (-r.T + -r.S) := by
+  normalize_fact b0 3 0
+
+private theorem fact92 {r : Register} (b0 : Neg r 6 2) :
+    r.X ≤ 4 + (r.M + 1 - r.T - 1) := by
+  normalize_fact b0 0
+
+private theorem fact93 {r : Register} (b0 : Neg r 6 3) :
+    r.T - (r.X - (r.M + 1 - r.T - 1) + -r.n) < -1 ∨ r.Y - (r.M + 2 * (r.S + r.T) - 1 - 2 * r.T + r.M) + (r.d + r.n) < 2 * r.T + 1 := by
+  normalize_fact b0 4
+
+private theorem fact94 {r : Register} (b0 : Pos r 9) :
+    r.Y - (r.M - 1) + (r.d - r.n) < 4 + (r.M + 2 * (r.S + r.T)) ∨ 4 * (r.M + (r.S + r.T)) + 1 ≤ r.X - (-r.T + -r.S) + r.d := by
+  normalize_fact b0 1 1
+
+private theorem fact95 {r : Register} (b0 : Pos r 9) :
+    r.X - (-r.T + -r.S) < 2 + (r.M + (r.S + r.T)) + r.n ∨ 2 * (r.M + 2 * (r.S + r.T)) + 1 ≤ r.Y - (r.M - 1) + (r.d + r.n) := by
+  normalize_fact b0 3 3
+
+private theorem fact96 {r : Register} (b0 : Pos r 9) :
+    -r.T < r.X + r.S ∨ r.Y ≤ r.M - 1 := by
+  normalize_fact b0 2 5
+
+private theorem fact97 {r : Register} (b0 : Neg r 6 0) :
+    r.Y - (r.M + 2 * (r.S + r.T) - 1 - 2 * r.T + r.M) + 2 * r.n < 1 ∨ r.T < r.X - (r.M + 1 - r.T - 1) + (-r.d + -r.n) := by
+  normalize_fact b0 6
+
+private theorem fact98 {r : Register} (b0 : Neg r 6 1) :
+    2 * r.T < r.Y - (r.M + 2 * (r.S + r.T) - 1 - 2 * r.T + r.M) + (r.d - r.n) ∨ r.X - (r.M + 1 - r.T - 1) + r.d < 1 := by
+  normalize_fact b0 5
+
+private theorem fact99 {r : Register} (b0 : Neg r 6 3) :
+    r.T + r.n < r.X - (r.M + 1 - r.T - 1) ∨ r.Y - (r.M + 2 * (r.S + r.T) - 1 - 2 * r.T + r.M) + (r.d + r.n) < 1 := by
+  normalize_fact b0 5
+
+private theorem fact100 {r : Register} (b0 : Pos r 9) :
+    r.X - (-r.T + -r.S) < 4 + (r.M + (r.S + r.T)) + r.n ∨ 4 * (r.M + 2 * (r.S + r.T)) + 1 ≤ r.Y - (r.M - 1) + (r.d + r.n) := by
+  normalize_fact b0 3 1
+
+private theorem fact101 {r : Register} (b0 : Pos r 9) :
+    r.X - (-r.T + -r.S) < 3 + (r.M + (r.S + r.T)) + r.n ∨ 3 * (r.M + 2 * (r.S + r.T)) + 1 ≤ r.Y - (r.M - 1) + (r.d + r.n) := by
+  normalize_fact b0 3 2
+
+private theorem fact102 {r : Register} (b0 : Neg r 1 2) :
+    r.X - r.M < 2 ∨ 2 * (2 * (r.S + r.T)) < r.Y - r.M := by
+  normalize_fact b0 7
+
+private theorem fact103 {r : Register} (b0 : Neg r 8 1) :
+    2 * r.S - (r.Y - (r.M + 1) + (r.d - r.n) - r.M) < 1 ∨ r.M - r.T < r.X - r.T + r.d := by
+  normalize_fact b0 6
+
+private theorem fact104 {r : Register} (b0 : Neg r 8 1) :
+    2 * r.S - (r.Y - (r.M + 1) + (r.d - r.n) - r.M) < 2 ∨ 2 * (r.M - r.T) < r.X - r.T + r.d := by
+  normalize_fact b0 7
+
+private theorem fact105 {r : Register} (b0 : Neg r 2 2) :
+    r.X + r.S < -r.T ∨ r.M < 1 + r.Y := by
+  normalize_fact b0 5
+
+private theorem fact106 {r : Register} (b0 : Neg r 2 2) :
+    r.X - (-r.T + -r.S) < 1 ∨ 2 * (r.S + r.T) < r.Y - (-1 + r.M) := by
+  normalize_fact b0 6
+
+private theorem fact107 {r : Register} (b0 : Pos r 9) :
+    -r.T < 4 + r.X + r.S ∨ 4 * (r.M + 2 * (r.S + r.T)) + r.Y ≤ r.M - 1 := by
+  normalize_fact b0 2 1
+
+private theorem fact108 {r : Register} (b0 : Pos r 9) :
+    -r.T < 3 + r.X + r.S ∨ 3 * (r.M + 2 * (r.S + r.T)) + r.Y ≤ r.M - 1 := by
+  normalize_fact b0 2 2
+
+private theorem fact109 {r : Register} (b0 : Pos r 9) :
+    -r.T < 2 + r.X + r.S ∨ 2 * (r.M + 2 * (r.S + r.T)) + r.Y ≤ r.M - 1 := by
+  normalize_fact b0 2 3
+
+private theorem fact110 {r : Register} (b0 : Pos r 9) :
+    -r.T < 1 + r.X + r.S ∨ r.Y - (r.M - 1) + r.M ≤ -(2 * (r.S + r.T)) := by
+  normalize_fact b0 2 4
+
+private theorem fact111 {r : Register} (b0 : Neg r 2 3) :
+    r.S + r.T + r.n < r.X - (-r.T + -r.S) ∨ r.Y - (-1 + r.M) + (r.d + r.n) < 1 := by
+  normalize_fact b0 5
+
+private theorem fact112 {r : Register} (b0 : Neg r 2 0) :
+    r.Y - (-1 + r.M) + 2 * r.n < 0 ∨ 0 < r.X - (-r.T + -r.S) + (-r.d + -r.n) := by
+  normalize_fact b0 5
+
+private theorem fact113 {r : Register} (b0 : Neg r 2 0) :
+    r.Y - (-1 + r.M) + 2 * r.n < 1 ∨ r.S + r.T < r.X - (-r.T + -r.S) + (-r.d + -r.n) := by
+  normalize_fact b0 6
+
+private theorem fact114 {r : Register} (b0 : Neg r 1 3) :
+    r.S + r.T ≤ 4 + (r.X - r.M + -r.n) := by
+  normalize_fact b0 0
+
+private theorem fact115 {r : Register} (b0 : Neg r 0 0) :
+    r.Y + 2 * r.n ≤ 4 := by
+  normalize_fact b0 0
+
+private theorem fact116 {r : Register} (b0 : Pos r 1) :
+    -4 ≤ r.Y - r.M + 2 * r.n := by
+  normalize_fact b0 0 0
+
+private theorem fact117 {r : Register} (b0 : Neg r 0 1) :
+    r.M + 2 * (r.S + r.T) ≤ 4 + (r.Y + (r.d - r.n)) := by
+  normalize_fact b0 0
+
+private theorem fact118 {r : Register} (b0 : Neg r 0 1) :
+    r.M + 2 * (r.S + r.T) - (r.Y + (r.d - r.n)) < -1 ∨ -r.T < 1 - (r.X + r.d) + r.M + r.S := by
+  normalize_fact b0 4
+
+private theorem fact119 {r : Register} (b0 : Neg r 0 1) :
+    r.M + 2 * (r.S + r.T) < r.Y + (r.d - r.n) ∨ r.X + r.d < 1 := by
+  normalize_fact b0 5
+
+private theorem fact120 {r : Register} (b0 : Pos r 1) :
+    r.Y - r.M + (r.d - r.n) < 2 + 2 * (r.S + r.T) ∨ 2 * (r.S + r.T) + 1 ≤ r.X - r.M + r.d := by
+  normalize_fact b0 1 3
+
+private theorem fact121 {r : Register} (b0 : Pos r 1) :
+    r.Y - r.M + (r.d - r.n) < 1 + 2 * (r.S + r.T) ∨ 1 - (r.X - r.M + r.d) + r.S ≤ -r.T := by
+  normalize_fact b0 1 4
+
+private theorem fact122 {r : Register} (b0 : Pos r 1) :
+    r.M < r.X ∨ r.Y ≤ r.M := by
+  normalize_fact b0 2 5
+
+private theorem fact123 {r : Register} (b0 : Pos r 1) :
+    r.X ≤ r.S + r.T + 4 + r.n + r.M := by
+  normalize_fact b0 3 0
+
+private theorem fact124 {r : Register} (b0 : Neg r 0 2) :
+    r.X ≤ 4 := by
+  normalize_fact b0 0
+
+private theorem fact125 {r : Register} (b0 : Pos r 1) :
+    r.M ≤ r.X + 4 := by
+  normalize_fact b0 2 0
+
+private theorem fact126 {r : Register} (b0 : Neg r 0 3) :
+    r.M + (r.S + r.T) ≤ 4 + (r.X + -r.n) := by
+  normalize_fact b0 0
+
+private theorem fact127 {r : Register} (b0 : Neg r 0 3) :
+    r.M + (r.S + r.T) - (r.X + -r.n) < -1 ∨ -(2 * (r.S + r.T)) < 1 - (r.Y + (r.d + r.n)) + r.M := by
+  normalize_fact b0 4
+
+private theorem fact128 {r : Register} (b0 : Neg r 0 3) :
+    r.M + (r.S + r.T) + r.n < r.X ∨ r.Y + (r.d + r.n) < 1 := by
+  normalize_fact b0 5
+
+private theorem fact129 {r : Register} (b0 : Pos r 1) :
+    0 < r.Y - r.M + 2 * r.n ∨ r.X - r.M + (-r.d + -r.n) ≤ 0 := by
+  normalize_fact b0 0 5
+
+private theorem fact130 {r : Register} (b0 : Pos r 1) :
+    r.X - r.M < 2 + (r.S + r.T) + r.n ∨ 2 * (2 * (r.S + r.T)) + 1 ≤ r.Y - r.M + (r.d + r.n) := by
+  normalize_fact b0 3 3
+
+private theorem fact131 {r : Register} (b0 : Pos r 1) :
+    r.X - r.M < 1 + (r.S + r.T) + r.n ∨ 2 * (r.S + r.T) + 1 ≤ r.Y - r.M + (r.d + r.n) := by
+  normalize_fact b0 3 4
+
+private theorem fact132 {r : Register} (b0 : Neg r 9 0) :
+    r.Y - (r.M - 1) + 2 * r.n ≤ 4 := by
+  normalize_fact b0 0
+
+private theorem fact133 {r : Register} (b0 : Neg r 9 0) :
+    r.Y - (r.M - 1) + 2 * r.n < 0 ∨ 0 < r.X - (-r.T + -r.S) + (-r.d + -r.n) := by
+  normalize_fact b0 5
+
+private theorem fact134 {r : Register} (b0 : Neg r 9 0) :
+    r.Y - (r.M - 1) + 2 * r.n < 1 ∨ r.M + (r.S + r.T) < r.X - (-r.T + -r.S) + (-r.d + -r.n) := by
+  normalize_fact b0 6
+
+private theorem fact135 {r : Register} (b0 : Pos r 2) :
+    -1 < r.Y - (-1 + r.M) + 2 * r.n ∨ r.X - (-r.T + -r.S) + (-r.d + -r.n) + r.S ≤ -r.T := by
+  normalize_fact b0 0 4
+
+private theorem fact136 {r : Register} (b0 : Pos r 2) :
+    0 < r.Y - (-1 + r.M) + 2 * r.n ∨ r.X - (-r.T + -r.S) + (-r.d + -r.n) ≤ 0 := by
+  normalize_fact b0 0 5
+
+private theorem fact137 {r : Register} (b0 : Pos r 2) :
+    -r.T ≤ r.X + 4 + r.S := by
+  normalize_fact b0 2 0
+
+private theorem fact138 {r : Register} (b0 : Pos r 2) :
+    r.X - (-r.T + -r.S) < 1 + (r.S + r.T) + r.n ∨ 2 * (r.S + r.T) + 1 ≤ r.Y - (-1 + r.M) + (r.d + r.n) := by
+  normalize_fact b0 3 4
+
+private theorem fact139 {r : Register} (b0 : Neg r 9 1) :
+    r.M + 2 * (r.S + r.T) ≤ 4 + (r.Y - (r.M - 1) + (r.d - r.n)) := by
+  normalize_fact b0 0
+
+private theorem fact140 {r : Register} (b0 : Pos r 2) :
+    r.Y - (-1 + r.M) + (r.d - r.n) ≤ 2 * (r.S + r.T) + 4 := by
+  normalize_fact b0 1 0
+
+private theorem fact141 {r : Register} (b0 : Neg r 9 2) :
+    r.X ≤ 4 + (-r.T + -r.S) := by
+  normalize_fact b0 0
+
+private theorem fact142 {r : Register} (b0 : Neg r 9 2) :
+    r.X + r.S < -r.T ∨ r.M - 1 < r.Y := by
+  normalize_fact b0 5
+
+private theorem fact143 {r : Register} (b0 : Neg r 9 2) :
+    r.X - (-r.T + -r.S) < 1 ∨ r.M + 2 * (r.S + r.T) < r.Y - (r.M - 1) := by
+  normalize_fact b0 6
+
+private theorem fact144 {r : Register} (b0 : Pos r 2) :
+    r.Y - (-1 + r.M) + (r.d - r.n) < 4 + 2 * (r.S + r.T) ∨ 4 * (r.S + r.T) + 1 ≤ r.X - (-r.T + -r.S) + r.d := by
+  normalize_fact b0 1 1
+
+private theorem fact145 {r : Register} (b0 : Pos r 2) :
+    r.Y - (-1 + r.M) + (r.d - r.n) < 3 + 2 * (r.S + r.T) ∨ 3 * (r.S + r.T) + 1 ≤ r.X - (-r.T + -r.S) + r.d := by
+  normalize_fact b0 1 2
+
+private theorem fact146 {r : Register} (b0 : Pos r 2) :
+    r.Y - (-1 + r.M) + (r.d - r.n) < 1 + 2 * (r.S + r.T) ∨ 1 - (r.X - (-r.T + -r.S) + r.d) + r.S ≤ -r.T := by
+  normalize_fact b0 1 4
+
+private theorem fact147 {r : Register} (b0 : Pos r 2) :
+    -r.T < 1 + r.X + r.S ∨ 1 + (2 * (r.S + r.T) + r.Y) ≤ r.M := by
+  normalize_fact b0 2 4
+
+private theorem fact148 {r : Register} (b0 : Pos r 2) :
+    -r.T < r.X + r.S ∨ 1 + r.Y ≤ r.M := by
+  normalize_fact b0 2 5
+
+private theorem fact149 {r : Register} (b0 : Neg r 9 3) :
+    r.M + (r.S + r.T) ≤ 4 + (r.X - (-r.T + -r.S) + -r.n) := by
+  normalize_fact b0 0
+
+private theorem fact150 {r : Register} (b0 : Pos r 2) :
+    r.X ≤ r.S + r.T + 4 + r.n + (-r.T + -r.S) := by
+  normalize_fact b0 3 0
+
+private theorem fact151 {r : Register} (b0 : Neg r 0 0) :
+    r.Y + 2 * r.n < 1 ∨ r.M + (r.S + r.T) < r.X + (-r.d + -r.n) := by
+  normalize_fact b0 6
+
+private theorem fact152 {r : Register} (b0 : Pos r 3) :
+    0 ≤ r.Y - 1 + 2 * r.n := by
+  normalize_fact b0 0 0
+
+private theorem fact153 {r : Register} (b0 : Pos r 3) :
+    r.X ≤ r.S + r.M + r.n + r.T := by
+  normalize_fact b0 3 0
+
+private theorem fact154 {r : Register} (b0 : Pos r 3) :
+    r.Y - 1 + (r.d - r.n) ≤ r.M := by
+  normalize_fact b0 1 0
+
+private theorem fact155 {r : Register} (b0 : Pos r 3) :
+    r.T ≤ r.X := by
+  normalize_fact b0 2 0
+
+private theorem fact156 {r : Register} (b0 : Pos r 4) :
+    0 ≤ r.Y - (2 * (r.S + r.T) - 1 + r.M) + 2 * r.n := by
+  normalize_fact b0 0 0
+
+private theorem fact157 {r : Register} (b0 : Pos r 4) :
+    1 ≤ r.X + r.S + r.T := by
+  normalize_fact b0 2 0
+
+private theorem fact158 {r : Register} (b0 : Pos r 4) :
+    r.X ≤ r.S + r.M + r.n + (1 - r.T - r.S) := by
+  normalize_fact b0 3 0
+
+private theorem fact159 {r : Register} (b0 : Neg r 9 1) :
+    r.M + 2 * (r.S + r.T) < r.Y - (r.M - 1) + (r.d - r.n) ∨ r.X - (-r.T + -r.S) + r.d < 1 := by
+  normalize_fact b0 5
+
+private theorem fact160 {r : Register} (b0 : Pos r 4) :
+    r.Y - (2 * (r.S + r.T) - 1 + r.M) + (r.d - r.n) ≤ r.M := by
+  normalize_fact b0 1 0
+
+private theorem fact161 {r : Register} (b0 : Neg r 0 0) :
+    r.Y + 2 * r.n < 0 ∨ 0 < r.X + (-r.d + -r.n) := by
+  normalize_fact b0 5
+
+private theorem fact162 {r : Register} (b0 : Pos r 5) :
+    -1 < r.Y + 2 * r.n ∨ r.X + (-r.d + -r.n) ≤ -r.T := by
+  normalize_fact b0 0 4
+
+private theorem fact163 {r : Register} (b0 : Pos r 5) :
+    0 < r.Y + 2 * r.n ∨ r.X + (-r.d + -r.n) ≤ 0 := by
+  normalize_fact b0 0 5
+
+private theorem fact164 {r : Register} (b0 : Pos r 5) :
+    -4 ≤ r.X := by
+  normalize_fact b0 2 0
+
+private theorem fact165 {r : Register} (b0 : Pos r 5) :
+    r.X < 1 + r.T + r.n ∨ 2 * r.T + 1 ≤ r.Y + (r.d + r.n) := by
+  normalize_fact b0 3 4
+
+private theorem fact166 {r : Register} (b0 : Pos r 5) :
+    r.Y + (r.d - r.n) ≤ 2 * r.T + 4 := by
+  normalize_fact b0 1 0
+
+private theorem fact167 {r : Register} (b0 : Neg r 0 2) :
+    r.X < 0 ∨ 0 < r.Y := by
+  normalize_fact b0 5
+
+private theorem fact168 {r : Register} (b0 : Neg r 0 2) :
+    r.X < 1 ∨ r.M + 2 * (r.S + r.T) < r.Y := by
+  normalize_fact b0 6
+
+private theorem fact169 {r : Register} (b0 : Pos r 5) :
+    r.Y + (r.d - r.n) < 4 + 2 * r.T ∨ 4 * r.T + 1 ≤ r.X + r.d := by
+  normalize_fact b0 1 1
+
+private theorem fact170 {r : Register} (b0 : Pos r 5) :
+    r.Y + (r.d - r.n) < 3 + 2 * r.T ∨ 3 * r.T + 1 ≤ r.X + r.d := by
+  normalize_fact b0 1 2
+
+private theorem fact171 {r : Register} (b0 : Pos r 5) :
+    r.Y + (r.d - r.n) < 1 + 2 * r.T ∨ r.T + 1 ≤ r.X + r.d := by
+  normalize_fact b0 1 4
+
+private theorem fact172 {r : Register} (b0 : Pos r 5) :
+    -1 < r.X ∨ r.Y ≤ -(2 * r.T) := by
+  normalize_fact b0 2 4
+
+private theorem fact173 {r : Register} (b0 : Pos r 5) :
+    0 < r.X ∨ r.Y ≤ 0 := by
+  normalize_fact b0 2 5
+
+private theorem fact174 {r : Register} (b0 : Pos r 5) :
+    r.X ≤ r.T + 4 + r.n := by
+  normalize_fact b0 3 0
+
+private theorem fact175 {r : Register} (b0 : Pos r 6) :
+    -4 ≤ r.Y - (r.M + 2 * (r.S + r.T) - 1 - 2 * r.T + r.M) + 2 * r.n := by
+  normalize_fact b0 0 0
+
+private theorem fact176 {r : Register} (b0 : Neg r 9 1) :
+    r.M + 2 * (r.S + r.T) - (r.Y - (r.M - 1) + (r.d - r.n)) < -1 ∨ -r.T < 1 - (r.X - (-r.T + -r.S) + r.d) + r.M + r.S := by
+  normalize_fact b0 4
+
+private theorem fact177 {r : Register} (b0 : Pos r 6) :
+    r.Y - (r.M + 2 * (r.S + r.T) - 1 - 2 * r.T + r.M) + (r.d - r.n) < 2 + 2 * r.T ∨ 2 * r.T + 1 ≤ r.X - (r.M + 1 - r.T - 1) + r.d := by
+  normalize_fact b0 1 3
+
+private theorem fact178 {r : Register} (b0 : Pos r 6) :
+    r.Y - (r.M + 2 * (r.S + r.T) - 1 - 2 * r.T + r.M) + (r.d - r.n) < 1 + 2 * r.T ∨ r.T + 1 ≤ r.X - (r.M + 1 - r.T - 1) + r.d := by
+  normalize_fact b0 1 4
+
+private theorem fact179 {r : Register} (b0 : Pos r 6) :
+    r.M + 1 - r.T - 1 < r.X ∨ r.Y ≤ r.M + 2 * (r.S + r.T) - 1 - 2 * r.T + r.M := by
+  normalize_fact b0 2 5
+
+private theorem fact180 {r : Register} (b0 : Pos r 6) :
+    r.X ≤ r.T + 4 + r.n + (r.M + 1 - r.T - 1) := by
+  normalize_fact b0 3 0
+
+private theorem fact181 {r : Register} (b0 : Pos r 6) :
+    r.M + 1 ≤ r.X + 4 + 1 + r.T := by
+  normalize_fact b0 2 0
+
+private theorem fact182 {r : Register} (b0 : Neg r 9 3) :
+    r.M + (r.S + r.T) - (r.X - (-r.T + -r.S) + -r.n) < -1 ∨ -(2 * (r.S + r.T)) < 1 - (r.Y - (r.M - 1) + (r.d + r.n)) + r.M := by
+  normalize_fact b0 4
+
+private theorem fact183 {r : Register} (b0 : Neg r 9 3) :
+    r.M + (r.S + r.T) + r.n < r.X - (-r.T + -r.S) ∨ r.Y - (r.M - 1) + (r.d + r.n) < 1 := by
+  normalize_fact b0 5
+
+private theorem fact184 {r : Register} (b0 : Pos r 6) :
+    0 < r.Y - (r.M + 2 * (r.S + r.T) - 1 - 2 * r.T + r.M) + 2 * r.n ∨ r.X - (r.M + 1 - r.T - 1) + (-r.d + -r.n) ≤ 0 := by
+  normalize_fact b0 0 5
+
+private theorem fact185 {r : Register} (b0 : Pos r 6) :
+    r.X - (r.M + 1 - r.T - 1) < 2 + r.T + r.n ∨ 2 * (2 * r.T) + 1 ≤ r.Y - (r.M + 2 * (r.S + r.T) - 1 - 2 * r.T + r.M) + (r.d + r.n) := by
+  normalize_fact b0 3 3
+
+private theorem fact186 {r : Register} (b0 : Pos r 6) :
+    r.X - (r.M + 1 - r.T - 1) < 1 + r.T + r.n ∨ 2 * r.T + 1 ≤ r.Y - (r.M + 2 * (r.S + r.T) - 1 - 2 * r.T + r.M) + (r.d + r.n) := by
+  normalize_fact b0 3 4
+
+private theorem fact187 {r : Register} (b0 : Pos r 7) :
+    -4 ≤ r.Y - 2 * r.T + 2 * r.n := by
+  normalize_fact b0 0 0
+
+private theorem fact188 {r : Register} (b0 : Pos r 7) :
+    r.Y - 2 * r.T + (r.d - r.n) - r.M < 2 * r.S ∨ r.X - 1 + r.d ≤ 0 := by
+  normalize_fact b0 1 5
+
+private theorem fact189 {r : Register} (b0 : Pos r 7) :
+    1 ≤ r.X := by
+  normalize_fact b0 2 0
+
+private theorem fact190 {r : Register} (b0 : Pos r 7) :
+    r.X ≤ r.M - r.T + r.n + 1 := by
+  normalize_fact b0 3 0
+
+private theorem fact191 {r : Register} (b0 : Pos r 8) :
+    -1 < r.Y - (r.M + 1) + 2 * r.n ∨ r.n + r.d + (r.T - r.X) ≤ r.T - r.M := by
+  normalize_fact b0 0 4
+
+private theorem fact192 {r : Register} (b0 : Pos r 8) :
+    r.X ≤ r.M - r.T + r.n + r.T := by
+  normalize_fact b0 3 0
+
+private theorem fact193 {r : Register} (b0 : Pos r 8) :
+    r.Y - (r.M + 1) + (r.d - r.n) ≤ 2 * r.S + 4 + r.M := by
+  normalize_fact b0 1 0
+
+private theorem fact194 {r : Register} (b0 : Pos r 8) :
+    r.T ≤ r.X := by
+  normalize_fact b0 2 0
+
 private theorem cell0 {r : Register} (h : Hyp r) (n30 : Neg r 3 0) (n50 : Neg r 5 0) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n30 0, n50 5, p 0 0, p 0 4, p 0 5, p 1 0, p 2 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact6 n30; have f7 := fact7 n50; have f8 := fact8 p
+  have f9 := fact9 p; have f10 := fact10 p; have f11 := fact11 p; have f12 := fact12 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12
+  all_goals omega
 
 private theorem cell1 {r : Register} (h : Hyp r) (n30 : Neg r 3 0) (n51 : Neg r 5 1) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, n30 0, n51 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact6 n30; have f6 := fact13 n51; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell2 {r : Register} (h : Hyp r) (n30 : Neg r 3 0) (n52 : Neg r 5 2) (p : Pos r 0) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, n30 0, n52 5, p 0 0, p 0 4, p 1 0, p 2 0, p 2 4]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact15 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact16 h; have f9 := fact6 n30; have f10 := fact17 n52; have f11 := fact8 p
+  have f12 := fact9 p; have f13 := fact11 p; have f14 := fact12 p; have f15 := fact18 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell3 {r : Register} (h : Hyp r) (n30 : Neg r 3 0) (n53 : Neg r 5 3) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, n30 0, n53 0, p 0 5]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact6 n30; have f6 := fact19 n53; have f7 := fact10 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell4 {r : Register} (h : Hyp r) (n20 : Neg r 2 0) (n31 : Neg r 3 1) : False := by
-  close_register [h.regular.evenSector.2, h.regular.evenY, h.regular.oddDiff, h.regular.oddSector.2, n20 0, n31 0]
+  have f0 := fact1 h; have f1 := fact20 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact21 n20; have f5 := fact22 n31; clear * - f0 f1 f2 f3 f4 f5
+  all_goals omega
 
 private theorem cell5 {r : Register} (h : Hyp r) (n32 : Neg r 3 2) (n50 : Neg r 5 0) (p : Pos r 0) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n32 0, n50 5, n50 6, p 0 0, p 0 4, p 0 5, p 1 0, p 2 0]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact15 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact23 n32; have f9 := fact7 n50; have f10 := fact24 n50; have f11 := fact8 p
+  have f12 := fact9 p; have f13 := fact10 p; have f14 := fact11 p; have f15 := fact12 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell6 {r : Register} (h : Hyp r) (n51 : Neg r 5 1) (n70 : Neg r 7 0) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenNumParity, h.regular.evenSector.2, h.regular.evenSize, h.regular.evenX, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddY, n51 0, n51 5, n70 0, p 2 5]
+  have f0 := fact0 h; have f1 := fact25 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact26 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact27 h
+  have f8 := fact13 n51; have f9 := fact28 n51; have f10 := fact29 n70; have f11 := fact30 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11
+  all_goals omega
 
 private theorem cell7 {r : Register} (h : Hyp r) (n20 : Neg r 2 0) (n51 : Neg r 5 1) (n71 : Neg r 7 1) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.run, n20 0, n51 0, n71 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact16 h; have f6 := fact21 n20; have f7 := fact13 n51; have f8 := fact31 n71
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8
+  all_goals omega
 
 private theorem cell8 {r : Register} (h : Hyp r) (n51 : Neg r 5 1) (n72 : Neg r 7 2) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, n51 0, n72 0, p 2 5]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact13 n51; have f6 := fact32 n72; have f7 := fact30 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell9 {r : Register} (h : Hyp r) (n20 : Neg r 2 0) (n32 : Neg r 3 2) (n51 : Neg r 5 1) (n73 : Neg r 7 3) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n20 0, n32 0, n51 0, n73 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact21 n20; have f5 := fact23 n32; have f6 := fact13 n51; have f7 := fact33 n73
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell10 {r : Register} (h : Hyp r) (n20 : Neg r 2 0) (n32 : Neg r 3 2) (n52 : Neg r 5 2) (n70 : Neg r 7 0) (p : Pos r 0) : False := by
-  close_register [h.regular.den, h.regular.evenDenParity, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, n20 0, n32 0, n52 5, n52 6, n70 0, p 0 0, p 0 4, p 1 0, p 2 0, p 2 3, p 2 4, p 2 5]
+  have f0 := fact14 h; have f1 := fact34 h; have f2 := fact0 h; have f3 := fact1 h
+  have f4 := fact2 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact16 h; have f9 := fact21 n20; have f10 := fact23 n32; have f11 := fact17 n52
+  have f12 := fact35 n52; have f13 := fact29 n70; have f14 := fact8 p; have f15 := fact9 p
+  have f16 := fact11 p; have f17 := fact12 p; have f18 := fact36 p; have f19 := fact18 p
+  have f20 := fact30 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20
+  all_goals omega
 
 private theorem cell11 {r : Register} (h : Hyp r) (n20 : Neg r 2 0) (n71 : Neg r 7 1) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDenParity, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.run, n20 0, n71 0, p 2 0, p 3 0]
+  have f0 := fact34 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact16 h; have f7 := fact21 n20
+  have f8 := fact31 n71; have f9 := fact12 p; have f10 := fact37 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10
+  all_goals omega
 
 private theorem cell12 {r : Register} (h : Hyp r) (n20 : Neg r 2 0) (n32 : Neg r 3 2) (n52 : Neg r 5 2) (n72 : Neg r 7 2) (p : Pos r 0) : False := by
-  close_register [h.regular.den, h.regular.evenDenParity, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, n20 0, n32 0, n52 5, n72 0, p 0 0, p 0 4, p 1 0, p 2 0, p 2 3, p 2 4, p 2 5]
+  have f0 := fact14 h; have f1 := fact34 h; have f2 := fact0 h; have f3 := fact1 h
+  have f4 := fact2 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact16 h; have f9 := fact21 n20; have f10 := fact23 n32; have f11 := fact17 n52
+  have f12 := fact32 n72; have f13 := fact8 p; have f14 := fact9 p; have f15 := fact11 p
+  have f16 := fact12 p; have f17 := fact36 p; have f18 := fact18 p; have f19 := fact30 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19
+  all_goals omega
 
 private theorem cell13 {r : Register} (h : Hyp r) (n32 : Neg r 3 2) (n73 : Neg r 7 3) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n32 0, n73 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h; have f4 := fact5 h
+  have f5 := fact23 n32; have f6 := fact33 n73; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell14 {r : Register} (h : Hyp r) (n32 : Neg r 3 2) (n53 : Neg r 5 3) : False := by
-  close_register [h.regular.evenNumParity, h.regular.evenSector.2, h.regular.evenX, h.regular.oddDiff, h.regular.oddSector.2, n32 0, n53 0]
+  have f0 := fact25 h; have f1 := fact1 h; have f2 := fact26 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact23 n32; have f6 := fact19 n53; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell15 {r : Register} (h : Hyp r) (n20 : Neg r 2 0) (n33 : Neg r 3 3) (p : Pos r 0) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, n20 0, n33 0, p 0 0, p 0 2, p 0 3, p 0 4, p 0 5, p 1 0, p 2 0, p 3 4]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact16 h
+  have f8 := fact21 n20; have f9 := fact38 n33; have f10 := fact8 p; have f11 := fact39 p
+  have f12 := fact40 p; have f13 := fact9 p; have f14 := fact10 p; have f15 := fact11 p
+  have f16 := fact12 p; have f17 := fact41 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17
+  all_goals omega
 
 private theorem cell16 {r : Register} (h : Hyp r) (n21 : Neg r 2 1) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.evenX, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.oddX, h.regular.oddY, h.regular.run, h.regular.scale, n21 0, n21 3, n21 4, p 0 0, p 1 0, p 1 1, p 1 2, p 1 3, p 1 4, p 2 5, p 3 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact26 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact42 h
+  have f8 := fact27 h; have f9 := fact16 h; have f10 := fact43 h; have f11 := fact44 n21
+  have f12 := fact45 n21; have f13 := fact46 n21; have f14 := fact8 p; have f15 := fact11 p
+  have f16 := fact47 p; have f17 := fact48 p; have f18 := fact49 p; have f19 := fact50 p
+  have f20 := fact30 p; have f21 := fact37 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21
+  all_goals omega
 
 private theorem cell17 {r : Register} (h : Hyp r) (n22 : Neg r 2 2) (p : Pos r 0) : False := by
-  close_register [h.regular.den, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddSector.2, h.regular.run, h.regular.scale, n22 0, p 2 0]
+  have f0 := fact14 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact4 h
+  have f4 := fact16 h; have f5 := fact43 h; have f6 := fact51 n22; have f7 := fact12 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell18 {r : Register} (h : Hyp r) (n23 : Neg r 2 3) (n30 : Neg r 3 0) (n40 : Neg r 4 0) (n50 : Neg r 5 0) (n70 : Neg r 7 0) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n23 0, n30 0, n40 0, n50 5, n70 0, p 0 0, p 0 1, p 0 2, p 0 3, p 0 4, p 0 5]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact52 n23; have f7 := fact6 n30; have f8 := fact53 n40
+  have f9 := fact7 n50; have f10 := fact29 n70; have f11 := fact8 p; have f12 := fact54 p
+  have f13 := fact39 p; have f14 := fact40 p; have f15 := fact9 p; have f16 := fact10 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell19 {r : Register} (h : Hyp r) (n23 : Neg r 2 3) (n30 : Neg r 3 0) (n40 : Neg r 4 0) (n52 : Neg r 5 2) (n70 : Neg r 7 0) (p : Pos r 0) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, h.regular.scaleParity, n23 0, n23 6, n30 0, n40 0, n52 5, n70 0, p 0 0, p 0 1, p 0 2, p 0 3, p 0 4]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact15 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact16 h; have f9 := fact55 h; have f10 := fact52 n23; have f11 := fact56 n23
+  have f12 := fact6 n30; have f13 := fact53 n40; have f14 := fact17 n52; have f15 := fact29 n70
+  have f16 := fact8 p; have f17 := fact54 p; have f18 := fact39 p; have f19 := fact40 p
+  have f20 := fact9 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20
+  all_goals omega
 
 private theorem cell20 {r : Register} (h : Hyp r) (n31 : Neg r 3 1) (n70 : Neg r 7 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n31 0, n70 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h; have f4 := fact5 h
+  have f5 := fact22 n31; have f6 := fact29 n70; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell21 {r : Register} (h : Hyp r) (n23 : Neg r 2 3) (n32 : Neg r 3 2) (n40 : Neg r 4 0) (n50 : Neg r 5 0) (n70 : Neg r 7 0) (p : Pos r 0) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n23 0, n32 0, n40 0, n50 5, n50 6, n70 0, p 0 0, p 0 1, p 0 2, p 0 3, p 0 4, p 0 5]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact15 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact52 n23
+  have f8 := fact23 n32; have f9 := fact53 n40; have f10 := fact7 n50; have f11 := fact24 n50
+  have f12 := fact29 n70; have f13 := fact8 p; have f14 := fact54 p; have f15 := fact39 p
+  have f16 := fact40 p; have f17 := fact9 p; have f18 := fact10 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18
+  all_goals omega
 
 private theorem cell22 {r : Register} (h : Hyp r) (n23 : Neg r 2 3) (n32 : Neg r 3 2) (n51 : Neg r 5 1) (n70 : Neg r 7 0) (p : Pos r 0) : False := by
-  close_register [h.regular.den, h.regular.evenDenParity, h.regular.evenDiff, h.regular.evenNumParity, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, n23 6, n32 0, n51 0, n70 5, n70 6, p 0 0, p 2 5, p 3 0]
+  have f0 := fact14 h; have f1 := fact34 h; have f2 := fact0 h; have f3 := fact25 h
+  have f4 := fact1 h; have f5 := fact2 h; have f6 := fact3 h; have f7 := fact4 h; have f8 := fact5 h
+  have f9 := fact16 h; have f10 := fact56 n23; have f11 := fact23 n32; have f12 := fact13 n51
+  have f13 := fact57 n70; have f14 := fact58 n70; have f15 := fact8 p; have f16 := fact30 p
+  have f17 := fact37 p; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17
+  all_goals omega
 
 private theorem cell23 {r : Register} (h : Hyp r) (n23 : Neg r 2 3) (n32 : Neg r 3 2) (n40 : Neg r 4 0) (n52 : Neg r 5 2) (n70 : Neg r 7 0) (p : Pos r 0) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, h.regular.scaleParity, n23 0, n23 6, n32 0, n40 0, n52 6, n70 0, n70 6, p 0 0, p 0 1, p 0 2, p 0 3, p 0 4]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact15 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact16 h
+  have f8 := fact55 h; have f9 := fact52 n23; have f10 := fact56 n23; have f11 := fact23 n32
+  have f12 := fact53 n40; have f13 := fact35 n52; have f14 := fact29 n70; have f15 := fact58 n70
+  have f16 := fact8 p; have f17 := fact54 p; have f18 := fact39 p; have f19 := fact40 p
+  have f20 := fact9 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20
+  all_goals omega
 
 private theorem cell24 {r : Register} (h : Hyp r) (n32 : Neg r 3 2) (n53 : Neg r 5 3) : False := by
-  close_register [h.regular.evenDenParity, h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n32 0, n53 0]
+  have f0 := fact34 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact23 n32; have f6 := fact19 n53; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell25 {r : Register} (h : Hyp r) (n33 : Neg r 3 3) (n40 : Neg r 4 0) (n70 : Neg r 7 0) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, n33 0, n40 0, n70 0, p 0 0, p 0 1, p 0 4, p 0 5, p 1 0, p 3 4]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h; have f4 := fact5 h
+  have f5 := fact16 h; have f6 := fact38 n33; have f7 := fact53 n40; have f8 := fact29 n70
+  have f9 := fact8 p; have f10 := fact54 p; have f11 := fact9 p; have f12 := fact10 p
+  have f13 := fact11 p; have f14 := fact41 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell26 {r : Register} (h : Hyp r) (n40 : Neg r 4 0) (n71 : Neg r 7 1) : False := by
-  close_register [h.regular.evenSector.2, h.regular.evenY, h.regular.oddDiff, h.regular.oddParity, h.regular.oddSector.2, n40 0, n71 0]
+  have f0 := fact1 h; have f1 := fact20 h; have f2 := fact3 h; have f3 := fact59 h
+  have f4 := fact4 h; have f5 := fact53 n40; have f6 := fact31 n71; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell27 {r : Register} (h : Hyp r) (n23 : Neg r 2 3) (n40 : Neg r 4 0) (n72 : Neg r 7 2) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.oddX, h.regular.run, n23 0, n23 6, n40 0, n72 0, p 0 0, p 0 1, p 0 2, p 0 3, p 0 4, p 1 0, p 2 0, p 2 5]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact15 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact42 h
+  have f8 := fact16 h; have f9 := fact52 n23; have f10 := fact56 n23; have f11 := fact53 n40
+  have f12 := fact32 n72; have f13 := fact8 p; have f14 := fact54 p; have f15 := fact39 p
+  have f16 := fact40 p; have f17 := fact9 p; have f18 := fact11 p; have f19 := fact12 p
+  have f20 := fact30 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20
+  all_goals omega
 
 private theorem cell28 {r : Register} (h : Hyp r) (n30 : Neg r 3 0) (n73 : Neg r 7 3) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n30 0, n73 0, p 0 5]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact6 n30; have f7 := fact33 n73; have f8 := fact10 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8
+  all_goals omega
 
 private theorem cell29 {r : Register} (h : Hyp r) (n10 : Neg r 1 0) (n31 : Neg r 3 1) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n10 0, n31 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact60 n10; have f5 := fact22 n31; clear * - f0 f1 f2 f3 f4 f5
+  all_goals omega
 
 private theorem cell30 {r : Register} (h : Hyp r) (n11 : Neg r 1 1) (n40 : Neg r 4 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n11 0, n40 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact61 n11; have f5 := fact53 n40; clear * - f0 f1 f2 f3 f4 f5
+  all_goals omega
 
 private theorem cell31 {r : Register} (h : Hyp r) (n31 : Neg r 3 1) (n80 : Neg r 8 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenNumParity, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n31 0, n80 0]
+  have f0 := fact0 h; have f1 := fact25 h; have f2 := fact1 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact22 n31; have f6 := fact62 n80; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell32 {r : Register} (h : Hyp r) (n40 : Neg r 4 0) (n81 : Neg r 8 1) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n40 0, n81 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h; have f4 := fact5 h
+  have f5 := fact53 n40; have f6 := fact63 n81; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell33 {r : Register} (h : Hyp r) (n73 : Neg r 7 3) (n82 : Neg r 8 2) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n73 0, n82 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h; have f4 := fact5 h
+  have f5 := fact33 n73; have f6 := fact64 n82; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell34 {r : Register} (h : Hyp r) (n12 : Neg r 1 2) (n83 : Neg r 8 3) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenNumParity, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n12 0, n83 0]
+  have f0 := fact0 h; have f1 := fact25 h; have f2 := fact1 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact65 n12; have f6 := fact66 n83; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell35 {r : Register} (h : Hyp r) (n13 : Neg r 1 3) (n31 : Neg r 3 1) (n40 : Neg r 4 0) (n73 : Neg r 7 3) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDenParity, h.regular.evenSector.2, h.regular.num, h.regular.oddParity, h.regular.oddSector.2, h.regular.oddSize, h.regular.scaleParity, n13 4, n13 5, n31 0, n40 0, n73 0, p 0 0, p 1 0, p 3 0, p 3 1, p 3 2, p 3 3, p 3 4]
+  have f0 := fact34 h; have f1 := fact1 h; have f2 := fact15 h; have f3 := fact59 h
+  have f4 := fact4 h; have f5 := fact5 h; have f6 := fact55 h; have f7 := fact67 n13
+  have f8 := fact68 n13; have f9 := fact22 n31; have f10 := fact53 n40; have f11 := fact33 n73
+  have f12 := fact8 p; have f13 := fact11 p; have f14 := fact37 p; have f15 := fact69 p
+  have f16 := fact70 p; have f17 := fact71 p; have f18 := fact41 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18
+  all_goals omega
 
 private theorem cell36 {r : Register} (h : Hyp r) (n10 : Neg r 1 0) (n33 : Neg r 3 3) (n40 : Neg r 4 0) (p : Pos r 0) : False := by
-  close_register [h.regular.evenSize, h.regular.oddSize, h.regular.run, n10 0, n33 0, n40 0, p 1 0, p 3 4]
+  have f0 := fact2 h; have f1 := fact5 h; have f2 := fact16 h; have f3 := fact60 n10
+  have f4 := fact38 n33; have f5 := fact53 n40; have f6 := fact11 p; have f7 := fact41 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell37 {r : Register} (h : Hyp r) (n12 : Neg r 1 2) (n33 : Neg r 3 3) (n73 : Neg r 7 3) : False := by
-  close_register [h.regular.num, h.regular.run, h.regular.scale, n12 0, n33 0, n73 0]
+  have f0 := fact15 h; have f1 := fact16 h; have f2 := fact43 h; have f3 := fact65 n12
+  have f4 := fact38 n33; have f5 := fact33 n73; clear * - f0 f1 f2 f3 f4 f5
+  all_goals omega
 
 private theorem cell38 {r : Register} (h : Hyp r) (n13 : Neg r 1 3) (n33 : Neg r 3 3) (n40 : Neg r 4 0) (n73 : Neg r 7 3) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n13 4, n33 0, n40 0, n73 0, p 0 5, p 1 0, p 3 0, p 3 1, p 3 2, p 3 3, p 3 4]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact67 n13; have f7 := fact38 n33; have f8 := fact53 n40
+  have f9 := fact33 n73; have f10 := fact10 p; have f11 := fact11 p; have f12 := fact37 p
+  have f13 := fact69 p; have f14 := fact70 p; have f15 := fact71 p; have f16 := fact41 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell39 {r : Register} (h : Hyp r) (n41 : Neg r 4 1) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n41 0, p 1 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact72 n41; have f7 := fact11 p; clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell40 {r : Register} (h : Hyp r) (n23 : Neg r 2 3) (n42 : Neg r 4 2) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.run, n23 0, n42 0, p 3 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact16 h; have f6 := fact52 n23; have f7 := fact73 n42; have f8 := fact37 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8
+  all_goals omega
 
 private theorem cell41 {r : Register} (h : Hyp r) (n30 : Neg r 3 0) (n43 : Neg r 4 3) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n30 0, n43 0, p 0 5]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact6 n30; have f7 := fact74 n43; have f8 := fact10 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8
+  all_goals omega
 
 private theorem cell42 {r : Register} (h : Hyp r) (n31 : Neg r 3 1) (n80 : Neg r 8 0) : False := by
-  close_register [h.regular.evenDenParity, h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n31 0, n80 0]
+  have f0 := fact34 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact22 n31; have f6 := fact62 n80; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell43 {r : Register} (h : Hyp r) (n81 : Neg r 8 1) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n81 0, p 1 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h; have f4 := fact5 h
+  have f5 := fact63 n81; have f6 := fact11 p; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell44 {r : Register} (h : Hyp r) (n43 : Neg r 4 3) (n82 : Neg r 8 2) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n43 0, n82 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h; have f4 := fact5 h
+  have f5 := fact74 n43; have f6 := fact64 n82; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell45 {r : Register} (h : Hyp r) (n11 : Neg r 1 1) (n43 : Neg r 4 3) (n83 : Neg r 8 3) (p : Pos r 0) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n11 4, n11 5, n43 0, n83 0, p 1 3, p 1 4, p 3 0]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact15 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact75 n11; have f9 := fact76 n11; have f10 := fact74 n43; have f11 := fact66 n83
+  have f12 := fact49 p; have f13 := fact50 p; have f14 := fact37 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell46 {r : Register} (h : Hyp r) (n12 : Neg r 1 2) (n83 : Neg r 8 3) : False := by
-  close_register [h.regular.evenDenParity, h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n12 0, n83 0]
+  have f0 := fact34 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact65 n12; have f6 := fact66 n83; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell47 {r : Register} (h : Hyp r) (n13 : Neg r 1 3) (n23 : Neg r 2 3) (n31 : Neg r 3 1) (n43 : Neg r 4 3) (n83 : Neg r 8 3) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n13 4, n13 5, n23 0, n31 0, n43 0, n83 0, p 0 0, p 1 3, p 3 0, p 3 1, p 3 2, p 3 3, p 3 4]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact15 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact67 n13
+  have f8 := fact68 n13; have f9 := fact52 n23; have f10 := fact22 n31; have f11 := fact74 n43
+  have f12 := fact66 n83; have f13 := fact8 p; have f14 := fact49 p; have f15 := fact37 p
+  have f16 := fact69 p; have f17 := fact70 p; have f18 := fact71 p; have f19 := fact41 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19
+  all_goals omega
 
 private theorem cell48 {r : Register} (h : Hyp r) (n32 : Neg r 3 2) (n43 : Neg r 4 3) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n32 0, n43 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h; have f4 := fact5 h
+  have f5 := fact23 n32; have f6 := fact74 n43; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell49 {r : Register} (h : Hyp r) (n10 : Neg r 1 0) (n33 : Neg r 3 3) (n43 : Neg r 4 3) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, h.regular.scale, n10 0, n33 0, n43 0, p 0 0, p 0 1, p 0 2, p 0 3, p 0 4, p 0 5, p 1 0, p 3 0, p 3 1, p 3 2, p 3 3, p 3 4]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact16 h; have f7 := fact43 h; have f8 := fact60 n10
+  have f9 := fact38 n33; have f10 := fact74 n43; have f11 := fact8 p; have f12 := fact54 p
+  have f13 := fact39 p; have f14 := fact40 p; have f15 := fact9 p; have f16 := fact10 p
+  have f17 := fact11 p; have f18 := fact37 p; have f19 := fact69 p; have f20 := fact70 p
+  have f21 := fact71 p; have f22 := fact41 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 f22
+  all_goals omega
 
 private theorem cell50 {r : Register} (h : Hyp r) (n11 : Neg r 1 1) (n33 : Neg r 3 3) (n43 : Neg r 4 3) (p : Pos r 0) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n11 4, n33 0, n43 0, p 1 3, p 3 0]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact15 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact75 n11; have f9 := fact38 n33; have f10 := fact74 n43; have f11 := fact49 p
+  have f12 := fact37 p; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12
+  all_goals omega
 
 private theorem cell51 {r : Register} (h : Hyp r) (n12 : Neg r 1 2) (n33 : Neg r 3 3) (n43 : Neg r 4 3) : False := by
-  close_register [h.regular.num, h.regular.run, h.regular.scale, n12 0, n33 0, n43 0]
+  have f0 := fact15 h; have f1 := fact16 h; have f2 := fact43 h; have f3 := fact65 n12
+  have f4 := fact38 n33; have f5 := fact74 n43; clear * - f0 f1 f2 f3 f4 f5
+  all_goals omega
 
 private theorem cell52 {r : Register} (h : Hyp r) (n13 : Neg r 1 3) (n33 : Neg r 3 3) (n43 : Neg r 4 3) (p : Pos r 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n13 4, n33 0, n43 0, p 0 5, p 1 3, p 3 0, p 3 1, p 3 2, p 3 3, p 3 4]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact67 n13; have f7 := fact38 n33; have f8 := fact74 n43
+  have f9 := fact10 p; have f10 := fact49 p; have f11 := fact37 p; have f12 := fact69 p
+  have f13 := fact70 p; have f14 := fact71 p; have f15 := fact41 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell53 {r : Register} (h : Hyp r) (n10 : Neg r 1 0) (p : Pos r 9) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.evenX, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.oddY, h.regular.run, h.regular.scale, n10 0, n10 4, n10 5, p 0 0, p 0 3, p 0 4, p 0 5, p 1 0, p 2 0, p 3 4]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact26 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact27 h; have f9 := fact16 h; have f10 := fact43 h; have f11 := fact60 n10
+  have f12 := fact77 n10; have f13 := fact78 n10; have f14 := fact79 p; have f15 := fact80 p
+  have f16 := fact81 p; have f17 := fact82 p; have f18 := fact83 p; have f19 := fact84 p
+  have f20 := fact85 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20
+  all_goals omega
 
 private theorem cell54 {r : Register} (h : Hyp r) (n11 : Neg r 1 1) (n40 : Neg r 4 0) : False := by
-  close_register [h.regular.evenSector.2, h.regular.evenY, h.regular.oddDiff, h.regular.oddParity, h.regular.oddSector.2, n11 0, n40 0]
+  have f0 := fact1 h; have f1 := fact20 h; have f2 := fact3 h; have f3 := fact59 h
+  have f4 := fact4 h; have f5 := fact61 n11; have f6 := fact53 n40; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell55 {r : Register} (h : Hyp r) (n41 : Neg r 4 1) (n60 : Neg r 6 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, n41 0, n60 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact72 n41; have f6 := fact86 n60; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell56 {r : Register} (h : Hyp r) (n41 : Neg r 4 1) (n61 : Neg r 6 1) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n41 0, n61 4, p 0 0, p 1 0, p 1 2, p 1 3, p 1 4, p 3 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact72 n41; have f7 := fact87 n61; have f8 := fact79 p
+  have f9 := fact83 p; have f10 := fact88 p; have f11 := fact89 p; have f12 := fact90 p
+  have f13 := fact91 p; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell57 {r : Register} (h : Hyp r) (n41 : Neg r 4 1) (n62 : Neg r 6 2) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, n41 0, n62 0, p 1 4]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact72 n41; have f6 := fact92 n62; have f7 := fact90 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell58 {r : Register} (h : Hyp r) (n11 : Neg r 1 1) (n41 : Neg r 4 1) (n63 : Neg r 6 3) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.oddX, h.regular.run, n11 0, n41 0, n63 4, p 0 0, p 1 0, p 1 1, p 3 0, p 3 3]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact15 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact42 h
+  have f8 := fact16 h; have f9 := fact61 n11; have f10 := fact72 n41; have f11 := fact93 n63
+  have f12 := fact79 p; have f13 := fact83 p; have f14 := fact94 p; have f15 := fact91 p
+  have f16 := fact95 p; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell59 {r : Register} (h : Hyp r) (n11 : Neg r 1 1) (n42 : Neg r 4 2) (p : Pos r 9) : False := by
-  close_register [h.regular.den, h.regular.evenDenParity, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, n11 0, n42 0, p 0 0, p 1 0, p 1 1, p 1 2, p 1 3, p 1 4, p 2 5]
+  have f0 := fact14 h; have f1 := fact34 h; have f2 := fact0 h; have f3 := fact1 h
+  have f4 := fact2 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact16 h; have f9 := fact61 n11; have f10 := fact73 n42; have f11 := fact79 p
+  have f12 := fact83 p; have f13 := fact94 p; have f14 := fact88 p; have f15 := fact89 p
+  have f16 := fact90 p; have f17 := fact96 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17
+  all_goals omega
 
 private theorem cell60 {r : Register} (h : Hyp r) (n11 : Neg r 1 1) (n60 : Neg r 6 0) (n80 : Neg r 8 0) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.run, n11 0, n60 0, n80 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact16 h; have f6 := fact61 n11; have f7 := fact86 n60; have f8 := fact62 n80
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8
+  all_goals omega
 
 private theorem cell61 {r : Register} (h : Hyp r) (n60 : Neg r 6 0) (n81 : Neg r 8 1) (p : Pos r 9) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, n60 0, n60 6, n81 0, p 3 4]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact15 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact86 n60
+  have f8 := fact97 n60; have f9 := fact63 n81; have f10 := fact85 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10
+  all_goals omega
 
 private theorem cell62 {r : Register} (h : Hyp r) (n11 : Neg r 1 1) (n43 : Neg r 4 3) (n60 : Neg r 6 0) (n82 : Neg r 8 2) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n11 0, n43 0, n60 0, n82 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact61 n11; have f5 := fact74 n43; have f6 := fact86 n60; have f7 := fact64 n82
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell63 {r : Register} (h : Hyp r) (n60 : Neg r 6 0) (n83 : Neg r 8 3) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, n60 0, n83 0, p 3 4]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact86 n60; have f6 := fact66 n83; have f7 := fact85 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell64 {r : Register} (h : Hyp r) (n43 : Neg r 4 3) (n61 : Neg r 6 1) (p : Pos r 9) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n43 0, n61 4, n61 5, p 0 0, p 1 0, p 1 2, p 1 3, p 1 4, p 3 0]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact15 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact74 n43; have f9 := fact87 n61; have f10 := fact98 n61; have f11 := fact79 p
+  have f12 := fact83 p; have f13 := fact88 p; have f14 := fact89 p; have f15 := fact90 p
+  have f16 := fact91 p; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell65 {r : Register} (h : Hyp r) (n43 : Neg r 4 3) (n62 : Neg r 6 2) : False := by
-  close_register [h.regular.evenSector.2, h.regular.evenX, h.regular.oddDiff, h.regular.oddSector.2, n43 0, n62 0]
+  have f0 := fact1 h; have f1 := fact26 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact74 n43; have f5 := fact92 n62; clear * - f0 f1 f2 f3 f4 f5
+  all_goals omega
 
 private theorem cell66 {r : Register} (h : Hyp r) (n11 : Neg r 1 1) (n80 : Neg r 8 0) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.run, n11 0, n80 0, p 1 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact16 h; have f6 := fact61 n11; have f7 := fact62 n80; have f8 := fact83 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8
+  all_goals omega
 
 private theorem cell67 {r : Register} (h : Hyp r) (n11 : Neg r 1 1) (n63 : Neg r 6 3) (n81 : Neg r 8 1) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.evenY, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.oddX, h.regular.run, n11 0, n63 4, n63 5, n81 0, p 0 0, p 1 0, p 1 1, p 3 0, p 3 3, p 3 4]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact20 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact42 h
+  have f8 := fact16 h; have f9 := fact61 n11; have f10 := fact93 n63; have f11 := fact99 n63
+  have f12 := fact63 n81; have f13 := fact79 p; have f14 := fact83 p; have f15 := fact94 p
+  have f16 := fact91 p; have f17 := fact95 p; have f18 := fact85 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18
+  all_goals omega
 
 private theorem cell68 {r : Register} (h : Hyp r) (n11 : Neg r 1 1) (n43 : Neg r 4 3) (n63 : Neg r 6 3) (n83 : Neg r 8 3) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.evenY, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.oddX, h.regular.run, n11 0, n43 0, n63 4, n83 0, p 0 0, p 1 0, p 1 1, p 1 2, p 1 3, p 2 0, p 3 0, p 3 1, p 3 2, p 3 3, p 3 4]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact20 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact42 h
+  have f8 := fact16 h; have f9 := fact61 n11; have f10 := fact74 n43; have f11 := fact93 n63
+  have f12 := fact66 n83; have f13 := fact79 p; have f14 := fact83 p; have f15 := fact94 p
+  have f16 := fact88 p; have f17 := fact89 p; have f18 := fact84 p; have f19 := fact91 p
+  have f20 := fact100 p; have f21 := fact101 p; have f22 := fact95 p; have f23 := fact85 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 f22 f23
+  all_goals omega
 
 private theorem cell69 {r : Register} (h : Hyp r) (n30 : Neg r 3 0) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n30 0, p 0 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact6 n30; have f7 := fact79 p; clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell70 {r : Register} (h : Hyp r) (n31 : Neg r 3 1) (n80 : Neg r 8 0) : False := by
-  close_register [h.regular.evenNumParity, h.regular.evenSector.2, h.regular.evenX, h.regular.oddDiff, h.regular.oddSector.2, n31 0, n80 0]
+  have f0 := fact25 h; have f1 := fact1 h; have f2 := fact26 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact22 n31; have f6 := fact62 n80; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell71 {r : Register} (h : Hyp r) (n12 : Neg r 1 2) (n31 : Neg r 3 1) (n41 : Neg r 4 1) (n61 : Neg r 6 1) (n81 : Neg r 8 1) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenNumParity, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n12 0, n31 0, n41 0, n61 4, n81 0, p 1 0, p 1 1, p 1 2, p 1 3, p 1 4]
+  have f0 := fact0 h; have f1 := fact25 h; have f2 := fact1 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact5 h; have f6 := fact65 n12; have f7 := fact22 n31
+  have f8 := fact72 n41; have f9 := fact87 n61; have f10 := fact63 n81; have f11 := fact83 p
+  have f12 := fact94 p; have f13 := fact88 p; have f14 := fact89 p; have f15 := fact90 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell72 {r : Register} (h : Hyp r) (n12 : Neg r 1 2) (n31 : Neg r 3 1) (n41 : Neg r 4 1) (n63 : Neg r 6 3) (n81 : Neg r 8 1) (p : Pos r 9) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenNumParity, h.regular.evenSector.2, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, n12 0, n12 7, n31 0, n41 0, n63 4, n81 0, p 1 0, p 1 1, p 1 2, p 1 3]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact25 h; have f3 := fact1 h
+  have f4 := fact15 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact16 h; have f9 := fact65 n12; have f10 := fact102 n12; have f11 := fact22 n31
+  have f12 := fact72 n41; have f13 := fact93 n63; have f14 := fact63 n81; have f15 := fact83 p
+  have f16 := fact94 p; have f17 := fact88 p; have f18 := fact89 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18
+  all_goals omega
 
 private theorem cell73 {r : Register} (h : Hyp r) (n31 : Neg r 3 1) (n42 : Neg r 4 2) (n81 : Neg r 8 1) (p : Pos r 9) : False := by
-  close_register [h.regular.evenSector.2, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, n31 0, n42 0, n81 0, p 1 0, p 2 5]
+  have f0 := fact1 h; have f1 := fact4 h; have f2 := fact5 h; have f3 := fact16 h
+  have f4 := fact22 n31; have f5 := fact73 n42; have f6 := fact63 n81; have f7 := fact83 p
+  have f8 := fact96 p; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8
+  all_goals omega
 
 private theorem cell74 {r : Register} (h : Hyp r) (n12 : Neg r 1 2) (n43 : Neg r 4 3) (n60 : Neg r 6 0) (n81 : Neg r 8 1) (p : Pos r 9) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenNumParity, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, h.regular.scale, n12 7, n43 0, n60 0, n81 6, n81 7, p 1 0, p 3 0]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact25 h; have f3 := fact1 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact16 h
+  have f8 := fact43 h; have f9 := fact102 n12; have f10 := fact74 n43; have f11 := fact86 n60
+  have f12 := fact103 n81; have f13 := fact104 n81; have f14 := fact83 p; have f15 := fact91 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell75 {r : Register} (h : Hyp r) (n12 : Neg r 1 2) (n31 : Neg r 3 1) (n43 : Neg r 4 3) (n61 : Neg r 6 1) (n81 : Neg r 8 1) (p : Pos r 9) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n12 0, n31 0, n43 0, n61 4, n61 5, n81 0, p 1 0, p 1 1, p 1 2, p 1 3, p 1 4]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact15 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact65 n12
+  have f8 := fact22 n31; have f9 := fact74 n43; have f10 := fact87 n61; have f11 := fact98 n61
+  have f12 := fact63 n81; have f13 := fact83 p; have f14 := fact94 p; have f15 := fact88 p
+  have f16 := fact89 p; have f17 := fact90 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17
+  all_goals omega
 
 private theorem cell76 {r : Register} (h : Hyp r) (n43 : Neg r 4 3) (n62 : Neg r 6 2) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n43 0, n62 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact74 n43; have f5 := fact92 n62; clear * - f0 f1 f2 f3 f4 f5
+  all_goals omega
 
 private theorem cell77 {r : Register} (h : Hyp r) (n12 : Neg r 1 2) (n31 : Neg r 3 1) (n43 : Neg r 4 3) (n63 : Neg r 6 3) (n81 : Neg r 8 1) (p : Pos r 9) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, n12 0, n12 7, n31 0, n43 0, n63 5, n81 0, n81 7, p 1 0, p 1 1, p 1 2, p 1 3]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact15 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact16 h
+  have f8 := fact65 n12; have f9 := fact102 n12; have f10 := fact22 n31; have f11 := fact74 n43
+  have f12 := fact99 n63; have f13 := fact63 n81; have f14 := fact104 n81; have f15 := fact83 p
+  have f16 := fact94 p; have f17 := fact88 p; have f18 := fact89 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18
+  all_goals omega
 
 private theorem cell78 {r : Register} (h : Hyp r) (n20 : Neg r 2 0) (n31 : Neg r 3 1) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n20 0, n31 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact21 n20; have f5 := fact22 n31; clear * - f0 f1 f2 f3 f4 f5
+  all_goals omega
 
 private theorem cell79 {r : Register} (h : Hyp r) (n21 : Neg r 2 1) (n40 : Neg r 4 0) : False := by
-  close_register [h.regular.evenDenParity, h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n21 0, n40 0]
+  have f0 := fact34 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact44 n21; have f6 := fact53 n40; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell80 {r : Register} (h : Hyp r) (n22 : Neg r 2 2) (n31 : Neg r 3 1) (n40 : Neg r 4 0) (n82 : Neg r 8 2) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDenParity, h.regular.evenDiff, h.regular.evenSector.2, h.regular.num, h.regular.oddDiff, h.regular.oddParity, h.regular.oddSector.2, h.regular.oddSize, n22 5, n22 6, n31 0, n40 0, n82 0, p 0 0, p 1 0, p 2 0, p 2 1, p 2 2, p 2 3, p 2 4, p 2 5]
+  have f0 := fact34 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact15 h
+  have f4 := fact3 h; have f5 := fact59 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact105 n22; have f9 := fact106 n22; have f10 := fact22 n31; have f11 := fact53 n40
+  have f12 := fact64 n82; have f13 := fact79 p; have f14 := fact83 p; have f15 := fact84 p
+  have f16 := fact107 p; have f17 := fact108 p; have f18 := fact109 p; have f19 := fact110 p
+  have f20 := fact96 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20
+  all_goals omega
 
 private theorem cell81 {r : Register} (h : Hyp r) (n40 : Neg r 4 0) (n71 : Neg r 7 1) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n40 0, n71 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact53 n40; have f5 := fact31 n71; clear * - f0 f1 f2 f3 f4 f5
+  all_goals omega
 
 private theorem cell82 {r : Register} (h : Hyp r) (n23 : Neg r 2 3) (n31 : Neg r 3 1) (n72 : Neg r 7 2) : False := by
-  close_register [h.regular.num, n23 5, n31 0, n72 0]
+  have f0 := fact15 h; have f1 := fact111 n23; have f2 := fact22 n31; have f3 := fact32 n72
+  clear * - f0 f1 f2 f3
+  all_goals omega
 
 private theorem cell83 {r : Register} (h : Hyp r) (n41 : Neg r 4 1) (n82 : Neg r 8 2) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n41 0, n82 0, p 1 4]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact72 n41; have f7 := fact64 n82; have f8 := fact90 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8
+  all_goals omega
 
 private theorem cell84 {r : Register} (h : Hyp r) (n21 : Neg r 2 1) (n31 : Neg r 3 1) (n42 : Neg r 4 2) (n82 : Neg r 8 2) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, n21 0, n31 0, n42 0, n82 0, p 1 0, p 1 1, p 2 0, p 2 5]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact16 h; have f7 := fact44 n21; have f8 := fact22 n31
+  have f9 := fact73 n42; have f10 := fact64 n82; have f11 := fact83 p; have f12 := fact94 p
+  have f13 := fact84 p; have f14 := fact96 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell85 {r : Register} (h : Hyp r) (n22 : Neg r 2 2) (n31 : Neg r 3 1) (n42 : Neg r 4 2) (n82 : Neg r 8 2) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n22 5, n31 0, n42 0, n82 0, p 0 0, p 1 4, p 2 0, p 2 1, p 2 2, p 2 3, p 2 4, p 2 5]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact105 n22; have f7 := fact22 n31; have f8 := fact73 n42
+  have f9 := fact64 n82; have f10 := fact79 p; have f11 := fact90 p; have f12 := fact84 p
+  have f13 := fact107 p; have f14 := fact108 p; have f15 := fact109 p; have f16 := fact110 p
+  have f17 := fact96 p; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17
+  all_goals omega
 
 private theorem cell86 {r : Register} (h : Hyp r) (n23 : Neg r 2 3) (n42 : Neg r 4 2) (n82 : Neg r 8 2) : False := by
-  close_register [h.regular.num, h.regular.run, h.regular.scale, n23 0, n42 0, n82 0]
+  have f0 := fact15 h; have f1 := fact16 h; have f2 := fact43 h; have f3 := fact52 n23
+  have f4 := fact73 n42; have f5 := fact64 n82; clear * - f0 f1 f2 f3 f4 f5
+  all_goals omega
 
 private theorem cell87 {r : Register} (h : Hyp r) (n12 : Neg r 1 2) (n83 : Neg r 8 3) : False := by
-  close_register [h.regular.evenNumParity, h.regular.evenSector.2, h.regular.evenX, h.regular.oddDiff, h.regular.oddSector.2, n12 0, n83 0]
+  have f0 := fact25 h; have f1 := fact1 h; have f2 := fact26 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact65 n12; have f6 := fact66 n83; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell88 {r : Register} (h : Hyp r) (n70 : Neg r 7 0) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n70 0, p 0 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h; have f4 := fact5 h
+  have f5 := fact29 n70; have f6 := fact79 p; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell89 {r : Register} (h : Hyp r) (n20 : Neg r 2 0) (n72 : Neg r 7 2) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.evenX, h.regular.evenY, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.oddY, n20 5, n20 6, n72 0, p 0 0, p 0 4, p 0 5, p 1 0, p 2 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact26 h
+  have f4 := fact20 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact27 h; have f9 := fact112 n20; have f10 := fact113 n20; have f11 := fact32 n72
+  have f12 := fact79 p; have f13 := fact81 p; have f14 := fact82 p; have f15 := fact83 p
+  have f16 := fact84 p; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell90 {r : Register} (h : Hyp r) (n12 : Neg r 1 2) (n22 : Neg r 2 2) (n32 : Neg r 3 2) (n40 : Neg r 4 0) (n72 : Neg r 7 2) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.evenY, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.oddY, n12 0, n22 5, n22 6, n32 0, n40 0, n72 0, p 0 0, p 0 4, p 1 0, p 2 0, p 2 1, p 2 2, p 2 3, p 2 4, p 2 5, p 3 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact20 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact27 h
+  have f8 := fact65 n12; have f9 := fact105 n22; have f10 := fact106 n22; have f11 := fact23 n32
+  have f12 := fact53 n40; have f13 := fact32 n72; have f14 := fact79 p; have f15 := fact81 p
+  have f16 := fact83 p; have f17 := fact84 p; have f18 := fact107 p; have f19 := fact108 p
+  have f20 := fact109 p; have f21 := fact110 p; have f22 := fact96 p; have f23 := fact91 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 f22 f23
+  all_goals omega
 
 private theorem cell91 {r : Register} (h : Hyp r) (n12 : Neg r 1 2) (n23 : Neg r 2 3) (n72 : Neg r 7 2) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenNumParity, h.regular.evenSector.2, h.regular.evenSize, h.regular.evenX, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddX, h.regular.oddY, h.regular.run, n12 0, n23 0, n23 5, n72 0, p 0 5]
+  have f0 := fact0 h; have f1 := fact25 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact26 h; have f5 := fact15 h; have f6 := fact3 h; have f7 := fact4 h
+  have f8 := fact42 h; have f9 := fact27 h; have f10 := fact16 h; have f11 := fact65 n12
+  have f12 := fact52 n23; have f13 := fact111 n23; have f14 := fact32 n72; have f15 := fact82 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell92 {r : Register} (h : Hyp r) (n32 : Neg r 3 2) (n41 : Neg r 4 1) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n32 0, n41 0, p 1 4]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact23 n32; have f7 := fact72 n41; have f8 := fact90 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8
+  all_goals omega
 
 private theorem cell93 {r : Register} (h : Hyp r) (n20 : Neg r 2 0) (n42 : Neg r 4 2) (p : Pos r 9) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n20 5, n42 0, p 0 0, p 0 4, p 1 0, p 2 0]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact15 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact112 n20; have f9 := fact73 n42; have f10 := fact79 p; have f11 := fact81 p
+  have f12 := fact83 p; have f13 := fact84 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell94 {r : Register} (h : Hyp r) (n21 : Neg r 2 1) (n32 : Neg r 3 2) (n42 : Neg r 4 2) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, h.regular.scale, n21 0, n32 0, n42 0, p 0 0, p 1 0, p 1 1, p 1 2, p 1 3, p 1 4, p 2 0, p 2 1, p 2 2, p 2 3, p 2 4, p 2 5]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact16 h; have f7 := fact43 h; have f8 := fact44 n21
+  have f9 := fact23 n32; have f10 := fact73 n42; have f11 := fact79 p; have f12 := fact83 p
+  have f13 := fact94 p; have f14 := fact88 p; have f15 := fact89 p; have f16 := fact90 p
+  have f17 := fact84 p; have f18 := fact107 p; have f19 := fact108 p; have f20 := fact109 p
+  have f21 := fact110 p; have f22 := fact96 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 f22
+  all_goals omega
 
 private theorem cell95 {r : Register} (h : Hyp r) (n22 : Neg r 2 2) (n32 : Neg r 3 2) (n42 : Neg r 4 2) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n22 0, n22 5, n32 0, n42 0, p 0 0, p 0 4, p 1 0, p 1 1, p 1 2, p 1 3, p 1 4, p 2 0, p 2 1, p 2 2, p 2 3, p 2 4, p 2 5, p 3 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact51 n22; have f7 := fact105 n22; have f8 := fact23 n32
+  have f9 := fact73 n42; have f10 := fact79 p; have f11 := fact81 p; have f12 := fact83 p
+  have f13 := fact94 p; have f14 := fact88 p; have f15 := fact89 p; have f16 := fact90 p
+  have f17 := fact84 p; have f18 := fact107 p; have f19 := fact108 p; have f20 := fact109 p
+  have f21 := fact110 p; have f22 := fact96 p; have f23 := fact91 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 f22 f23
+  all_goals omega
 
 private theorem cell96 {r : Register} (h : Hyp r) (n23 : Neg r 2 3) (n32 : Neg r 3 2) (n42 : Neg r 4 2) : False := by
-  close_register [h.regular.num, h.regular.run, h.regular.scale, n23 0, n32 0, n42 0]
+  have f0 := fact15 h; have f1 := fact16 h; have f2 := fact43 h; have f3 := fact52 n23
+  have f4 := fact23 n32; have f5 := fact73 n42; clear * - f0 f1 f2 f3 f4 f5
+  all_goals omega
 
 private theorem cell97 {r : Register} (h : Hyp r) (n12 : Neg r 1 2) (n33 : Neg r 3 3) (p : Pos r 9) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.run, n12 0, n33 0, p 2 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact16 h; have f6 := fact65 n12; have f7 := fact38 n33; have f8 := fact84 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8
+  all_goals omega
 
 private theorem cell98 {r : Register} (h : Hyp r) (n13 : Neg r 1 3) (p : Pos r 9) : False := by
-  close_register [h.regular.den, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddSector.2, h.regular.run, h.regular.scale, n13 0, p 3 0]
+  have f0 := fact14 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact4 h
+  have f4 := fact16 h; have f5 := fact43 h; have f6 := fact114 n13; have f7 := fact91 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell99 {r : Register} (h : Hyp r) (n00 : Neg r 0 0) (p : Pos r 1) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n00 0, p 0 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact115 n00; have f7 := fact116 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell100 {r : Register} (h : Hyp r) (n01 : Neg r 0 1) (p : Pos r 1) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.oddX, h.regular.run, h.regular.scale, n01 0, n01 4, n01 5, p 0 0, p 1 3, p 1 4, p 2 5, p 3 0]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact15 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact42 h; have f9 := fact16 h; have f10 := fact43 h; have f11 := fact117 n01
+  have f12 := fact118 n01; have f13 := fact119 n01; have f14 := fact116 p; have f15 := fact120 p
+  have f16 := fact121 p; have f17 := fact122 p; have f18 := fact123 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18
+  all_goals omega
 
 private theorem cell101 {r : Register} (h : Hyp r) (n02 : Neg r 0 2) (p : Pos r 1) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n02 0, p 2 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact124 n02; have f7 := fact125 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell102 {r : Register} (h : Hyp r) (n03 : Neg r 0 3) (p : Pos r 1) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.oddX, h.regular.run, h.regular.scale, n03 0, n03 4, n03 5, p 0 5, p 1 3, p 2 0, p 3 0, p 3 3, p 3 4]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact42 h
+  have f8 := fact16 h; have f9 := fact43 h; have f10 := fact126 n03; have f11 := fact127 n03
+  have f12 := fact128 n03; have f13 := fact129 p; have f14 := fact120 p; have f15 := fact125 p
+  have f16 := fact123 p; have f17 := fact130 p; have f18 := fact131 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18
+  all_goals omega
 
 private theorem cell103 {r : Register} (h : Hyp r) (n90 : Neg r 9 0) (p : Pos r 2) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.run, h.regular.scale, n90 0, n90 5, n90 6, p 0 4, p 0 5, p 2 0, p 3 4]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact15 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact5 h
+  have f8 := fact16 h; have f9 := fact43 h; have f10 := fact132 n90; have f11 := fact133 n90
+  have f12 := fact134 n90; have f13 := fact135 p; have f14 := fact136 p; have f15 := fact137 p
+  have f16 := fact138 p; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell104 {r : Register} (h : Hyp r) (n91 : Neg r 9 1) (p : Pos r 2) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n91 0, p 1 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact139 n91; have f7 := fact140 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell105 {r : Register} (h : Hyp r) (n92 : Neg r 9 2) (p : Pos r 2) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, h.regular.oddX, h.regular.run, h.regular.scale, n92 0, n92 5, n92 6, p 0 4, p 1 0, p 1 1, p 1 2, p 1 4, p 2 0, p 2 4, p 2 5]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact5 h; have f7 := fact42 h
+  have f8 := fact16 h; have f9 := fact43 h; have f10 := fact141 n92; have f11 := fact142 n92
+  have f12 := fact143 n92; have f13 := fact135 p; have f14 := fact140 p; have f15 := fact144 p
+  have f16 := fact145 p; have f17 := fact146 p; have f18 := fact137 p; have f19 := fact147 p
+  have f20 := fact148 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20
+  all_goals omega
 
 private theorem cell106 {r : Register} (h : Hyp r) (n93 : Neg r 9 3) (p : Pos r 2) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.oddSize, n93 0, p 3 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact149 n93; have f7 := fact150 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell107 {r : Register} (h : Hyp r) (n00 : Neg r 0 0) (p : Pos r 3) : False := by
-  close_register [h.regular.evenX, h.regular.oddDiff, h.regular.oddSector.2, n00 6, p 0 0, p 3 0]
+  have f0 := fact26 h; have f1 := fact3 h; have f2 := fact4 h; have f3 := fact151 n00
+  have f4 := fact152 p; have f5 := fact153 p; clear * - f0 f1 f2 f3 f4 f5
+  all_goals omega
 
 private theorem cell108 {r : Register} (h : Hyp r) (n01 : Neg r 0 1) (p : Pos r 3) : False := by
-  close_register [h.regular.den, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddSector.2, h.regular.run, n01 0, p 1 0, p 2 0, p 3 0]
+  have f0 := fact14 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact4 h
+  have f4 := fact16 h; have f5 := fact117 n01; have f6 := fact154 p; have f7 := fact155 p
+  have f8 := fact153 p; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8
+  all_goals omega
 
 private theorem cell109 {r : Register} (h : Hyp r) (n02 : Neg r 0 2) (p : Pos r 3) : False := by
-  close_register [h.regular.evenSector.2, h.regular.evenSize, h.regular.evenX, h.regular.oddDiff, h.regular.oddSector.2, n02 0, p 2 0]
+  have f0 := fact1 h; have f1 := fact2 h; have f2 := fact26 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact124 n02; have f6 := fact155 p; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell110 {r : Register} (h : Hyp r) (n03 : Neg r 0 3) (p : Pos r 3) : False := by
-  close_register [h.regular.evenDiff, h.regular.oddDiff, n03 5, p 0 0, p 3 0]
+  have f0 := fact0 h; have f1 := fact3 h; have f2 := fact128 n03; have f3 := fact152 p
+  have f4 := fact153 p; clear * - f0 f1 f2 f3 f4
+  all_goals omega
 
 private theorem cell111 {r : Register} (h : Hyp r) (n90 : Neg r 9 0) (p : Pos r 4) : False := by
-  close_register [h.regular.den, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddSector.2, h.regular.run, n90 0, p 0 0, p 2 0, p 3 0]
+  have f0 := fact14 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact4 h
+  have f4 := fact16 h; have f5 := fact132 n90; have f6 := fact156 p; have f7 := fact157 p
+  have f8 := fact158 p; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8
+  all_goals omega
 
 private theorem cell112 {r : Register} (h : Hyp r) (n91 : Neg r 9 1) (p : Pos r 4) : False := by
-  close_register [h.regular.evenX, h.regular.oddDiff, h.regular.oddSector.2, n91 5, p 1 0, p 2 0]
+  have f0 := fact26 h; have f1 := fact3 h; have f2 := fact4 h; have f3 := fact159 n91
+  have f4 := fact160 p; have f5 := fact157 p; clear * - f0 f1 f2 f3 f4 f5
+  all_goals omega
 
 private theorem cell113 {r : Register} (h : Hyp r) (n92 : Neg r 9 2) (p : Pos r 4) : False := by
-  close_register [h.regular.evenDiff, h.regular.oddDiff, n92 6, p 1 0, p 2 0]
+  have f0 := fact0 h; have f1 := fact3 h; have f2 := fact143 n92; have f3 := fact160 p
+  have f4 := fact157 p; clear * - f0 f1 f2 f3 f4
+  all_goals omega
 
 private theorem cell114 {r : Register} (h : Hyp r) (n93 : Neg r 9 3) (p : Pos r 4) : False := by
-  close_register [h.regular.evenSector.2, h.regular.evenSize, h.regular.evenX, h.regular.oddDiff, h.regular.oddSector.2, n93 0, p 3 0]
+  have f0 := fact1 h; have f1 := fact2 h; have f2 := fact26 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact149 n93; have f6 := fact158 p; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell115 {r : Register} (h : Hyp r) (n00 : Neg r 0 0) (p : Pos r 5) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.run, h.regular.scale, n00 0, n00 5, n00 6, p 0 4, p 0 5, p 2 0, p 3 4]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact15 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact16 h
+  have f8 := fact43 h; have f9 := fact115 n00; have f10 := fact161 n00; have f11 := fact151 n00
+  have f12 := fact162 p; have f13 := fact163 p; have f14 := fact164 p; have f15 := fact165 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell116 {r : Register} (h : Hyp r) (n01 : Neg r 0 1) (p : Pos r 5) : False := by
-  close_register [h.regular.run, h.regular.scale, n01 0, p 1 0]
+  have f0 := fact16 h; have f1 := fact43 h; have f2 := fact117 n01; have f3 := fact166 p
+  clear * - f0 f1 f2 f3
+  all_goals omega
 
 private theorem cell117 {r : Register} (h : Hyp r) (n02 : Neg r 0 2) (p : Pos r 5) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.run, h.regular.scale, n02 0, n02 5, n02 6, p 0 4, p 1 0, p 1 1, p 1 2, p 1 4, p 2 0, p 2 4, p 2 5]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact16 h; have f7 := fact43 h
+  have f8 := fact124 n02; have f9 := fact167 n02; have f10 := fact168 n02; have f11 := fact162 p
+  have f12 := fact166 p; have f13 := fact169 p; have f14 := fact170 p; have f15 := fact171 p
+  have f16 := fact164 p; have f17 := fact172 p; have f18 := fact173 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18
+  all_goals omega
 
 private theorem cell118 {r : Register} (h : Hyp r) (n03 : Neg r 0 3) (p : Pos r 5) : False := by
-  close_register [h.regular.run, h.regular.scale, n03 0, p 3 0]
+  have f0 := fact16 h; have f1 := fact43 h; have f2 := fact126 n03; have f3 := fact174 p
+  clear * - f0 f1 f2 f3
+  all_goals omega
 
 private theorem cell119 {r : Register} (h : Hyp r) (n90 : Neg r 9 0) (p : Pos r 6) : False := by
-  close_register [h.regular.run, h.regular.scale, n90 0, p 0 0]
+  have f0 := fact16 h; have f1 := fact43 h; have f2 := fact132 n90; have f3 := fact175 p
+  clear * - f0 f1 f2 f3
+  all_goals omega
 
 private theorem cell120 {r : Register} (h : Hyp r) (n91 : Neg r 9 1) (p : Pos r 6) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, h.regular.run, h.regular.scale, n91 0, n91 4, n91 5, p 1 3, p 1 4, p 2 5, p 3 0]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact15 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact16 h
+  have f8 := fact43 h; have f9 := fact139 n91; have f10 := fact176 n91; have f11 := fact159 n91
+  have f12 := fact177 p; have f13 := fact178 p; have f14 := fact179 p; have f15 := fact180 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell121 {r : Register} (h : Hyp r) (n92 : Neg r 9 2) (p : Pos r 6) : False := by
-  close_register [h.regular.run, h.regular.scale, n92 0, p 2 0]
+  have f0 := fact16 h; have f1 := fact43 h; have f2 := fact141 n92; have f3 := fact181 p
+  clear * - f0 f1 f2 f3
+  all_goals omega
 
 private theorem cell122 {r : Register} (h : Hyp r) (n93 : Neg r 9 3) (p : Pos r 6) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddDiff, h.regular.oddSector.2, h.regular.run, h.regular.scale, n93 0, n93 4, n93 5, p 0 5, p 1 3, p 3 0, p 3 3, p 3 4]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact16 h; have f7 := fact43 h
+  have f8 := fact149 n93; have f9 := fact182 n93; have f10 := fact183 n93; have f11 := fact184 p
+  have f12 := fact177 p; have f13 := fact180 p; have f14 := fact185 p; have f15 := fact186 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell123 {r : Register} (h : Hyp r) (n00 : Neg r 0 0) (p : Pos r 7) : False := by
-  close_register [h.regular.evenSector.2, h.regular.evenSize, h.regular.evenX, h.regular.oddDiff, h.regular.oddSector.2, n00 0, p 0 0]
+  have f0 := fact1 h; have f1 := fact2 h; have f2 := fact26 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact115 n00; have f6 := fact187 p; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell124 {r : Register} (h : Hyp r) (n01 : Neg r 0 1) (p : Pos r 7) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.num, h.regular.oddDiff, h.regular.oddSector.2, n01 5, p 1 5, p 2 0]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact15 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact119 n01; have f7 := fact188 p
+  have f8 := fact189 p; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8
+  all_goals omega
 
 private theorem cell125 {r : Register} (h : Hyp r) (n02 : Neg r 0 2) (p : Pos r 7) : False := by
-  close_register [h.regular.den, h.regular.evenX, h.regular.oddDiff, h.regular.oddY, n02 6, p 1 5, p 2 0]
+  have f0 := fact14 h; have f1 := fact26 h; have f2 := fact3 h; have f3 := fact27 h
+  have f4 := fact168 n02; have f5 := fact188 p; have f6 := fact189 p; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell126 {r : Register} (h : Hyp r) (n03 : Neg r 0 3) (p : Pos r 7) : False := by
-  close_register [h.regular.den, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddSector.2, h.regular.run, n03 0, p 2 0, p 3 0]
+  have f0 := fact14 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact4 h
+  have f4 := fact16 h; have f5 := fact126 n03; have f6 := fact189 p; have f7 := fact190 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell127 {r : Register} (h : Hyp r) (n90 : Neg r 9 0) (p : Pos r 8) : False := by
-  close_register [h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n90 6, p 0 4, p 3 0]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact134 n90; have f5 := fact191 p; have f6 := fact192 p; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell128 {r : Register} (h : Hyp r) (n91 : Neg r 9 1) (p : Pos r 8) : False := by
-  close_register [h.regular.evenSector.2, h.regular.evenSize, h.regular.evenX, h.regular.oddDiff, h.regular.oddSector.2, n91 0, p 1 0]
+  have f0 := fact1 h; have f1 := fact2 h; have f2 := fact26 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact139 n91; have f6 := fact193 p; clear * - f0 f1 f2 f3 f4 f5 f6
+  all_goals omega
 
 private theorem cell129 {r : Register} (h : Hyp r) (n92 : Neg r 9 2) (p : Pos r 8) : False := by
-  close_register [h.regular.den, h.regular.evenSector.2, h.regular.evenSize, h.regular.oddSector.2, h.regular.run, n92 0, p 2 0, p 3 0]
+  have f0 := fact14 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact4 h
+  have f4 := fact16 h; have f5 := fact141 n92; have f6 := fact194 p; have f7 := fact192 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cell130 {r : Register} (h : Hyp r) (n93 : Neg r 9 3) (p : Pos r 8) : False := by
-  close_register [h.regular.den, h.regular.evenDiff, h.regular.evenSector.2, h.regular.oddDiff, h.regular.oddSector.2, n93 5, p 0 4, p 3 0]
+  have f0 := fact14 h; have f1 := fact0 h; have f2 := fact1 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact183 n93; have f6 := fact191 p; have f7 := fact192 p
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7
+  all_goals omega
 
 private theorem cover0 {r : Register} (h : Hyp r) (n30 : Neg r 3 0) (o5 : Outside r 5) (p : Pos r 0) : False := by
   rcases o5 with n50 | n51 | n52 | n53

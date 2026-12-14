@@ -135,143 +135,142 @@ def contains (r : Register) (i : ℕ) : Prop := ∀ j : Fin (arity i), (test r i
 private abbrev Pos (r : Register) (i : ℕ) := ∀ j : Fin (arity i), ∀ k : Fin 10, (test r i j.val).bound true k.val
 private abbrev Neg (r : Register) (i j : ℕ) := ∀ k : Fin 10, (test r i j).bound false k.val
 
-local macro "lin_close" "[" xs:term,* "]" : tactic => do
-  let vs := xs.getElems
-  let ns := vs.mapIdx fun i _ => mkIdent (Name.mkSimple s!"bound{i}")
-  let hs ← (ns.zip vs).mapM fun (n,v) => `(tactic| have $n := $v)
-  `(tactic| ($[$hs:tactic]*; clear * - $ns:ident*; norm_num [test,Test.bound,fact] at $ns:ident*; all_goals omega))
+
+/-- Unfold one test by evaluation and close its validity condition. -/
+local macro "valid_case" : tactic =>
+  `(tactic| (whnf; (try simp only [Line.valid, true_and]); first | trivial | omega))
 
 private theorem valid0 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 0 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid] <;> omega
+  fin_cases j <;> valid_case
 
 private theorem valid1 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 1 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid] <;> omega
+  fin_cases j <;> valid_case
 
 private theorem valid2 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 2 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid] <;> omega
+  fin_cases j <;> valid_case
 
 private theorem valid3 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 3 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid] <;> omega
+  fin_cases j <;> valid_case
 
 private theorem valid4 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 4 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid] <;> omega
+  fin_cases j <;> valid_case
 
 private theorem valid5 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 5 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem valid6 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 6 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem valid7 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 7 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid] <;> omega
+  fin_cases j <;> valid_case
 
 private theorem valid8 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 8 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid] <;> omega
+  fin_cases j <;> valid_case
 
 private theorem valid9 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 9 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem valid10 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 10 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem valid11 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 11 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem valid12 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 12 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem valid13 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 13 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem valid14 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 14 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem valid15 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 15 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem valid16 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 16 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem valid17 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 17 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem valid18 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 18 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem valid19 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 19 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem valid20 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 20 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem valid21 (r : Register) (h : Frame r) (j : Fin 12) (k : Fin 10) :
     (test r 21 j.val).valid k.val := by
   have bound := k.isLt
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,_,_,_,_⟩ := h
-  fin_cases j <;> norm_num [test,Test.valid,Line.valid]
+  fin_cases j <;> valid_case
 
 private theorem ok (r : Register) (h : Frame r) (i : Fin 22) (j : Fin 12) (k : Fin 10) :
     (test r i.val j.val).valid k.val := by
@@ -494,356 +493,1646 @@ private theorem outside21 {r : Register} (h : Frame r) (miss : ¬contains r 21) 
   change Fin 4 at j
   fin_cases j <;> unfold Outside21 <;> tauto
 
+local macro "normalize_fact" t:term : tactic =>
+  `(tactic| (have x := $t; norm_num [test,Test.bound,fact] at x; exact x))
+
+private theorem fact0 {r : Register} (b0 : Frame r) :
+    2 ≤ r.d := by
+  normalize_fact b0.f0
+
+private theorem fact1 {r : Register} (b0 : Frame r) :
+    1 ≤ r.d - r.n := by
+  normalize_fact b0.f2
+
+private theorem fact2 {r : Register} (b0 : Frame r) :
+    r.d ≤ r.T := by
+  normalize_fact b0.f7
+
+private theorem fact3 {r : Register} (b0 : Frame r) :
+    0 ≤ r.M - 5 * r.d + 3 := by
+  normalize_fact b0.f9
+
+private theorem fact4 {r : Register} (b0 : Frame r) :
+    r.M ≤ r.S := by
+  normalize_fact b0.f10
+
+private theorem fact5 {r : Register} (b0 : Frame r) :
+    1 ≤ 2 * r.n + r.Y ∨ 1 ≤ -(2 * r.n) - r.Y ∨ r.X ≤ r.d + r.n ∨ 0 ≤ -r.M - r.d - r.n + r.X := by
+  normalize_fact b0.site1
+
+private theorem fact6 {r : Register} (b0 : Neg r 2 0) :
+    2 * r.n + r.Y + 1 < 0 ∨ 0 < r.T + r.S - r.d - r.n + r.X := by
+  normalize_fact b0 5
+
+private theorem fact7 {r : Register} (b0 : Neg r 2 0) :
+    2 * r.n + r.Y < 0 ∨ r.T + r.S < r.T + r.S - r.d - r.n + r.X := by
+  normalize_fact b0 6
+
+private theorem fact8 {r : Register} (b0 : Neg r 3 0) :
+    2 * r.n + r.Y < 1 := by
+  normalize_fact b0 0
+
+private theorem fact9 {r : Register} (b0 : Pos r 0) :
+    -1 < 2 * r.n + r.Y + 1 ∨ 2 * r.S + (2 * r.T + 2 * r.S - 2 * r.d - 2 * r.n + 2 * r.X) + r.M ≤ -(2 * r.T) := by
+  normalize_fact b0 ⟨0,by decide⟩ 4
+
+private theorem fact10 {r : Register} (b0 : Pos r 0) :
+    0 < 2 * r.n + r.Y + 1 ∨ 2 * r.T + 2 * r.S - 2 * r.d - 2 * r.n + 2 * r.X ≤ 0 := by
+  normalize_fact b0 ⟨0,by decide⟩ 5
+
+private theorem fact11 {r : Register} (b0 : Pos r 0) :
+    0 < 2 * r.n + r.Y ∨ 2 * r.T + 2 * r.S - 2 * r.d - 2 * r.n + 2 * r.X ≤ r.M + 2 * r.T + 2 * r.S := by
+  normalize_fact b0 ⟨0,by decide⟩ 6
+
+private theorem fact12 {r : Register} (b0 : Pos r 0) :
+    -4 ≤ r.T + r.S + r.X := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact13 {r : Register} (b0 : Frame r) :
+    0 ≤ -r.d + r.n + 1 := by
+  normalize_fact b0.f1
+
+private theorem fact14 {r : Register} (b0 : Frame r) :
+    1 ≤ r.f := by
+  normalize_fact b0.f3
+
+private theorem fact15 {r : Register} (b0 : Frame r) :
+    r.f ≤ 1 := by
+  normalize_fact b0.f4
+
+private theorem fact16 {r : Register} (b0 : Frame r) :
+    1 ≤ r.g := by
+  normalize_fact b0.f5
+
+private theorem fact17 {r : Register} (b0 : Frame r) :
+    r.g ≤ 1 := by
+  normalize_fact b0.f6
+
+private theorem fact18 {r : Register} (b0 : Frame r) :
+    r.T ≤ r.d := by
+  normalize_fact b0.f8
+
+private theorem fact19 {r : Register} (b0 : Frame r) :
+    r.M % 2 = 1 := by
+  normalize_fact b0.f11
+
+private theorem fact20 {r : Register} (b0 : Neg r 2 0) :
+    2 * r.n + r.Y + 1 ≤ 4 := by
+  normalize_fact b0 0
+
+private theorem fact21 {r : Register} (b0 : Neg r 3 1) :
+    r.M - r.d + r.n - r.Y + 1 < 0 := by
+  normalize_fact b0 0
+
+private theorem fact22 {r : Register} (b0 : Neg r 3 2) :
+    r.X < r.T := by
+  normalize_fact b0 0
+
+private theorem fact23 {r : Register} (b0 : Neg r 3 3) :
+    r.M + r.T + r.S + r.n < r.X := by
+  normalize_fact b0 0
+
+private theorem fact24 {r : Register} (b0 : Pos r 0) :
+    1 ≤ r.M + 2 * r.T + 2 * r.S - r.d + r.n - r.Y + 4 := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact25 {r : Register} (b0 : Pos r 0) :
+    r.X < 1 + (r.M + r.T + r.S + r.n) ∨ 2 * r.S + (-r.d - r.n - r.Y + 1) + r.M ≤ -(2 * r.T) := by
+  normalize_fact b0 ⟨3,by decide⟩ 4
+
+private theorem fact26 {r : Register} (b0 : Neg r 1 0) :
+    -r.M + 2 * r.n + r.Y ≤ 4 := by
+  normalize_fact b0 0
+
+private theorem fact27 {r : Register} (b0 : Neg r 2 1) :
+    2 * r.T + 2 * r.S - r.d + r.n ≤ 5 + r.Y := by
+  normalize_fact b0 0
+
+private theorem fact28 {r : Register} (b0 : Neg r 1 0) :
+    -r.M + 2 * r.n + r.Y < -1 ∨ -r.S < -r.M - r.d - r.n + r.X + r.T := by
+  normalize_fact b0 4
+
+private theorem fact29 {r : Register} (b0 : Neg r 2 2) :
+    r.T + r.S + r.X ≤ 4 := by
+  normalize_fact b0 0
+
+private theorem fact30 {r : Register} (b0 : Neg r 2 2) :
+    r.T + r.S + r.X < 0 ∨ 0 < r.Y + 1 := by
+  normalize_fact b0 5
+
+private theorem fact31 {r : Register} (b0 : Neg r 2 2) :
+    r.T + r.S + r.X < 1 ∨ 2 * r.T + 2 * r.S < r.Y + 1 := by
+  normalize_fact b0 6
+
+private theorem fact32 {r : Register} (b0 : Pos r 0) :
+    -1 < r.T + r.S + r.X ∨ 2 * r.S + (r.Y + 1) + r.M ≤ -(2 * r.T) := by
+  normalize_fact b0 ⟨2,by decide⟩ 4
+
+private theorem fact33 {r : Register} (b0 : Pos r 0) :
+    0 < r.T + r.S + r.X ∨ r.Y + 1 ≤ 0 := by
+  normalize_fact b0 ⟨2,by decide⟩ 5
+
+private theorem fact34 {r : Register} (b0 : Frame r) :
+    1 ≤ 2 * r.n + r.Y ∨ 1 ≤ -(2 * r.n) - r.Y ∨ r.X ≤ -r.M + r.d + r.n ∨ 0 ≤ -r.d - r.n + r.X := by
+  normalize_fact b0.site0
+
+private theorem fact35 {r : Register} (b0 : Neg r 2 3) :
+    r.n ≤ 4 + r.X := by
+  normalize_fact b0 0
+
+private theorem fact36 {r : Register} (b0 : Neg r 2 3) :
+    r.n < r.X ∨ r.Y < -r.d - r.n := by
+  normalize_fact b0 5
+
+private theorem fact37 {r : Register} (b0 : Neg r 15 0) :
+    -r.d - r.n + r.X < 0 := by
+  normalize_fact b0 0
+
+private theorem fact38 {r : Register} (b0 : Neg r 15 1) :
+    r.d + r.n < r.X := by
+  normalize_fact b0 0
+
+private theorem fact39 {r : Register} (b0 : Pos r 0) :
+    -2 < 2 * r.n + r.Y + 1 ∨ 2 * r.T + 2 * r.S - 2 * r.d - 2 * r.n + 2 * r.X ≤ -(2 * (r.M + 2 * r.T + 2 * r.S)) := by
+  normalize_fact b0 ⟨0,by decide⟩ 3
+
+private theorem fact40 {r : Register} (b0 : Pos r 0) :
+    r.X ≤ r.M + r.T + r.S + r.n + 4 := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact41 {r : Register} (b0 : Neg r 15 2) :
+    2 * r.n + r.Y < 0 := by
+  normalize_fact b0 0
+
+private theorem fact42 {r : Register} (b0 : Neg r 15 3) :
+    -(2 * r.n) < r.Y := by
+  normalize_fact b0 0
+
+private theorem fact43 {r : Register} (b0 : Neg r 1 0) :
+    -r.M + 2 * r.n + r.Y < 1 ∨ r.T + r.S < -r.M - r.d - r.n + r.X := by
+  normalize_fact b0 6
+
+private theorem fact44 {r : Register} (b0 : Neg r 1 1) :
+    r.M + 2 * r.T + 2 * r.S - r.d + r.n ≤ 4 + r.Y := by
+  normalize_fact b0 0
+
+private theorem fact45 {r : Register} (b0 : Neg r 4 0) :
+    -(2 * r.T) - 2 * r.S + 2 * r.n + r.Y + 1 < 0 := by
+  normalize_fact b0 0
+
+private theorem fact46 {r : Register} (b0 : Frame r) :
+    1 ≤ -r.M - 2 * r.T - 2 * r.S + r.d - r.n + r.Y ∨ 1 ≤ r.M + 2 * r.T + 2 * r.S - r.d + r.n - r.Y ∨ 0 ≤ -r.d - r.X + 1 ∨ 1 ≤ -r.M + r.d + r.X := by
+  normalize_fact b0.site2
+
+private theorem fact47 {r : Register} (b0 : Neg r 1 1) :
+    r.M + 2 * r.T + 2 * r.S - r.d + r.n - r.Y < -1 ∨ -r.S < r.M - r.d - r.X + 1 + r.T := by
+  normalize_fact b0 4
+
+private theorem fact48 {r : Register} (b0 : Neg r 1 1) :
+    r.M + 2 * r.T + 2 * r.S - r.d + r.n < r.Y ∨ 0 < r.M - r.d - r.X + 1 := by
+  normalize_fact b0 5
+
+private theorem fact49 {r : Register} (b0 : Neg r 4 1) :
+    r.M + 2 * r.T + 2 * r.S - r.d + r.n - r.Y < 1 := by
+  normalize_fact b0 0
+
+private theorem fact50 {r : Register} (b0 : Pos r 0) :
+    1 < 3 + (r.M + 2 * r.T + 2 * r.S - r.d + r.n - r.Y) ∨ -(2 * r.T) - 2 * r.S - 2 * r.d - 2 * r.X + 2 ≤ -(3 * (r.M + 2 * r.T + 2 * r.S)) := by
+  normalize_fact b0 ⟨1,by decide⟩ 2
+
+private theorem fact51 {r : Register} (b0 : Pos r 0) :
+    1 < 2 + (r.M + 2 * r.T + 2 * r.S - r.d + r.n - r.Y) ∨ -(2 * r.T) - 2 * r.S - 2 * r.d - 2 * r.X + 2 ≤ -(2 * (r.M + 2 * r.T + 2 * r.S)) := by
+  normalize_fact b0 ⟨1,by decide⟩ 3
+
+private theorem fact52 {r : Register} (b0 : Pos r 0) :
+    r.Y < r.M + 2 * r.T + 2 * r.S - r.d + r.n ∨ 2 * r.S + (-(2 * r.T) - 2 * r.S - 2 * r.d - 2 * r.X + 2) + r.M ≤ -(2 * r.T) := by
+  normalize_fact b0 ⟨1,by decide⟩ 4
+
+private theorem fact53 {r : Register} (b0 : Neg r 4 2) :
+    r.T + r.S + r.X < 1 := by
+  normalize_fact b0 0
+
+private theorem fact54 {r : Register} (b0 : Pos r 0) :
+    -4 ≤ 2 * r.n + r.Y + 1 := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact55 {r : Register} (b0 : Neg r 4 3) :
+    r.M - r.T + r.n - r.X + 1 < 0 := by
+  normalize_fact b0 0
+
+private theorem fact56 {r : Register} (b0 : Neg r 1 2) :
+    r.X ≤ r.M + 4 := by
+  normalize_fact b0 0
+
+private theorem fact57 {r : Register} (b0 : Neg r 2 1) :
+    2 * r.T + 2 * r.S - r.d + r.n - r.Y < 1 ∨ 0 < -r.T - r.S - r.d - r.X + 1 := by
+  normalize_fact b0 5
+
+private theorem fact58 {r : Register} (b0 : Neg r 7 0) :
+    -(2 * r.T) + 2 * r.n + r.Y ≤ 4 := by
+  normalize_fact b0 0
+
+private theorem fact59 {r : Register} (b0 : Neg r 1 2) :
+    r.X < r.M + 1 ∨ r.M + (2 * r.T + 2 * r.S) < r.Y := by
+  normalize_fact b0 6
+
+private theorem fact60 {r : Register} (b0 : Neg r 7 1) :
+    2 * r.T + 2 * r.S - r.d + r.n - r.Y < 1 ∨ r.M - r.T < r.d + r.X - 1 := by
+  normalize_fact b0 6
+
+private theorem fact61 {r : Register} (b0 : Neg r 7 1) :
+    2 * r.T + 2 * r.S - r.d + r.n - r.Y < 2 ∨ 2 * (r.M - r.T) < r.d + r.X - 1 := by
+  normalize_fact b0 7
+
+private theorem fact62 {r : Register} (b0 : Neg r 7 2) :
+    r.X < 1 := by
+  normalize_fact b0 0
+
+private theorem fact63 {r : Register} (b0 : Neg r 7 3) :
+    r.M - r.T + r.n - r.X + 1 < 0 := by
+  normalize_fact b0 0
+
+private theorem fact64 {r : Register} (b0 : Neg r 18 0) :
+    -r.M + r.d + r.X < 1 := by
+  normalize_fact b0 0
+
+private theorem fact65 {r : Register} (b0 : Pos r 0) :
+    1 < 4 + (r.M + 2 * r.T + 2 * r.S - r.d + r.n - r.Y) ∨ -(2 * r.T) - 2 * r.S - 2 * r.d - 2 * r.X + 2 ≤ -(4 * (r.M + 2 * r.T + 2 * r.S)) := by
+  normalize_fact b0 ⟨1,by decide⟩ 1
+
+private theorem fact66 {r : Register} (b0 : Frame r) :
+    1 ≤ -r.M - 2 * r.T - 2 * r.S + r.d - r.n + r.Y ∨ 1 ≤ r.M + 2 * r.T + 2 * r.S - r.d + r.n - r.Y ∨ 0 ≤ r.M - r.d - r.X + 1 ∨ 1 ≤ -(2 * r.M) + r.d + r.X := by
+  normalize_fact b0.site3
+
+private theorem fact67 {r : Register} (b0 : Neg r 18 1) :
+    r.M - r.d - r.X + 1 < 0 := by
+  normalize_fact b0 0
+
+private theorem fact68 {r : Register} (b0 : Neg r 18 2) :
+    -r.M - 2 * r.T - 2 * r.S + r.d - r.n + r.Y < 0 := by
+  normalize_fact b0 0
+
+private theorem fact69 {r : Register} (b0 : Neg r 18 3) :
+    r.M + 2 * r.T + 2 * r.S - r.d + r.n < r.Y := by
+  normalize_fact b0 0
+
+private theorem fact70 {r : Register} (b0 : Neg r 1 3) :
+    r.M + r.T + r.S + r.n ≤ 4 + r.X := by
+  normalize_fact b0 0
+
+private theorem fact71 {r : Register} (b0 : Neg r 1 3) :
+    r.M + r.T + r.S + r.n - r.X < -1 ∨ -(2 * r.S) < r.M - r.d - r.n - r.Y + 1 + 2 * r.T := by
+  normalize_fact b0 4
+
+private theorem fact72 {r : Register} (b0 : Neg r 1 3) :
+    r.M + r.T + r.S + r.n < r.X ∨ 0 < r.M - r.d - r.n - r.Y + 1 := by
+  normalize_fact b0 5
+
+private theorem fact73 {r : Register} (b0 : Pos r 0) :
+    r.X < 2 + (r.M + r.T + r.S + r.n) ∨ -r.d - r.n - r.Y + 1 ≤ -(2 * (r.M + 2 * r.T + 2 * r.S)) := by
+  normalize_fact b0 ⟨3,by decide⟩ 3
+
+private theorem fact74 {r : Register} (b0 : Neg r 0 0) :
+    2 * r.n + r.Y + 1 ≤ 4 := by
+  normalize_fact b0 0
+
+private theorem fact75 {r : Register} (b0 : Pos r 1) :
+    -4 < -r.M + 2 * r.n + r.Y ∨ -r.M - r.d - r.n + r.X ≤ -(4 * (r.T + r.S)) := by
+  normalize_fact b0 ⟨0,by decide⟩ 1
+
+private theorem fact76 {r : Register} (b0 : Pos r 1) :
+    r.M ≤ r.X + 4 := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact77 {r : Register} (b0 : Neg r 0 1) :
+    r.M + 2 * r.T + 2 * r.S - r.d + r.n ≤ 5 + r.Y := by
+  normalize_fact b0 0
+
+private theorem fact78 {r : Register} (b0 : Neg r 0 1) :
+    r.M + 2 * r.T + 2 * r.S - r.d + r.n - r.Y - 1 < -2 ∨ -(2 * (r.M + 2 * r.T + 2 * r.S)) < -(2 * r.T) - 2 * r.S - 2 * r.d - 2 * r.X + 2 := by
+  normalize_fact b0 3
+
+private theorem fact79 {r : Register} (b0 : Neg r 0 1) :
+    r.M + 2 * r.T + 2 * r.S - r.d + r.n - r.Y - 1 < -1 ∨ -(2 * r.T) < 2 * r.S + (-(2 * r.T) - 2 * r.S - 2 * r.d - 2 * r.X + 2) + r.M := by
+  normalize_fact b0 4
+
+private theorem fact80 {r : Register} (b0 : Pos r 1) :
+    -4 ≤ -r.M + 2 * r.n + r.Y := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact81 {r : Register} (b0 : Pos r 1) :
+    r.Y < 2 + (r.M + 2 * r.T + 2 * r.S - r.d + r.n) ∨ r.M - r.d - r.X + 1 ≤ -(2 * (r.T + r.S)) := by
+  normalize_fact b0 ⟨1,by decide⟩ 3
+
+private theorem fact82 {r : Register} (b0 : Pos r 1) :
+    r.Y < 1 + (r.M + 2 * r.T + 2 * r.S - r.d + r.n) ∨ r.M - r.d - r.X + 1 + r.T ≤ -r.S := by
+  normalize_fact b0 ⟨1,by decide⟩ 4
+
+private theorem fact83 {r : Register} (b0 : Pos r 1) :
+    r.M < r.X ∨ r.Y ≤ r.M := by
+  normalize_fact b0 ⟨2,by decide⟩ 5
+
+private theorem fact84 {r : Register} (b0 : Pos r 1) :
+    r.X ≤ r.M + r.T + r.S + r.n + 4 := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact85 {r : Register} (b0 : Neg r 0 2) :
+    r.T + r.S + r.X ≤ 4 := by
+  normalize_fact b0 0
+
+private theorem fact86 {r : Register} (b0 : Neg r 0 3) :
+    r.M + r.T + r.S + r.n ≤ 4 + r.X := by
+  normalize_fact b0 0
+
+private theorem fact87 {r : Register} (b0 : Neg r 0 3) :
+    r.M + r.T + r.S + r.n - r.X < -1 ∨ -(2 * r.T) < 2 * r.S + (-r.d - r.n - r.Y + 1) + r.M := by
+  normalize_fact b0 4
+
+private theorem fact88 {r : Register} (b0 : Neg r 0 3) :
+    r.M + r.T + r.S + r.n < r.X ∨ 0 < -r.d - r.n - r.Y + 1 := by
+  normalize_fact b0 5
+
+private theorem fact89 {r : Register} (b0 : Pos r 1) :
+    0 < -r.M + 2 * r.n + r.Y ∨ -r.M - r.d - r.n + r.X ≤ 0 := by
+  normalize_fact b0 ⟨0,by decide⟩ 5
+
+private theorem fact90 {r : Register} (b0 : Pos r 1) :
+    r.Y < 4 + (r.M + 2 * r.T + 2 * r.S - r.d + r.n) ∨ r.M - r.d - r.X + 1 ≤ -(4 * (r.T + r.S)) := by
+  normalize_fact b0 ⟨1,by decide⟩ 1
+
+private theorem fact91 {r : Register} (b0 : Pos r 1) :
+    r.X < 2 + (r.M + r.T + r.S + r.n) ∨ r.M - r.d - r.n - r.Y + 1 ≤ -(2 * (2 * r.T + 2 * r.S)) := by
+  normalize_fact b0 ⟨3,by decide⟩ 3
+
+private theorem fact92 {r : Register} (b0 : Pos r 1) :
+    r.X < 1 + (r.M + r.T + r.S + r.n) ∨ r.M - r.d - r.n - r.Y + 1 + 2 * r.T ≤ -(2 * r.S) := by
+  normalize_fact b0 ⟨3,by decide⟩ 4
+
+private theorem fact93 {r : Register} (b0 : Neg r 0 0) :
+    2 * r.n + r.Y + 1 < 0 ∨ 0 < 2 * r.T + 2 * r.S - 2 * r.d - 2 * r.n + 2 * r.X := by
+  normalize_fact b0 5
+
+private theorem fact94 {r : Register} (b0 : Neg r 0 0) :
+    2 * r.n + r.Y < 0 ∨ r.M + 2 * r.T + 2 * r.S < 2 * r.T + 2 * r.S - 2 * r.d - 2 * r.n + 2 * r.X := by
+  normalize_fact b0 6
+
+private theorem fact95 {r : Register} (b0 : Pos r 2) :
+    -1 < 2 * r.n + r.Y + 1 ∨ r.T + r.S - r.d - r.n + r.X + r.T ≤ -r.S := by
+  normalize_fact b0 ⟨0,by decide⟩ 4
+
+private theorem fact96 {r : Register} (b0 : Pos r 2) :
+    0 < 2 * r.n + r.Y + 1 ∨ r.T + r.S - r.d - r.n + r.X ≤ 0 := by
+  normalize_fact b0 ⟨0,by decide⟩ 5
+
+private theorem fact97 {r : Register} (b0 : Pos r 2) :
+    1 ≤ 2 * r.T + 2 * r.S - r.d + r.n - r.Y + 4 := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact98 {r : Register} (b0 : Pos r 2) :
+    -4 ≤ r.T + r.S + r.X := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact99 {r : Register} (b0 : Pos r 2) :
+    -1 < r.T + r.S + r.X ∨ r.Y + 1 + 2 * r.T ≤ -(2 * r.S) := by
+  normalize_fact b0 ⟨2,by decide⟩ 4
+
+private theorem fact100 {r : Register} (b0 : Pos r 2) :
+    r.X ≤ r.n + 4 := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact101 {r : Register} (b0 : Pos r 2) :
+    r.X < 4 + r.n ∨ 4 * (2 * r.T + 2 * r.S) + (-r.d - r.n) ≤ r.Y := by
+  normalize_fact b0 ⟨3,by decide⟩ 1
+
+private theorem fact102 {r : Register} (b0 : Pos r 2) :
+    r.X < 1 + r.n ∨ -r.d - r.n - r.Y + 2 * r.T ≤ -(2 * r.S) := by
+  normalize_fact b0 ⟨3,by decide⟩ 4
+
+private theorem fact103 {r : Register} (b0 : Pos r 2) :
+    1 < 3 + (2 * r.T + 2 * r.S - r.d + r.n - r.Y) ∨ -r.T - r.S - r.d - r.X + 1 ≤ -(3 * (r.T + r.S)) := by
+  normalize_fact b0 ⟨1,by decide⟩ 2
+
+private theorem fact104 {r : Register} (b0 : Neg r 0 2) :
+    r.T + r.S + r.X < 0 ∨ 0 < r.Y + 1 := by
+  normalize_fact b0 5
+
+private theorem fact105 {r : Register} (b0 : Neg r 0 2) :
+    r.T + r.S + r.X < 1 ∨ r.M + 2 * r.T + 2 * r.S < r.Y + 1 := by
+  normalize_fact b0 6
+
+private theorem fact106 {r : Register} (b0 : Pos r 2) :
+    -4 ≤ 2 * r.n + r.Y + 1 := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact107 {r : Register} (b0 : Pos r 2) :
+    0 < r.T + r.S + r.X ∨ r.Y + 1 ≤ 0 := by
+  normalize_fact b0 ⟨2,by decide⟩ 5
+
+private theorem fact108 {r : Register} (b0 : Neg r 0 0) :
+    2 * r.n + r.Y + 1 < 2 ∨ 2 * (r.M + 2 * r.T + 2 * r.S) < 2 * r.T + 2 * r.S - 2 * r.d - 2 * r.n + 2 * r.X := by
+  normalize_fact b0 7
+
+private theorem fact109 {r : Register} (b0 : Pos r 3) :
+    1 ≤ 2 * r.n + r.Y := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact110 {r : Register} (b0 : Pos r 3) :
+    r.X ≤ r.M + r.T + r.S + r.n := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact111 {r : Register} (b0 : Pos r 3) :
+    0 ≤ r.M - r.d + r.n - r.Y + 1 := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact112 {r : Register} (b0 : Pos r 3) :
+    r.T ≤ r.X := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact113 {r : Register} (b0 : Pos r 4) :
+    0 ≤ -(2 * r.T) - 2 * r.S + 2 * r.n + r.Y + 1 := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact114 {r : Register} (b0 : Pos r 4) :
+    1 ≤ r.M + 2 * r.T + 2 * r.S - r.d + r.n - r.Y := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact115 {r : Register} (b0 : Neg r 0 1) :
+    r.M + 2 * r.T + 2 * r.S - r.d + r.n - r.Y < 1 ∨ 0 < -(2 * r.T) - 2 * r.S - 2 * r.d - 2 * r.X + 2 := by
+  normalize_fact b0 5
+
+private theorem fact116 {r : Register} (b0 : Pos r 4) :
+    1 ≤ r.T + r.S + r.X := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact117 {r : Register} (b0 : Pos r 4) :
+    0 ≤ r.M - r.T + r.n - r.X + 1 := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact118 {r : Register} (b0 : Pos r 7) :
+    -1 < -(2 * r.T) + 2 * r.n + r.Y ∨ r.d + r.n - r.X + 1 ≤ r.T - r.M := by
+  normalize_fact b0 ⟨0,by decide⟩ 4
+
+private theorem fact119 {r : Register} (b0 : Pos r 7) :
+    0 ≤ r.M - r.T + r.n - r.X + 1 := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact120 {r : Register} (b0 : Pos r 7) :
+    r.Y < 2 + (2 * r.T + 2 * r.S - r.d + r.n) ∨ 2 * (r.M - r.T) + (r.d + r.X) ≤ 1 := by
+  normalize_fact b0 ⟨1,by decide⟩ 3
+
+private theorem fact121 {r : Register} (b0 : Pos r 7) :
+    1 ≤ r.X := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact122 {r : Register} (b0 : Pos r 8) :
+    1 ≤ -r.M + 2 * r.n + r.Y + 4 := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact123 {r : Register} (b0 : Pos r 8) :
+    0 < r.M + 2 * r.S - r.d + r.n - r.Y + 1 ∨ -r.T + r.d + r.X ≤ 0 := by
+  normalize_fact b0 ⟨1,by decide⟩ 5
+
+private theorem fact124 {r : Register} (b0 : Pos r 8) :
+    r.T ≤ r.X := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact125 {r : Register} (b0 : Pos r 8) :
+    r.X ≤ r.M + r.n := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact126 {r : Register} (b0 : Pos r 10) :
+    1 ≤ r.X := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact127 {r : Register} (b0 : Pos r 10) :
+    r.X ≤ r.d := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact128 {r : Register} (b0 : Pos r 10) :
+    0 ≤ -r.M - 2 * r.T + r.Y := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact129 {r : Register} (b0 : Pos r 10) :
+    1 ≤ r.M + 2 * r.T + 2 * r.S - r.Y := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact130 {r : Register} (b0 : Pos r 11) :
+    1 ≤ -r.M + r.d - r.n + r.X := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact131 {r : Register} (b0 : Pos r 11) :
+    r.X ≤ r.M + r.n := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact132 {r : Register} (b0 : Pos r 11) :
+    0 ≤ -(2 * r.T) + 2 * r.d + r.Y := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact133 {r : Register} (b0 : Pos r 11) :
+    1 ≤ 2 * r.T + 2 * r.S - 2 * r.d - r.Y := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact134 {r : Register} (b0 : Pos r 12) :
+    r.X ≤ 0 := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact135 {r : Register} (b0 : Pos r 12) :
+    0 ≤ r.Y := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact136 {r : Register} (b0 : Pos r 12) :
+    r.Y ≤ 0 := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact137 {r : Register} (b0 : Pos r 12) :
+    0 ≤ r.X := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact138 {r : Register} (b0 : Pos r 13) :
+    2 * r.d ≤ r.Y := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact139 {r : Register} (b0 : Pos r 13) :
+    r.Y ≤ 2 * r.d := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact140 {r : Register} (b0 : Pos r 13) :
+    0 ≤ -r.d + r.n + r.X := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact141 {r : Register} (b0 : Pos r 13) :
+    r.X ≤ r.d - r.n := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact142 {r : Register} (b0 : Pos r 14) :
+    r.X ≤ r.d := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact143 {r : Register} (b0 : Pos r 14) :
+    0 ≤ -r.d + r.n + r.Y := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact144 {r : Register} (b0 : Pos r 14) :
+    r.Y ≤ r.d - r.n := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact145 {r : Register} (b0 : Pos r 14) :
+    r.d ≤ r.X := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact146 {r : Register} (b0 : Pos r 15) :
+    r.X ≤ r.d + r.n := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact147 {r : Register} (b0 : Pos r 15) :
+    0 ≤ 2 * r.n + r.Y := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact148 {r : Register} (b0 : Pos r 15) :
+    r.Y ≤ -(2 * r.n) := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact149 {r : Register} (b0 : Pos r 15) :
+    0 ≤ -r.d - r.n + r.X := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact150 {r : Register} (b0 : Pos r 16) :
+    0 ≤ -(2 * r.d) + 2 * r.n + r.Y := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact151 {r : Register} (b0 : Pos r 16) :
+    r.Y ≤ 2 * r.d - 2 * r.n := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact152 {r : Register} (b0 : Pos r 16) :
+    2 * r.d ≤ r.X := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact153 {r : Register} (b0 : Pos r 16) :
+    r.X ≤ 2 * r.d := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact154 {r : Register} (b0 : Pos r 17) :
+    0 ≤ -r.M - 2 * r.T - 2 * r.S + 3 * r.d - r.n + r.Y := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact155 {r : Register} (b0 : Pos r 17) :
+    1 ≤ -r.M + 2 * r.d - r.n + r.X := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact156 {r : Register} (b0 : Pos r 17) :
+    r.Y ≤ r.M + 2 * r.T + 2 * r.S - 3 * r.d + r.n := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact157 {r : Register} (b0 : Pos r 17) :
+    0 ≤ r.M - 2 * r.d + r.n - r.X + 1 := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact158 {r : Register} (b0 : Pos r 18) :
+    0 ≤ -r.M - 2 * r.T - 2 * r.S + r.d - r.n + r.Y := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact159 {r : Register} (b0 : Pos r 18) :
+    1 ≤ -r.M + r.d + r.X := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact160 {r : Register} (b0 : Pos r 18) :
+    r.Y ≤ r.M + 2 * r.T + 2 * r.S - r.d + r.n := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact161 {r : Register} (b0 : Pos r 18) :
+    0 ≤ r.M - r.d - r.X + 1 := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact162 {r : Register} (b0 : Pos r 19) :
+    0 ≤ -r.M - 2 * r.T - 2 * r.S + 2 * r.d + r.Y := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact163 {r : Register} (b0 : Pos r 19) :
+    1 ≤ -r.M + r.d - r.n + r.X := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact164 {r : Register} (b0 : Pos r 19) :
+    r.Y ≤ r.M + 2 * r.T + 2 * r.S - 2 * r.d := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact165 {r : Register} (b0 : Pos r 19) :
+    0 ≤ r.M - r.d + r.n - r.X + 1 := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact166 {r : Register} (b0 : Pos r 20) :
+    0 ≤ -r.M - 2 * r.T - 2 * r.S + 3 * r.d + r.n + r.Y := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact167 {r : Register} (b0 : Pos r 20) :
+    r.Y ≤ r.M + 2 * r.T + 2 * r.S - 3 * r.d - r.n := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact168 {r : Register} (b0 : Pos r 20) :
+    1 ≤ -r.M + r.d - 2 * r.n + r.X := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact169 {r : Register} (b0 : Pos r 20) :
+    0 ≤ r.M - r.d + 2 * r.n - r.X + 1 := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
+private theorem fact170 {r : Register} (b0 : Pos r 21) :
+    0 ≤ -r.M - 2 * r.T - 2 * r.S + r.d + r.n + r.Y := by
+  normalize_fact b0 ⟨2,by decide⟩ 0
+
+private theorem fact171 {r : Register} (b0 : Pos r 21) :
+    1 ≤ -r.M - r.n + r.X := by
+  normalize_fact b0 ⟨0,by decide⟩ 0
+
+private theorem fact172 {r : Register} (b0 : Pos r 21) :
+    r.Y ≤ r.M + 2 * r.T + 2 * r.S - r.d - r.n := by
+  normalize_fact b0 ⟨3,by decide⟩ 0
+
+private theorem fact173 {r : Register} (b0 : Pos r 21) :
+    0 ≤ r.M + r.n - r.X + 1 := by
+  normalize_fact b0 ⟨1,by decide⟩ 0
+
 private theorem cell0 {r : Register} (h : Frame r) (n_2_0 : Neg r 2 0) (n_3_0 : Neg r 3 0) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f9, h.f10, h.site1, n_2_0 5, n_2_0 6, n_3_0 0, p ⟨0,by decide⟩ 4, p ⟨0,by decide⟩ 5, p ⟨0,by decide⟩ 6, p ⟨2,by decide⟩ 0, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact5 h; have f6 := fact6 n_2_0; have f7 := fact7 n_2_0; have f8 := fact8 n_3_0
+  have f9 := fact9 p; have f10 := fact10 p; have f11 := fact11 p; have f12 := fact12 p
+  have f13 := fact13 h; have f14 := fact14 h; have f15 := fact15 h; have f16 := fact16 h
+  have f17 := fact17 h; have f18 := fact18 h; have f19 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19
+  all_goals omega
 
 private theorem cell1 {r : Register} (h : Frame r) (n_2_0 : Neg r 2 0) (n_3_1 : Neg r 3 1) : False := by
-  lin_close [h.f0, h.f1, h.f9, n_2_0 0, n_3_1 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact3 h; have f3 := fact20 n_2_0
+  have f4 := fact21 n_3_1; have f5 := fact1 h; have f6 := fact14 h; have f7 := fact15 h
+  have f8 := fact16 h; have f9 := fact17 h; have f10 := fact2 h; have f11 := fact18 h
+  have f12 := fact4 h; have f13 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell2 {r : Register} (h : Frame r) (n_2_0 : Neg r 2 0) (n_3_2 : Neg r 3 2) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f2, h.f7, h.f8, h.f9, h.f10, n_2_0 5, n_2_0 6, n_3_2 0, p ⟨0,by decide⟩ 4, p ⟨0,by decide⟩ 5, p ⟨2,by decide⟩ 0, h.f3, h.f4, h.f5, h.f6, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact18 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact6 n_2_0
+  have f8 := fact7 n_2_0; have f9 := fact22 n_3_2; have f10 := fact9 p; have f11 := fact10 p
+  have f12 := fact12 p; have f13 := fact14 h; have f14 := fact15 h; have f15 := fact16 h
+  have f16 := fact17 h; have f17 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17
+  all_goals omega
 
 private theorem cell3 {r : Register} (h : Frame r) (n_2_0 : Neg r 2 0) (n_3_3 : Neg r 3 3) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_2_0 0, n_3_3 0, p ⟨1,by decide⟩ 0, p ⟨3,by decide⟩ 4, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact20 n_2_0; have f5 := fact23 n_3_3; have f6 := fact24 p; have f7 := fact25 p
+  have f8 := fact13 h; have f9 := fact1 h; have f10 := fact14 h; have f11 := fact15 h
+  have f12 := fact16 h; have f13 := fact17 h; have f14 := fact18 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell4 {r : Register} (h : Frame r) (n_1_0 : Neg r 1 0) (n_2_1 : Neg r 2 1) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_1_0 0, n_2_1 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact26 n_1_0; have f6 := fact27 n_2_1; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell5 {r : Register} (h : Frame r) (n_1_0 : Neg r 1 0) (n_2_2 : Neg r 2 2) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f2, h.f7, h.f9, h.f10, n_1_0 4, n_2_2 0, n_2_2 5, n_2_2 6, p ⟨0,by decide⟩ 4, p ⟨1,by decide⟩ 0, p ⟨2,by decide⟩ 0, p ⟨2,by decide⟩ 4, p ⟨2,by decide⟩ 5, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact28 n_1_0; have f7 := fact29 n_2_2
+  have f8 := fact30 n_2_2; have f9 := fact31 n_2_2; have f10 := fact9 p; have f11 := fact24 p
+  have f12 := fact12 p; have f13 := fact32 p; have f14 := fact33 p; have f15 := fact14 h
+  have f16 := fact15 h; have f17 := fact16 h; have f18 := fact17 h; have f19 := fact18 h
+  have f20 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20
+  all_goals omega
 
 private theorem cell6 {r : Register} (h : Frame r) (n_2_3 : Neg r 2 3) (n_3_0 : Neg r 3 0) (n_15_0 : Neg r 15 0) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f9, h.f10, h.site0, n_2_3 0, n_2_3 5, n_3_0 0, n_15_0 0, p ⟨0,by decide⟩ 5, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact34 h; have f6 := fact35 n_2_3; have f7 := fact36 n_2_3; have f8 := fact8 n_3_0
+  have f9 := fact37 n_15_0; have f10 := fact10 p; have f11 := fact13 h; have f12 := fact14 h
+  have f13 := fact15 h; have f14 := fact16 h; have f15 := fact17 h; have f16 := fact18 h
+  have f17 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17
+  all_goals omega
 
 private theorem cell7 {r : Register} (h : Frame r) (n_3_0 : Neg r 3 0) (n_15_1 : Neg r 15 1) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f10, h.f11, h.site1, n_3_0 0, n_15_1 0, p ⟨0,by decide⟩ 3, p ⟨0,by decide⟩ 4, p ⟨0,by decide⟩ 5, p ⟨0,by decide⟩ 6, p ⟨1,by decide⟩ 0, p ⟨3,by decide⟩ 0, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f9]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact4 h
+  have f4 := fact19 h; have f5 := fact5 h; have f6 := fact8 n_3_0; have f7 := fact38 n_15_1
+  have f8 := fact39 p; have f9 := fact9 p; have f10 := fact10 p; have f11 := fact11 p
+  have f12 := fact24 p; have f13 := fact40 p; have f14 := fact13 h; have f15 := fact14 h
+  have f16 := fact15 h; have f17 := fact16 h; have f18 := fact17 h; have f19 := fact18 h
+  have f20 := fact3 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20
+  all_goals omega
 
 private theorem cell8 {r : Register} (h : Frame r) (n_2_3 : Neg r 2 3) (n_15_2 : Neg r 15 2) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_2_3 0, n_15_2 0, p ⟨0,by decide⟩ 5, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact35 n_2_3; have f5 := fact41 n_15_2; have f6 := fact10 p; have f7 := fact13 h
+  have f8 := fact1 h; have f9 := fact14 h; have f10 := fact15 h; have f11 := fact16 h
+  have f12 := fact17 h; have f13 := fact18 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell9 {r : Register} (h : Frame r) (n_3_0 : Neg r 3 0) (n_15_3 : Neg r 15 3) : False := by
-  lin_close [n_3_0 0, n_15_3 0, h.f0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f9, h.f10, h.f11]
+  have f0 := fact8 n_3_0; have f1 := fact42 n_15_3; have f2 := fact0 h; have f3 := fact13 h
+  have f4 := fact1 h; have f5 := fact14 h; have f6 := fact15 h; have f7 := fact16 h
+  have f8 := fact17 h; have f9 := fact2 h; have f10 := fact18 h; have f11 := fact3 h
+  have f12 := fact4 h; have f13 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell10 {r : Register} (h : Frame r) (n_1_0 : Neg r 1 0) (n_3_1 : Neg r 3 1) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_1_0 0, n_1_0 6, n_3_1 0, p ⟨1,by decide⟩ 0, p ⟨3,by decide⟩ 4, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact26 n_1_0; have f6 := fact43 n_1_0; have f7 := fact21 n_3_1
+  have f8 := fact24 p; have f9 := fact25 p; have f10 := fact1 h; have f11 := fact14 h
+  have f12 := fact15 h; have f13 := fact16 h; have f14 := fact17 h; have f15 := fact18 h
+  have f16 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell11 {r : Register} (h : Frame r) (n_2_3 : Neg r 2 3) (n_3_2 : Neg r 3 2) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f2, h.f7, h.f8, h.f9, h.f10, n_2_3 0, n_2_3 5, n_3_2 0, p ⟨0,by decide⟩ 5, h.f3, h.f4, h.f5, h.f6, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact18 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact35 n_2_3
+  have f8 := fact36 n_2_3; have f9 := fact22 n_3_2; have f10 := fact10 p; have f11 := fact14 h
+  have f12 := fact15 h; have f13 := fact16 h; have f14 := fact17 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell12 {r : Register} (h : Frame r) (n_1_0 : Neg r 1 0) (n_3_3 : Neg r 3 3) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_1_0 0, n_3_3 0, p ⟨1,by decide⟩ 0, p ⟨3,by decide⟩ 4, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact26 n_1_0; have f5 := fact23 n_3_3; have f6 := fact24 p; have f7 := fact25 p
+  have f8 := fact13 h; have f9 := fact1 h; have f10 := fact14 h; have f11 := fact15 h
+  have f12 := fact16 h; have f13 := fact17 h; have f14 := fact18 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell13 {r : Register} (h : Frame r) (n_1_1 : Neg r 1 1) (n_4_0 : Neg r 4 0) : False := by
-  lin_close [h.f0, h.f1, h.f9, n_1_1 0, n_4_0 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact3 h; have f3 := fact44 n_1_1
+  have f4 := fact45 n_4_0; have f5 := fact1 h; have f6 := fact14 h; have f7 := fact15 h
+  have f8 := fact16 h; have f9 := fact17 h; have f10 := fact2 h; have f11 := fact18 h
+  have f12 := fact4 h; have f13 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell14 {r : Register} (h : Frame r) (n_1_1 : Neg r 1 1) (n_4_1 : Neg r 4 1) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f9, h.f10, h.site2, n_1_1 4, n_1_1 5, n_4_1 0, p ⟨1,by decide⟩ 2, p ⟨1,by decide⟩ 3, p ⟨1,by decide⟩ 4, p ⟨3,by decide⟩ 0, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact46 h; have f6 := fact47 n_1_1; have f7 := fact48 n_1_1; have f8 := fact49 n_4_1
+  have f9 := fact50 p; have f10 := fact51 p; have f11 := fact52 p; have f12 := fact40 p
+  have f13 := fact13 h; have f14 := fact14 h; have f15 := fact15 h; have f16 := fact16 h
+  have f17 := fact17 h; have f18 := fact18 h; have f19 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19
+  all_goals omega
 
 private theorem cell15 {r : Register} (h : Frame r) (n_1_1 : Neg r 1 1) (n_4_2 : Neg r 4 2) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_1_1 0, n_4_2 0, p ⟨0,by decide⟩ 0, p ⟨2,by decide⟩ 5, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact44 n_1_1; have f5 := fact53 n_4_2; have f6 := fact54 p; have f7 := fact33 p
+  have f8 := fact13 h; have f9 := fact1 h; have f10 := fact14 h; have f11 := fact15 h
+  have f12 := fact16 h; have f13 := fact17 h; have f14 := fact18 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell16 {r : Register} (h : Frame r) (n_1_1 : Neg r 1 1) (n_4_3 : Neg r 4 3) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f2, h.f8, h.f9, h.f10, n_1_1 4, n_1_1 5, n_4_3 0, p ⟨1,by decide⟩ 2, p ⟨1,by decide⟩ 3, p ⟨3,by decide⟩ 0, h.f3, h.f4, h.f5, h.f6, h.f7, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact1 h; have f3 := fact18 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact47 n_1_1; have f7 := fact48 n_1_1
+  have f8 := fact55 n_4_3; have f9 := fact50 p; have f10 := fact51 p; have f11 := fact40 p
+  have f12 := fact14 h; have f13 := fact15 h; have f14 := fact16 h; have f15 := fact17 h
+  have f16 := fact2 h; have f17 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17
+  all_goals omega
 
 private theorem cell17 {r : Register} (h : Frame r) (n_2_1 : Neg r 2 1) (n_3_0 : Neg r 3 0) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_2_1 0, n_3_0 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact27 n_2_1; have f6 := fact8 n_3_0; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell18 {r : Register} (h : Frame r) (n_2_2 : Neg r 2 2) (n_3_0 : Neg r 3 0) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f2, h.f7, h.f9, h.f10, n_2_2 5, n_3_0 0, p ⟨0,by decide⟩ 0, p ⟨2,by decide⟩ 4, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact30 n_2_2; have f7 := fact8 n_3_0
+  have f8 := fact54 p; have f9 := fact32 p; have f10 := fact14 h; have f11 := fact15 h
+  have f12 := fact16 h; have f13 := fact17 h; have f14 := fact18 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell19 {r : Register} (h : Frame r) (n_1_2 : Neg r 1 2) (n_3_0 : Neg r 3 0) (n_15_1 : Neg r 15 1) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f10, h.f11, h.site1, n_1_2 0, n_3_0 0, n_15_1 0, p ⟨0,by decide⟩ 3, p ⟨0,by decide⟩ 4, p ⟨0,by decide⟩ 5, p ⟨0,by decide⟩ 6, p ⟨1,by decide⟩ 0, p ⟨3,by decide⟩ 0, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f9]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact4 h
+  have f4 := fact19 h; have f5 := fact5 h; have f6 := fact56 n_1_2; have f7 := fact8 n_3_0
+  have f8 := fact38 n_15_1; have f9 := fact39 p; have f10 := fact9 p; have f11 := fact10 p
+  have f12 := fact11 p; have f13 := fact24 p; have f14 := fact40 p; have f15 := fact13 h
+  have f16 := fact14 h; have f17 := fact15 h; have f18 := fact16 h; have f19 := fact17 h
+  have f20 := fact18 h; have f21 := fact3 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21
+  all_goals omega
 
 private theorem cell20 {r : Register} (h : Frame r) (n_2_1 : Neg r 2 1) (n_3_1 : Neg r 3 1) (n_4_0 : Neg r 4 0) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f9, n_2_1 5, n_3_1 0, n_4_0 0, p ⟨0,by decide⟩ 0, p ⟨2,by decide⟩ 5, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact3 h; have f3 := fact57 n_2_1
+  have f4 := fact21 n_3_1; have f5 := fact45 n_4_0; have f6 := fact54 p; have f7 := fact33 p
+  have f8 := fact1 h; have f9 := fact14 h; have f10 := fact15 h; have f11 := fact16 h
+  have f12 := fact17 h; have f13 := fact2 h; have f14 := fact18 h; have f15 := fact4 h
+  have f16 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell21 {r : Register} (h : Frame r) (n_2_2 : Neg r 2 2) (n_3_1 : Neg r 3 1) (n_4_0 : Neg r 4 0) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f9, n_2_2 6, n_3_1 0, n_4_0 0, p ⟨0,by decide⟩ 0, p ⟨2,by decide⟩ 5, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact3 h; have f3 := fact31 n_2_2
+  have f4 := fact21 n_3_1; have f5 := fact45 n_4_0; have f6 := fact54 p; have f7 := fact33 p
+  have f8 := fact1 h; have f9 := fact14 h; have f10 := fact15 h; have f11 := fact16 h
+  have f12 := fact17 h; have f13 := fact2 h; have f14 := fact18 h; have f15 := fact4 h
+  have f16 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell22 {r : Register} (h : Frame r) (n_3_1 : Neg r 3 1) (n_7_0 : Neg r 7 0) : False := by
-  lin_close [h.f0, h.f1, h.f8, h.f9, n_3_1 0, n_7_0 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact18 h; have f3 := fact3 h
+  have f4 := fact21 n_3_1; have f5 := fact58 n_7_0; have f6 := fact1 h; have f7 := fact14 h
+  have f8 := fact15 h; have f9 := fact16 h; have f10 := fact17 h; have f11 := fact2 h
+  have f12 := fact4 h; have f13 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell23 {r : Register} (h : Frame r) (n_1_2 : Neg r 1 2) (n_4_0 : Neg r 4 0) (n_7_1 : Neg r 7 1) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f8, h.f9, n_1_2 6, n_4_0 0, n_7_1 6, n_7_1 7, p ⟨1,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact18 h; have f3 := fact3 h
+  have f4 := fact59 n_1_2; have f5 := fact45 n_4_0; have f6 := fact60 n_7_1; have f7 := fact61 n_7_1
+  have f8 := fact24 p; have f9 := fact1 h; have f10 := fact14 h; have f11 := fact15 h
+  have f12 := fact16 h; have f13 := fact17 h; have f14 := fact2 h; have f15 := fact4 h
+  have f16 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell24 {r : Register} (h : Frame r) (n_2_3 : Neg r 2 3) (n_3_1 : Neg r 3 1) (n_7_2 : Neg r 7 2) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f9, n_2_3 5, n_3_1 0, n_7_2 0, p ⟨0,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact3 h; have f3 := fact36 n_2_3
+  have f4 := fact21 n_3_1; have f5 := fact62 n_7_2; have f6 := fact54 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact2 h; have f13 := fact18 h; have f14 := fact4 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell25 {r : Register} (h : Frame r) (n_1_2 : Neg r 1 2) (n_4_0 : Neg r 4 0) (n_7_3 : Neg r 7 3) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f8, h.f9, n_1_2 6, n_4_0 0, n_7_3 0, p ⟨1,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact18 h; have f3 := fact3 h
+  have f4 := fact59 n_1_2; have f5 := fact45 n_4_0; have f6 := fact63 n_7_3; have f7 := fact24 p
+  have f8 := fact1 h; have f9 := fact14 h; have f10 := fact15 h; have f11 := fact16 h
+  have f12 := fact17 h; have f13 := fact2 h; have f14 := fact4 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell26 {r : Register} (h : Frame r) (n_3_1 : Neg r 3 1) (n_4_1 : Neg r 4 1) (n_18_0 : Neg r 18 0) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f9, h.f11, h.site2, n_3_1 0, n_4_1 0, n_18_0 0, p ⟨1,by decide⟩ 0, p ⟨1,by decide⟩ 1, p ⟨1,by decide⟩ 2, p ⟨1,by decide⟩ 3, p ⟨1,by decide⟩ 4, p ⟨2,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10]
+  have f0 := fact0 h; have f1 := fact3 h; have f2 := fact19 h; have f3 := fact46 h
+  have f4 := fact21 n_3_1; have f5 := fact49 n_4_1; have f6 := fact64 n_18_0; have f7 := fact24 p
+  have f8 := fact65 p; have f9 := fact50 p; have f10 := fact51 p; have f11 := fact52 p
+  have f12 := fact12 p; have f13 := fact13 h; have f14 := fact1 h; have f15 := fact14 h
+  have f16 := fact15 h; have f17 := fact16 h; have f18 := fact17 h; have f19 := fact2 h
+  have f20 := fact18 h; have f21 := fact4 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21
+  all_goals omega
 
 private theorem cell27 {r : Register} (h : Frame r) (n_1_2 : Neg r 1 2) (n_4_1 : Neg r 4 1) (n_18_1 : Neg r 18 1) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f9, h.f10, h.site3, n_1_2 0, n_1_2 6, n_4_1 0, n_18_1 0, p ⟨1,by decide⟩ 3, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact66 h; have f6 := fact56 n_1_2; have f7 := fact59 n_1_2; have f8 := fact49 n_4_1
+  have f9 := fact67 n_18_1; have f10 := fact51 p; have f11 := fact13 h; have f12 := fact14 h
+  have f13 := fact15 h; have f14 := fact16 h; have f15 := fact17 h; have f16 := fact18 h
+  have f17 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17
+  all_goals omega
 
 private theorem cell28 {r : Register} (h : Frame r) (n_4_1 : Neg r 4 1) (n_18_2 : Neg r 18 2) : False := by
-  lin_close [n_4_1 0, n_18_2 0, h.f0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f9, h.f10, h.f11]
+  have f0 := fact49 n_4_1; have f1 := fact68 n_18_2; have f2 := fact0 h; have f3 := fact13 h
+  have f4 := fact1 h; have f5 := fact14 h; have f6 := fact15 h; have f7 := fact16 h
+  have f8 := fact17 h; have f9 := fact2 h; have f10 := fact18 h; have f11 := fact3 h
+  have f12 := fact4 h; have f13 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell29 {r : Register} (h : Frame r) (n_1_2 : Neg r 1 2) (n_18_3 : Neg r 18 3) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_1_2 0, n_18_3 0, p ⟨1,by decide⟩ 3, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact56 n_1_2; have f5 := fact69 n_18_3; have f6 := fact51 p; have f7 := fact13 h
+  have f8 := fact1 h; have f9 := fact14 h; have f10 := fact15 h; have f11 := fact16 h
+  have f12 := fact17 h; have f13 := fact18 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell30 {r : Register} (h : Frame r) (n_3_1 : Neg r 3 1) (n_4_2 : Neg r 4 2) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f9, n_3_1 0, n_4_2 0, p ⟨0,by decide⟩ 0, p ⟨2,by decide⟩ 5, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact3 h; have f2 := fact21 n_3_1; have f3 := fact53 n_4_2
+  have f4 := fact54 p; have f5 := fact33 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact2 h; have f13 := fact18 h; have f14 := fact4 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell31 {r : Register} (h : Frame r) (n_1_2 : Neg r 1 2) (n_4_3 : Neg r 4 3) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f2, h.f7, h.f8, h.f9, h.f10, n_1_2 0, n_1_2 6, n_4_3 0, p ⟨1,by decide⟩ 3, h.f3, h.f4, h.f5, h.f6, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact18 h; have f5 := fact3 h; have f6 := fact4 h; have f7 := fact56 n_1_2
+  have f8 := fact59 n_1_2; have f9 := fact55 n_4_3; have f10 := fact51 p; have f11 := fact14 h
+  have f12 := fact15 h; have f13 := fact16 h; have f14 := fact17 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell32 {r : Register} (h : Frame r) (n_2_1 : Neg r 2 1) (n_4_0 : Neg r 4 0) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_2_1 0, n_2_1 5, n_4_0 0, p ⟨0,by decide⟩ 0, p ⟨2,by decide⟩ 5, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact27 n_2_1; have f6 := fact57 n_2_1; have f7 := fact45 n_4_0
+  have f8 := fact54 p; have f9 := fact33 p; have f10 := fact1 h; have f11 := fact14 h
+  have f12 := fact15 h; have f13 := fact16 h; have f14 := fact17 h; have f15 := fact18 h
+  have f16 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell33 {r : Register} (h : Frame r) (n_2_1 : Neg r 2 1) (n_3_2 : Neg r 3 2) (n_4_1 : Neg r 4 1) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f8, h.f9, h.f10, n_2_1 0, n_3_2 0, n_4_1 0, p ⟨1,by decide⟩ 3, p ⟨1,by decide⟩ 4, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f11]
+  have f0 := fact0 h; have f1 := fact18 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact27 n_2_1; have f5 := fact22 n_3_2; have f6 := fact49 n_4_1; have f7 := fact51 p
+  have f8 := fact52 p; have f9 := fact13 h; have f10 := fact1 h; have f11 := fact14 h
+  have f12 := fact15 h; have f13 := fact16 h; have f14 := fact17 h; have f15 := fact2 h
+  have f16 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell34 {r : Register} (h : Frame r) (n_2_1 : Neg r 2 1) (n_4_2 : Neg r 4 2) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_2_1 0, n_4_2 0, p ⟨0,by decide⟩ 0, p ⟨2,by decide⟩ 5, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact27 n_2_1; have f5 := fact53 n_4_2; have f6 := fact54 p; have f7 := fact33 p
+  have f8 := fact13 h; have f9 := fact1 h; have f10 := fact14 h; have f11 := fact15 h
+  have f12 := fact16 h; have f13 := fact17 h; have f14 := fact18 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell35 {r : Register} (h : Frame r) (n_3_2 : Neg r 3 2) (n_4_3 : Neg r 4 3) : False := by
-  lin_close [h.f0, h.f1, h.f8, h.f9, n_3_2 0, n_4_3 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact18 h; have f3 := fact3 h
+  have f4 := fact22 n_3_2; have f5 := fact55 n_4_3; have f6 := fact1 h; have f7 := fact14 h
+  have f8 := fact15 h; have f9 := fact16 h; have f10 := fact17 h; have f11 := fact2 h
+  have f12 := fact4 h; have f13 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell36 {r : Register} (h : Frame r) (n_2_2 : Neg r 2 2) (n_4_0 : Neg r 4 0) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f2, h.f7, h.f9, h.f10, n_2_2 5, n_2_2 6, n_4_0 0, p ⟨0,by decide⟩ 0, p ⟨2,by decide⟩ 4, p ⟨2,by decide⟩ 5, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact30 n_2_2; have f7 := fact31 n_2_2
+  have f8 := fact45 n_4_0; have f9 := fact54 p; have f10 := fact32 p; have f11 := fact33 p
+  have f12 := fact14 h; have f13 := fact15 h; have f14 := fact16 h; have f15 := fact17 h
+  have f16 := fact18 h; have f17 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17
+  all_goals omega
 
 private theorem cell37 {r : Register} (h : Frame r) (n_1_2 : Neg r 1 2) (n_3_2 : Neg r 3 2) (n_4_1 : Neg r 4 1) (p : Pos r 0) : False := by
-  lin_close [h.f8, h.f9, n_1_2 0, n_3_2 0, n_4_1 0, p ⟨1,by decide⟩ 4, h.f0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f10, h.f11]
+  have f0 := fact18 h; have f1 := fact3 h; have f2 := fact56 n_1_2; have f3 := fact22 n_3_2
+  have f4 := fact49 n_4_1; have f5 := fact52 p; have f6 := fact0 h; have f7 := fact13 h
+  have f8 := fact1 h; have f9 := fact14 h; have f10 := fact15 h; have f11 := fact16 h
+  have f12 := fact17 h; have f13 := fact2 h; have f14 := fact4 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell38 {r : Register} (h : Frame r) (n_2_2 : Neg r 2 2) (n_4_2 : Neg r 4 2) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f9, h.f10, n_2_2 5, n_4_2 0, p ⟨0,by decide⟩ 0, p ⟨2,by decide⟩ 4, p ⟨2,by decide⟩ 5, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact30 n_2_2; have f6 := fact53 n_4_2; have f7 := fact54 p; have f8 := fact32 p
+  have f9 := fact33 p; have f10 := fact13 h; have f11 := fact14 h; have f12 := fact15 h
+  have f13 := fact16 h; have f14 := fact17 h; have f15 := fact18 h; have f16 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell39 {r : Register} (h : Frame r) (n_2_2 : Neg r 2 2) (n_4_3 : Neg r 4 3) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f8, h.f9, h.f10, n_2_2 0, n_4_3 0, p ⟨0,by decide⟩ 0, p ⟨1,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f11]
+  have f0 := fact0 h; have f1 := fact18 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact29 n_2_2; have f5 := fact55 n_4_3; have f6 := fact54 p; have f7 := fact24 p
+  have f8 := fact13 h; have f9 := fact1 h; have f10 := fact14 h; have f11 := fact15 h
+  have f12 := fact16 h; have f13 := fact17 h; have f14 := fact2 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell40 {r : Register} (h : Frame r) (n_1_2 : Neg r 1 2) (n_3_3 : Neg r 3 3) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_1_2 0, n_3_3 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact56 n_1_2; have f6 := fact23 n_3_3; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell41 {r : Register} (h : Frame r) (n_1_3 : Neg r 1 3) (n_3_0 : Neg r 3 0) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_1_3 0, n_3_0 0, p ⟨0,by decide⟩ 6, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact70 n_1_3; have f5 := fact8 n_3_0; have f6 := fact11 p; have f7 := fact13 h
+  have f8 := fact1 h; have f9 := fact14 h; have f10 := fact15 h; have f11 := fact16 h
+  have f12 := fact17 h; have f13 := fact18 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell42 {r : Register} (h : Frame r) (n_1_3 : Neg r 1 3) (n_3_1 : Neg r 3 1) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f1, h.f2, h.f7, h.f9, h.f10, n_1_3 4, n_1_3 5, n_3_1 0, p ⟨0,by decide⟩ 0, p ⟨1,by decide⟩ 2, p ⟨3,by decide⟩ 0, p ⟨3,by decide⟩ 3, p ⟨3,by decide⟩ 4, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact1 h; have f3 := fact2 h
+  have f4 := fact3 h; have f5 := fact4 h; have f6 := fact71 n_1_3; have f7 := fact72 n_1_3
+  have f8 := fact21 n_3_1; have f9 := fact54 p; have f10 := fact50 p; have f11 := fact40 p
+  have f12 := fact73 p; have f13 := fact25 p; have f14 := fact14 h; have f15 := fact15 h
+  have f16 := fact16 h; have f17 := fact17 h; have f18 := fact18 h; have f19 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19
+  all_goals omega
 
 private theorem cell43 {r : Register} (h : Frame r) (n_1_3 : Neg r 1 3) (n_3_2 : Neg r 3 2) : False := by
-  lin_close [h.f0, h.f1, h.f9, h.f10, n_1_3 0, n_3_2 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact70 n_1_3; have f5 := fact22 n_3_2; have f6 := fact1 h; have f7 := fact14 h
+  have f8 := fact15 h; have f9 := fact16 h; have f10 := fact17 h; have f11 := fact2 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell44 {r : Register} (h : Frame r) (n_1_3 : Neg r 1 3) (n_3_3 : Neg r 3 3) (p : Pos r 0) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f9, h.f10, n_1_3 4, n_3_3 0, p ⟨1,by decide⟩ 0, p ⟨3,by decide⟩ 3, p ⟨3,by decide⟩ 4, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact71 n_1_3; have f6 := fact23 n_3_3; have f7 := fact24 p; have f8 := fact73 p
+  have f9 := fact25 p; have f10 := fact13 h; have f11 := fact14 h; have f12 := fact15 h
+  have f13 := fact16 h; have f14 := fact17 h; have f15 := fact18 h; have f16 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell45 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 1) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f9, h.f10, n_0_0 0, p ⟨0,by decide⟩ 1, p ⟨2,by decide⟩ 0, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact74 n_0_0; have f6 := fact75 p; have f7 := fact76 p; have f8 := fact13 h
+  have f9 := fact14 h; have f10 := fact15 h; have f11 := fact16 h; have f12 := fact17 h
+  have f13 := fact18 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell46 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 1) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f9, h.f10, n_0_1 0, n_0_1 3, n_0_1 4, p ⟨0,by decide⟩ 0, p ⟨1,by decide⟩ 3, p ⟨1,by decide⟩ 4, p ⟨2,by decide⟩ 5, p ⟨3,by decide⟩ 0, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact77 n_0_1; have f6 := fact78 n_0_1; have f7 := fact79 n_0_1; have f8 := fact80 p
+  have f9 := fact81 p; have f10 := fact82 p; have f11 := fact83 p; have f12 := fact84 p
+  have f13 := fact13 h; have f14 := fact14 h; have f15 := fact15 h; have f16 := fact16 h
+  have f17 := fact17 h; have f18 := fact18 h; have f19 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19
+  all_goals omega
 
 private theorem cell47 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 1) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_2 0, p ⟨2,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact85 n_0_2; have f5 := fact76 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell48 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 1) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f9, h.f10, n_0_3 0, n_0_3 4, n_0_3 5, p ⟨0,by decide⟩ 0, p ⟨0,by decide⟩ 5, p ⟨1,by decide⟩ 1, p ⟨3,by decide⟩ 0, p ⟨3,by decide⟩ 3, p ⟨3,by decide⟩ 4, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact86 n_0_3; have f6 := fact87 n_0_3; have f7 := fact88 n_0_3; have f8 := fact80 p
+  have f9 := fact89 p; have f10 := fact90 p; have f11 := fact84 p; have f12 := fact91 p
+  have f13 := fact92 p; have f14 := fact13 h; have f15 := fact14 h; have f16 := fact15 h
+  have f17 := fact16 h; have f18 := fact17 h; have f19 := fact18 h; have f20 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20
+  all_goals omega
 
 private theorem cell49 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 2) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f9, h.f10, n_0_0 0, n_0_0 5, n_0_0 6, p ⟨0,by decide⟩ 4, p ⟨0,by decide⟩ 5, p ⟨1,by decide⟩ 0, p ⟨2,by decide⟩ 0, p ⟨2,by decide⟩ 4, p ⟨3,by decide⟩ 0, p ⟨3,by decide⟩ 1, p ⟨3,by decide⟩ 4, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact74 n_0_0; have f6 := fact93 n_0_0; have f7 := fact94 n_0_0; have f8 := fact95 p
+  have f9 := fact96 p; have f10 := fact97 p; have f11 := fact98 p; have f12 := fact99 p
+  have f13 := fact100 p; have f14 := fact101 p; have f15 := fact102 p; have f16 := fact13 h
+  have f17 := fact14 h; have f18 := fact15 h; have f19 := fact16 h; have f20 := fact17 h
+  have f21 := fact18 h; have f22 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 f22
+  all_goals omega
 
 private theorem cell50 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 2) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f9, h.f10, n_0_1 0, p ⟨1,by decide⟩ 2, p ⟨3,by decide⟩ 0, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact77 n_0_1; have f6 := fact103 p; have f7 := fact100 p; have f8 := fact13 h
+  have f9 := fact14 h; have f10 := fact15 h; have f11 := fact16 h; have f12 := fact17 h
+  have f13 := fact18 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell51 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 2) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f9, h.f10, n_0_2 5, n_0_2 6, p ⟨0,by decide⟩ 0, p ⟨1,by decide⟩ 0, p ⟨2,by decide⟩ 4, p ⟨2,by decide⟩ 5, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact104 n_0_2; have f6 := fact105 n_0_2; have f7 := fact106 p; have f8 := fact97 p
+  have f9 := fact99 p; have f10 := fact107 p; have f11 := fact13 h; have f12 := fact14 h
+  have f13 := fact15 h; have f14 := fact16 h; have f15 := fact17 h; have f16 := fact18 h
+  have f17 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17
+  all_goals omega
 
 private theorem cell52 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 2) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_3 0, p ⟨3,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact86 n_0_3; have f5 := fact100 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell53 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 3) : False := by
-  lin_close [h.f0, n_0_0 7, p ⟨0,by decide⟩ 0, p ⟨3,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f9, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact108 n_0_0; have f2 := fact109 p; have f3 := fact110 p
+  have f4 := fact13 h; have f5 := fact1 h; have f6 := fact14 h; have f7 := fact15 h
+  have f8 := fact16 h; have f9 := fact17 h; have f10 := fact2 h; have f11 := fact18 h
+  have f12 := fact3 h; have f13 := fact4 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell54 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 3) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_1 0, p ⟨1,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact77 n_0_1; have f5 := fact111 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell55 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 3) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_2 0, p ⟨2,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact85 n_0_2; have f5 := fact112 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell56 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 3) : False := by
-  lin_close [h.f2, n_0_3 5, p ⟨0,by decide⟩ 0, p ⟨3,by decide⟩ 0, h.f0, h.f1, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f9, h.f10, h.f11]
+  have f0 := fact1 h; have f1 := fact88 n_0_3; have f2 := fact109 p; have f3 := fact110 p
+  have f4 := fact0 h; have f5 := fact13 h; have f6 := fact14 h; have f7 := fact15 h
+  have f8 := fact16 h; have f9 := fact17 h; have f10 := fact2 h; have f11 := fact18 h
+  have f12 := fact3 h; have f13 := fact4 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell57 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 4) : False := by
-  lin_close [h.f2, h.f7, h.f9, h.f10, n_0_0 0, p ⟨0,by decide⟩ 0, p ⟨1,by decide⟩ 0, h.f0, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact1 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact74 n_0_0; have f5 := fact113 p; have f6 := fact114 p; have f7 := fact0 h
+  have f8 := fact13 h; have f9 := fact14 h; have f10 := fact15 h; have f11 := fact16 h
+  have f12 := fact17 h; have f13 := fact18 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell58 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 4) : False := by
-  lin_close [h.f0, n_0_1 5, p ⟨1,by decide⟩ 0, p ⟨2,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f9, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact115 n_0_1; have f2 := fact114 p; have f3 := fact116 p
+  have f4 := fact13 h; have f5 := fact1 h; have f6 := fact14 h; have f7 := fact15 h
+  have f8 := fact16 h; have f9 := fact17 h; have f10 := fact2 h; have f11 := fact18 h
+  have f12 := fact3 h; have f13 := fact4 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell59 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 4) : False := by
-  lin_close [h.f2, n_0_2 6, p ⟨1,by decide⟩ 0, p ⟨2,by decide⟩ 0, h.f0, h.f1, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f9, h.f10, h.f11]
+  have f0 := fact1 h; have f1 := fact105 n_0_2; have f2 := fact114 p; have f3 := fact116 p
+  have f4 := fact0 h; have f5 := fact13 h; have f6 := fact14 h; have f7 := fact15 h
+  have f8 := fact16 h; have f9 := fact17 h; have f10 := fact2 h; have f11 := fact18 h
+  have f12 := fact3 h; have f13 := fact4 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell60 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 4) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_3 0, p ⟨3,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact86 n_0_3; have f5 := fact117 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell61 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 7) : False := by
-  lin_close [h.f0, h.f7, n_0_0 0, p ⟨0,by decide⟩ 4, p ⟨3,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f9, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact74 n_0_0; have f3 := fact118 p
+  have f4 := fact119 p; have f5 := fact13 h; have f6 := fact1 h; have f7 := fact14 h
+  have f8 := fact15 h; have f9 := fact16 h; have f10 := fact17 h; have f11 := fact18 h
+  have f12 := fact3 h; have f13 := fact4 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell62 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 7) : False := by
-  lin_close [h.f0, h.f2, h.f8, h.f9, n_0_1 0, p ⟨1,by decide⟩ 3, p ⟨2,by decide⟩ 0, p ⟨3,by decide⟩ 0, h.f1, h.f3, h.f4, h.f5, h.f6, h.f7, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact18 h; have f3 := fact3 h
+  have f4 := fact77 n_0_1; have f5 := fact120 p; have f6 := fact121 p; have f7 := fact119 p
+  have f8 := fact13 h; have f9 := fact14 h; have f10 := fact15 h; have f11 := fact16 h
+  have f12 := fact17 h; have f13 := fact2 h; have f14 := fact4 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell63 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 7) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_2 0, p ⟨2,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact85 n_0_2; have f5 := fact121 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell64 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 7) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_3 0, p ⟨3,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact86 n_0_3; have f5 := fact119 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell65 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 8) : False := by
-  lin_close [h.f0, h.f9, n_0_0 0, p ⟨0,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact3 h; have f2 := fact74 n_0_0; have f3 := fact122 p
+  have f4 := fact13 h; have f5 := fact1 h; have f6 := fact14 h; have f7 := fact15 h
+  have f8 := fact16 h; have f9 := fact17 h; have f10 := fact2 h; have f11 := fact18 h
+  have f12 := fact4 h; have f13 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell66 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 8) : False := by
-  lin_close [h.f0, h.f7, h.f10, n_0_1 4, n_0_1 5, p ⟨1,by decide⟩ 5, p ⟨2,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f9, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact4 h; have f3 := fact79 n_0_1
+  have f4 := fact115 n_0_1; have f5 := fact123 p; have f6 := fact124 p; have f7 := fact13 h
+  have f8 := fact1 h; have f9 := fact14 h; have f10 := fact15 h; have f11 := fact16 h
+  have f12 := fact17 h; have f13 := fact18 h; have f14 := fact3 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell67 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 8) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_2 0, p ⟨2,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact85 n_0_2; have f5 := fact124 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell68 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 8) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_3 0, p ⟨3,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact86 n_0_3; have f5 := fact125 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell69 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 10) : False := by
-  lin_close [h.f1, h.f7, h.f9, n_0_0 0, p ⟨0,by decide⟩ 0, p ⟨1,by decide⟩ 0, p ⟨2,by decide⟩ 0, h.f0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f10, h.f11]
+  have f0 := fact13 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact74 n_0_0
+  have f4 := fact126 p; have f5 := fact127 p; have f6 := fact128 p; have f7 := fact0 h
+  have f8 := fact1 h; have f9 := fact14 h; have f10 := fact15 h; have f11 := fact16 h
+  have f12 := fact17 h; have f13 := fact18 h; have f14 := fact4 h; have f15 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15
+  all_goals omega
 
 private theorem cell70 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 10) : False := by
-  lin_close [h.f1, h.f7, h.f9, h.site2, n_0_1 5, p ⟨0,by decide⟩ 0, p ⟨1,by decide⟩ 0, p ⟨2,by decide⟩ 0, p ⟨3,by decide⟩ 0, h.f0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f10, h.f11]
+  have f0 := fact13 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact46 h
+  have f4 := fact115 n_0_1; have f5 := fact126 p; have f6 := fact127 p; have f7 := fact128 p
+  have f8 := fact129 p; have f9 := fact0 h; have f10 := fact1 h; have f11 := fact14 h
+  have f12 := fact15 h; have f13 := fact16 h; have f14 := fact17 h; have f15 := fact18 h
+  have f16 := fact4 h; have f17 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16 f17
+  all_goals omega
 
 private theorem cell71 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 10) : False := by
-  lin_close [h.f7, h.f9, h.f10, h.f11, n_0_2 0, p ⟨0,by decide⟩ 0, p ⟨1,by decide⟩ 0, h.f0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8]
+  have f0 := fact2 h; have f1 := fact3 h; have f2 := fact4 h; have f3 := fact19 h
+  have f4 := fact85 n_0_2; have f5 := fact126 p; have f6 := fact127 p; have f7 := fact0 h
+  have f8 := fact13 h; have f9 := fact1 h; have f10 := fact14 h; have f11 := fact15 h
+  have f12 := fact16 h; have f13 := fact17 h; have f14 := fact18 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell72 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 10) : False := by
-  lin_close [h.f1, h.f7, h.f9, h.f10, h.f11, n_0_3 0, p ⟨0,by decide⟩ 0, p ⟨1,by decide⟩ 0, h.f0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8]
+  have f0 := fact13 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact19 h; have f5 := fact86 n_0_3; have f6 := fact126 p; have f7 := fact127 p
+  have f8 := fact0 h; have f9 := fact1 h; have f10 := fact14 h; have f11 := fact15 h
+  have f12 := fact16 h; have f13 := fact17 h; have f14 := fact18 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell73 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 11) : False := by
-  lin_close [h.f0, h.f1, h.f7, n_0_0 7, p ⟨0,by decide⟩ 0, p ⟨1,by decide⟩ 0, p ⟨2,by decide⟩ 0, p ⟨3,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f9, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact108 n_0_0
+  have f4 := fact130 p; have f5 := fact131 p; have f6 := fact132 p; have f7 := fact133 p
+  have f8 := fact1 h; have f9 := fact14 h; have f10 := fact15 h; have f11 := fact16 h
+  have f12 := fact17 h; have f13 := fact18 h; have f14 := fact3 h; have f15 := fact4 h
+  have f16 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell74 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 11) : False := by
-  lin_close [h.f0, h.f1, h.f9, n_0_1 0, p ⟨3,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact3 h; have f3 := fact77 n_0_1
+  have f4 := fact133 p; have f5 := fact1 h; have f6 := fact14 h; have f7 := fact15 h
+  have f8 := fact16 h; have f9 := fact17 h; have f10 := fact2 h; have f11 := fact18 h
+  have f12 := fact4 h; have f13 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell75 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 11) : False := by
-  lin_close [h.f1, h.f7, h.f9, h.f11, n_0_2 0, p ⟨0,by decide⟩ 0, p ⟨1,by decide⟩ 0, p ⟨2,by decide⟩ 0, p ⟨3,by decide⟩ 0, h.f0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f10]
+  have f0 := fact13 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact19 h
+  have f4 := fact85 n_0_2; have f5 := fact130 p; have f6 := fact131 p; have f7 := fact132 p
+  have f8 := fact133 p; have f9 := fact0 h; have f10 := fact1 h; have f11 := fact14 h
+  have f12 := fact15 h; have f13 := fact16 h; have f14 := fact17 h; have f15 := fact18 h
+  have f16 := fact4 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14 f15 f16
+  all_goals omega
 
 private theorem cell76 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 11) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_3 0, p ⟨1,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact86 n_0_3; have f5 := fact131 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell77 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 12) : False := by
-  lin_close [h.f0, h.f1, h.f9, n_0_0 6, p ⟨1,by decide⟩ 0, p ⟨2,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact3 h; have f3 := fact94 n_0_0
+  have f4 := fact134 p; have f5 := fact135 p; have f6 := fact1 h; have f7 := fact14 h
+  have f8 := fact15 h; have f9 := fact16 h; have f10 := fact17 h; have f11 := fact2 h
+  have f12 := fact18 h; have f13 := fact4 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell78 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 12) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_1 0, p ⟨3,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact77 n_0_1; have f6 := fact136 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell79 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 12) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_2 0, p ⟨0,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact85 n_0_2; have f5 := fact137 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell80 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 12) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_3 0, p ⟨1,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact86 n_0_3; have f6 := fact134 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell81 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 13) : False := by
-  lin_close [h.f0, h.f1, n_0_0 0, p ⟨2,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f9, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact74 n_0_0; have f3 := fact138 p
+  have f4 := fact1 h; have f5 := fact14 h; have f6 := fact15 h; have f7 := fact16 h
+  have f8 := fact17 h; have f9 := fact2 h; have f10 := fact18 h; have f11 := fact3 h
+  have f12 := fact4 h; have f13 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell82 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 13) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_1 0, p ⟨3,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact77 n_0_1; have f6 := fact139 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell83 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 13) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f9, h.f10, n_0_2 0, p ⟨0,by decide⟩ 0, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact85 n_0_2; have f6 := fact140 p; have f7 := fact13 h; have f8 := fact14 h
+  have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h; have f12 := fact18 h
+  have f13 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell84 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 13) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_3 0, p ⟨1,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact86 n_0_3; have f6 := fact141 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell85 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 14) : False := by
-  lin_close [h.f0, h.f1, h.f9, n_0_0 6, p ⟨1,by decide⟩ 0, p ⟨2,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact3 h; have f3 := fact94 n_0_0
+  have f4 := fact142 p; have f5 := fact143 p; have f6 := fact1 h; have f7 := fact14 h
+  have f8 := fact15 h; have f9 := fact16 h; have f10 := fact17 h; have f11 := fact2 h
+  have f12 := fact18 h; have f13 := fact4 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell86 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 14) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_1 0, p ⟨3,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact77 n_0_1; have f6 := fact144 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell87 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 14) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_2 0, p ⟨0,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact85 n_0_2; have f5 := fact145 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell88 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 14) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_3 0, p ⟨1,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact86 n_0_3; have f6 := fact142 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell89 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 15) : False := by
-  lin_close [h.f0, h.f9, n_0_0 6, p ⟨1,by decide⟩ 0, p ⟨2,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact3 h; have f2 := fact94 n_0_0; have f3 := fact146 p
+  have f4 := fact147 p; have f5 := fact13 h; have f6 := fact1 h; have f7 := fact14 h
+  have f8 := fact15 h; have f9 := fact16 h; have f10 := fact17 h; have f11 := fact2 h
+  have f12 := fact18 h; have f13 := fact4 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell90 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 15) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_1 0, p ⟨3,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact77 n_0_1; have f6 := fact148 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell91 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 15) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_2 0, p ⟨0,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact85 n_0_2; have f6 := fact149 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell92 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 15) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_3 0, p ⟨1,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact86 n_0_3; have f5 := fact146 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell93 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 16) : False := by
-  lin_close [h.f0, n_0_0 0, p ⟨2,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f9, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact74 n_0_0; have f2 := fact150 p; have f3 := fact13 h
+  have f4 := fact1 h; have f5 := fact14 h; have f6 := fact15 h; have f7 := fact16 h
+  have f8 := fact17 h; have f9 := fact2 h; have f10 := fact18 h; have f11 := fact3 h
+  have f12 := fact4 h; have f13 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell94 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 16) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_1 0, p ⟨3,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact77 n_0_1; have f6 := fact151 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell95 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 16) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_2 0, p ⟨0,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact85 n_0_2; have f5 := fact152 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell96 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 16) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_3 0, p ⟨1,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact86 n_0_3; have f6 := fact153 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell97 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 17) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_0 0, p ⟨2,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact74 n_0_0; have f6 := fact154 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell98 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 17) : False := by
-  lin_close [h.f0, h.f1, h.f9, n_0_1 4, p ⟨0,by decide⟩ 0, p ⟨3,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact3 h; have f3 := fact79 n_0_1
+  have f4 := fact155 p; have f5 := fact156 p; have f6 := fact1 h; have f7 := fact14 h
+  have f8 := fact15 h; have f9 := fact16 h; have f10 := fact17 h; have f11 := fact2 h
+  have f12 := fact18 h; have f13 := fact4 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell99 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 17) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_2 0, p ⟨0,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact85 n_0_2; have f6 := fact155 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell100 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 17) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_3 0, p ⟨1,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact86 n_0_3; have f5 := fact157 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell101 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 18) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_0 0, p ⟨2,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact74 n_0_0; have f6 := fact158 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell102 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 18) : False := by
-  lin_close [h.f0, h.f9, n_0_1 4, p ⟨0,by decide⟩ 0, p ⟨3,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact3 h; have f2 := fact79 n_0_1; have f3 := fact159 p
+  have f4 := fact160 p; have f5 := fact13 h; have f6 := fact1 h; have f7 := fact14 h
+  have f8 := fact15 h; have f9 := fact16 h; have f10 := fact17 h; have f11 := fact2 h
+  have f12 := fact18 h; have f13 := fact4 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell103 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 18) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_2 0, p ⟨0,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact85 n_0_2; have f5 := fact159 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell104 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 18) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_3 0, p ⟨1,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact86 n_0_3; have f6 := fact161 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell105 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 19) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_0 0, p ⟨2,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact74 n_0_0; have f6 := fact162 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell106 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 19) : False := by
-  lin_close [h.f0, h.f1, h.f9, n_0_1 4, p ⟨0,by decide⟩ 0, p ⟨3,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact3 h; have f3 := fact79 n_0_1
+  have f4 := fact163 p; have f5 := fact164 p; have f6 := fact1 h; have f7 := fact14 h
+  have f8 := fact15 h; have f9 := fact16 h; have f10 := fact17 h; have f11 := fact2 h
+  have f12 := fact18 h; have f13 := fact4 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell107 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 19) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_2 0, p ⟨0,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact85 n_0_2; have f6 := fact163 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell108 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 19) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_3 0, p ⟨1,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact86 n_0_3; have f5 := fact165 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell109 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 20) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_0 0, p ⟨2,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact74 n_0_0; have f6 := fact166 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell110 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 20) : False := by
-  lin_close [h.f0, h.f1, n_0_1 0, p ⟨3,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f9, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact77 n_0_1; have f3 := fact167 p
+  have f4 := fact1 h; have f5 := fact14 h; have f6 := fact15 h; have f7 := fact16 h
+  have f8 := fact17 h; have f9 := fact2 h; have f10 := fact18 h; have f11 := fact3 h
+  have f12 := fact4 h; have f13 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell111 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 20) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_2 0, p ⟨0,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact85 n_0_2; have f6 := fact168 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell112 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 20) : False := by
-  lin_close [h.f0, h.f2, h.f7, h.f9, h.f10, n_0_3 0, p ⟨1,by decide⟩ 0, h.f1, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact1 h; have f2 := fact2 h; have f3 := fact3 h; have f4 := fact4 h
+  have f5 := fact86 n_0_3; have f6 := fact169 p; have f7 := fact13 h; have f8 := fact14 h
+  have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h; have f12 := fact18 h
+  have f13 := fact19 h; clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell113 {r : Register} (h : Frame r) (n_0_0 : Neg r 0 0) (p : Pos r 21) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_0 0, p ⟨2,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact74 n_0_0; have f6 := fact170 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell114 {r : Register} (h : Frame r) (n_0_1 : Neg r 0 1) (p : Pos r 21) : False := by
-  lin_close [h.f0, h.f1, h.f9, n_0_1 4, p ⟨0,by decide⟩ 0, p ⟨3,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f7, h.f8, h.f10, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact3 h; have f3 := fact79 n_0_1
+  have f4 := fact171 p; have f5 := fact172 p; have f6 := fact1 h; have f7 := fact14 h
+  have f8 := fact15 h; have f9 := fact16 h; have f10 := fact17 h; have f11 := fact2 h
+  have f12 := fact18 h; have f13 := fact4 h; have f14 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13 f14
+  all_goals omega
 
 private theorem cell115 {r : Register} (h : Frame r) (n_0_2 : Neg r 0 2) (p : Pos r 21) : False := by
-  lin_close [h.f0, h.f1, h.f7, h.f9, h.f10, n_0_2 0, p ⟨0,by decide⟩ 0, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact13 h; have f2 := fact2 h; have f3 := fact3 h
+  have f4 := fact4 h; have f5 := fact85 n_0_2; have f6 := fact171 p; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cell116 {r : Register} (h : Frame r) (n_0_3 : Neg r 0 3) (p : Pos r 21) : False := by
-  lin_close [h.f0, h.f7, h.f9, h.f10, n_0_3 0, p ⟨1,by decide⟩ 0, h.f1, h.f2, h.f3, h.f4, h.f5, h.f6, h.f8, h.f11]
+  have f0 := fact0 h; have f1 := fact2 h; have f2 := fact3 h; have f3 := fact4 h
+  have f4 := fact86 n_0_3; have f5 := fact173 p; have f6 := fact13 h; have f7 := fact1 h
+  have f8 := fact14 h; have f9 := fact15 h; have f10 := fact16 h; have f11 := fact17 h
+  have f12 := fact18 h; have f13 := fact19 h
+  clear * - f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 f13
+  all_goals omega
 
 private theorem cover0 {r : Register} (h : Frame r) (n_2_0 : Neg r 2 0) (o_3 : Outside3 r) (p : Pos r 0) : False := by
   rcases o_3 with n_3_0 | n_3_1 | n_3_2 | n_3_3
