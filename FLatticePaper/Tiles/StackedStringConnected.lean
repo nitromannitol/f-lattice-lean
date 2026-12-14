@@ -334,82 +334,160 @@ theorem almostPalB_of {w : BinaryWord} (h : IsAlmostPalindrome w) : almostPalB w
   obtain ⟨f, l, m, hm, rfl⟩ := h
   simp [almostPalB, hm]
 
-set_option maxHeartbeats 400000 in
-/-- The almost palindromes of length at most six with head `q` and last letter `p` (the words the horizontal row check runs on). -/
+/-! ### Local Boolean checks for the row conditions -/
+
+/-- Each cell with a cell of the list to its right in its row has its right neighbour in the
+list. -/
+def rowStepB (l : List Site) : Bool :=
+  l.all fun a => decide ((a.1 + 1, a.2) ∈ l) ||
+    l.all fun b => !(decide (b.2 = a.2) && decide (a.1 < b.1))
+
+/-- Each cell with a cell of the list in a higher row has, in its row, a cell whose upper
+neighbour is in the list. -/
+def rowLinkB (l : List Site) : Bool :=
+  l.all fun a => l.any (fun c => decide (c.2 = a.2) && decide ((c.1, c.2 + 1) ∈ l)) ||
+    l.all fun b => decide (b.2 ≤ a.2)
+
+theorem rowConvex_of_rowStepB {l : List Site} (h : rowStepB l = true) : RowConvex l.toFinset := by
+  have hs : ∀ a ∈ l, ∀ b ∈ l, b.2 = a.2 → a.1 < b.1 → (a.1 + 1, a.2) ∈ l := by
+    intro a ha b hb h2 h1
+    have := (List.all_eq_true.mp h) a ha
+    simp only [Bool.or_eq_true, decide_eq_true_eq, List.all_eq_true, Bool.not_eq_true',
+      Bool.and_eq_false_iff, decide_eq_false_iff_not] at this
+    rcases this with h' | h'
+    · exact h'
+    · rcases h' b hb with h'' | h'' <;> exact absurd (by assumption) h''
+  intro a ha b hb hab x hx
+  rw [List.mem_toFinset] at ha hb ⊢
+  obtain ⟨hx1, hx2⟩ := Finset.mem_Icc.mp hx
+  have key : ∀ k : ℕ, a.1 + (k : ℤ) ≤ b.1 → (a.1 + (k : ℤ), a.2) ∈ l := by
+    intro k
+    induction k with
+    | zero => intro _; simpa using ha
+    | succ k ih =>
+      intro hk
+      have := hs _ (ih (by push_cast at hk; omega)) b hb hab.symm
+        (by push_cast at hk; simp only; omega)
+      simpa [add_assoc] using this
+  have e : a.1 + ((x - a.1).toNat : ℤ) = x := by omega
+  have := key (x - a.1).toNat (by omega)
+  rwa [e] at this
+
+theorem rowsLinked_of_rowLinkB {l : List Site} (h : rowLinkB l = true) : RowsLinked l.toFinset := by
+  have hs : ∀ a ∈ l, ∀ b ∈ l, a.2 < b.2 → ∃ c ∈ l, c.2 = a.2 ∧ (c.1, c.2 + 1) ∈ l := by
+    intro a ha b hb hab
+    have := (List.all_eq_true.mp h) a ha
+    simp only [Bool.or_eq_true, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq,
+      List.all_eq_true] at this
+    rcases this with ⟨c, hc, h1, h2⟩ | h'
+    · exact ⟨c, hc, h1, h2⟩
+    · exact absurd (h' b hb) (by omega)
+  intro a ha b hb _ y hy
+  rw [List.mem_toFinset] at ha hb
+  obtain ⟨hy1, hy2⟩ := Finset.mem_Ico.mp hy
+  have row : ∀ k : ℕ, a.2 + (k : ℤ) < b.2 → ∃ c ∈ l, c.2 = a.2 + (k : ℤ) := by
+    intro k
+    induction k with
+    | zero => intro _; exact ⟨a, ha, by simp⟩
+    | succ k ih =>
+      intro hk
+      obtain ⟨c, hc, hc2⟩ := ih (by push_cast at hk; omega)
+      obtain ⟨d, hd, hd2, hd3⟩ := hs c hc b hb (by push_cast at hk; omega)
+      exact ⟨_, hd3, by show d.2 + 1 = a.2 + ((k + 1 : ℕ) : ℤ); push_cast; omega⟩
+  obtain ⟨c, hc, hc2⟩ := row (y - a.2).toNat (by omega)
+  obtain ⟨d, hd, hd2, hd3⟩ := hs c hc b hb (by omega)
+  have e : d.2 = y := by omega
+  refine ⟨d.1, Finset.mem_image.mpr ⟨d, List.mem_toFinset.mpr hd, rfl⟩, ?_, ?_⟩
+  · rw [List.mem_toFinset, ← e]; exact hd
+  · rw [List.mem_toFinset, ← e]; exact hd3
+
+/-- The Boolean row checks of the stacked string of `w`. -/
+def stackedRowsB (o : Orientation) (w : BinaryWord) : Bool :=
+  let l := familySites o false w (0, 0) ++ familySites o true w.reverse (familyShift o)
+  rowStepB l && rowLinkB l
+
+theorem rows_of_checks (o : Orientation) (w : BinaryWord) (h : stackedRowsB o w = true) :
+    RowConvex (stackedSites o w) ∧ RowsLinked (stackedSites o w) := by
+  simp only [stackedRowsB, Bool.and_eq_true] at h
+  exact ⟨rowConvex_of_rowStepB h.1, rowsLinked_of_rowLinkB h.2⟩
+
+/-- The almost palindromes of length at most six with head `q` and last letter `p` (the words
+the horizontal row check runs on). -/
 theorem horizontal_words_filter : ∀ w ∈ wordsUpTo 6, almostPalB w = true → w.head? = some Letter.q →
     w.getLast? = some Letter.p →
-      w ∈ [[Letter.q, Letter.p], [Letter.q, Letter.p, Letter.p], [Letter.q, Letter.q, Letter.p], [Letter.q, Letter.p, Letter.p, Letter.p],
-        [Letter.q, Letter.q, Letter.q, Letter.p], [Letter.q, Letter.p, Letter.p, Letter.p, Letter.p], [Letter.q, Letter.p, Letter.q, Letter.p, Letter.p], [Letter.q, Letter.q, Letter.p, Letter.q, Letter.p],
-        [Letter.q, Letter.q, Letter.q, Letter.q, Letter.p], [Letter.q, Letter.p, Letter.p, Letter.p, Letter.p, Letter.p], [Letter.q, Letter.p, Letter.q, Letter.q, Letter.p, Letter.p], [Letter.q, Letter.q, Letter.p, Letter.p, Letter.q, Letter.p],
-        [Letter.q, Letter.q, Letter.q, Letter.q, Letter.q, Letter.p]] := by
+      w ∈ [
+        [.q, .p], [.q, .p, .p], [.q, .q, .p],
+        [.q, .p, .p, .p], [.q, .q, .q, .p], [.q, .p, .p, .p, .p],
+        [.q, .p, .q, .p, .p], [.q, .q, .p, .q, .p], [.q, .q, .q, .q, .p],
+        [.q, .p, .p, .p, .p, .p], [.q, .p, .q, .q, .p, .p], [.q, .q, .p, .p, .q, .p],
+        [.q, .q, .q, .q, .q, .p]] := by
   decide +kernel
 
-set_option maxHeartbeats 400000 in
 theorem small_horizontal_rows_qp :
-    RowConvex (stackedSites .horizontal [Letter.q, Letter.p]) ∧ RowsLinked (stackedSites .horizontal [Letter.q, Letter.p]) := by
-  decide +kernel
+    RowConvex (stackedSites .horizontal [.q, .p]) ∧
+      RowsLinked (stackedSites .horizontal [.q, .p]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_horizontal_rows_qpp :
-    RowConvex (stackedSites .horizontal [Letter.q, Letter.p, Letter.p]) ∧ RowsLinked (stackedSites .horizontal [Letter.q, Letter.p, Letter.p]) := by
-  decide +kernel
+    RowConvex (stackedSites .horizontal [.q, .p, .p]) ∧
+      RowsLinked (stackedSites .horizontal [.q, .p, .p]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_horizontal_rows_qqp :
-    RowConvex (stackedSites .horizontal [Letter.q, Letter.q, Letter.p]) ∧ RowsLinked (stackedSites .horizontal [Letter.q, Letter.q, Letter.p]) := by
-  decide +kernel
+    RowConvex (stackedSites .horizontal [.q, .q, .p]) ∧
+      RowsLinked (stackedSites .horizontal [.q, .q, .p]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_horizontal_rows_qppp :
-    RowConvex (stackedSites .horizontal [Letter.q, Letter.p, Letter.p, Letter.p]) ∧ RowsLinked (stackedSites .horizontal [Letter.q, Letter.p, Letter.p, Letter.p]) := by
-  decide +kernel
+    RowConvex (stackedSites .horizontal [.q, .p, .p, .p]) ∧
+      RowsLinked (stackedSites .horizontal [.q, .p, .p, .p]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_horizontal_rows_qqqp :
-    RowConvex (stackedSites .horizontal [Letter.q, Letter.q, Letter.q, Letter.p]) ∧ RowsLinked (stackedSites .horizontal [Letter.q, Letter.q, Letter.q, Letter.p]) := by
-  decide +kernel
+    RowConvex (stackedSites .horizontal [.q, .q, .q, .p]) ∧
+      RowsLinked (stackedSites .horizontal [.q, .q, .q, .p]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_horizontal_rows_qpppp :
-    RowConvex (stackedSites .horizontal [Letter.q, Letter.p, Letter.p, Letter.p, Letter.p]) ∧ RowsLinked (stackedSites .horizontal [Letter.q, Letter.p, Letter.p, Letter.p, Letter.p]) := by
-  decide +kernel
+    RowConvex (stackedSites .horizontal [.q, .p, .p, .p, .p]) ∧
+      RowsLinked (stackedSites .horizontal [.q, .p, .p, .p, .p]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_horizontal_rows_qpqpp :
-    RowConvex (stackedSites .horizontal [Letter.q, Letter.p, Letter.q, Letter.p, Letter.p]) ∧ RowsLinked (stackedSites .horizontal [Letter.q, Letter.p, Letter.q, Letter.p, Letter.p]) := by
-  decide +kernel
+    RowConvex (stackedSites .horizontal [.q, .p, .q, .p, .p]) ∧
+      RowsLinked (stackedSites .horizontal [.q, .p, .q, .p, .p]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_horizontal_rows_qqpqp :
-    RowConvex (stackedSites .horizontal [Letter.q, Letter.q, Letter.p, Letter.q, Letter.p]) ∧ RowsLinked (stackedSites .horizontal [Letter.q, Letter.q, Letter.p, Letter.q, Letter.p]) := by
-  decide +kernel
+    RowConvex (stackedSites .horizontal [.q, .q, .p, .q, .p]) ∧
+      RowsLinked (stackedSites .horizontal [.q, .q, .p, .q, .p]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_horizontal_rows_qqqqp :
-    RowConvex (stackedSites .horizontal [Letter.q, Letter.q, Letter.q, Letter.q, Letter.p]) ∧ RowsLinked (stackedSites .horizontal [Letter.q, Letter.q, Letter.q, Letter.q, Letter.p]) := by
-  decide +kernel
+    RowConvex (stackedSites .horizontal [.q, .q, .q, .q, .p]) ∧
+      RowsLinked (stackedSites .horizontal [.q, .q, .q, .q, .p]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_horizontal_rows_qppppp :
-    RowConvex (stackedSites .horizontal [Letter.q, Letter.p, Letter.p, Letter.p, Letter.p, Letter.p]) ∧ RowsLinked (stackedSites .horizontal [Letter.q, Letter.p, Letter.p, Letter.p, Letter.p, Letter.p]) := by
-  decide +kernel
+    RowConvex (stackedSites .horizontal [.q, .p, .p, .p, .p, .p]) ∧
+      RowsLinked (stackedSites .horizontal [.q, .p, .p, .p, .p, .p]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_horizontal_rows_qpqqpp :
-    RowConvex (stackedSites .horizontal [Letter.q, Letter.p, Letter.q, Letter.q, Letter.p, Letter.p]) ∧ RowsLinked (stackedSites .horizontal [Letter.q, Letter.p, Letter.q, Letter.q, Letter.p, Letter.p]) := by
-  decide +kernel
+    RowConvex (stackedSites .horizontal [.q, .p, .q, .q, .p, .p]) ∧
+      RowsLinked (stackedSites .horizontal [.q, .p, .q, .q, .p, .p]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_horizontal_rows_qqppqp :
-    RowConvex (stackedSites .horizontal [Letter.q, Letter.q, Letter.p, Letter.p, Letter.q, Letter.p]) ∧ RowsLinked (stackedSites .horizontal [Letter.q, Letter.q, Letter.p, Letter.p, Letter.q, Letter.p]) := by
-  decide +kernel
+    RowConvex (stackedSites .horizontal [.q, .q, .p, .p, .q, .p]) ∧
+      RowsLinked (stackedSites .horizontal [.q, .q, .p, .p, .q, .p]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_horizontal_rows_qqqqqp :
-    RowConvex (stackedSites .horizontal [Letter.q, Letter.q, Letter.q, Letter.q, Letter.q, Letter.p]) ∧ RowsLinked (stackedSites .horizontal [Letter.q, Letter.q, Letter.q, Letter.q, Letter.q, Letter.p]) := by
-  decide +kernel
+    RowConvex (stackedSites .horizontal [.q, .q, .q, .q, .q, .p]) ∧
+      RowsLinked (stackedSites .horizontal [.q, .q, .q, .q, .q, .p]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 /-- Horizontal stacked strings of almost palindromes of length at most six: row convexity and row linking, decided. -/
 theorem small_horizontal_rows : ∀ w ∈ wordsUpTo 6, almostPalB w = true → w.head? = some Letter.q →
     w.getLast? = some Letter.p →
@@ -439,82 +517,83 @@ theorem stacked_horizontal_simply_connected_short {w : BinaryWord} (hw : w.lengt
   obtain ⟨hR, hL⟩ := small_horizontal_rows w (mem_wordsUpTo hw) (almostPalB_of hA) h1 h2
   exact simplyConnectedCells_of_rows hR hL
 
-set_option maxHeartbeats 400000 in
-/-- The almost palindromes of length at most six with head `p` and last letter `q` (the words the vertical row check runs on). -/
+/-- The almost palindromes of length at most six with head `p` and last letter `q` (the words
+the vertical row check runs on). -/
 theorem vertical_words_filter : ∀ w ∈ wordsUpTo 6, almostPalB w = true → w.head? = some Letter.p →
     w.getLast? = some Letter.q →
-      w ∈ [[Letter.p, Letter.q], [Letter.p, Letter.p, Letter.q], [Letter.p, Letter.q, Letter.q], [Letter.p, Letter.p, Letter.p, Letter.q],
-        [Letter.p, Letter.q, Letter.q, Letter.q], [Letter.p, Letter.p, Letter.p, Letter.p, Letter.q], [Letter.p, Letter.p, Letter.q, Letter.p, Letter.q], [Letter.p, Letter.q, Letter.p, Letter.q, Letter.q],
-        [Letter.p, Letter.q, Letter.q, Letter.q, Letter.q], [Letter.p, Letter.p, Letter.p, Letter.p, Letter.p, Letter.q], [Letter.p, Letter.p, Letter.q, Letter.q, Letter.p, Letter.q], [Letter.p, Letter.q, Letter.p, Letter.p, Letter.q, Letter.q],
-        [Letter.p, Letter.q, Letter.q, Letter.q, Letter.q, Letter.q]] := by
+      w ∈ [
+        [.p, .q], [.p, .p, .q], [.p, .q, .q],
+        [.p, .p, .p, .q], [.p, .q, .q, .q], [.p, .p, .p, .p, .q],
+        [.p, .p, .q, .p, .q], [.p, .q, .p, .q, .q], [.p, .q, .q, .q, .q],
+        [.p, .p, .p, .p, .p, .q], [.p, .p, .q, .q, .p, .q], [.p, .q, .p, .p, .q, .q],
+        [.p, .q, .q, .q, .q, .q]] := by
   decide +kernel
 
-set_option maxHeartbeats 400000 in
 theorem small_vertical_rows_pq :
-    RowConvex (stackedSites .vertical [Letter.p, Letter.q]) ∧ RowsLinked (stackedSites .vertical [Letter.p, Letter.q]) := by
-  decide +kernel
+    RowConvex (stackedSites .vertical [.p, .q]) ∧
+      RowsLinked (stackedSites .vertical [.p, .q]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_vertical_rows_ppq :
-    RowConvex (stackedSites .vertical [Letter.p, Letter.p, Letter.q]) ∧ RowsLinked (stackedSites .vertical [Letter.p, Letter.p, Letter.q]) := by
-  decide +kernel
+    RowConvex (stackedSites .vertical [.p, .p, .q]) ∧
+      RowsLinked (stackedSites .vertical [.p, .p, .q]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_vertical_rows_pqq :
-    RowConvex (stackedSites .vertical [Letter.p, Letter.q, Letter.q]) ∧ RowsLinked (stackedSites .vertical [Letter.p, Letter.q, Letter.q]) := by
-  decide +kernel
+    RowConvex (stackedSites .vertical [.p, .q, .q]) ∧
+      RowsLinked (stackedSites .vertical [.p, .q, .q]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_vertical_rows_pppq :
-    RowConvex (stackedSites .vertical [Letter.p, Letter.p, Letter.p, Letter.q]) ∧ RowsLinked (stackedSites .vertical [Letter.p, Letter.p, Letter.p, Letter.q]) := by
-  decide +kernel
+    RowConvex (stackedSites .vertical [.p, .p, .p, .q]) ∧
+      RowsLinked (stackedSites .vertical [.p, .p, .p, .q]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_vertical_rows_pqqq :
-    RowConvex (stackedSites .vertical [Letter.p, Letter.q, Letter.q, Letter.q]) ∧ RowsLinked (stackedSites .vertical [Letter.p, Letter.q, Letter.q, Letter.q]) := by
-  decide +kernel
+    RowConvex (stackedSites .vertical [.p, .q, .q, .q]) ∧
+      RowsLinked (stackedSites .vertical [.p, .q, .q, .q]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_vertical_rows_ppppq :
-    RowConvex (stackedSites .vertical [Letter.p, Letter.p, Letter.p, Letter.p, Letter.q]) ∧ RowsLinked (stackedSites .vertical [Letter.p, Letter.p, Letter.p, Letter.p, Letter.q]) := by
-  decide +kernel
+    RowConvex (stackedSites .vertical [.p, .p, .p, .p, .q]) ∧
+      RowsLinked (stackedSites .vertical [.p, .p, .p, .p, .q]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_vertical_rows_ppqpq :
-    RowConvex (stackedSites .vertical [Letter.p, Letter.p, Letter.q, Letter.p, Letter.q]) ∧ RowsLinked (stackedSites .vertical [Letter.p, Letter.p, Letter.q, Letter.p, Letter.q]) := by
-  decide +kernel
+    RowConvex (stackedSites .vertical [.p, .p, .q, .p, .q]) ∧
+      RowsLinked (stackedSites .vertical [.p, .p, .q, .p, .q]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_vertical_rows_pqpqq :
-    RowConvex (stackedSites .vertical [Letter.p, Letter.q, Letter.p, Letter.q, Letter.q]) ∧ RowsLinked (stackedSites .vertical [Letter.p, Letter.q, Letter.p, Letter.q, Letter.q]) := by
-  decide +kernel
+    RowConvex (stackedSites .vertical [.p, .q, .p, .q, .q]) ∧
+      RowsLinked (stackedSites .vertical [.p, .q, .p, .q, .q]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_vertical_rows_pqqqq :
-    RowConvex (stackedSites .vertical [Letter.p, Letter.q, Letter.q, Letter.q, Letter.q]) ∧ RowsLinked (stackedSites .vertical [Letter.p, Letter.q, Letter.q, Letter.q, Letter.q]) := by
-  decide +kernel
+    RowConvex (stackedSites .vertical [.p, .q, .q, .q, .q]) ∧
+      RowsLinked (stackedSites .vertical [.p, .q, .q, .q, .q]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_vertical_rows_pppppq :
-    RowConvex (stackedSites .vertical [Letter.p, Letter.p, Letter.p, Letter.p, Letter.p, Letter.q]) ∧ RowsLinked (stackedSites .vertical [Letter.p, Letter.p, Letter.p, Letter.p, Letter.p, Letter.q]) := by
-  decide +kernel
+    RowConvex (stackedSites .vertical [.p, .p, .p, .p, .p, .q]) ∧
+      RowsLinked (stackedSites .vertical [.p, .p, .p, .p, .p, .q]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_vertical_rows_ppqqpq :
-    RowConvex (stackedSites .vertical [Letter.p, Letter.p, Letter.q, Letter.q, Letter.p, Letter.q]) ∧ RowsLinked (stackedSites .vertical [Letter.p, Letter.p, Letter.q, Letter.q, Letter.p, Letter.q]) := by
-  decide +kernel
+    RowConvex (stackedSites .vertical [.p, .p, .q, .q, .p, .q]) ∧
+      RowsLinked (stackedSites .vertical [.p, .p, .q, .q, .p, .q]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_vertical_rows_pqppqq :
-    RowConvex (stackedSites .vertical [Letter.p, Letter.q, Letter.p, Letter.p, Letter.q, Letter.q]) ∧ RowsLinked (stackedSites .vertical [Letter.p, Letter.q, Letter.p, Letter.p, Letter.q, Letter.q]) := by
-  decide +kernel
+    RowConvex (stackedSites .vertical [.p, .q, .p, .p, .q, .q]) ∧
+      RowsLinked (stackedSites .vertical [.p, .q, .p, .p, .q, .q]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 theorem small_vertical_rows_pqqqqq :
-    RowConvex (stackedSites .vertical [Letter.p, Letter.q, Letter.q, Letter.q, Letter.q, Letter.q]) ∧ RowsLinked (stackedSites .vertical [Letter.p, Letter.q, Letter.q, Letter.q, Letter.q, Letter.q]) := by
-  decide +kernel
+    RowConvex (stackedSites .vertical [.p, .q, .q, .q, .q, .q]) ∧
+      RowsLinked (stackedSites .vertical [.p, .q, .q, .q, .q, .q]) :=
+  rows_of_checks _ _ (by decide +kernel)
 
-set_option maxHeartbeats 400000 in
 /-- Vertical stacked strings of almost palindromes of length at most six: row convexity and row linking, decided. -/
 theorem small_vertical_rows : ∀ w ∈ wordsUpTo 6, almostPalB w = true → w.head? = some Letter.p →
     w.getLast? = some Letter.q →

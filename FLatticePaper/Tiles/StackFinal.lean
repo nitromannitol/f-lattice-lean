@@ -69,12 +69,47 @@ def okF (o : Orientation) (s : WS) : Bool :=
   (List.range 8).all (fun i => rowOkF o s (lastLetter o) i) &&
     (List.range 7).all (fun k => pairOkF o s (lastLetter o) k)
 
-set_option maxHeartbeats 400000 in
-theorem okF_h : ∀ s ∈ reachList .horizontal, s.lastL = s.secondL → okF .horizontal s = true := by
+theorem okF_horizontal_1 :
+    ∀ s ∈ reachCodesH1.map decodeWS, s.lastL = s.secondL → okF .horizontal s = true := by
   decide +kernel
 
-set_option maxHeartbeats 400000 in
-theorem okF_v : ∀ s ∈ reachList .vertical, s.lastL = s.secondL → okF .vertical s = true := by
+theorem okF_horizontal_2 :
+    ∀ s ∈ reachCodesH2.map decodeWS, s.lastL = s.secondL → okF .horizontal s = true := by
   decide +kernel
+
+theorem okF_horizontal_3 :
+    ∀ s ∈ reachCodesH3.map decodeWS, s.lastL = s.secondL → okF .horizontal s = true := by
+  decide +kernel
+
+theorem okF_horizontal_4 :
+    ∀ s ∈ reachCodesH4.map decodeWS, s.lastL = s.secondL → okF .horizontal s = true := by
+  decide +kernel
+
+theorem okF_h : ∀ s ∈ reachList .horizontal, s.lastL = s.secondL → okF .horizontal s = true := by
+  rw [reachList_horizontal_eq]
+  exact
+    forall_mem_decode_append okF_horizontal_1 <|
+      forall_mem_decode_append okF_horizontal_2 <|
+        forall_mem_decode_append okF_horizontal_3 <|
+          okF_horizontal_4
+
+theorem okF_vertical_1 :
+    ∀ s ∈ reachCodesV1.map decodeWS, s.lastL = s.secondL → okF .vertical s = true := by
+  decide +kernel
+
+theorem okF_vertical_2 :
+    ∀ s ∈ reachCodesV2.map decodeWS, s.lastL = s.secondL → okF .vertical s = true := by
+  decide +kernel
+
+theorem okF_vertical_3 :
+    ∀ s ∈ reachCodesV3.map decodeWS, s.lastL = s.secondL → okF .vertical s = true := by
+  decide +kernel
+
+theorem okF_v : ∀ s ∈ reachList .vertical, s.lastL = s.secondL → okF .vertical s = true := by
+  rw [reachList_vertical_eq]
+  exact
+    forall_mem_decode_append okF_vertical_1 <|
+      forall_mem_decode_append okF_vertical_2 <|
+        okF_vertical_3
 
 end FLatticePaper.Tiles

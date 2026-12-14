@@ -9,7 +9,7 @@ reciprocal cell `turnCell v c = (c2 - v2, v1 - c1 - 1)`, and the linear part of 
 (multiplication by `-i`), with inverse `unlin w = (-w2, w1)`. The translates of the turned tile are indexed by the
 lattice `unlin (L0)`, where `L0` is the reciprocal lattice. All four predicates of a regular almost tiling, the two
 global inputs `NoFirstCrossing` and `NoFarAdjacency`, and the edge-sharing clause transport along this turn. The
-decided inputs of the reciprocal stairs (`d = 3, 5, 7`) therefore carry over. -/
+global inputs of the reciprocal stairs and ladders therefore carry over. -/
 
 namespace FLatticePaper.Tiles
 
@@ -268,32 +268,26 @@ theorem nearStair_global (k : ℕ)
         (unlin (almostV₁ (gH (stairH k)))) (unlin (almostV₂ (gV (stairV k)))) :=
   ⟨noFirst_cellTurn _ hF, noFar_cellTurn _ hG, edge_cellTurn _ (stair_almost_tiling k hF hG).2⟩
 
-/-- The decided input for `d = 3` (`k = 0`). -/
+/-- The almost tiling for `d = 3` (`k = 0`). -/
 theorem nearStair_almost_d3 :
     IsAlmostTiling
       (cellTurn (2 * ((0 : ℕ) : ℤ) + 3 + 1, 2 * ((0 : ℕ) : ℤ) + 3 - 2) (stairCells (2 * ((0 : ℕ) : ℤ) + 3)))
       (paperLattice (((0 : ℕ) : ℤ) + 1) (((0 : ℕ) : ℤ) + 2)) :=
-  nearStair_almost 0
-    (by rw [almostV1_stair, almostV2_stair]; exact noFirstCrossing_of_decide _ _ _ (by decide +kernel))
-    (by rw [almostV1_stair, almostV2_stair]; exact noFarAdjacency_of_decide _ _ _ (by decide +kernel))
+  nearStair_almost 0 (stair_global 0).1 (stair_global 0).2
 
-/-- The decided input for `d = 5` (`k = 1`). -/
+/-- The almost tiling for `d = 5` (`k = 1`). -/
 theorem nearStair_almost_d5 :
     IsAlmostTiling
       (cellTurn (2 * ((1 : ℕ) : ℤ) + 3 + 1, 2 * ((1 : ℕ) : ℤ) + 3 - 2) (stairCells (2 * ((1 : ℕ) : ℤ) + 3)))
       (paperLattice (((1 : ℕ) : ℤ) + 1) (((1 : ℕ) : ℤ) + 2)) :=
-  nearStair_almost 1
-    (by rw [almostV1_stair, almostV2_stair]; exact noFirstCrossing_of_decide _ _ _ (by decide +kernel))
-    (by rw [almostV1_stair, almostV2_stair]; exact noFarAdjacency_of_decide _ _ _ (by decide +kernel))
+  nearStair_almost 1 (stair_global 1).1 (stair_global 1).2
 
-/-- The decided input for `d = 7` (`k = 2`). -/
+/-- The almost tiling for `d = 7` (`k = 2`). -/
 theorem nearStair_almost_d7 :
     IsAlmostTiling
       (cellTurn (2 * ((2 : ℕ) : ℤ) + 3 + 1, 2 * ((2 : ℕ) : ℤ) + 3 - 2) (stairCells (2 * ((2 : ℕ) : ℤ) + 3)))
       (paperLattice (((2 : ℕ) : ℤ) + 1) (((2 : ℕ) : ℤ) + 2)) :=
-  nearStair_almost 2
-    (by rw [almostV1_stair, almostV2_stair]; exact noFirstCrossing_of_decide _ _ _ (by decide +kernel))
-    (by rw [almostV1_stair, almostV2_stair]; exact noFarAdjacency_of_decide _ _ _ (by decide +kernel))
+  nearStair_almost 2 (stair_global 2).1 (stair_global 2).2
 
 /-- The vertex set of the near-one stair cell tile is the near-one chart `chartDown (paperNearStairTile d)`, the set
 the pseudo-square `nearStair_isRotPseudoSquareT` is stated on. -/
@@ -351,23 +345,19 @@ theorem nearLadder_global (m : ℕ)
         (unlin (almostV₁ (gH (ladderH (m + 1))))) (unlin (almostV₂ (gV (ladderV (m + 1))))) :=
   ⟨noFirst_cellTurn _ hF, noFar_cellTurn _ hG, edge_cellTurn _ (ladder_almost_tiling m hF hG).2⟩
 
-/-- The decided input for `d = 4` (`m = 0`). -/
+/-- The almost tiling for `d = 4` (`m = 0`). -/
 theorem nearLadder_almost_d4 :
     IsAlmostTiling
       (cellTurn (2 * ((0 : ℕ) : ℤ) + 4 + 1, 2 * ((0 : ℕ) : ℤ) + 4 - 2) (ladderCells (2 * ((0 : ℕ) : ℤ) + 4)))
       (paperLattice (2 * ((0 : ℕ) : ℤ) + 3) (2 * ((0 : ℕ) : ℤ) + 5)) :=
-  nearLadder_almost 0
-    (by rw [almostV1_ladder, almostV2_ladder]; exact noFirstCrossing_of_decide _ _ _ (by decide +kernel))
-    (by rw [almostV1_ladder, almostV2_ladder]; exact noFarAdjacency_of_decide _ _ _ (by decide +kernel))
+  nearLadder_almost 0 (ladder_global 0).1 (ladder_global 0).2
 
-/-- The decided input for `d = 6` (`m = 1`). -/
+/-- The almost tiling for `d = 6` (`m = 1`). -/
 theorem nearLadder_almost_d6 :
     IsAlmostTiling
       (cellTurn (2 * ((1 : ℕ) : ℤ) + 4 + 1, 2 * ((1 : ℕ) : ℤ) + 4 - 2) (ladderCells (2 * ((1 : ℕ) : ℤ) + 4)))
       (paperLattice (2 * ((1 : ℕ) : ℤ) + 3) (2 * ((1 : ℕ) : ℤ) + 5)) :=
-  nearLadder_almost 1
-    (by rw [almostV1_ladder, almostV2_ladder]; exact noFirstCrossing_of_decide _ _ _ (by decide +kernel))
-    (by rw [almostV1_ladder, almostV2_ladder]; exact noFarAdjacency_of_decide _ _ _ (by decide +kernel))
+  nearLadder_almost 1 (ladder_global 1).1 (ladder_global 1).2
 
 /-- The vertex set of the near-one ladder cell tile is the near-one chart `chartDown (paperNearLadderTile d)`. -/
 theorem nearLadder_vertices (m : ℕ) (x : GInt) :
@@ -376,8 +366,8 @@ theorem nearLadder_vertices (m : ℕ) (x : GInt) :
   rw [vertices_cellTurn, chartDown_nearLadder, mem_turnedTile,
     mem_ladderVertices (2 * (m : ℤ) + 4) (by omega)]
 
-/-- The decided near-one stair inputs for `d = 3`, `5`, `7`: the two global inputs and the edge-sharing clause of the
-turned tile, transported from the decided reciprocal inputs. -/
+/-- The near-one stair inputs for `d = 3`, `5`, `7`: the two global inputs and the edge-sharing
+clause of the turned tile, transported from the reciprocal inputs. -/
 theorem nearStair_global_d3 :
     NoFirstCrossing
         (cellTurn (2 * ((0 : ℕ) : ℤ) + 3 + 1, 2 * ((0 : ℕ) : ℤ) + 3 - 2) (stairCells (2 * ((0 : ℕ) : ℤ) + 3)))
@@ -388,9 +378,7 @@ theorem nearStair_global_d3 :
       EdgeSharingClause
         (cellTurn (2 * ((0 : ℕ) : ℤ) + 3 + 1, 2 * ((0 : ℕ) : ℤ) + 3 - 2) (stairCells (2 * ((0 : ℕ) : ℤ) + 3)))
         (unlin (almostV₁ (gH (stairH 0)))) (unlin (almostV₂ (gV (stairV 0)))) :=
-  nearStair_global 0
-    (by rw [almostV1_stair, almostV2_stair]; exact noFirstCrossing_of_decide _ _ _ (by decide +kernel))
-    (by rw [almostV1_stair, almostV2_stair]; exact noFarAdjacency_of_decide _ _ _ (by decide +kernel))
+  nearStair_global 0 (stair_global 0).1 (stair_global 0).2
 
 theorem nearStair_global_d5 :
     NoFirstCrossing
@@ -402,9 +390,7 @@ theorem nearStair_global_d5 :
       EdgeSharingClause
         (cellTurn (2 * ((1 : ℕ) : ℤ) + 3 + 1, 2 * ((1 : ℕ) : ℤ) + 3 - 2) (stairCells (2 * ((1 : ℕ) : ℤ) + 3)))
         (unlin (almostV₁ (gH (stairH 1)))) (unlin (almostV₂ (gV (stairV 1)))) :=
-  nearStair_global 1
-    (by rw [almostV1_stair, almostV2_stair]; exact noFirstCrossing_of_decide _ _ _ (by decide +kernel))
-    (by rw [almostV1_stair, almostV2_stair]; exact noFarAdjacency_of_decide _ _ _ (by decide +kernel))
+  nearStair_global 1 (stair_global 1).1 (stair_global 1).2
 
 theorem nearStair_global_d7 :
     NoFirstCrossing
@@ -416,11 +402,9 @@ theorem nearStair_global_d7 :
       EdgeSharingClause
         (cellTurn (2 * ((2 : ℕ) : ℤ) + 3 + 1, 2 * ((2 : ℕ) : ℤ) + 3 - 2) (stairCells (2 * ((2 : ℕ) : ℤ) + 3)))
         (unlin (almostV₁ (gH (stairH 2)))) (unlin (almostV₂ (gV (stairV 2)))) :=
-  nearStair_global 2
-    (by rw [almostV1_stair, almostV2_stair]; exact noFirstCrossing_of_decide _ _ _ (by decide +kernel))
-    (by rw [almostV1_stair, almostV2_stair]; exact noFarAdjacency_of_decide _ _ _ (by decide +kernel))
+  nearStair_global 2 (stair_global 2).1 (stair_global 2).2
 
-/-- The decided near-one ladder inputs for `d = 4` (`m = 0`). -/
+/-- The near-one ladder inputs for `d = 4` (`m = 0`). -/
 theorem nearLadder_global_d4 :
     NoFirstCrossing
         (cellTurn (2 * ((0 : ℕ) : ℤ) + 4 + 1, 2 * ((0 : ℕ) : ℤ) + 4 - 2) (ladderCells (2 * ((0 : ℕ) : ℤ) + 4)))
@@ -431,11 +415,9 @@ theorem nearLadder_global_d4 :
       EdgeSharingClause
         (cellTurn (2 * ((0 : ℕ) : ℤ) + 4 + 1, 2 * ((0 : ℕ) : ℤ) + 4 - 2) (ladderCells (2 * ((0 : ℕ) : ℤ) + 4)))
         (unlin (almostV₁ (gH (ladderH (0 + 1))))) (unlin (almostV₂ (gV (ladderV (0 + 1))))) :=
-  nearLadder_global 0
-    (by rw [almostV1_ladder, almostV2_ladder]; exact noFirstCrossing_of_decide _ _ _ (by decide +kernel))
-    (by rw [almostV1_ladder, almostV2_ladder]; exact noFarAdjacency_of_decide _ _ _ (by decide +kernel))
+  nearLadder_global 0 (ladder_global 0).1 (ladder_global 0).2
 
-/-- The decided near-one ladder inputs for `d = 6` (`m = 1`). -/
+/-- The near-one ladder inputs for `d = 6` (`m = 1`). -/
 theorem nearLadder_global_d6 :
     NoFirstCrossing
         (cellTurn (2 * ((1 : ℕ) : ℤ) + 4 + 1, 2 * ((1 : ℕ) : ℤ) + 4 - 2) (ladderCells (2 * ((1 : ℕ) : ℤ) + 4)))
@@ -446,9 +428,7 @@ theorem nearLadder_global_d6 :
       EdgeSharingClause
         (cellTurn (2 * ((1 : ℕ) : ℤ) + 4 + 1, 2 * ((1 : ℕ) : ℤ) + 4 - 2) (ladderCells (2 * ((1 : ℕ) : ℤ) + 4)))
         (unlin (almostV₁ (gH (ladderH (1 + 1))))) (unlin (almostV₂ (gV (ladderV (1 + 1))))) :=
-  nearLadder_global 1
-    (by rw [almostV1_ladder, almostV2_ladder]; exact noFirstCrossing_of_decide _ _ _ (by decide +kernel))
-    (by rw [almostV1_ladder, almostV2_ladder]; exact noFarAdjacency_of_decide _ _ _ (by decide +kernel))
+  nearLadder_global 1 (ladder_global 1).1 (ladder_global 1).2
 
 /-- `prop:base_cases` (a), near-one stair rows: the turned stair tile is an almost tiling of `L'(R(1/d))`, `d = 2k+3`,
 for every `k`, with no global hypothesis (the global inputs are w3's `stair_global`). -/
