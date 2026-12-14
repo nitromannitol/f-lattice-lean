@@ -144,7 +144,6 @@ theorem quad_H0H1 (n u : ℤ) :
   rw [e, Int.add_mul_ediv_left _ _ (by norm_num)]
   ring
 
-set_option maxHeartbeats 400000 in
 /-- `S0-H0`: the stair value and the alternate head agree (with no constant) on the non-exceptional shared sites. -/
 theorem pair_SH0 (n x1 x2 : ℤ) (hn : 0 ≤ n) (hS : (x1 - 1, x2) ∈ nstairF (2 * n + 3))
     (hH : (x1, x2 - 1) ∈ paperNearStairAltTile (2 * n + 3))
@@ -164,9 +163,8 @@ theorem pair_SH0 (n x1 x2 : ℤ) (hn : 0 ≤ n) (hS : (x1 - 1, x2) ∈ nstairF (
   rcases hS with ⟨h1, h2, h3, h4, h5, h6⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
     rcases hH with ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ |
       ⟨h7, h8, h9, h10, h11, h12⟩ <;>
-    simp only [min_def, max_def] <;> split_ifs <;> first | (exfalso; omega) | omega
+    omega
 
-set_option maxHeartbeats 400000 in
 /-- The shared site of `S0-H1` is `(2n+3, 4n+5)`, where both values are `-n^2-5n-4` up to the constant `(n+2)(n+3)`. -/
 theorem pair_SH1 (n x1 x2 : ℤ) (hn : 0 ≤ n) (hS : (x1 - 1, x2) ∈ nstairF (2 * n + 3))
     (hH : (x1 + 1, x2 - 2 * n - 4) ∈ paperNearStairAltTile (2 * n + 3)) :
@@ -194,8 +192,6 @@ theorem pair_SH1 (n x1 x2 : ℤ) (hn : 0 ≤ n) (hS : (x1 - 1, x2) ∈ nstairF (
   simp only [min_def, max_def]
   split_ifs <;> first | (exfalso; omega) | linarith
 
-set_option maxHeartbeats 400000 in
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c1_h1 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (-1 ≤ x1 ∧ x1 ≤ 0 ∧ x2 - 1 = 2 * (2 * n + 3)))
     (hH1 : (-1 ≤ x1 + 1 ∧ x1 + 1 ≤ 0 ∧ x2 - 2 * n - 4 = 2 * (2 * n + 3))) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -207,11 +203,8 @@ theorem pair_H0H1_c1_h1 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (-1 ≤ x1 ∧ x1
   have q := quad_H0H1 n (x2 - x1)
   generalize (x2 - x1 - 2 * n - 5) ^ 2 / 4 = Q3 at q ⊢
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
-  simp only [min_def, max_def]
-  split_ifs <;>
-    (exfalso; omega)
+  exfalso; omega
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c1_h2 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (-1 ≤ x1 ∧ x1 ≤ 0 ∧ x2 - 1 = 2 * (2 * n + 3)))
     (hH1 : (2 * n + 3 ≤ x1 + 1 ∧ x1 + 1 ≤ 2 * n + 3 + 1 ∧ x2 - 2 * n - 4 = 2 * n + 3 - 2)) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -223,11 +216,8 @@ theorem pair_H0H1_c1_h2 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (-1 ≤ x1 ∧ x1
   have q := quad_H0H1 n (x2 - x1)
   generalize (x2 - x1 - 2 * n - 5) ^ 2 / 4 = Q3 at q ⊢
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
-  simp only [min_def, max_def]
-  split_ifs <;>
-    (exfalso; omega)
+  exfalso; omega
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c1_h3 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (-1 ≤ x1 ∧ x1 ≤ 0 ∧ x2 - 1 = 2 * (2 * n + 3)))
     (hH1 : (x2 - 2 * n - 4 - (x1 + 1) = 2 * n + 3 - 1 ∧ 0 < x1 + 1 ∧ x1 + 1 < 2 * n + 3)) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -239,13 +229,9 @@ theorem pair_H0H1_c1_h3 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (-1 ≤ x1 ∧ x1
   have q := quad_H0H1 n (x2 - x1)
   generalize (x2 - x1 - 2 * n - 5) ^ 2 / 4 = Q3 at q ⊢
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
-  simp only [min_def, max_def]
-  split_ifs <;>
-    first
-      | (exfalso; omega)
-      | linarith
+  ring_nf at q ⊢
+  omega
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c1_h4 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (-1 ≤ x1 ∧ x1 ≤ 0 ∧ x2 - 1 = 2 * (2 * n + 3)))
     (hH1 : (x1 + 1 = -1 ∧ 2 * n + 3 + 1 ≤ x2 - 2 * n - 4 ∧ x2 - 2 * n - 4 ≤ 2 * (2 * n + 3))) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -257,11 +243,8 @@ theorem pair_H0H1_c1_h4 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (-1 ≤ x1 ∧ x1
   have q := quad_H0H1 n (x2 - x1)
   generalize (x2 - x1 - 2 * n - 5) ^ 2 / 4 = Q3 at q ⊢
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
-  simp only [min_def, max_def]
-  split_ifs <;>
-    (exfalso; omega)
+  exfalso; omega
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c1_h5 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (-1 ≤ x1 ∧ x1 ≤ 0 ∧ x2 - 1 = 2 * (2 * n + 3)))
     (hH1 : (x1 + 1 = 2 * n + 3 + 1 ∧ 2 * n + 3 - 2 ≤ x2 - 2 * n - 4 ∧ x2 - 2 * n - 4 ≤ 2 * (2 * n + 3) - 3)) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -273,11 +256,8 @@ theorem pair_H0H1_c1_h5 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (-1 ≤ x1 ∧ x1
   have q := quad_H0H1 n (x2 - x1)
   generalize (x2 - x1 - 2 * n - 5) ^ 2 / 4 = Q3 at q ⊢
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
-  simp only [min_def, max_def]
-  split_ifs <;>
-    (exfalso; omega)
+  exfalso; omega
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c1_h6 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (-1 ≤ x1 ∧ x1 ≤ 0 ∧ x2 - 1 = 2 * (2 * n + 3)))
     (hH1 : (0 ≤ x1 + 1 ∧ x1 + 1 ≤ 2 * n + 3 ∧ 1 ≤ x2 - 2 * n - 4 ∧ x2 - 2 * n - 4 ≤ 3 * (2 * n + 3) - 3 ∧ -1 ≤ x2 - 2 * n - 4 - (x1 + 1) ∧ x2 - 2 * n - 4 - (x1 + 1) ≤ 2 * (2 * n + 3) - 1)) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -289,13 +269,9 @@ theorem pair_H0H1_c1_h6 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (-1 ≤ x1 ∧ x1
   have q := quad_H0H1 n (x2 - x1)
   generalize (x2 - x1 - 2 * n - 5) ^ 2 / 4 = Q3 at q ⊢
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
-  simp only [min_def, max_def]
-  split_ifs <;>
-    first
-      | (exfalso; omega)
-      | linarith
+  ring_nf at q ⊢
+  omega
 
-set_option maxHeartbeats 400000 in
 /-- `H0-H1`, the case 1 of `H0`, split by the case of `H1`. -/
 theorem pair_H0H1_c1 (n x1 x2 : ℤ) (hn : 0 ≤ n) (hH0 : (-1 ≤ x1 ∧ x1 ≤ 0 ∧ x2 - 1 = 2 * (2 * n + 3)))
     (hH1 : (x1 + 1, x2 - 2 * n - 4) ∈ paperNearStairAltTile (2 * n + 3)) :
@@ -310,7 +286,6 @@ theorem pair_H0H1_c1 (n x1 x2 : ℤ) (hn : 0 ≤ n) (hH0 : (-1 ≤ x1 ∧ x1 ≤
   · exact pair_H0H1_c1_h5 n x1 x2 hn hH0 h
   · exact pair_H0H1_c1_h6 n x1 x2 hn hH0 h
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c6_h1 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (0 ≤ x1 ∧ x1 ≤ 2 * n + 3 ∧ 1 ≤ x2 - 1 ∧ x2 - 1 ≤ 3 * (2 * n + 3) - 3 ∧ -1 ≤ x2 - 1 - x1 ∧ x2 - 1 - x1 ≤ 2 * (2 * n + 3) - 1))
     (hH1 : (-1 ≤ x1 + 1 ∧ x1 + 1 ≤ 0 ∧ x2 - 2 * n - 4 = 2 * (2 * n + 3))) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -322,11 +297,8 @@ theorem pair_H0H1_c6_h1 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (0 ≤ x1 ∧ x1 
   have q := quad_H0H1 n (x2 - x1)
   generalize (x2 - x1 - 2 * n - 5) ^ 2 / 4 = Q3 at q ⊢
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
-  simp only [min_def, max_def]
-  split_ifs <;>
-    (exfalso; omega)
+  exfalso; omega
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c6_h2 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (0 ≤ x1 ∧ x1 ≤ 2 * n + 3 ∧ 1 ≤ x2 - 1 ∧ x2 - 1 ≤ 3 * (2 * n + 3) - 3 ∧ -1 ≤ x2 - 1 - x1 ∧ x2 - 1 - x1 ≤ 2 * (2 * n + 3) - 1))
     (hH1 : (2 * n + 3 ≤ x1 + 1 ∧ x1 + 1 ≤ 2 * n + 3 + 1 ∧ x2 - 2 * n - 4 = 2 * n + 3 - 2)) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -346,7 +318,6 @@ theorem pair_H0H1_c6_h2 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (0 ≤ x1 ∧ x1 
       | (have h : x2 - x1 = 2 * n + 3 := (by omega); linarith)
       | (have h : x2 - x1 = 2 * n + 2 := (by omega); linarith)
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c6_h3 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (0 ≤ x1 ∧ x1 ≤ 2 * n + 3 ∧ 1 ≤ x2 - 1 ∧ x2 - 1 ≤ 3 * (2 * n + 3) - 3 ∧ -1 ≤ x2 - 1 - x1 ∧ x2 - 1 - x1 ≤ 2 * (2 * n + 3) - 1))
     (hH1 : (x2 - 2 * n - 4 - (x1 + 1) = 2 * n + 3 - 1 ∧ 0 < x1 + 1 ∧ x1 + 1 < 2 * n + 3)) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -358,11 +329,8 @@ theorem pair_H0H1_c6_h3 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (0 ≤ x1 ∧ x1 
   have q := quad_H0H1 n (x2 - x1)
   generalize (x2 - x1 - 2 * n - 5) ^ 2 / 4 = Q3 at q ⊢
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
-  simp only [min_def, max_def]
-  split_ifs <;>
-    (exfalso; omega)
+  exfalso; omega
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c6_h4 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (0 ≤ x1 ∧ x1 ≤ 2 * n + 3 ∧ 1 ≤ x2 - 1 ∧ x2 - 1 ≤ 3 * (2 * n + 3) - 3 ∧ -1 ≤ x2 - 1 - x1 ∧ x2 - 1 - x1 ≤ 2 * (2 * n + 3) - 1))
     (hH1 : (x1 + 1 = -1 ∧ 2 * n + 3 + 1 ≤ x2 - 2 * n - 4 ∧ x2 - 2 * n - 4 ≤ 2 * (2 * n + 3))) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -374,11 +342,8 @@ theorem pair_H0H1_c6_h4 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (0 ≤ x1 ∧ x1 
   have q := quad_H0H1 n (x2 - x1)
   generalize (x2 - x1 - 2 * n - 5) ^ 2 / 4 = Q3 at q ⊢
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
-  simp only [min_def, max_def]
-  split_ifs <;>
-    (exfalso; omega)
+  exfalso; omega
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c6_h5 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (0 ≤ x1 ∧ x1 ≤ 2 * n + 3 ∧ 1 ≤ x2 - 1 ∧ x2 - 1 ≤ 3 * (2 * n + 3) - 3 ∧ -1 ≤ x2 - 1 - x1 ∧ x2 - 1 - x1 ≤ 2 * (2 * n + 3) - 1))
     (hH1 : (x1 + 1 = 2 * n + 3 + 1 ∧ 2 * n + 3 - 2 ≤ x2 - 2 * n - 4 ∧ x2 - 2 * n - 4 ≤ 2 * (2 * n + 3) - 3)) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -390,13 +355,9 @@ theorem pair_H0H1_c6_h5 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (0 ≤ x1 ∧ x1 
   have q := quad_H0H1 n (x2 - x1)
   generalize (x2 - x1 - 2 * n - 5) ^ 2 / 4 = Q3 at q ⊢
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
-  simp only [min_def, max_def]
-  split_ifs <;>
-    first
-      | (exfalso; omega)
-      | linarith
+  ring_nf at q ⊢
+  omega
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c6_h6 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (0 ≤ x1 ∧ x1 ≤ 2 * n + 3 ∧ 1 ≤ x2 - 1 ∧ x2 - 1 ≤ 3 * (2 * n + 3) - 3 ∧ -1 ≤ x2 - 1 - x1 ∧ x2 - 1 - x1 ≤ 2 * (2 * n + 3) - 1))
     (hH1 : (0 ≤ x1 + 1 ∧ x1 + 1 ≤ 2 * n + 3 ∧ 1 ≤ x2 - 2 * n - 4 ∧ x2 - 2 * n - 4 ≤ 3 * (2 * n + 3) - 3 ∧ -1 ≤ x2 - 2 * n - 4 - (x1 + 1) ∧ x2 - 2 * n - 4 - (x1 + 1) ≤ 2 * (2 * n + 3) - 1)) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -408,13 +369,9 @@ theorem pair_H0H1_c6_h6 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (0 ≤ x1 ∧ x1 
   have q := quad_H0H1 n (x2 - x1)
   generalize (x2 - x1 - 2 * n - 5) ^ 2 / 4 = Q3 at q ⊢
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
-  simp only [min_def, max_def]
-  split_ifs <;>
-    first
-      | (exfalso; omega)
-      | linarith
+  ring_nf at q ⊢
+  omega
 
-set_option maxHeartbeats 400000 in
 /-- `H0-H1`, the case 6 of `H0`, split by the case of `H1`. -/
 theorem pair_H0H1_c6 (n x1 x2 : ℤ) (hn : 0 ≤ n) (hH0 : (0 ≤ x1 ∧ x1 ≤ 2 * n + 3 ∧ 1 ≤ x2 - 1 ∧ x2 - 1 ≤ 3 * (2 * n + 3) - 3 ∧ -1 ≤ x2 - 1 - x1 ∧ x2 - 1 - x1 ≤ 2 * (2 * n + 3) - 1))
     (hH1 : (x1 + 1, x2 - 2 * n - 4) ∈ paperNearStairAltTile (2 * n + 3)) :
@@ -429,7 +386,6 @@ theorem pair_H0H1_c6 (n x1 x2 : ℤ) (hn : 0 ≤ n) (hH0 : (0 ≤ x1 ∧ x1 ≤ 
   · exact pair_H0H1_c6_h5 n x1 x2 hn hH0 h
   · exact pair_H0H1_c6_h6 n x1 x2 hn hH0 h
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c2 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (2 * n + 3 ≤ x1 ∧ x1 ≤ 2 * n + 3 + 1 ∧ x2 - 1 = 2 * n + 3 - 2))
     (hH1 : (x1 + 1, x2 - 2 * n - 4) ∈ paperNearStairAltTile (2 * n + 3)) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -444,11 +400,8 @@ theorem pair_H0H1_c2 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (2 * n + 3 ≤ x1 �
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
   rcases hH1 with ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ |
       ⟨h7, h8, h9, h10, h11, h12⟩ <;>
-  simp only [min_def, max_def] <;>
-  split_ifs <;>
-    (exfalso; omega)
+  (exfalso; omega)
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c3 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (x2 - 1 - x1 = 2 * n + 3 - 1 ∧ 0 < x1 ∧ x1 < 2 * n + 3))
     (hH1 : (x1 + 1, x2 - 2 * n - 4) ∈ paperNearStairAltTile (2 * n + 3)) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -463,13 +416,8 @@ theorem pair_H0H1_c3 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (x2 - 1 - x1 = 2 * n
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
   rcases hH1 with ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ |
       ⟨h7, h8, h9, h10, h11, h12⟩ <;>
-  simp only [min_def, max_def] <;>
-  split_ifs <;>
-    first
-      | (exfalso; omega)
-      | linarith
+  (ring_nf at q ⊢; omega)
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c4 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (x1 = -1 ∧ 2 * n + 3 + 1 ≤ x2 - 1 ∧ x2 - 1 ≤ 2 * (2 * n + 3)))
     (hH1 : (x1 + 1, x2 - 2 * n - 4) ∈ paperNearStairAltTile (2 * n + 3)) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -484,13 +432,8 @@ theorem pair_H0H1_c4 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (x1 = -1 ∧ 2 * n +
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
   rcases hH1 with ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ |
       ⟨h7, h8, h9, h10, h11, h12⟩ <;>
-  simp only [min_def, max_def] <;>
-  split_ifs <;>
-    first
-      | (exfalso; omega)
-      | linarith
+  (ring_nf at q ⊢; omega)
 
-set_option maxHeartbeats 400000 in
 theorem pair_H0H1_c5 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (x1 = 2 * n + 3 + 1 ∧ 2 * n + 3 - 2 ≤ x2 - 1 ∧ x2 - 1 ≤ 2 * (2 * n + 3) - 3))
     (hH1 : (x1 + 1, x2 - 2 * n - 4) ∈ paperNearStairAltTile (2 * n + 3)) :
     paperNearStairAltValue (2 * n + 3) (x1, x2 - 1) + (x1 - x2) =
@@ -505,9 +448,7 @@ theorem pair_H0H1_c5 (n x1 x2 : ℤ) (_hn : 0 ≤ n) (hH0 : (x1 = 2 * n + 3 + 1 
   generalize (x2 - x1 - 1) ^ 2 / 4 = Q2 at q ⊢
   rcases hH1 with ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ | ⟨h7, h8, h9⟩ |
       ⟨h7, h8, h9, h10, h11, h12⟩ <;>
-  simp only [min_def, max_def] <;>
-  split_ifs <;>
-    (exfalso; omega)
+  (exfalso; omega)
 
 /-- `H0-H1`: the two alternate heads agree up to `(n+2)(n+3)` on their shared sites. -/
 theorem pair_H0H1 (n x1 x2 : ℤ) (hn : 0 ≤ n) (hH0 : (x1, x2 - 1) ∈ paperNearStairAltTile (2 * n + 3))
