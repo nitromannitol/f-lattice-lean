@@ -101,22 +101,23 @@ theorem side_eq {w u : Word} {s : Digit} (F : Frame w u s) (U : Word) (hU : Site
   rw [hU, F.curO]
   ext <;> simp only [texV2, SiteInduction.curO, Parents.current, Parents.combine, one_mul, nO, dO]
 
-set_option hygiene false in
-/-- The frame data of a base ancestor `twos j` in the context. -/
-macro "twos_data" : tactic => `(tactic| (
-  obtain ⟨e1, e2, e3, e4⟩ := parts_twos j
-  have hW := w1Odd_twos j
-  have hpw := F.parents_w
-  obtain ⟨ho, hod⟩ := F.w1Odd
-  have hs2 := F.s2))
+/-- The frame data of a base ancestor `twos j`, then the margins. -/
+local macro "twos_close" F:ident j:ident plus:ident alt:ident : tactic => `(tactic| (
+  obtain ⟨e1, e2, e3, e4⟩ := parts_twos $j
+  have hW := w1Odd_twos $j
+  have hpw := Frame.parents_w $F
+  obtain ⟨ho, hod⟩ := Frame.w1Odd $F
+  have hs2 := Frame.s2 $F
+  close_cases $F hW ho hod hs2 hpw e1 e2 e3 e4 $plus $alt))
 
-set_option hygiene false in
-macro "threes_data" : tactic => `(tactic| (
-  obtain ⟨e1, e2, e3, e4⟩ := parts_threes j
-  have hW := w1Odd_threes (j + 1)
-  have hpw := F.parents_w
-  obtain ⟨ho, hod⟩ := F.w1Odd
-  have hs2 := F.s2))
+/-- The frame data of a base ancestor `threes (j + 1)`, then the margins. -/
+local macro "threes_close" F:ident j:ident plus:ident alt:ident : tactic => `(tactic| (
+  obtain ⟨e1, e2, e3, e4⟩ := parts_threes $j
+  have hW := w1Odd_threes ($j + 1)
+  have hpw := Frame.parents_w $F
+  obtain ⟨ho, hod⟩ := Frame.w1Odd $F
+  have hs2 := Frame.s2 $F
+  close_cases $F hW ho hod hs2 hpw e1 e2 e3 e4 $plus $alt))
 
 /-! #### Heads -/
 
@@ -125,17 +126,13 @@ def TwosHeadGoal (alt : Bool) (w : Word) (j : ℕ) (plus : Bool) (i : ℕ) : Pro
       0 + cross (offL alt w plus + eHeadPos w.dropLast plus i - offP alt w plus) (bO (twos j)) ∨
     4 * (j : ℤ) ^ 2 + 18 * j + 14 + cross (offL alt w plus + eHeadPos w.dropLast plus i - offP alt w plus) (bO (twos j)) < 0
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
 theorem twos_head_one (alt : Bool) (j : ℕ) {w : Word} (F : Frame w (twos j) Digit.one) (plus : Bool) (i : ℕ) :
     TwosHeadGoal alt w j plus i := by
-  twos_data; unfold TwosHeadGoal; close_cases
+  unfold TwosHeadGoal; twos_close F j plus alt
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
 theorem twos_head_two (alt : Bool) (j : ℕ) {w : Word} (F : Frame w (twos j) Digit.two) (plus : Bool) (i : ℕ) :
     TwosHeadGoal alt w j plus i := by
-  twos_data; unfold TwosHeadGoal; close_cases
+  unfold TwosHeadGoal; twos_close F j plus alt
 
 /-- **The heads at `2^j s`.** -/
 theorem twos_head (alt : Bool) (j : ℕ) {w : Word} {s : Digit} (F : Frame w (twos j) s) (plus : Bool) (i : ℕ)
@@ -162,17 +159,13 @@ def ThreesHeadGoal (alt : Bool) (w : Word) (j : ℕ) (plus : Bool) (i : ℕ) : P
         cross (offL alt w plus + eHeadPos w.dropLast plus i - offP alt w plus) (bO (threes (j + 1))) <
       -(parentsAt w).odd.den
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
 theorem threes_head_one (alt : Bool) (j : ℕ) {w : Word} (F : Frame w (threes (j + 1)) Digit.one) (plus : Bool) (i : ℕ) :
     ThreesHeadGoal alt w j plus i := by
-  threes_data; unfold ThreesHeadGoal; close_cases
+  unfold ThreesHeadGoal; threes_close F j plus alt
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
 theorem threes_head_two (alt : Bool) (j : ℕ) {w : Word} (F : Frame w (threes (j + 1)) Digit.two) (plus : Bool) (i : ℕ) :
     ThreesHeadGoal alt w j plus i := by
-  threes_data; unfold ThreesHeadGoal; close_cases
+  unfold ThreesHeadGoal; threes_close F j plus alt
 
 /-- **The heads at `3^(j+1) s`.** -/
 theorem threes_head (alt : Bool) (j : ℕ) {w : Word} {s : Digit} (F : Frame w (threes (j + 1)) s) (plus : Bool) (i : ℕ)
@@ -189,47 +182,33 @@ theorem threes_head (alt : Bool) (j : ℕ) {w : Word} {s : Digit} (F : Frame w (
 
 /-! #### Stems and bridges (the goals of `LDisjointArith` at the base ancestors) -/
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
 theorem twos_stem_one (alt : Bool) (j : ℕ) {w : Word} (F : Frame w (twos j) Digit.one) (plus : Bool) (m : ℕ) :
     StemGoal alt w plus m := by
-  twos_data; unfold StemGoal; close_cases
+  unfold StemGoal; twos_close F j plus alt
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
 theorem twos_stem_two (alt : Bool) (j : ℕ) {w : Word} (F : Frame w (twos j) Digit.two) (plus : Bool) (m : ℕ) :
     StemGoal alt w plus m := by
-  twos_data; unfold StemGoal; close_cases
+  unfold StemGoal; twos_close F j plus alt
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
 theorem threes_stem_one (alt : Bool) (j : ℕ) {w : Word} (F : Frame w (threes (j + 1)) Digit.one) (plus : Bool) (m : ℕ) :
     StemGoal alt w plus m := by
-  threes_data; unfold StemGoal; close_cases
+  unfold StemGoal; threes_close F j plus alt
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
 theorem threes_stem_two (alt : Bool) (j : ℕ) {w : Word} (F : Frame w (threes (j + 1)) Digit.two) (plus : Bool) (m : ℕ) :
     StemGoal alt w plus m := by
-  threes_data; unfold StemGoal; close_cases
+  unfold StemGoal; threes_close F j plus alt
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
 theorem twos_bridge_one (alt : Bool) (j : ℕ) {w : Word} (F : Frame w (twos j) Digit.one) (plus : Bool) :
     BridgeGoal alt w (twos j) Digit.one plus := by
-  twos_data; unfold BridgeGoal; close_cases
+  unfold BridgeGoal; twos_close F j plus alt
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
 theorem threes_bridge_one (alt : Bool) (j : ℕ) {w : Word} (F : Frame w (threes (j + 1)) Digit.one) (plus : Bool) :
     BridgeGoal alt w (threes (j + 1)) Digit.one plus := by
-  threes_data; unfold BridgeGoal; close_cases
+  unfold BridgeGoal; threes_close F j plus alt
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
 theorem threes_bridge_two (alt : Bool) (j : ℕ) {w : Word} (F : Frame w (threes (j + 1)) Digit.two) (plus : Bool) :
     BridgeGoal alt w (threes (j + 1)) Digit.two plus := by
-  threes_data; unfold BridgeGoal; close_cases
+  unfold BridgeGoal; threes_close F j plus alt
 
 /-! #### The small pieces at the double prefix `2^(j+1)` -/
 
@@ -254,12 +233,10 @@ def SmallGoal (alt : Bool) (w : Word) (j : ℕ) (plus : Bool) (c : Site) : Prop 
         (offL alt w plus + (eBridgePos w.dropLast plus + c) - offP alt w plus) <
       1 * -(2 * (parentsAt w).odd.den + 2 * (parentsAt w).odd.num)
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
 theorem small_goal (alt : Bool) (j : ℕ) {w : Word} (F : Frame w (twos j) Digit.two) (plus : Bool) (c : Site)
     (hc : c = 0 ∨ c = ((1 : ℤ), (1 : ℤ))) : SmallGoal alt w j plus c := by
-  twos_data; unfold SmallGoal
-  rcases hc with rfl | rfl <;> close_cases
+  unfold SmallGoal
+  rcases hc with rfl | rfl <;> twos_close F j plus alt
 
 /-- **A small explicit piece at the double prefix `2^(j+1)`**: the bridge `T_{1/1}` at the bridge offset, the enlarged
 tile `T^d_{1/1}` one step further. -/

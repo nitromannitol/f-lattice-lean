@@ -105,24 +105,28 @@ theorem det_u (u : Word) : (parentsAt u).odd.det (parentsAt u).even = if W1Odd u
 
 /-! ### The margins -/
 
-/-- Positivity of a polynomial with nonnegative coefficients, after writing `n₁ = 1 + A`, `d₁ = n₁ + 1 + B`, ... -/
-macro "margin" : tactic => `(tactic| (rw [← sub_pos]; (try push_cast); ring_nf <;> positivity))
+/-- Positivity of a polynomial with nonnegative coefficients, after writing `n₁ = 1 + A`,
+`d₁ = n₁ + 1 + B`, ...; the hypotheses are not needed and are cleared first. -/
+macro "margin" : tactic =>
+  `(tactic| (rw [← sub_pos]; (try push_cast); ring_nf <;> (clear * -; positivity)))
 
-set_option hygiene false in
-/-- Unfolds the offsets of the pieces and of the opposite copies into the parents of `u` (given by `e1`-`e4`), with the frame
-`F`, the phases `ho`, `hod`, the flag `hs2` and the parents `hpw` of `w` in the context. -/
-macro "lsimp" : tactic => `(tactic| simp only [offL, offP, offLtOP, offPtOP, offLaEP, offPaEP, eHeadPos, eStemPos,
-  eBridgePos, evenLInitOff, ho, hod, hs2, if_true, if_false, Bool.false_eq_true, p0Off, q0Off, SurgicalDict.offsetP0,
-  SurgicalDict.offsetQ0, altOff, SurgicalAlt.coeffOff, SurgicalAlt.altQ0Coeff, SurgicalDict.altShifts, evenKCoeff, vP1,
-  vP2, vQ1, vQ2, bO, nO, dO, F.parents_wd, F.parents_pre, hpw, Parents.step, Parents.current, Parents.combine, texV1Odd,
-  texV1Even, texV2, cross, Prod.fst_add, Prod.snd_add, Prod.fst_sub, Prod.snd_sub, Prod.smul_fst, Prod.smul_snd,
-  Prod.fst_neg, Prod.snd_neg, Prod.fst_zero, Prod.snd_zero, smul_eq_mul, e1, e2, e3, e4])
-
-set_option hygiene false in
-/-- The case split of the sign and the decomposition, then the margins. -/
-macro "close_cases" : tactic => `(tactic| (cases plus <;> cases alt <;>
-  simp only [hW, if_true, if_false, Bool.not_true, Bool.not_false, Bool.false_eq_true, reduceCtorEq, decide_true,
-    decide_false] at ho hod hs2 <;> lsimp <;> first | (left; margin) | (right; margin)))
+/-- The case split of the sign and the decomposition, then the margins. The offsets of the pieces
+and of the opposite copies are unfolded into the parents of `u` (given by `e1`-`e4`), with the
+frame `F`, the phases `ho`, `hod` (after `hW`), the flag `hs2` and the parents `hpw` of `w`. -/
+macro "close_cases" F:term:max hW:ident ho:ident hod:ident hs2:ident hpw:ident
+    e1:ident e2:ident e3:ident e4:ident plus:ident alt:ident : tactic =>
+  `(tactic| (cases $plus:ident <;> cases $alt:ident <;>
+    simp only [$hW:ident, if_true, if_false, Bool.not_true, Bool.not_false, Bool.false_eq_true,
+      reduceCtorEq, decide_true, decide_false] at $ho:ident $hod:ident $hs2:ident <;>
+    simp only [offL, offP, offLtOP, offPtOP, offLaEP, offPaEP, eHeadPos, eStemPos, eBridgePos,
+      evenLInitOff, $ho:ident, $hod:ident, $hs2:ident, if_true, if_false, Bool.false_eq_true, p0Off,
+      q0Off, SurgicalDict.offsetP0, SurgicalDict.offsetQ0, altOff, SurgicalAlt.coeffOff,
+      SurgicalAlt.altQ0Coeff, SurgicalDict.altShifts, evenKCoeff, vP1, vP2, vQ1, vQ2, bO, nO, dO,
+      Frame.parents_wd $F, Frame.parents_pre $F, $hpw:ident, Parents.step, Parents.current,
+      Parents.combine, texV1Odd, texV1Even, texV2, cross, Prod.fst_add, Prod.snd_add, Prod.fst_sub,
+      Prod.snd_sub, Prod.smul_fst, Prod.smul_snd, Prod.fst_neg, Prod.snd_neg, Prod.fst_zero,
+      Prod.snd_zero, smul_eq_mul, $e1:ident, $e2:ident, $e3:ident, $e4:ident] <;>
+    first | (left; margin) | (right; margin)))
 
 /-- The parents of a non-base word in the shifted variables `n₁ = A + 1`, `d₁ = n₁ + B + 1`, `n₂ = C + 1`, `d₂ = n₂ + E + 1`. -/
 theorem shifted (u : Word) (hu : ¬ IsBase u) : ∃ A B C E : ℕ,
@@ -150,43 +154,41 @@ def HeadGoal (alt : Bool) (w u : Word) (plus : Bool) (i : ℕ) : Prop :=
     cross (aAlt u) (bO u) + dO u + nO u + max 0 (cross (gapAlt u) (bO u)) +
         cross (offL alt w plus + eHeadPos w.dropLast plus i - offP alt w plus) (bO u) < -(parentsAt w).odd.den
 
-set_option hygiene false in
-/-- The heads: the sign of the gap between the two polygons fixes `min` and `max`, then the margins. -/
-macro "head_body" : tactic => `(tactic| (
-  obtain ⟨A, B, C, E, e1, e2, e3, e4⟩ := shifted u hu
-  have hdet := det_u u
-  have hpw := F.parents_w
-  obtain ⟨ho, hod⟩ := F.w1Odd
-  have hs2 := F.s2
+/-- The heads: the sign of the gap between the two polygons fixes `min` and `max`, then the
+margins. -/
+local macro "head_body" F:ident u:ident hu:ident plus:ident alt:ident : tactic => `(tactic| (
+  obtain ⟨A, B, C, E, e1, e2, e3, e4⟩ := shifted $u $hu
+  have hdet := det_u $u
+  have hpw := Frame.parents_w $F
+  obtain ⟨ho, hod⟩ := Frame.w1Odd $F
+  have hs2 := Frame.s2 $F
   unfold HeadGoal
-  cases hW : W1Odd u
+  cases hW : W1Odd $u
   · simp only [hW, if_false, Bool.false_eq_true] at hdet
-    have hG : 0 ≤ cross (gapAlt u) (bO u) := by
-      simp only [gapAlt, hdet, vP2, vQ1, texV2, texV1Even, bO, nO, dO, cross, Prod.fst_add, Prod.snd_add,
-        Prod.smul_fst, Prod.smul_snd, smul_eq_mul, e1, e2, e3, e4]
-      (try push_cast); ring_nf <;> positivity
+    have hG : 0 ≤ cross (gapAlt $u) (bO $u) := by
+      simp only [gapAlt, hdet, vP2, vQ1, texV2, texV1Even, bO, nO, dO, cross, Prod.fst_add,
+        Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, e1, e2, e3, e4]
+      (try push_cast); ring_nf <;> (clear * -; positivity)
     rw [min_eq_left hG, max_eq_right hG]
     simp only [gapAlt, aAlt, hdet]
-    close_cases
+    close_cases $F hW ho hod hs2 hpw e1 e2 e3 e4 $plus $alt
   · simp only [hW, if_true] at hdet
-    have hG : cross (gapAlt u) (bO u) ≤ 0 := by
-      suffices 0 ≤ -cross (gapAlt u) (bO u) by linarith
-      simp only [gapAlt, hdet, vP2, vQ1, texV2, texV1Even, bO, nO, dO, cross, Prod.fst_add, Prod.snd_add,
-        Prod.smul_fst, Prod.smul_snd, smul_eq_mul, e1, e2, e3, e4]
-      (try push_cast); ring_nf <;> positivity
+    have hG : cross (gapAlt $u) (bO $u) ≤ 0 := by
+      suffices 0 ≤ -cross (gapAlt $u) (bO $u) by linarith
+      simp only [gapAlt, hdet, vP2, vQ1, texV2, texV1Even, bO, nO, dO, cross, Prod.fst_add,
+        Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, e1, e2, e3, e4]
+      (try push_cast); ring_nf <;> (clear * -; positivity)
     rw [min_eq_right hG, max_eq_left hG]
     simp only [gapAlt, aAlt, hdet]
-    close_cases))
+    close_cases $F hW ho hod hs2 hpw e1 e2 e3 e4 $plus $alt))
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
-theorem head_goal_one (alt : Bool) {w u : Word} (F : Frame w u Digit.one) (hu : ¬ IsBase u) (plus : Bool) (i : ℕ) :
-    HeadGoal alt w u plus i := by head_body
+theorem head_goal_one (alt : Bool) {w u : Word} (F : Frame w u Digit.one) (hu : ¬ IsBase u)
+    (plus : Bool) (i : ℕ) : HeadGoal alt w u plus i := by
+  head_body F u hu plus alt
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
-theorem head_goal_two (alt : Bool) {w u : Word} (F : Frame w u Digit.two) (hu : ¬ IsBase u) (plus : Bool) (i : ℕ) :
-    HeadGoal alt w u plus i := by head_body
+theorem head_goal_two (alt : Bool) {w u : Word} (F : Frame w u Digit.two) (hu : ¬ IsBase u)
+    (plus : Bool) (i : ℕ) : HeadGoal alt w u plus i := by
+  head_body F u hu plus alt
 
 /-- **The heads are separated from the opposite copy** by `s = [z, v_{p,2}]`. -/
 theorem head_sep (alt : Bool) {w u : Word} {s : Digit} (F : Frame w u s) (hu : ¬ IsBase u) (plus : Bool) (i : ℕ)
@@ -212,24 +214,21 @@ def StemGoal (alt : Bool) (w : Word) (plus : Bool) (j : ℕ) : Prop :=
         1 * cross (texV1Odd (parentsAt w).odd) (offL alt w plus + eStemPos w.dropLast plus j - offP alt w plus) <
       1 * -(2 * (parentsAt w).odd.den + 2 * (parentsAt w).odd.num)
 
-set_option hygiene false in
-macro "stem_body" : tactic => `(tactic| (
-  obtain ⟨A, B, C, E, e1, e2, e3, e4⟩ := shifted u hu
-  have hpw := F.parents_w
-  obtain ⟨ho, hod⟩ := F.w1Odd
-  have hs2 := F.s2
-  unfold StemGoal
-  cases hW : W1Odd u <;> close_cases))
+/-- The stems and the bridge: the parents in the shifted variables, then the margins. -/
+local macro "shifted_body" F:ident u:ident hu:ident plus:ident alt:ident : tactic => `(tactic| (
+  obtain ⟨A, B, C, E, e1, e2, e3, e4⟩ := shifted $u $hu
+  have hpw := Frame.parents_w $F
+  obtain ⟨ho, hod⟩ := Frame.w1Odd $F
+  have hs2 := Frame.s2 $F
+  cases hW : W1Odd $u <;> close_cases $F hW ho hod hs2 hpw e1 e2 e3 e4 $plus $alt))
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
-theorem stem_goal_one (alt : Bool) {w u : Word} (F : Frame w u Digit.one) (hu : ¬ IsBase u) (plus : Bool) (j : ℕ) :
-    StemGoal alt w plus j := by stem_body
+theorem stem_goal_one (alt : Bool) {w u : Word} (F : Frame w u Digit.one) (hu : ¬ IsBase u)
+    (plus : Bool) (j : ℕ) : StemGoal alt w plus j := by
+  unfold StemGoal; shifted_body F u hu plus alt
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
-theorem stem_goal_two (alt : Bool) {w u : Word} (F : Frame w u Digit.two) (hu : ¬ IsBase u) (plus : Bool) (j : ℕ) :
-    StemGoal alt w plus j := by stem_body
+theorem stem_goal_two (alt : Bool) {w u : Word} (F : Frame w u Digit.two) (hu : ¬ IsBase u)
+    (plus : Bool) (j : ℕ) : StemGoal alt w plus j := by
+  unfold StemGoal; shifted_body F u hu plus alt
 
 /-- **The stems are separated from the opposite copy** by `λ = [v_{p,1}, z]`. -/
 theorem stem_sep_of (alt : Bool) {w u : Word} {s : Digit} (F : Frame w u s) (plus : Bool) (j : ℕ)
@@ -267,24 +266,13 @@ def BridgeGoal (alt : Bool) (w u : Word) (s : Digit) (plus : Bool) : Prop :=
         1 * cross (texV1Odd (parentsAt w).odd) (offL alt w plus + eBridgePos w.dropLast plus - offP alt w plus) <
       1 * -(2 * (parentsAt w).odd.den + 2 * (parentsAt w).odd.num)
 
-set_option hygiene false in
-macro "bridge_body" : tactic => `(tactic| (
-  obtain ⟨A, B, C, E, e1, e2, e3, e4⟩ := shifted u hu
-  have hpw := F.parents_w
-  obtain ⟨ho, hod⟩ := F.w1Odd
-  have hs2 := F.s2
-  unfold BridgeGoal
-  cases hW : W1Odd u <;> close_cases))
+theorem bridge_goal_one (alt : Bool) {w u : Word} (F : Frame w u Digit.one) (hu : ¬ IsBase u)
+    (plus : Bool) : BridgeGoal alt w u Digit.one plus := by
+  unfold BridgeGoal; shifted_body F u hu plus alt
 
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
-theorem bridge_goal_one (alt : Bool) {w u : Word} (F : Frame w u Digit.one) (hu : ¬ IsBase u) (plus : Bool) :
-    BridgeGoal alt w u Digit.one plus := by bridge_body
-
-set_option maxHeartbeats 400000 in
-set_option linter.unusedSimpArgs false in
-theorem bridge_goal_two (alt : Bool) {w u : Word} (F : Frame w u Digit.two) (hu : ¬ IsBase u) (plus : Bool) :
-    BridgeGoal alt w u Digit.two plus := by bridge_body
+theorem bridge_goal_two (alt : Bool) {w u : Word} (F : Frame w u Digit.two) (hu : ¬ IsBase u)
+    (plus : Bool) : BridgeGoal alt w u Digit.two plus := by
+  unfold BridgeGoal; shifted_body F u hu plus alt
 
 /-- **The bridge is separated from the opposite copy** by `λ = [v_{p,1}, z]`, through the box of `T(q')`. -/
 theorem bridge_sep_of (alt : Bool) {w u : Word} {s : Digit} (plus : Bool)
