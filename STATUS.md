@@ -28,18 +28,16 @@ The proof follows the paper.
 
 Lean uses a few names that the paper does not. The coordinate systems r = 1 and r = 2 of Section 9 are charts one and two. The subtiles of a decomposition are its leaves. The values of the function U of a tile are its readings. The pieces of an L-correction are its stems, bridge and heads.
 
-## Other declarations
+## Modules
 
-Some files state the odometer theorem or parts of it from named hypotheses: `FLatticePaper/*Headline.lean`, [OdometersInputs.lean](FLatticePaper/OdometersInputs.lean), [Plane/GlobalOdometersAll.lean](FLatticePaper/Plane/GlobalOdometersAll.lean) and the theorems `odometersTheorem_of_*` in [MainTheorems.lean](FLatticePaper/MainTheorems.lean). The proof of `Section9.odometersTheorem` does not import them.
+The root module [FLatticePaper.lean](FLatticePaper.lean) imports, directly or not, 1,669 other modules of the project, and CI builds all of them. The four theorems above need 1,504 of them: [Theorems.lean](FLatticePaper/Theorems.lean), [MainTheorems.lean](FLatticePaper/MainTheorems.lean) and the 1,502 modules imported, directly or not, by [Section9/OdometersFinal.lean](FLatticePaper/Section9/OdometersFinal.lean) and [Plane/HyperbolaBoundary.lean](FLatticePaper/Plane/HyperbolaBoundary.lean). The other 165 are needed by statements listed in [SOURCE-MAP.md](SOURCE-MAP.md) that the proof of the four theorems does not use, such as Definition 1, Lemma 3.2, Lemma 7.2 (d) and Lemma 7.4 (5).
 
-The root module [FLatticePaper.lean](FLatticePaper.lean) imports 3,015 other modules of the project. The four theorems above need 1,504 of them: [Theorems.lean](FLatticePaper/Theorems.lean), [MainTheorems.lean](FLatticePaper/MainTheorems.lean) and the 1,502 modules imported, directly or not, by [Section9/OdometersFinal.lean](FLatticePaper/Section9/OdometersFinal.lean) and [Plane/HyperbolaBoundary.lean](FLatticePaper/Plane/HyperbolaBoundary.lean). Their proofs use no declaration of the other 1,511 modules. These are the files with named hypotheses above, the modules imported by [MainTheorems.lean](FLatticePaper/MainTheorems.lean) for its theorems `odometersTheorem_of_*` and the modules imported by those (867 in [Plane/Induction/](FLatticePaper/Plane/Induction), 587 in [Tiles/](FLatticePaper/Tiles), 37 in [Construction/](FLatticePaper/Construction), 9 elsewhere in [Plane/](FLatticePaper/Plane)), and `Farey.RationalBirth`, `Farey.SlopeDensity` (Lemma 3.2), `Section9.AltWidth` and `Section9.AltWidthBase`. They are kept, and CI builds them.
-
-The folder [GeneralK/](FLatticePaper/GeneralK) concerns the lattices F^(k) of Section 1.3, which are not part of the theorems of the paper. Its main result is [`growthSet_eq_closure_columnCones`](FLatticePaper/GeneralK/MatrixClassification.lean).
+The folder [GeneralK/](FLatticePaper/GeneralK) concerns the lattices F^(k) of Section 1.3, which are not part of the theorems of the paper. The root module does not import it, and CI does not build it. Its main result is [`growthSet_eq_closure_columnCones`](FLatticePaper/GeneralK/MatrixClassification.lean).
 
 ## Statements formalized in part
 
 Three statements of Sections 5 and 7 are formalized in a form that differs from the printed one or covers only part of it. The proof of Theorem 1.3 needs only these forms. The notes in [SOURCE-MAP.md](SOURCE-MAP.md) describe each one.
 
-- Definition 1: the strings of a pseudo-square are anchored at the corner of the tile (`IsPseudoSquareAnchoredPt`).
-- Lemma 7.2 (d): the strands of a stacked string at a point of a mixed overlap are proved when the prefix of the word is not a base word, and at the words 1, 3^(k+1)1 and 3^(k+1)2.
-- Lemma 7.4 (5): proved with the stacked strings of Lemma 7.2 (d) when the prefix of the word is not a base word.
+- Lemma 5.6: the boundary identities of Table 1 are proved for the standard tiles of every word (`Tiles.StandardPseudoSquare.isPseudoSquare_odd`, `isPseudoSquare_even`). The step from Definition 1 to these identities for an arbitrary tile is not formalized.
+- Lemma 5.7: the hypothesis is the boundary-word form `Tiles.PseudoSquare.IsPseudoSquare` of Lemma 5.6, not Definition 1.
+- Lemma 7.2 (d): proved for subtiles of different parents and for the two copies of each doubled tile (`Tiles.SharedBoundaryDoubled.standardTile_sharedBoundary`). Two other copies of one parent can share a whole cell, so their shared part is not only boundary (`Tiles.SharedBoundaryDoubled.sameParent_subtiles_share_cell`).
