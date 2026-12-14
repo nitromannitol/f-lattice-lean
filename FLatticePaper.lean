@@ -2489,5 +2489,9 @@ import FLatticePaper.Section9.Target
 import FLatticePaper.Section9.TargetBase
 import FLatticePaper.Section9.Words
 import FLatticePaper.Section9.WordTargetAll
+import FLatticePaper.Tiles.PseudoSquareRespects
+import FLatticePaper.Tiles.StandardPseudoSquareAnchored
+import FLatticePaper.Tiles.PseudoSquarePaperResults
+import FLatticePaper.Tiles.PseudoSquareBaseLemmas
 
 /-! Root import for the corrected F-lattice paper. -/
