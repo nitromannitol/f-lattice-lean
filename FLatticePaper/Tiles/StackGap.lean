@@ -40,12 +40,49 @@ def rowOk2 (o : Orientation) (s : WS) (a : Letter) (i : ℕ) : Bool :=
 def okS2 (o : Orientation) (s : WS) (a : Letter) : Bool :=
   (List.range 8).all (fun i => rowOk2 o s a i) && (List.range 7).all (fun k => pairOk o s a k)
 
-set_option maxHeartbeats 400000 in
-theorem okS2_h : ∀ s ∈ reachList .horizontal, ∀ a ∈ [Letter.p, Letter.q], okS2 .horizontal s a = true := by
+theorem okS2_horizontal_1 :
+    ∀ s ∈ reachCodesH1.map decodeWS, ∀ a ∈ [Letter.p, Letter.q], okS2 .horizontal s a = true := by
   decide +kernel
 
-set_option maxHeartbeats 400000 in
-theorem okS2_v : ∀ s ∈ reachList .vertical, ∀ a ∈ [Letter.p, Letter.q], okS2 .vertical s a = true := by
+theorem okS2_horizontal_2 :
+    ∀ s ∈ reachCodesH2.map decodeWS, ∀ a ∈ [Letter.p, Letter.q], okS2 .horizontal s a = true := by
   decide +kernel
+
+theorem okS2_horizontal_3 :
+    ∀ s ∈ reachCodesH3.map decodeWS, ∀ a ∈ [Letter.p, Letter.q], okS2 .horizontal s a = true := by
+  decide +kernel
+
+theorem okS2_horizontal_4 :
+    ∀ s ∈ reachCodesH4.map decodeWS, ∀ a ∈ [Letter.p, Letter.q], okS2 .horizontal s a = true := by
+  decide +kernel
+
+theorem okS2_h : ∀ s ∈ reachList .horizontal, ∀ a ∈ [Letter.p, Letter.q],
+    okS2 .horizontal s a = true := by
+  rw [reachList_horizontal_eq]
+  exact
+    forall_mem_decode_append okS2_horizontal_1 <|
+      forall_mem_decode_append okS2_horizontal_2 <|
+        forall_mem_decode_append okS2_horizontal_3 <|
+          okS2_horizontal_4
+
+theorem okS2_vertical_1 :
+    ∀ s ∈ reachCodesV1.map decodeWS, ∀ a ∈ [Letter.p, Letter.q], okS2 .vertical s a = true := by
+  decide +kernel
+
+theorem okS2_vertical_2 :
+    ∀ s ∈ reachCodesV2.map decodeWS, ∀ a ∈ [Letter.p, Letter.q], okS2 .vertical s a = true := by
+  decide +kernel
+
+theorem okS2_vertical_3 :
+    ∀ s ∈ reachCodesV3.map decodeWS, ∀ a ∈ [Letter.p, Letter.q], okS2 .vertical s a = true := by
+  decide +kernel
+
+theorem okS2_v : ∀ s ∈ reachList .vertical, ∀ a ∈ [Letter.p, Letter.q],
+    okS2 .vertical s a = true := by
+  rw [reachList_vertical_eq]
+  exact
+    forall_mem_decode_append okS2_vertical_1 <|
+      forall_mem_decode_append okS2_vertical_2 <|
+        okS2_vertical_3
 
 end FLatticePaper.Tiles
